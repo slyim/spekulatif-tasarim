@@ -1,0 +1,21 @@
+Question #,Question Text,Answer 1,Answer 2,Answer 3 (Optional),Answer 4 (Optional),Time Limit (sec) (Max: 300 seconds),Correct Answer(s) (Only include Answer #)
+1,Bu sunum hangi dersin hangi haftası için hazırlandı?,"ILT_3811 Tasarım Teorisi, 12. hafta (2026 Güz)","ILT_3811 Tasarım Teorisi, 7. hafta","Tasarım Tarihi, 13. hafta","Görsel İletişim, 12. hafta",20,1
+2,Speculative Everything’in açılışındaki “Dreams are powerful…” alıntısı kime aittir?,Anthony Dunne,Fiona Raby,"Stephen Duncombe (2007, s. 182)",Joseph Voros (2017),25,3
+3,Dunne & Raby’nin A/B karşılaştırmasında B tarafının tasarım görevi nedir?,Bir sorunu çözmek,Neyin sorun sayıldığını sormak,Ürünü daha hızlı satmak,Kural içinde çalışmak,25,2
+4,Hangi kronoloji doğrudur?,Passenger Aircraft 1986 · Canon T90 1977 · Microbial Home 2011,Passenger Aircraft 1977 · Canon T90 2011 · Microbial Home 1986,Passenger Aircraft 2011 · Canon T90 1986 · Microbial Home 1977,Passenger Aircraft 1977 · Canon T90 1986 · Microbial Home 2011,30,4
+5,Philips’in Microbial Home (2011) önerisinin temel mantığı nedir?,Bir ev işinin çıktısı diğerinin girdisidir,Colani’nin kamerasını yeniden tasarlar,Evi tamamen otomatik ve bakımsız kılar,Biyolojik performansı ölçülmüş bir üründür,25,1
+6,Anlamsal Biyo-Tasarım Gradyanı’nın beş durağının doğru sırası hangisidir?,Eğri → Kutu → Döngü → Yetki → Büyüme,Kutu → Döngü → Eğri → Büyüme → Yetki,Kutu → Eğri → Döngü → Büyüme → Yetki,Kutu → Eğri → Büyüme → Döngü → Yetki,30,3
+7,Anlamsal Biyo-Tasarım Gradyanı’nın akademik statüsü nedir?,Dunne & Raby’nin 2013’te yayımladığı terim,Krippendorff’un tanımladığı beş aşamalı kuram,Ölçülmüş bir biyolojik ölçek,"Krippendorff, Myers, D&R, Ginsberg/Pohflepp’ten beslenen özgün ders sentezi",30,4
+8,Growth Assembly (2009) kimlerin çalışmasıdır?,Alexandra Daisy Ginsberg ve Sascha Pohflepp,Dunne & Raby,Superflux,Philips Design Probes,20,1
+9,United Micro Kingdoms’ta Digitarians hangi aracı kullanır?,Biocars,Digicars,Very Large Bikes,3 km’lik toryumla çalışan tren,20,2
+10,United Micro Kingdoms’ta Bioliberals hangi aracı kullanır?,Digicars,3 km’lik toryumla çalışan tren,Biocars,Very Large Bikes,20,3
+11,United Micro Kingdoms’ta Anarcho-Evolutionists hangi aracı kullanır?,Very Large Bikes,Digicars,Biocars,3 km’lik toryumla çalışan tren,20,1
+12,United Micro Kingdoms’ta Communo-Nuclearists hangi aracı kullanır?,Biocars,Very Large Bikes,Digicars,3 km’lik toryumla çalışan tren,20,4
+13,PPPP’de “Tercih edilen (Preferable)” neyi sorar?,Mevcut koşullarda en olası olanı,"Kimin için, kim tarafından arzu edilir bulunduğunu",Bilimsel olarak mümkün olanı,Gelecek konisinin yüzdelik payını,25,2
+14,“Projected” ve “Preposterous” kategorilerinin doğru kaynağı hangisidir?,Dunne & Raby 2013 PPPP’nin ek kategorileri,Stuart Candy’nin özgün koni kategorileri,Joseph Voros’un (2017) genişletilmiş terimleri,Phil Balagtas’ın backcasting adımları,30,3
+15,Seçilen bir gelecekten bugünün adımlarına dönen yöntem hangisidir?,Backcasting (geriye doğru düşünme; Balagtas’ın anlatımı),Algısal köprü (Auger 2013),PPPP’nin Mümkün kategorisi,Gelecek konisinin Muhtemel alanı,25,1
+16,Algısal köprü (Perceptual Bridge) kavramı kime aittir?,Phil Balagtas,Stuart Candy,Joseph Voros,James Auger (2013),20,4
+17,"Indigenous Protocol and AI (IP//AI, 2020) belgesi için doğru künye hangisidir?",Tek yazarlı bir Dunne & Raby metni,"Jason Edward Lewis ve katkı sunanlar, 2020",Critical Design Lab manifestosu,Birleşik Krallık spekülatif tasarımının son aşaması,25,2
+18,Remote Access hangi düşünce geleneğinde yer alır?,Engelli öncülüğünde crip teknobilim (Critical Design Lab),Siyah kronopolitika,Spekülatif endüstriyel tasarım,Tasarım kurgusu (Near Future Laboratory),25,1
+19,Time Zone Protocols hangi kolektifin çalışmasıdır?,Critical Design Lab,Superflux,Black Quantum Futurism,Near Future Laboratory,20,3
+20,Black Trans Archive / WE ARE HERE BECAUSE OF THOSE THAT ARE NOT için doğru ifade hangisidir?,Herkese açık genel bir arşivdir; erişim kapısı aşılabilir,Dunne & Raby’nin UmK projesinin parçasıdır,Bir gelecek konisi kategorisidir,Danielle Brathwaite-Shirley’nin eseri; rıza ve ret karşılaşmayı biçimlendirir,30,4
