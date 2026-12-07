@@ -1,0 +1,8 @@
+studio/node_modules/
+studio/dist/
+studio/tmp/
+reports_work/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/config.local.json
