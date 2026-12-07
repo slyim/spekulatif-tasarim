@@ -318,7 +318,7 @@ function inlineMd(text) {
   return out;
 }
 
-function mdToHtml(md) {
+function mdToHtml(md, ytuLogoSvg) {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   // Extract title page metadata from top lines before first '---'
   let idx = 0;
@@ -448,21 +448,26 @@ function mdToHtml(md) {
   const coverHtml = `
   <section class="cover-page">
     <div class="cover-inner">
-      <svg class="cover-emblem" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <g stroke="#ffffff" fill="none" stroke-linecap="round">
-          <circle cx="110" cy="60" r="46" stroke-width="0.9" stroke-opacity="0.35" stroke-dasharray="3 3"/>
-          <circle cx="110" cy="60" r="31" stroke-width="1.1" stroke-opacity="0.7"/>
-          <circle cx="110" cy="60" r="14" stroke-width="1.2"/>
-          <circle cx="110" cy="60" r="4" fill="#ffffff"/>
-          <path d="M110 4 V116 M54 60 H166 M70 20 L150 100 M150 20 L70 100" stroke-width="0.7" stroke-opacity="0.4"/>
-          <path d="M22 60 C55 24, 165 24, 198 60 C165 96, 55 96, 22 60 Z" stroke-width="1.3" stroke-opacity="0.88"/>
-          <path d="M36 60 C72 40, 148 40, 184 60" stroke-width="0.75" stroke-opacity="0.5"/>
-          <circle cx="110" cy="14" r="2.2" fill="#ffffff"/>
-          <circle cx="110" cy="106" r="2.2" fill="#ffffff"/>
-          <circle cx="64" cy="60" r="2.2" fill="#ffffff"/>
-          <circle cx="156" cy="60" r="2.2" fill="#ffffff"/>
-        </g>
-      </svg>
+      <div class="cover-brand-row">
+        ${ytuLogoSvg}
+        <svg class="cover-emblem" viewBox="0 0 220 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="obsArcGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#4A79BB" />
+              <stop offset="52%" stop-color="#FFC857" />
+              <stop offset="100%" stop-color="#FF3E1F" />
+            </linearGradient>
+          </defs>
+          <circle cx="110" cy="48" r="40" fill="none" stroke="url(#obsArcGrad)" stroke-width="1.6" stroke-opacity="0.9"/>
+          <circle cx="110" cy="48" r="29" fill="none" stroke="#4A79BB" stroke-width="0.9" stroke-opacity="0.55" stroke-dasharray="3 3"/>
+          <circle cx="110" cy="48" r="14" fill="none" stroke="#E6F1FF" stroke-width="1" stroke-opacity="0.8"/>
+          <circle cx="110" cy="48" r="3" fill="#FFC857"/>
+          <line x1="22" y1="48" x2="198" y2="48" stroke="#2B2F3D" stroke-width="0.8"/>
+          <circle cx="110" cy="8" r="2.2" fill="#FFC857"/>
+          <circle cx="70" cy="48" r="2" fill="#7BB3FF"/>
+          <circle cx="150" cy="48" r="2" fill="#FF6B4A"/>
+        </svg>
+      </div>
       <p class="uni-line">YILDIZ TEKNİK ÜNİVERSİTESİ · SANAT VE TASARIM FAKÜLTESİ</p>
       <h1>${inlineMd(title)}</h1>
       <p class="subtitle">${inlineMd(subtitle)}</p>
@@ -477,9 +482,10 @@ function mdToHtml(md) {
 }
 
 const md = await fs.readFile(MD_PATH, 'utf8');
-const { coverHtml, bodyHtml } = mdToHtml(md);
+const ytuLogoSvg = await fs.readFile(path.join(ROOT, 'images', 'ytu-logo.svg'), 'utf8');
+const { coverHtml, bodyHtml } = mdToHtml(md, ytuLogoSvg);
 
-const museoB64 = (await fs.readFile(path.join(ROOT, 'fonts', 'MuseoModerno.ttf'))).toString('base64');
+const exoB64 = (await fs.readFile(path.join(ROOT, 'fonts', 'Exo2.ttf'))).toString('base64');
 const manropeB64 = (await fs.readFile(path.join(ROOT, 'fonts', 'Manrope.ttf'))).toString('base64');
 
 const fullHtml = `<!doctype html>
@@ -489,8 +495,8 @@ const fullHtml = `<!doctype html>
 <title>Spekülatif Tasarım — Araştırma Raporu (ILT_3811)</title>
 <style>
   @font-face {
-    font-family: 'MuseoModerno';
-    src: url(data:font/ttf;base64,${museoB64}) format('truetype');
+    font-family: 'Exo 2';
+    src: url(data:font/ttf;base64,${exoB64}) format('truetype');
     font-weight: 100 900;
   }
   @font-face {
@@ -511,7 +517,7 @@ const fullHtml = `<!doctype html>
     font-size: 9.9pt;
     line-height: 1.5;
     font-variant-ligatures: none;
-    color: #000000;
+    color: #0B1220;
     margin: 0;
     padding: 0;
     background: #ffffff;
@@ -524,8 +530,8 @@ const fullHtml = `<!doctype html>
     width: 100%;
     height: 297mm;
     padding: 20mm;
-    background: #000000;
-    color: #ffffff;
+    background: radial-gradient(circle at 50% 42%, #12172A 0%, #07070A 72%);
+    color: #E6F1FF;
     text-align: center;
   }
   .report-body {
@@ -533,75 +539,89 @@ const fullHtml = `<!doctype html>
     max-width: 164mm;
   }
   .cover-inner {
-    max-width: 158mm;
+    max-width: 162mm;
     margin: 0 auto;
-    border: 1.4px solid rgba(255,255,255,0.45);
+    border: 1.2px solid #2B2F3D;
     border-radius: 14px;
     padding: 18mm 14mm;
-    background: #000000;
+    background: rgba(11, 14, 24, 0.88);
+  }
+  .cover-brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .cover-brand-row svg:first-child {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
   }
   .cover-emblem {
-    width: 170px;
-    height: 92px;
+    width: 160px;
+    height: 70px;
     display: block;
-    margin: 0 auto 14px;
   }
   .uni-line {
-    font-family: 'MuseoModerno', 'Manrope', sans-serif;
-    font-size: 8.4pt;
-    letter-spacing: 0.1em;
-    background: #ffffff;
-    color: #000000;
+    font-family: 'Exo 2', 'Manrope', sans-serif;
+    font-size: 8.2pt;
+    letter-spacing: 0.12em;
+    border: 1px solid #4A79BB;
+    background: rgba(26, 31, 51, 0.85);
+    color: #E6F1FF;
     display: inline-block;
-    padding: 4px 12px;
+    padding: 5px 14px;
     border-radius: 999px;
-    font-weight: 700;
-    margin-bottom: 16px;
+    font-weight: 500;
+    margin-bottom: 18px;
   }
   .cover-page h1 {
-    font-family: 'MuseoModerno', sans-serif;
-    font-size: 24pt;
-    font-weight: 700;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 25pt;
+    font-weight: 300;
     letter-spacing: -0.02em;
     margin: 0 0 12px;
-    color: #ffffff;
+    color: #E6F1FF;
   }
   .cover-page .subtitle {
     font-family: 'Manrope', sans-serif;
-    font-size: 12pt;
-    font-weight: 500;
-    line-height: 1.45;
+    font-size: 11.6pt;
+    font-weight: 400;
+    line-height: 1.48;
     margin: 0 auto 20px;
-    color: #d4d4d4;
+    color: #8FA3BF;
   }
   .cover-rule {
-    width: 64mm;
+    width: 68mm;
     height: 1.5px;
-    background: #ffffff;
+    background: linear-gradient(90deg, #4A79BB, #FFC857, #FF3E1F);
     margin: 0 auto 20px;
   }
   .cover-meta p {
     font-size: 10pt;
-    line-height: 1.6;
+    line-height: 1.62;
     margin: 4px 0;
-    color: #f0f0f0;
+    color: #D2DFEE;
     text-align: center;
   }
   h2 {
-    font-family: 'MuseoModerno', 'Manrope', sans-serif;
-    font-size: 12.6pt;
-    color: #000000;
+    font-family: 'Exo 2', 'Manrope', sans-serif;
+    font-size: 12.8pt;
+    font-weight: 500;
+    color: #0B1220;
     letter-spacing: -0.015em;
     margin: 20px 0 8px;
     padding-bottom: 4px;
-    border-bottom: 1.5px solid #000000;
+    border-bottom: 1.5px solid #1E293B;
     break-after: avoid;
     page-break-after: avoid;
   }
   h3 {
-    font-family: 'MuseoModerno', 'Manrope', sans-serif;
-    font-size: 10.6pt;
-    color: #111111;
+    font-family: 'Exo 2', 'Manrope', sans-serif;
+    font-size: 10.8pt;
+    font-weight: 500;
+    color: #1E293B;
     margin: 14px 0 6px;
     break-after: avoid;
     page-break-after: avoid;
