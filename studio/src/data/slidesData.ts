@@ -103,7 +103,7 @@ export const SLIDES_META: SlideMeta[] = [
       { heading: 'Spekülatif tasarım (Speculative Design)', text: 'Olası bir dünyayı somut bir nesneyle kurar ve toplumsal sonuçlarını tartışmaya açar.' },
     ],
     prompt: 'B, ticari tasarımın karşısında değil yanında durur; A’nın yerini almaz.',
-    presenterNote: 'Dunne ve Raby ilk bölümü Stephen Duncombe’ın şu sözüyle açar: “Dreams are powerful. They are repositories of our desire.” (Duncombe, 2007, s. 182; akt. Dunne & Raby, 2013, basılı s. 1 / PDF 12 ve bölüm 1 not 1, basılı s. 190 / PDF 201). Az önceki fişte kimin arzusu kurala dönüşmüştü? Bu çerçeveyi sunumdaki tüm geleneklerin tek evrensel tanımı gibi değil, Dunne ve Raby’nin konumu olarak aktarın. İlk üç başlık onların A/B karşılaştırmasını özetler; “Kural” başlığı ve eleştirel–spekülatif tasarım ayrımı bu derse özgü kısa özetlerdir. B’nin A’nın yerini almak için tasarlanmadığını vurgulayın: İşleyen kamu hizmetleri ve güncel altyapılar da eleştirel gelecek pratiği üretebilir. Kapanışta “Kent içi ulaşım verimliliğini artırın” görevini “Kimin verimliliği önemseniyor?” sorusuna çevirince tasarım brifinin nasıl değiştiğini sorun; sessiz düşünmeye de alan tanıyın.',
+    presenterNote: 'Dunne ve Raby ilk bölümü Stephen Duncombe’ın şu sözüyle açar: “Dreams are powerful. They are repositories of our desire.” (Duncombe, 2007, s. 182; akt. Dunne & Raby, 2013, basılı s. 1 / PDF 12 ve bölüm 1 not 1, basılı s. 190 / PDF 201). Az önceki fişte kimin arzusu kurala dönüşmüştü? Bu çerçeveyi sunumdaki tüm geleneklerin tek evrensel tanımı gibi değil, Dunne ve Raby’nin konumu olarak aktarın. İlk iki başlık (Tasarım görevi ve Nesne) onların A/B karşılaştırmasını özetler; “Kural” başlığı ve eleştirel–spekülatif tasarım ayrımı bu derse özgü kısa özetlerdir. B’nin A’nın yerini almak için tasarlanmadığını vurgulayın: İşleyen kamu hizmetleri ve güncel altyapılar da eleştirel gelecek pratiği üretebilir. Kapanışta “Kent içi ulaşım verimliliğini artırın” görevini “Kimin verimliliği önemseniyor?” sorusuna çevirince tasarım brief’inin nasıl değiştiğini sorun; sessiz düşünmeye de alan tanıyın.',
     sourceItems: [
       { label: 'Dunne & Raby, Speculative Everything (2013), ' },
       { label: 'basılı s. 2–6, 44', href: SE(13), textAfter: '. Karşılaştırmalar eğitim için kısaltılmıştır. Ders bağlamı: ILT_3811, 12. hafta.' },
@@ -130,7 +130,7 @@ export const SLIDES_META: SlideMeta[] = [
     sourceItems: [
       { label: 'Tek bir köken anlatısı değil, seçici bir harita. ' },
       { label: 'Beyond Speculative Design (2021), s. 24–84', href: BEYOND, textAfter: '; Dunne (1997), Bleecker (2009), Candy (2010): ' },
-      { label: 'araştırma raporu', href: EN_REPORT, textAfter: '.' },
+      { label: 'Türkçe araştırma raporu', href: TR_REPORT, textAfter: '.' },
     ],
   },
   {
@@ -210,7 +210,7 @@ export const SLIDES_META: SlideMeta[] = [
       { heading: 'Muhtemel (Probable)', text: 'Mevcut gidişat sürerse gerçekleşmesi beklenen.', meta: 'Beklenti' },
       { heading: 'Makul (Plausible)', text: 'İnandırıcı bir değişim zinciriyle gerekçelendirilebilen.', meta: 'Beklenti' },
       { heading: 'Mümkün (Possible)', text: 'Mevcut bilimsel bilgiyle gerçekleşmesi olanaklı olan.', meta: 'Beklenti' },
-      { heading: 'Tercih edilen (Preferable)', text: 'Kimin için, kimin değerleriyle arzu edilir bulunan? Muhtemel, makul ya da mümkün alanlarla kesişebilir.', meta: 'Değer' },
+      { heading: 'Tercih edilen (Preferable)', text: 'Kimin için ve hangi değerlere göre arzu edilir? Muhtemel, makul ya da mümkün alanlarla kesişebilir.', meta: 'Değer' },
     ],
     prompt: 'Bunlar yüzdelik tahminler değil, nitel bakış açılarıdır; birbirini dışlayan dört kutu oluşturmazlar.',
     presenterNote: 'Dört terimi sayısal olasılık yüzdelerine indirgemeden tanımlayın. Muhtemel, makul ve mümkün beklentiyle ilgilidir; tercih edilen ise normatif bir değer yargısıdır ve bu üç katmanın herhangi biriyle kesişebilir. Alttaki şema üç ayrı kaynağı tek ders görselinde yan yana getirir: Gelecekler konisi Candy ile Dunne & Raby uyarlamasıdır; geriye dönük planlama (backcasting) Phil Balagtas’ın tasarım çerçevesini referans alır; algısal köprü (perceptual bridge) ise James Auger’a (2013) aittir. Backcasting, algısal köprü, fantezi ya da Joseph Voros’un sonradan eklediği Projected ve Preposterous terimlerini Dunne & Raby’nin PPPP kategorileriymiş gibi sunmayın.',
@@ -300,7 +300,7 @@ export const SLIDES_META: SlideMeta[] = [
     num: 12,
     id: 'time-refusal',
     title: 'Zamanı kim belirler? Kim reddedebilir?',
-    subtitle: 'Siyah kronopolitika · Siyah trans karşı arşivcilik',
+    subtitle: 'Siyah kronopolitika · Siyah trans karşı-arşivcilik',
     act: 'ELEŞTİRİ',
     durationMin: 1,
     cumulativeTime: '18:00',
@@ -309,9 +309,9 @@ export const SLIDES_META: SlideMeta[] = [
     interactionHint: 'Halkaları döndürün; kimin zamanının varsayılan kabul edildiğini sorgulayın.',
     blocks: [
       { heading: 'Time Zone Protocols', meta: 'Black Quantum Futurism: Rasheedah Phillips ve Camae Ayewa · Siyah kronopolitika', text: 'Zaman standartları tarafsız ölçümler değil, siyasal altyapılardır. Kimin zamanı varsayılan sayılır?' },
-      { heading: 'Black Trans Archive', meta: 'Danielle Brathwaite-Shirley · Siyah trans karşı arşivcilik', text: 'Rıza ve ret, karşılaşmanın bizzat kendisini biçimlendirir. Kim, kime erişim borçludur?' },
+      { heading: 'WE ARE HERE BECAUSE OF THOSE THAT ARE NOT (Black Trans Archive)', meta: 'Danielle Brathwaite-Shirley · Siyah trans karşı-arşivcilik', text: 'Rıza ve ret, karşılaşmanın bizzat kendisini biçimlendirir. Kim, kime erişim borçludur?' },
     ],
-    presenterNote: 'Time Zone Protocols, standart zamanın tarafsızlık iddiasını ve zamansal otoritenin sömürgeci tarihini açığa çıkarır; bu nedenle mevcut gelecek konisine eklenecek bir başka dilim değildir. Black Quantum Futurism’in doğrusal olmayan diasporik pratiği kendi kavramlarıyla okunmalıdır. Danielle Brathwaite-Shirley’nin Siyah trans karşı arşivi ise reddetmeyi bir etkileşim ilkesi olarak kurar; herkese koşulsuz açık bir vitrin değildir. Sınıfça arşivin erişim kapısını açmayın, yeniden kurmayın veya aşmaya çalışmayın; katılımcılardan kimlik beyanı istemeyin. İki resmî bağlantıyı isteğe bağlı dış kaynak olarak bırakın ve bu çalışmaları tek bir genel “kapsayıcı tasarım tekniği” örneğine indirgemeden kendi gelenekleri içinde konumlandırın.',
+    presenterNote: 'Time Zone Protocols, standart zamanın tarafsızlık iddiasını ve zamansal otoritenin sömürgeci tarihini açığa çıkarır; bu nedenle mevcut gelecek konisine eklenecek bir başka dilim değildir. Black Quantum Futurism’in doğrusal olmayan diasporik pratiği kendi kavramlarıyla okunmalıdır. Danielle Brathwaite-Shirley’nin Siyah trans karşı-arşivi ise reddetmeyi bir etkileşim ilkesi olarak kurar; herkese koşulsuz açık bir vitrin değildir. Sınıfça arşivin erişim kapısını açmayın, yeniden kurmayın veya aşmaya çalışmayın; katılımcılardan kimlik beyanı istemeyin. İki resmî bağlantıyı isteğe bağlı dış kaynak olarak bırakın ve bu çalışmaları tek bir genel “kapsayıcı tasarım tekniği” örneğine indirgemeden kendi gelenekleri içinde konumlandırın.',
     sourceItems: [
       { label: 'Time Zone Protocols', href: 'https://timezoneprotocols.space/about/', textAfter: '; ' },
       { label: 'WE ARE HERE BECAUSE OF THOSE THAT ARE NOT / Black Trans Archive', href: 'https://blacktransarchive.com/', textAfter: '. Sanatçının rıza çerçevesini koruyun; sunum arşivin erişim kapısını yeniden kurmaz.' },
@@ -388,7 +388,7 @@ export const SLIDES_META: SlideMeta[] = [
       { heading: 'Bir topluluk', text: 'Kimin zamanı, emeği veya söz hakkı görünmez bırakıldı?' },
       { heading: 'Bir soru', text: 'Sonraki stüdyo araştırmanız hangi gerilimi açık tutmalı?' },
     ],
-    presenterNote: '25 dakikalık ana akışı bu slaytta kapatın. Açılıştaki kurgusal ulaşım fişini ve verimlilik brifini kısaca hatırlatın; sınıftan bir varsayım, etkilenen bir topluluk ve yanıtı açık bir stüdyo sorusu düşünmesini isteyin, sessiz yanıtları da açıkça kabul edin. Amaç gelecek tahmini ustalığı ya da “daha iyi” bir geleceği kanıtlamak değil, konumlanmış nesne okuması ve üretken bir stüdyo sorusu kurabilmektir. Kanıt sınırını incelenen kaynaklarla sınırlı tutun: Araştırmalar belirli atölye bağlamlarında müzakereyi desteklediğini gösterse de sergilerin tek başına uzun vadeli politika ya da piyasa dönüşümü yarattığını bu kaynaklar kanıtlamaz; elbette hiçbir yerde böyle bir kanıt olamayacağı da iddia edilmez. 17. ve 18. slaytların ana sürenin dışında kalan isteğe bağlı başvuru sayfaları olduğunu belirtin ve uzun soluklu üretim çalışmasını sonraki stüdyo oturumuna bırakın.',
+    presenterNote: '25 dakikalık ana akışı bu slaytta kapatın. Açılıştaki kurgusal ulaşım fişini ve verimlilik brief’ini kısaca hatırlatın; sınıftan bir varsayım, etkilenen bir topluluk ve yanıtı açık bir stüdyo sorusu düşünmesini isteyin, sessiz yanıtları da açıkça kabul edin. Amaç gelecek tahmini ustalığı ya da “daha iyi” bir geleceği kanıtlamak değil, konumlanmış nesne okuması ve üretken bir stüdyo sorusu kurabilmektir. Kanıt sınırını incelenen kaynaklarla sınırlı tutun: Araştırmalar belirli atölye bağlamlarında müzakereyi desteklediğini gösterse de sergilerin tek başına uzun vadeli politika ya da piyasa dönüşümü yarattığını bu kaynaklar kanıtlamaz; elbette hiçbir yerde böyle bir kanıt olamayacağı da iddia edilmez. 17. ve 18. slaytların ana sürenin dışında kalan isteğe bağlı başvuru sayfaları olduğunu belirtin ve uzun soluklu üretim çalışmasını sonraki stüdyo oturumuna bırakın.',
     sourceItems: [
       { label: 'İncelenen çalışmalar sınırlı bağlamlarda düşünme ve müzakereyi destekler; sergilerin tek başına politika veya piyasaları değiştirdiğini kanıtlamaz. ' },
       { label: 'Elsden vd. (2017)', href: 'https://doi.org/10.1145/3025453.3025503', textAfter: '; ' },
@@ -551,8 +551,8 @@ export const CASE_LIBRARY: CaseEntry[] = [
   { title: 'Indigenous Protocol and AI', maker: 'Lewis ve katkı sunanlar', tradition: 'Yerli ilişkisel hesaplama', href: 'https://www.indigenous-ai.net/position-paper/' },
   { title: 'Remote Access', maker: 'Critical Design Lab', tradition: 'engelli öncülüğünde crip teknobilim', href: 'https://www.criticaldesignlab.com/project/remote-access-party' },
   { title: 'Time Zone Protocols', maker: 'Black Quantum Futurism', tradition: 'Siyah kronopolitika', href: 'https://timezoneprotocols.space/about/' },
-  { title: 'Black Trans Archive', maker: 'Danielle Brathwaite-Shirley', tradition: 'Siyah trans karşı arşivcilik', href: 'https://blacktransarchive.com/' },
-  { title: 'Growth Assembly', maker: 'Alexandra Daisy Ginsberg ve Sascha Pohflepp', tradition: 'kurgusal üretim', href: GROWTH },
+  { title: 'WE ARE HERE BECAUSE OF THOSE THAT ARE NOT (Black Trans Archive)', maker: 'Danielle Brathwaite-Shirley', tradition: 'Siyah trans karşı-arşivcilik', href: 'https://blacktransarchive.com/' },
+  { title: 'Growth Assembly', maker: 'Alexandra Daisy Ginsberg ve Sascha Pohflepp (çizim: Sion Ap Tomos)', tradition: 'eleştirel biyo-spekülasyon ve sentetik biyoloji', href: GROWTH },
 ]
 
 export interface ReadingRoute {
@@ -561,16 +561,16 @@ export interface ReadingRoute {
 }
 
 export const READING_ROUTES: ReadingRoute[] = [
-  { heading: 'Yerel okumalar', links: [{ label: 'Türkçe rapor', href: TR_REPORT }, { label: 'English report', href: EN_REPORT }, { label: 'Kitap PDF', href: SE(14) }] },
+  { heading: 'Yerel okumalar', links: [{ label: 'Türkçe rapor', href: TR_REPORT }, { label: 'English report', href: EN_REPORT }, { label: 'Kitap PDF', href: SE(12) }] },
   { heading: 'Dunne & Raby · Speculative Everything', links: [{ label: 'basılı s. 2–6, 44', href: SE(13) }, { label: '28–29', href: SE(39) }, { label: '90–94', href: SE(101) }, { label: '173–188', href: SE(184), textAfter: ' (PDF = s. + 11)' }] },
   { heading: 'Colani · Lovegrove · T90', links: [{ label: 'Kitap s. 29 (PDF 40)', href: SE(40) }, { label: 'Colani Arşivi', href: 'https://colani.ch/' }, { label: 'Canon T90', href: CANON_T90 }, { label: 'Lovegrove', href: 'https://www.rosslovegrove.com/' }] },
   { heading: 'Anlam ve yaşayan biyo-tasarım', links: [{ label: 'Semantic Turn', href: 'https://doi.org/10.4324/9780203299951' }, { label: 'Myers', href: 'https://www.biology-design.com/' }, { label: 'Karana vd. (2020)', href: 'https://www.ijdesign.org/index.php/IJDesign/article/view/3957' }, { label: 'Botanica', href: 'https://formafantasma.com/work/botanica' }] },
-  { heading: 'Biyo-tekstil ve İstanbul / ıslak yazılım', links: [{ label: 'Collet (2017)', href: 'https://doi.org/10.21606/eksig2017.101' }, { label: 'Faber Futures', href: 'https://faberfutures.com/' }, { label: 'Telhan (2017)', href: 'https://doi.org/10.1017/9781316481165.012' }, { label: 'Adamatzky (2022)', href: 'https://doi.org/10.1016/j.biosystems.2021.104588' }] },
+  { heading: 'Biyo-tekstil ve İstanbul / ıslak donanım', links: [{ label: 'Collet (2017)', href: 'https://doi.org/10.21606/eksig2017.101' }, { label: 'Faber Futures', href: 'https://faberfutures.com/' }, { label: 'Telhan (2017)', href: 'https://doi.org/10.1017/9781316481165.012' }, { label: 'Adamatzky (2022)', href: 'https://doi.org/10.1016/j.biosystems.2021.104588' }] },
   { heading: 'Gelecek yöntemleri', links: [{ label: 'Balagtas, Making Futures Work', href: 'https://www.oreilly.com/library/view/making-futures-work/9781098148898/' }, { label: 'Auger (2013)', href: 'https://doi.org/10.1080/14626268.2013.767276' }] },
   { heading: 'Düşünce gelenekleri ve hesap verebilirlik', links: [{ label: 'Beyond Speculative Design (2021)', href: 'https://speculativeedu.eu/beyond-speculative-design/' }, { label: 'Ginsberg & Pohflepp', href: GROWTH }] },
   { heading: 'Superflux ve Prado/Oliveira', links: [{ label: 'Mitigation of Shock', href: 'https://superflux.in/index.php/work/mitigation-of-shock/' }, { label: 'Prado & Oliveira (2015)', href: 'https://modesofcriticism.org/futuristic-gizmos-conservative-ideals/' }] },
   { heading: 'Lewis vd. · Indigenous Protocol and AI', links: [{ label: 'IP//AI görüş belgesi', href: 'https://www.indigenous-ai.net/position-paper/' }] },
   { heading: 'Critical Design Lab · Remote Access', links: [{ label: 'Remote Access', href: 'https://www.criticaldesignlab.com/project/remote-access-party' }, { label: 'Crip Technoscience Manifesto', href: 'https://doi.org/10.28968/cftt.v5i1.29607' }] },
-  { heading: 'Zaman standartları ve ret', links: [{ label: 'Time Zone Protocols', href: 'https://timezoneprotocols.space/about/' }, { label: 'Black Trans Archive', href: 'https://blacktransarchive.com/' }] },
+  { heading: 'Zaman standartları ve ret', links: [{ label: 'Time Zone Protocols', href: 'https://timezoneprotocols.space/about/' }, { label: 'WE ARE HERE BECAUSE OF THOSE THAT ARE NOT (Black Trans Archive)', href: 'https://blacktransarchive.com/' }] },
   { heading: 'Stüdyo yöntemleri', links: [{ label: 'Bendor & Lupetti (2024)', href: 'https://doi.org/10.1007/s10798-024-09908-3' }, { label: 'The Thing From The Future', href: THING }] },
 ]
