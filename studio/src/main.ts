@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-import './styles/mono.css'
+import './styles/observatory.css'
 import './styles/app.css'
 import App from './App.vue'
 

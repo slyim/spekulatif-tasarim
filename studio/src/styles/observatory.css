@@ -1,0 +1,337 @@
+/* Yörünge Ufku Gözlemevi — Core Design Tokens & Primitives */
+:root {
+  color-scheme: dark;
+  --bg: #07070A;
+  --surface: #0E1017;
+  --surface-2: #1A1F33;
+  --surface-elevated: rgba(14, 18, 30, 0.86);
+  --ink: #E6F1FF;
+  --ink-muted: #8FA3BF;
+  --ink-dim: #5F728F;
+  --ink-dark: #07070A;
+  --ink-dark-muted: #3A4252;
+  --paper: #F5F7FA;
+
+  /* Observatory Spectrum: Ice Approach, Accretion Disk Blue, Ember Recession, Photon Gold */
+  --approach: #4A79BB;
+  --approach-bright: #7BB3FF;
+  --recession: #FF3E1F;
+  --recession-soft: #FF6B4A;
+  --accent: #FFC857;
+  --accent-dim: rgba(255, 200, 87, 0.22);
+
+  /* Structural Hairlines */
+  --line: #2B2F3D;
+  --line-soft: rgba(43, 47, 61, 0.65);
+  --line-strong: rgba(230, 241, 255, 0.34);
+
+  /* Typography */
+  --font-display: 'Exo 2', 'Manrope', sans-serif;
+  --font-sans: 'Manrope', 'Segoe UI', sans-serif;
+  --font-mono: 'Chivo Mono', ui-monospace, Consolas, monospace;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-panel: 14px;
+  --radius-pill: 999px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Themed browser surfaces */
+::selection {
+  background: var(--accent);
+  color: var(--ink-dark);
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--line) var(--bg);
+  scrollbar-width: thin;
+}
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.58 var(--font-sans);
+  caret-color: var(--accent);
+  font-variant-ligatures: no-contextual;
+  overflow-x: clip;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--approach); }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--ink);
+  margin-block: 0 0.45em;
+}
+
+h1 {
+  font-weight: 200;
+  font-size: clamp(2.25rem, 4.58vw, 4.1rem);
+  letter-spacing: -0.028em;
+}
+
+h2 {
+  font-size: clamp(1.55rem, 2.5vw, 2.25rem);
+}
+
+h3 {
+  font-size: clamp(1.08rem, 1.4vw, 1.3rem);
+  font-weight: 400;
+}
+
+p {
+  text-wrap: pretty;
+  max-width: 68ch;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1px;
+}
+
+button, select, input, textarea {
+  font: inherit;
+  accent-color: var(--accent);
+}
+
+button, select {
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 0.48rem 0.85rem;
+  transition: background-color 180ms var(--ease-out-expo),
+              color 180ms var(--ease-out-expo),
+              border-color 180ms var(--ease-out-expo),
+              transform 160ms var(--ease-out-expo);
+}
+
+button { cursor: pointer; }
+
+button:hover:not(:disabled),
+button[aria-pressed="true"] {
+  background: var(--surface-2);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Primary glowing observatory capsule & hairline ghost capsule */
+.obs-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: var(--radius-pill);
+  padding: 0.68rem 1.35rem;
+  min-height: 44px;
+  background: radial-gradient(circle at 82% 50%, rgba(255, 62, 31, 0.16), rgba(14, 18, 30, 0.94) 68%);
+  border: 1px solid var(--accent);
+  color: var(--ink);
+  font: 500 0.88rem/1.2 var(--font-sans);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow: 0 0 0 1px rgba(255, 62, 31, 0.24), 0 8px 24px rgba(0, 0, 0, 0.55);
+  transition: transform 200ms var(--ease-out-expo), box-shadow 200ms var(--ease-out-expo), border-color 200ms ease;
+}
+
+.obs-btn-primary:hover {
+  border-color: #ffe29a;
+  box-shadow: 0 0 18px rgba(255, 200, 87, 0.24), 0 0 0 1px rgba(255, 62, 31, 0.45);
+  transform: translateY(-1px);
+}
+
+.obs-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-pill);
+  padding: 0.68rem 1.25rem;
+  min-height: 44px;
+  background: rgba(14, 16, 23, 0.72);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: 400 0.88rem/1.2 var(--font-sans);
+  text-decoration: none;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms var(--ease-out-expo);
+}
+
+.obs-btn-ghost:hover {
+  border-color: var(--approach-bright);
+  background: rgba(26, 31, 51, 0.78);
+  transform: translateY(-1px);
+}
+
+/* Shared container for deck/quiz/below-fold views */
+.mono-stage {
+  width: min(100%, 92rem);
+  margin-inline: auto;
+  padding: clamp(0.9rem, 2vw, 1.85rem) clamp(1rem, 2.8vw, 2.4rem);
+}
+
+.slide-frame {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  padding: 1.05rem 1.6rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+/* Diegetic high-contrast paper surface strictly for Digiland printed receipt & print export */
+.paper-card {
+  color-scheme: light;
+  background: #ffffff;
+  color: #0b0f1a;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: clamp(1rem, 2vw, 1.85rem);
+}
+.paper-card :focus-visible, .paper-card:focus-visible { outline-color: #0b0f1a; }
+.paper-card :is(button, select) {
+  background: #ffffff;
+  color: #0b0f1a;
+  border-color: #94a3b8;
+}
+
+.specimen-shell {
+  min-width: 0;
+  position: relative;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+}
+
+.specimen-port {
+  width: 100%;
+  height: clamp(220px, 34vh, 420px);
+  position: relative;
+  touch-action: none;
+  cursor: grab;
+}
+.specimen-port:active { cursor: grabbing; }
+.specimen-port canvas { display: block; width: 100%; height: 100%; }
+.specimen-port.compact { height: clamp(120px, 18vh, 200px); }
+.specimen-port.miniature { cursor: default; touch-action: auto; }
+
+.specimen-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.specimen-controls button {
+  font: 400 0.74rem/1.2 var(--font-mono);
+  min-height: 32px;
+  border-radius: var(--radius-pill);
+  padding: 0.25rem 0.72rem;
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+}
+.hub-grid > * { min-width: 0; background: var(--surface); }
+
+.quiz-shell {
+  max-width: 68rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2.4rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.table-mono {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 0.84rem/1.44 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.table-mono :is(td, th) {
+  text-align: start;
+  vertical-align: top;
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--line);
+}
+.table-mono th {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+@media (max-width: 700px) { .slide-frame { aspect-ratio: auto; } }
+:is(.export-mode, [data-export="1"]) .slide-frame,
+.slide-frame.export-mode {
+  width: 1200px;
+  height: 675px;
+  max-width: none;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --ink: #07070A;
+    --ink-muted: #475569;
+    --line: #cbd5e1;
+    --line-strong: #07070A;
+    --accent: #07070A;
+  }
+  body, .slide-frame, .quiz-shell { color: #07070A; background: #ffffff; }
+  .obs-topbar, .specimen-controls, .bio-motif { display: none; }
+  .mono-stage { padding: 0; }
+  .slide-frame { break-after: page; break-inside: avoid; border: 0; border-radius: 0; }
+}

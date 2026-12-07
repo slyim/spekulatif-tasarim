@@ -3,7 +3,7 @@ import path from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
-const ROOT_ASSET_PREFIXES = ['/sources/', '/downloads/', '/fonts/', '/gifs/', '/images/']
+const ROOT_ASSET_PREFIXES = ['/sources/', '/downloads/', '/fonts/', '/gifs/', '/images/', '/assets/plates/']
 const REPO_ROOT = path.resolve(__dirname, '..')
 
 const MIME_TYPES: Record<string, string> = {

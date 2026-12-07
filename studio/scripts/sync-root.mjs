@@ -13,8 +13,21 @@ if (!fs.existsSync(distIndex)) {
 fs.copyFileSync(distIndex, path.join(repoRoot, 'index.html'))
 
 const targetAssets = path.join(repoRoot, 'assets')
-fs.rmSync(targetAssets, { recursive: true, force: true })
-fs.cpSync(path.join(distDir, 'assets'), targetAssets, { recursive: true })
+fs.mkdirSync(targetAssets, { recursive: true })
+for (const entry of fs.readdirSync(targetAssets, { withFileTypes: true })) {
+  if (entry.isFile()) {
+    fs.rmSync(path.join(targetAssets, entry.name), { force: true })
+  }
+}
+for (const entry of fs.readdirSync(path.join(distDir, 'assets'), { withFileTypes: true })) {
+  const src = path.join(distDir, 'assets', entry.name)
+  const dst = path.join(targetAssets, entry.name)
+  if (entry.isDirectory()) {
+    fs.cpSync(src, dst, { recursive: true })
+  } else {
+    fs.copyFileSync(src, dst)
+  }
+}
 
 const distImages = path.join(distDir, 'images')
 if (fs.existsSync(distImages)) {
@@ -23,4 +36,4 @@ if (fs.existsSync(distImages)) {
   fs.cpSync(distImages, targetImages, { recursive: true })
 }
 
-console.log('Synced studio/dist -> repo root (index.html, assets/' + (fs.existsSync(distImages) ? ', images/' : '') + ').')
+console.log('Synced studio/dist -> repo root (index.html, assets/ preserving assets/plates/' + (fs.existsSync(distImages) ? ', images/' : '') + ').')

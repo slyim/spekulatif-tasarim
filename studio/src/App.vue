@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import LandingHub from './views/LandingHub.vue'
 import InteractiveDeck from './views/InteractiveDeck.vue'
 import CharacterHub from './views/CharacterHub.vue'
@@ -31,6 +31,13 @@ function navigate(path: string) {
   const clean = path.startsWith('/') ? path : `/${path}`
   window.location.hash = `#${clean}`
   currentHash.value = parseHash()
+  if (clean.includes('section=rapor')) {
+    nextTick(() => {
+      document.getElementById('rapor')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  } else if (!clean.includes('?')) {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 }
 
 onMounted(() => window.addEventListener('hashchange', onHashChange))
@@ -43,31 +50,50 @@ const isExportOrGif = computed(
 const activeTab = computed(() => {
   const r = currentHash.value.route
   if (r.startsWith('/slides')) return 'slides'
-  if (r.startsWith('/hub')) return 'hub'
+  if (r.startsWith('/spaceborne') || r.startsWith('/hub')) return 'spaceborne'
   if (r.startsWith('/quiz')) return 'quiz'
+  if (currentHash.value.query.get('section') === 'rapor') return 'rapor'
   return 'home'
 })
 </script>
 
 <template>
-  <div class="mono-app">
-    <header v-if="!isExportOrGif" class="mono-topbar">
-      <a href="#/" class="mono-brand" @click.prevent="navigate('/')">
-        <span class="mono-brand-badge">YTÜ // ILT_3811</span>
-        <span>SPEKÜLATİF TASARIM · BİYO-MUSEO 3B</span>
-      </a>
-      <nav class="mono-nav" aria-label="Ana uygulama gezinmesi">
-        <a href="#/" :aria-current="activeTab === 'home' ? 'page' : undefined" @click.prevent="navigate('/')">00 // ARŞİV</a>
-        <a href="#/slides" :aria-current="activeTab === 'slides' ? 'page' : undefined" @click.prevent="navigate('/slides')">01 // SUNUM (18)</a>
-        <a href="#/hub" :aria-current="activeTab === 'hub' ? 'page' : undefined" @click.prevent="navigate('/hub')">03 // 3B KARAKTER</a>
-        <a href="#/quiz" :aria-current="activeTab === 'quiz' ? 'page' : undefined" @click.prevent="navigate('/quiz')">04 // CANLI QUIZ</a>
-      </nav>
+  <div class="obs-app">
+    <header v-if="!isExportOrGif" class="obs-topbar">
+      <div class="obs-topbar-inner">
+        <a href="#/" class="obs-brand" @click.prevent="navigate('/')">
+          <img
+            :src="'./images/ytu-logo.svg'"
+            alt="Yıldız Teknik Üniversitesi 1911 logosu"
+            class="obs-brand-logo"
+            width="32"
+            height="32"
+          />
+          <span>YTÜ · ILT_3811 // SPEKÜLATİF TASARIM</span>
+        </a>
+
+        <nav class="obs-nav" aria-label="Ana uygulama gezinmesi">
+          <a href="#/" :aria-current="activeTab === 'home' ? 'page' : undefined" @click.prevent="navigate('/')">Araştırma</a>
+          <a href="#/slides" :aria-current="activeTab === 'slides' ? 'page' : undefined" @click.prevent="navigate('/slides')">Sunum (18)</a>
+          <a href="#/spaceborne" :aria-current="activeTab === 'spaceborne' ? 'page' : undefined" @click.prevent="navigate('/spaceborne')">Uzay İnsanları</a>
+          <a href="#/?section=rapor" :aria-current="activeTab === 'rapor' ? 'page' : undefined" @click.prevent="navigate('/?section=rapor')">Rapor</a>
+          <a href="#/quiz" :aria-current="activeTab === 'quiz' ? 'page' : undefined" @click.prevent="navigate('/quiz')">Quiz</a>
+        </nav>
+
+        <a href="#/slides" class="obs-btn-primary obs-nav-cta" @click.prevent="navigate('/slides')">
+          <span>18 Slaytı Aç</span>
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="9" cy="9" r="6.5" />
+            <circle cx="9" cy="9" r="2.2" />
+          </svg>
+        </a>
+      </div>
     </header>
 
     <main>
       <TurntableCapture v-if="currentHash.route === '/gif' || currentHash.query.get('gif') === '1'" :query="currentHash.query" />
       <InteractiveDeck v-else-if="activeTab === 'slides'" :query="currentHash.query" @navigate="navigate" />
-      <CharacterHub v-else-if="activeTab === 'hub'" :query="currentHash.query" @navigate="navigate" />
+      <CharacterHub v-else-if="activeTab === 'spaceborne'" :query="currentHash.query" @navigate="navigate" />
       <LiveQuiz v-else-if="activeTab === 'quiz'" :query="currentHash.query" @navigate="navigate" />
       <LandingHub v-else @navigate="navigate" />
     </main>
