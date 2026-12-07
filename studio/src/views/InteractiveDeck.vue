@@ -86,10 +86,10 @@ watch([slideIdx, isExport], ([idx, exp]) => {
 onMounted(async () => {
   try {
     const baseUrl = `${location.origin}${location.pathname}`
-    qrSvg16.value = await QRCode.toString(`${baseUrl}#/hub`, {
+    qrSvg16.value = await QRCode.toString(`${baseUrl}#/spaceborne`, {
       type: 'svg',
       margin: 1,
-      color: { dark: '#000000', light: '#ffffff' },
+      color: { dark: '#07070A', light: '#ffffff' },
     })
   } catch {
     qrSvg16.value = ''
@@ -207,7 +207,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
                     <span>{{ k }}</span><strong>{{ v }}</strong>
                   </button>
                 </div>
-                <p style="margin: .6rem 0 0; font-weight: 700; font-size: .95rem;">{{ JOURNEY_RECEIPT.question }}</p>
+                <p style="margin: .6rem 0 0; font-weight: 700; font-size: .95rem; color: var(--ink-dark);">{{ JOURNEY_RECEIPT.question }}</p>
               </div>
               <div class="mono-prompt-bar">{{ current.prompt }}</div>
               <p class="literal-note" v-if="deckSettings.literalMode">
@@ -297,15 +297,15 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
               </div>
               <div v-if="!showTable" class="mono-box inverted">
                 <h3>{{ BIO_GRADIENT_STAGES[bioStop].example }}</h3>
-                <p style="font-size: 1rem; margin-bottom: .45rem; color: #000000;">{{ BIO_GRADIENT_STAGES[bioStop].reading }}</p>
-                <p style="font-weight: 700; color: #000000;">Soru: {{ BIO_GRADIENT_STAGES[bioStop].question }}</p>
+                <p style="font-size: 1rem; margin-bottom: .45rem; color: var(--ink);">{{ BIO_GRADIENT_STAGES[bioStop].reading }}</p>
+                <p style="font-weight: 600; color: var(--accent);">Soru: {{ BIO_GRADIENT_STAGES[bioStop].question }}</p>
               </div>
               <table v-else class="table-mono">
                 <thead>
                   <tr><th>Durak</th><th>Örnek</th><th>Okuma</th><th>Açık soru</th></tr>
                 </thead>
                 <tbody>
-                  <tr v-for="(s, i) in BIO_GRADIENT_STAGES" :key="s.id" :style="!isExport && bioStop === i ? 'background:#141414;font-weight:700' : ''">
+                  <tr v-for="(s, i) in BIO_GRADIENT_STAGES" :key="s.id" :class="{ 'deck-row-active': !isExport && bioStop === i }">
                     <th>{{ s.label }}</th><td>{{ s.example }}</td><td>{{ s.reading }}</td><td>{{ s.question }}</td>
                   </tr>
                 </tbody>
@@ -448,7 +448,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
               </div>
               <div v-if="!showTable" class="mono-box inverted">
                 <h3>{{ ARTIFACT_STAGES[artifactStage].title }}</h3>
-                <p style="font-size: .98rem; color: #000000;">{{ ARTIFACT_STAGES[artifactStage].text }}</p>
+                <p style="font-size: .98rem; color: var(--ink);">{{ ARTIFACT_STAGES[artifactStage].text }}</p>
               </div>
               <ol v-else style="margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: .4rem; font-size: .88rem;">
                 <li v-for="st in ARTIFACT_STAGES" :key="st.title">
@@ -620,10 +620,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
                 <button type="button" @click="printTensionCard(true)">Geç / boş kart yazdır</button>
                 <button type="button" @click="clearTension">Temizle</button>
               </div>
-              <p v-if="cardStatus && !isExport" class="mono-index-tag" role="status" style="color: var(--ink);">{{ cardStatus }}</p>
+              <p v-if="cardStatus && !isExport" class="mono-index-tag" role="status" style="color: var(--accent);">{{ cardStatus }}</p>
             </template>
 
-            <!-- SLIDE 16: Close + QR to Character Hub / Live Quiz -->
+            <!-- SLIDE 16: Close + QR to Spaceborne Humans Project & Optional Live Quiz -->
             <template v-else-if="current.num === 16">
               <div class="mono-prompt-bar" style="border-top: 0; padding-top: 0; font-size: 1.35rem;">
                 Bugünün hangi kuralı artık daha az kaçınılmaz görünüyor?
@@ -634,16 +634,16 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
                   <p>{{ b.text }}</p>
                 </section>
               </div>
-              <div class="mono-box inverted" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+              <div class="mono-box inverted slide16-handoff">
                 <div>
-                  <h3>Ders İçi Etkinliğe Geçiş</h3>
-                  <p>3B konsept avatarınızı oluşturup canlı çok oyunculu sınıf sınavına katılın.</p>
-                  <div v-if="!isExport" class="pill-strip" style="margin-top: .5rem;">
-                    <button type="button" @click="emit('navigate', '/hub')">3B Karakter Merkezi →</button>
-                    <button type="button" @click="emit('navigate', '/quiz')">Canlı Quiz →</button>
+                  <h3>Uzay İnsanları Projesi ve Sınıf Etkinliği</h3>
+                  <p>Kuramsal çerçeveyi 1.000.000 yıl sonrasına uygulayan Uzay İnsanları stüdyosunu inceleyin veya isteğe bağlı canlı sınıf sınavına geçin.</p>
+                  <div v-if="!isExport" class="pill-strip slide16-actions">
+                    <button type="button" class="obs-btn-primary deck-cta-btn" @click="emit('navigate', '/spaceborne')">Uzay İnsanları Stüdyosu →</button>
+                    <button type="button" class="obs-btn-ghost deck-cta-btn" @click="emit('navigate', '/quiz')">İsteğe Bağlı Canlı Quiz →</button>
                   </div>
                 </div>
-                <div v-if="qrSvg16" v-html="qrSvg16" style="width: 78px; height: 78px; flex-shrink: 0; background: #fff;"></div>
+                <div v-if="qrSvg16" class="slide16-qr" v-html="qrSvg16" aria-label="Uzay İnsanları stüdyosu karekodu"></div>
               </div>
             </template>
 
@@ -746,3 +746,83 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
     </div>
   </section>
 </template>
+
+<style scoped>
+.receipt-paper {
+  background: #ffffff;
+  color: var(--ink-dark);
+}
+
+.mono-box.inverted h3 {
+  color: var(--ink);
+}
+
+.mono-box.inverted .mono-index-tag {
+  color: var(--accent);
+}
+
+.deck-row-active {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+.deck-row-active th {
+  color: var(--accent);
+}
+
+.slide16-handoff {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.slide16-actions {
+  margin-top: 0.55rem;
+}
+
+.deck-cta-btn {
+  min-height: 36px;
+  padding: 0.42rem 0.92rem;
+  font-size: 0.78rem;
+}
+
+.slide16-qr {
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+  background: #ffffff;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.slide16-qr :deep(svg) {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.case-row a {
+  color: var(--approach-bright);
+}
+
+.case-row a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .slide-head {
+    flex-wrap: wrap;
+  }
+
+  .deck-toolbar .group {
+    max-width: 100%;
+  }
+
+  .deck-toolbar select {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+</style>

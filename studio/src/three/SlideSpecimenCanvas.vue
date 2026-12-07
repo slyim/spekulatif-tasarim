@@ -87,14 +87,14 @@ export function useStage(
   let previous = 0
   let elapsed = 0
 
-  // High-contrast Bio-Museo 3-point rim studio lighting on pure #000000
-  scene.add(pivot, new T.HemisphereLight(0xffffff, 0x3b3b3b, 1.25))
-  for (const [px, py, pz, intensity] of [
-    [3.4, 4.8, 4.2, 3.6],   // sharp white key
-    [-3.8, 2.6, -4.4, 4.6], // dramatic rim silhouette backlight
-    [0, -4.0, 2.2, 1.0],    // subtle bottom bounce
-  ]) {
-    const light = new T.DirectionalLight(0xffffff, intensity)
+  // Yörünge Ufku Gözlemevi 3-point lighting on #07070A void
+  scene.add(pivot, new T.HemisphereLight(0xe6f1ff, 0x1a1f33, 1.25))
+  for (const [color, px, py, pz, intensity] of [
+    [0xe6f1ff, 3.4, 4.8, 4.2, 3.4],   // ice-white key
+    [0x7bb3ff, -3.8, 2.6, -4.4, 4.2], // cool approach rim
+    [0xff6b4a, 0, -4.0, 2.2, 1.1],    // subtle ember bounce
+  ] as const) {
+    const light = new T.DirectionalLight(color, intensity)
     light.position.set(px, py, pz)
     scene.add(light)
   }
@@ -103,14 +103,15 @@ export function useStage(
     const plinth = new T.Group()
     plinth.position.y = -0.96
     const p = sculpture(plinth)
-    p.ring([0, 0, 0], 1.04, 0.007, 0x454545, 96).rotation.x = Math.PI / 2
+    p.ring([0, 0, 0], 1.04, 0.007, 0x2b2f3d, 96).rotation.x = Math.PI / 2
     for (let i = 0; i < 4; i++) {
       const a = (i * tau) / 4
+      const isNorth = i === 3
       p.rod(
-        [0.98 * Math.cos(a), 0, 0.98 * Math.sin(a)],
-        [1.10 * Math.cos(a), 0, 1.10 * Math.sin(a)],
-        0.006,
-        0x9a9a9a
+        [(isNorth ? 0.96 : 0.98) * Math.cos(a), 0, (isNorth ? 0.96 : 0.98) * Math.sin(a)],
+        [(isNorth ? 1.12 : 1.10) * Math.cos(a), 0, (isNorth ? 1.12 : 1.10) * Math.sin(a)],
+        isNorth ? 0.007 : 0.006,
+        isNorth ? 0xffc857 : 0x5f728f
       )
     }
     pivot.add(plinth)
@@ -216,7 +217,7 @@ export function useStage(
       return
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-    renderer.setClearColor(0x000000)
+    renderer.setClearColor(0x07070a, 1)
     host.value.appendChild(renderer.domElement)
     rebuild()
     resize()

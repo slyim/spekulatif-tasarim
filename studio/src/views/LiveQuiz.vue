@@ -89,7 +89,7 @@ const currentQuestion = computed(() => {
 
 const hubJoinUrl = computed(() => {
   const base = `${location.origin}${location.pathname}`
-  return `${base}#/hub?room=${encodeURIComponent(hostRoomCode.value)}`
+  return `${base}#/spaceborne?room=${encodeURIComponent(hostRoomCode.value)}`
 })
 
 async function refreshQr() {
@@ -97,7 +97,7 @@ async function refreshQr() {
     qrSvg.value = await QRCode.toString(hubJoinUrl.value, {
       type: 'svg',
       margin: 1,
-      color: { dark: '#000000', light: '#ffffff' },
+      color: { dark: '#07070A', light: '#ffffff' },
     })
   } catch {
     qrSvg.value = ''
@@ -312,10 +312,10 @@ const myLeaderboardEntry = computed(() =>
   <section class="mono-stage">
     <div class="quiz-shell" style="position: relative; overflow: hidden;">
       <BioMotifs variant="botanical-vein" placement="top-right" />
-      <div class="slide-head" style="position: relative; z-index: 1;">
+      <div class="slide-head quiz-head" style="position: relative; z-index: 1;">
         <div>
           <h1 style="font-size: clamp(1.38rem, 2.6vw, 2.15rem); margin: 0;">Spekülatif Tasarım Canlı Quiz</h1>
-          <p class="mono-index-tag" style="margin: .2rem 0 0;">TESLİMAT 04 // CANLI SINIF SINAVI (12 SORU)</p>
+          <p class="quiz-subtitle">İsteğe Bağlı Sınıf Etkileşimi · Araştırma ve Uzay İnsanları stüdyosuna eşlik eden 12 soruluk alıştırma</p>
         </div>
         <div class="pill-strip" role="group" aria-label="Sınav kipi seçimi">
           <button type="button" :aria-pressed="role === 'host'" @click="role = 'host'">Sunucu Ekranı (Host)</button>
@@ -332,7 +332,7 @@ const myLeaderboardEntry = computed(() =>
           </span>
           <div class="pill-strip">
             <button type="button" @click="hostRoomCode = generateRoomCode(); startHostSession()">Yeni Oda Kodu</button>
-            <button v-if="hostPhase === 'lobby'" type="button" class="btn-primary" @click="hostStartQuiz">
+            <button v-if="hostPhase === 'lobby'" type="button" class="obs-btn-primary quiz-cta" @click="hostStartQuiz">
               Sınavı Başlat ({{ hostRoster.length }} Oyuncu)
             </button>
           </div>
@@ -340,7 +340,7 @@ const myLeaderboardEntry = computed(() =>
 
         <div v-if="hostPhase === 'lobby'" class="quiz-lobby-grid">
           <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.75rem; text-align:center;">
-            <span class="mono-index-tag" style="color: var(--ink);">1. TELEFONLA OKUTUN → 3B AVATAR → ODA</span>
+            <span class="mono-index-tag" style="color: var(--accent);">1. TELEFONLA OKUTUN → UZAY İNSANLARI → ODA</span>
             <div class="qr-frame">
               <div v-if="qrSvg" v-html="qrSvg" aria-label="Odaya katılım karekodu"></div>
               <div class="room-code-big" data-host-room-code>{{ hostRoomCode }}</div>
@@ -355,7 +355,7 @@ const myLeaderboardEntry = computed(() =>
               LOBİDEKİ KATILIMCILAR ({{ hostRoster.length }})
             </h2>
             <p v-if="!hostRoster.length" style="color: var(--ink-muted);">
-              Katılımcılar karekodu okutup 3B avatarlarını oluşturduktan sonra burada anlık olarak görünür.
+              Katılımcılar karekodu okutup avatarlarıyla odaya bağlandığında burada anlık olarak görünür.
             </p>
             <div v-else class="players-roster">
               <div v-for="(p, idx) in hostRoster" :key="p.clientId" class="player-tile">
@@ -375,12 +375,12 @@ const myLeaderboardEntry = computed(() =>
         </div>
 
         <div v-else-if="hostPhase === 'question' || hostPhase === 'reveal'" style="margin-top: 1rem;">
-          <div class="hub-split">
+          <div class="quiz-split">
             <div>
-              <span class="mono-index-tag">
+              <h2 class="quiz-question-title">{{ currentQuestion.question }}</h2>
+              <p class="quiz-question-meta">
                 SORU {{ hostQuestionIdx + 1 }} / {{ LIVE_QUIZ_QUESTIONS.length }} · {{ currentQuestion.topic }}
-              </span>
-              <h2 style="margin-top: .5rem; font-size: clamp(1.2rem, 2.2vw, 1.7rem);">{{ currentQuestion.question }}</h2>
+              </p>
 
               <div class="quiz-options-grid">
                 <div
@@ -389,7 +389,7 @@ const myLeaderboardEntry = computed(() =>
                   class="mono-box"
                   :class="{ inverted: hostPhase === 'reveal' && currentQuestion.correctIndex === oi }"
                 >
-                  <strong style="font-family: var(--font-mono); margin-right: .45rem;">{{ ['A', 'B', 'C', 'D'][oi] }}.</strong>
+                  <strong style="font-family: var(--font-mono); margin-right: .45rem; color: var(--accent);">{{ ['A', 'B', 'C', 'D'][oi] }}.</strong>
                   <span>{{ opt }}</span>
                 </div>
               </div>
@@ -401,7 +401,12 @@ const myLeaderboardEntry = computed(() =>
 
               <div v-if="hostPhase === 'reveal'" style="margin-top: .85rem;">
                 <span class="mono-index-tag">YANIT DAĞILIMI ({{ Object.keys(roundAnswers).length }} yanıt)</span>
-                <div v-for="(cnt, oi) in hostCounts" :key="oi" class="vote-bar-row">
+                <div
+                  v-for="(cnt, oi) in hostCounts"
+                  :key="oi"
+                  class="vote-bar-row"
+                  :class="{ 'is-correct': currentQuestion.correctIndex === oi }"
+                >
                   <span>{{ ['A', 'B', 'C', 'D'][oi] }}</span>
                   <div class="vote-bar-track">
                     <div
@@ -413,11 +418,11 @@ const myLeaderboardEntry = computed(() =>
                 </div>
               </div>
 
-              <div class="portal-actions">
-                <button v-if="hostPhase === 'question'" type="button" class="btn-primary" @click="hostReveal">
+              <div class="quiz-actions">
+                <button v-if="hostPhase === 'question'" type="button" class="obs-btn-primary" @click="hostReveal">
                   Cevabı Göster ({{ Object.keys(roundAnswers).length }} / {{ hostRoster.length }} yanıt)
                 </button>
-                <button v-else type="button" class="btn-primary" @click="hostNextQuestion">
+                <button v-else type="button" class="obs-btn-primary" @click="hostNextQuestion">
                   {{ hostQuestionIdx + 1 < LIVE_QUIZ_QUESTIONS.length ? 'Sonraki Soru →' : 'Sonuçları Göster' }}
                 </button>
               </div>
@@ -439,8 +444,8 @@ const myLeaderboardEntry = computed(() =>
               </tr>
             </tbody>
           </table>
-          <div class="portal-actions">
-            <button type="button" class="btn-primary" @click="startHostSession">Lobiyi Yeniden Aç</button>
+          <div class="quiz-actions">
+            <button type="button" class="obs-btn-primary" @click="startHostSession">Lobiyi Yeniden Aç</button>
           </div>
         </div>
       </template>
@@ -453,8 +458,8 @@ const myLeaderboardEntry = computed(() =>
             <div style="width: 180px;">
               <CharacterStage :config="playerConfig" :miniature="true" label="Seçili avatar" />
             </div>
-            <button type="button" @click="emit('navigate', `/hub?room=${joinRoomInput}&avatar=${playerDna}&name=${encodeURIComponent(playerName)}`)">
-              3B Avatarı Özelleştir →
+            <button type="button" class="obs-btn-ghost" @click="emit('navigate', `/spaceborne?room=${joinRoomInput}&avatar=${playerDna}&name=${encodeURIComponent(playerName)}`)">
+              Uzay İnsanları Stüdyosunu Aç →
             </button>
           </div>
           <form style="display:flex; flex-direction:column; gap:.75rem;" @submit.prevent="joinAsPlayer">
@@ -466,14 +471,14 @@ const myLeaderboardEntry = computed(() =>
               <label for="player-nick" class="mono-index-tag">Adınız / Rumuzunuz</label>
               <input id="player-nick" v-model="playerName" class="mono-input" required maxlength="24" placeholder="Sınıf ekranında görünecek ad" />
             </div>
-            <button type="submit" class="btn-primary" style="padding:.85rem 1rem;">Odaya Katıl</button>
+            <button type="submit" class="obs-btn-primary" style="width:100%;">Odaya Katıl</button>
           </form>
         </div>
 
         <div v-else style="margin-top: 1rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; margin-bottom:.8rem;">
             <span class="mono-index-tag">{{ playerName }} · ODA: {{ joinRoomInput }} · {{ syncStatus.toUpperCase() }}</span>
-            <span class="mono-index-tag" v-if="myLeaderboardEntry">PUAN: {{ myLeaderboardEntry.score }}</span>
+            <span class="mono-index-tag" v-if="myLeaderboardEntry" style="color: var(--accent);">PUAN: {{ myLeaderboardEntry.score }}</span>
           </div>
 
           <div v-if="playerPhase === 'lobby'" class="mono-box inverted">
@@ -482,8 +487,8 @@ const myLeaderboardEntry = computed(() =>
           </div>
 
           <div v-else-if="playerPhase === 'question'">
-            <span class="mono-index-tag">SORU {{ playerQuestionIdx + 1 }} / {{ LIVE_QUIZ_QUESTIONS.length }}</span>
-            <h2 style="margin:.35rem 0 .75rem;">{{ currentQuestion.question }}</h2>
+            <h2 class="quiz-question-title">{{ currentQuestion.question }}</h2>
+            <p class="quiz-question-meta">SORU {{ playerQuestionIdx + 1 }} / {{ LIVE_QUIZ_QUESTIONS.length }}</p>
             <div class="quiz-options-grid">
               <button
                 v-for="(opt, oi) in currentQuestion.options"
@@ -526,10 +531,10 @@ const myLeaderboardEntry = computed(() =>
 
       <!-- SOLO OFFLINE MODE -->
       <template v-else>
-        <div v-if="!soloDone" class="hub-split" style="margin-top: 1rem;">
+        <div v-if="!soloDone" class="quiz-split" style="margin-top: 1rem;">
           <div>
-            <span class="mono-index-tag">TEK BAŞINA PRATİK · {{ soloIdx + 1 }}/{{ LIVE_QUIZ_QUESTIONS.length }} · PUAN: {{ soloScore }}</span>
-            <h2 style="margin:.45rem 0;">{{ currentQuestion.question }}</h2>
+            <h2 class="quiz-question-title">{{ currentQuestion.question }}</h2>
+            <p class="quiz-question-meta">TEK BAŞINA PRATİK · {{ soloIdx + 1 }}/{{ LIVE_QUIZ_QUESTIONS.length }} · PUAN: {{ soloScore }}</p>
             <div class="quiz-options-grid" style="grid-template-columns: 1fr;">
               <button
                 v-for="(opt, oi) in currentQuestion.options"
@@ -545,11 +550,11 @@ const myLeaderboardEntry = computed(() =>
               </button>
             </div>
             <div v-if="soloChoice !== null" class="mono-box inverted" style="margin-top:.65rem;">
-              <p style="font-weight:700; color:#000; margin-bottom:.35rem;">
+              <p style="font-weight:700; color: var(--accent); margin-bottom:.35rem;">
                 {{ soloChoice === currentQuestion.correctIndex ? 'Doğru.' : `Doğru seçenek: ${['A', 'B', 'C', 'D'][currentQuestion.correctIndex]}` }}
               </p>
               <p>{{ currentQuestion.explanation }}</p>
-              <button type="button" style="margin-top:.65rem;" @click="nextSolo">Sonraki Soru →</button>
+              <button type="button" class="obs-btn-primary" style="margin-top:.65rem;" @click="nextSolo">Sonraki Soru →</button>
             </div>
           </div>
           <div>
@@ -558,10 +563,98 @@ const myLeaderboardEntry = computed(() =>
         </div>
         <div v-else class="mono-box inverted" style="margin-top: 1rem;">
           <h2>Alıştırma Tamamlandı — {{ soloScore }} / {{ LIVE_QUIZ_QUESTIONS.length * 100 }} Puan</h2>
-          <p>Canlı sınıf oturumunda 3B avatarınızla katılmak için Oyuncu / Telefon sekmesine geçebilirsiniz.</p>
-          <button type="button" style="margin-top:.65rem;" @click="resetSolo">Tekrar Çöz</button>
+          <p>Canlı sınıf oturumuna katılmak için Oyuncu / Telefon sekmesine geçebilir veya Uzay İnsanları stüdyosuna dönebilirsiniz.</p>
+          <div class="quiz-actions">
+            <button type="button" class="obs-btn-primary" @click="resetSolo">Tekrar Çöz</button>
+            <button type="button" class="obs-btn-ghost" @click="emit('navigate', '/spaceborne')">Uzay İnsanları Stüdyosu →</button>
+          </div>
         </div>
       </template>
     </div>
   </section>
 </template>
+
+<style scoped>
+.quiz-head {
+  flex-wrap: wrap;
+}
+
+.quiz-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.quiz-cta {
+  min-height: 36px;
+  padding: 0.42rem 0.95rem;
+  font-size: 0.78rem;
+}
+
+.quiz-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.quiz-question-title {
+  font-size: clamp(1.18rem, 2.1vw, 1.65rem);
+  margin: 0 0 0.3rem;
+}
+
+.quiz-question-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 0.65rem;
+}
+
+.quiz-opt-btn[aria-pressed="true"] {
+  background: var(--surface-2);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.quiz-opt-btn[aria-pressed="true"]:disabled {
+  opacity: 0.92;
+}
+
+.quiz-opt-btn[aria-pressed="true"] .quiz-opt-key {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.vote-bar-row {
+  font-variant-numeric: tabular-nums;
+}
+
+.vote-bar-row.is-correct {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.qr-frame {
+  max-width: 100%;
+}
+
+.qr-frame :deep(svg) {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .quiz-split {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
