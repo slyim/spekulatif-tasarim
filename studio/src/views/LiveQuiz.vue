@@ -87,9 +87,10 @@ const currentQuestion = computed(() => {
   return LIVE_QUIZ_QUESTIONS[idx] || LIVE_QUIZ_QUESTIONS[0]
 })
 
+const hubBaseUrl = computed(() => `${location.origin}${location.pathname}`)
+
 const hubJoinUrl = computed(() => {
-  const base = `${location.origin}${location.pathname}`
-  return `${base}#/spaceborne?room=${encodeURIComponent(hostRoomCode.value)}`
+  return `${hubBaseUrl.value}#/spaceborne?room=${encodeURIComponent(hostRoomCode.value)}`
 })
 
 async function refreshQr() {
@@ -345,8 +346,8 @@ const myLeaderboardEntry = computed(() =>
               <div v-if="qrSvg" v-html="qrSvg" aria-label="Odaya katılım karekodu"></div>
               <div class="room-code-big" data-host-room-code>{{ hostRoomCode }}</div>
             </div>
-            <p class="mono-index-tag" style="word-break: break-all; max-width: 34ch; margin: 0;">
-              {{ hubJoinUrl }}
+            <p class="mono-index-tag quiz-join-url" :title="hubJoinUrl">
+              {{ hubBaseUrl }}<wbr />#/spaceborne?room={{ encodeURIComponent(hostRoomCode) }}
             </p>
           </div>
 
@@ -645,6 +646,14 @@ const myLeaderboardEntry = computed(() =>
 
 .qr-frame {
   max-width: 100%;
+}
+
+.quiz-join-url {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  text-align: center;
+  line-height: 1.45;
 }
 
 .qr-frame :deep(svg) {
