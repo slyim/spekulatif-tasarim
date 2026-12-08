@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import LandingHub from './views/LandingHub.vue'
 import InteractiveDeck from './views/InteractiveDeck.vue'
-import CharacterHub from './views/CharacterHub.vue'
+import SpaceborneHumans from './views/SpaceborneHumans.vue'
 import LiveQuiz from './views/LiveQuiz.vue'
 import TurntableCapture from './views/TurntableCapture.vue'
 
@@ -93,7 +93,7 @@ const activeTab = computed(() => {
     <main>
       <TurntableCapture v-if="currentHash.route === '/gif' || currentHash.query.get('gif') === '1'" :query="currentHash.query" />
       <InteractiveDeck v-else-if="activeTab === 'slides'" :query="currentHash.query" @navigate="navigate" />
-      <CharacterHub v-else-if="activeTab === 'spaceborne'" :query="currentHash.query" @navigate="navigate" />
+      <SpaceborneHumans v-else-if="activeTab === 'spaceborne'" :query="currentHash.query" @navigate="navigate" />
       <LiveQuiz v-else-if="activeTab === 'quiz'" :query="currentHash.query" @navigate="navigate" />
       <LandingHub v-else @navigate="navigate" />
     </main>
