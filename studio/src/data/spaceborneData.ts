@@ -567,6 +567,21 @@ export function getLineageById(id: string): SpaceborneLineage {
 }
 
 export function computeMorphTelemetry(lineageId: string, gravityG: number): MorphTelemetry {
+  if (lineageId === 'earth') {
+    return {
+      heightCm: 172,
+      heightM: 1.72,
+      spineDeltaCm: 0.0,
+      corticalPct: 100,
+      corticalScale: 1.0,
+      ribScale: 1.0,
+      envelopeBulk: 1.0,
+      cranialElongation: 1.0,
+      ocularScale: 1.0,
+      vestibularScale: 1.0,
+      accentHex: 0x4a79bb,
+    }
+  }
   const lineage = getLineageById(lineageId)
   const g = Math.min(1, Math.max(0, gravityG))
   const gDelta = g - lineage.gravityG

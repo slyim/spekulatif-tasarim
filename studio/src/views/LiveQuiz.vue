@@ -90,7 +90,7 @@ const currentQuestion = computed(() => {
 const hubBaseUrl = computed(() => `${location.origin}${location.pathname}`)
 
 const hubJoinUrl = computed(() => {
-  return `${hubBaseUrl.value}#/spaceborne?room=${encodeURIComponent(hostRoomCode.value)}`
+  return `${hubBaseUrl.value}#/quiz?role=player&room=${encodeURIComponent(hostRoomCode.value)}`
 })
 
 async function refreshQr() {
@@ -341,13 +341,13 @@ const myLeaderboardEntry = computed(() =>
 
         <div v-if="hostPhase === 'lobby'" class="quiz-lobby-grid">
           <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.75rem; text-align:center;">
-            <span class="mono-index-tag" style="color: var(--accent);">1. TELEFONLA OKUTUN → UZAY İNSANLARI → ODA</span>
+            <span class="mono-index-tag" style="color: var(--accent);">1. TELEFONLA OKUTUN → DOĞRUDAN ODAYA KATIL</span>
             <div class="qr-frame">
               <div v-if="qrSvg" v-html="qrSvg" aria-label="Odaya katılım karekodu"></div>
               <div class="room-code-big" data-host-room-code>{{ hostRoomCode }}</div>
             </div>
             <p class="mono-index-tag quiz-join-url" :title="hubJoinUrl">
-              {{ hubBaseUrl }}<wbr />#/spaceborne?room={{ encodeURIComponent(hostRoomCode) }}
+              {{ hubBaseUrl }}<wbr />#/quiz?role=player&amp;room={{ encodeURIComponent(hostRoomCode) }}
             </p>
           </div>
 
@@ -356,7 +356,7 @@ const myLeaderboardEntry = computed(() =>
               LOBİDEKİ KATILIMCILAR ({{ hostRoster.length }})
             </h2>
             <p v-if="!hostRoster.length" style="color: var(--ink-muted);">
-              Katılımcılar karekodu okutup avatarlarıyla odaya bağlandığında burada anlık olarak görünür.
+              Katılımcılar karekodu okutup adlarıyla odaya bağlandığında burada anlık olarak görünür.
             </p>
             <div v-else class="players-roster">
               <div v-for="(p, idx) in hostRoster" :key="p.clientId" class="player-tile">
@@ -459,7 +459,7 @@ const myLeaderboardEntry = computed(() =>
             <div style="width: 180px;">
               <CharacterStage :config="playerConfig" :miniature="true" label="Seçili avatar" />
             </div>
-            <button type="button" class="obs-btn-ghost" @click="emit('navigate', `/spaceborne?room=${joinRoomInput}&avatar=${playerDna}&name=${encodeURIComponent(playerName)}`)">
+            <button type="button" class="obs-btn-ghost" @click="emit('navigate', '/spaceborne')">
               Uzay İnsanları Stüdyosunu Aç →
             </button>
           </div>

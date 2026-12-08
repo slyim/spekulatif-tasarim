@@ -30,6 +30,7 @@ const selectedLineageId = ref<LineageId>(parseInitialLineage())
 const selectedHabitatId = ref<HabitatId>('orbital')
 
 const gravityG = ref<number>(getLineageById(selectedLineageId.value).gravityG)
+const isEarthReference = ref<boolean>(false)
 const materialMode = ref<MaterialMode>('solid')
 const showEarthGhost = ref<boolean>(true)
 const stagePaused = ref<boolean>(false)
@@ -56,7 +57,8 @@ const activeHabitat = computed(
 
 const linkedHabitatLineage = computed(() => getLineageById(activeHabitat.value.linkedLineageId))
 
-const liveTelemetry = computed(() => computeMorphTelemetry(selectedLineageId.value, gravityG.value))
+const effectiveLineageId = computed(() => (isEarthReference.value ? 'earth' : selectedLineageId.value))
+const liveTelemetry = computed(() => computeMorphTelemetry(effectiveLineageId.value, gravityG.value))
 
 const materialModes: ReadonlyArray<{ id: MaterialMode; label: string }> = [
   { id: 'solid', label: 'Katı' },
@@ -87,6 +89,7 @@ function togglePressure(id: PressureId) {
 }
 
 function selectLineage(id: LineageId) {
+  isEarthReference.value = false
   selectedLineageId.value = id
   gravityG.value = getLineageById(id).gravityG
 }
@@ -103,7 +106,10 @@ function jumpToLineageDossier(id: LineageId) {
 
 function selectAnthroRef(refItem: AnthropometricReference) {
   if (refItem.lineageId) {
+    isEarthReference.value = false
     selectedLineageId.value = refItem.lineageId
+  } else {
+    isEarthReference.value = true
   }
   gravityG.value = refItem.gravityG
 }
@@ -115,6 +121,7 @@ function setCameraPreset(preset: 'front' | 'side' | 'skeleton') {
 }
 
 function resetStageView() {
+  isEarthReference.value = false
   gravityG.value = activeLineage.value.gravityG
   materialMode.value = 'solid'
   stagePaused.value = false
@@ -128,11 +135,14 @@ function exportMorphPng() {
     exportStatus.value = 'PNG dışa aktarılamadı; 3B sahne etkin değil.'
     return
   }
+  const activeName = isEarthReference.value
+    ? 'Dünya Bugün (1.00G)'
+    : `${activeLineage.value.name} (${gravityG.value.toFixed(2)}G)`
   const link = document.createElement('a')
   link.href = dataUrl
-  link.download = `uzay-insanlari-${selectedLineageId.value}-${gravityG.value.toFixed(2)}G.png`
+  link.download = `uzay-insanlari-${effectiveLineageId.value}-${gravityG.value.toFixed(2)}G.png`
   link.click()
-  exportStatus.value = `${activeLineage.value.name} (${gravityG.value.toFixed(2)}G) PNG olarak indirildi.`
+  exportStatus.value = `${activeName} PNG olarak indirildi.`
 }
 </script>
 
@@ -372,12 +382,12 @@ function exportMorphPng() {
         <div class="sb-lab-viewport">
           <SpaceborneMorphStage
             ref="morphStageRef"
-            :lineage-id="selectedLineageId"
+            :lineage-id="effectiveLineageId"
             :gravity-g="gravityG"
             :material-mode="materialMode"
             :show-earth-ghost="showEarthGhost"
             :paused="stagePaused"
-            :label="`${activeLineage.name} — ${gravityG.toFixed(2)}G 3B beden ve iskelet modeli`"
+            :label="isEarthReference ? 'Dünya Bugün — 1.00G Referans 3B beden ve iskelet modeli' : `${activeLineage.name} — ${gravityG.toFixed(2)}G 3B beden ve iskelet modeli`"
           />
         </div>
 
@@ -390,7 +400,7 @@ function exportMorphPng() {
                 :key="lineage.id"
                 type="button"
                 class="sb-pill-btn"
-                :aria-pressed="selectedLineageId === lineage.id"
+                :aria-pressed="!isEarthReference && selectedLineageId === lineage.id"
                 @click="selectLineage(lineage.id)"
               >
                 {{ lineage.shortName }}
@@ -412,6 +422,7 @@ function exportMorphPng() {
               step="0.01"
               class="sb-range"
               aria-label="Yerçekimi ivmesi (0.00G ile 1.00G arası)"
+              @input="isEarthReference = false"
             />
             <div class="sb-slider-scale" aria-hidden="true">
               <span>0.00G (Yörünge)</span>
@@ -498,7 +509,7 @@ function exportMorphPng() {
           :key="item.id"
           type="button"
           class="sb-anthro-item"
-          :aria-pressed="Math.abs(gravityG - item.gravityG) < 0.02 && (!item.lineageId || selectedLineageId === item.lineageId)"
+          :aria-pressed="item.lineageId ? (!isEarthReference && selectedLineageId === item.lineageId && Math.abs(gravityG - item.gravityG) < 0.02) : isEarthReference"
           @click="selectAnthroRef(item)"
         >
           <span class="sb-anthro-label">{{ item.label }}</span>

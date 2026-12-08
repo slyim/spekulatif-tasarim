@@ -194,7 +194,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
             <template v-if="current.num === 1">
               <div class="receipt-paper">
                 <h2>{{ JOURNEY_RECEIPT.heading.join(' ') }}</h2>
-                <p class="receipt-fiction">{{ JOURNEY_RECEIPT.fictionLabel }} (Özgün eğitim kurgusudur; gerçek tarife değildir.)</p>
+                <p class="receipt-fiction">{{ JOURNEY_RECEIPT.fictionLabel }} Gerçek bir tarife değildir.</p>
                 <div role="group" aria-label="Makbuz satırlarını inceleyin">
                   <button
                     v-for="([k, v], i) in JOURNEY_RECEIPT.entries"
@@ -268,7 +268,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
             <template v-else-if="current.num === 4">
               <div v-if="!isExport" class="pill-strip" role="group" aria-label="3B biçim geçişi">
                 <button type="button" :aria-pressed="colaniStep === 0" @click="colaniStep = 0">01 · Kutu (Biçim)</button>
-                <button type="button" :aria-pressed="colaniStep === 1" @click="colaniStep = 1">02 · Colani Eğri (T90 / 1977)</button>
+                <button type="button" :aria-pressed="colaniStep === 1" @click="colaniStep = 1">02 · Colani Biyodinamik (1977)</button>
                 <button type="button" :aria-pressed="colaniStep === 2" @click="colaniStep = 2">03 · Ev İçi Döngü (2011)</button>
               </div>
               <section
@@ -626,7 +626,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
             <!-- SLIDE 16: Close + QR to Spaceborne Humans Project & Optional Live Quiz -->
             <template v-else-if="current.num === 16">
               <div class="mono-prompt-bar" style="border-top: 0; padding-top: 0; font-size: 1.35rem;">
-                Bugünün hangi kuralı artık daha az kaçınılmaz görünüyor?
+                Üç soruluk stüdyo kapanışı: varsayımı, topluluğu ve açık gerilimi adlandırın.
               </div>
               <div class="card-grid-3">
                 <section v-for="b in current.blocks" :key="b.heading" class="mono-box">

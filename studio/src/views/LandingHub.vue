@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import SlideSpecimenCanvas from '../three/SlideSpecimenCanvas.vue'
 import { COURSE_META } from '../data/slidesData'
 import type { SpecimenKind } from '../data/quizData'
@@ -54,7 +54,7 @@ const heroSpecimens: HeroSpecimen[] = [
     heightPct: 91,
     pressureId: 'microgravity',
     normX: 0.08,
-    normY: 0.25,
+    normY: 0.14,
   },
   {
     id: 'lunar',
@@ -70,7 +70,7 @@ const heroSpecimens: HeroSpecimen[] = [
     heightPct: 86,
     pressureId: 'closed',
     normX: 0.35,
-    normY: 0.42,
+    normY: 0.38,
   },
   {
     id: 'martian',
@@ -86,7 +86,7 @@ const heroSpecimens: HeroSpecimen[] = [
     heightPct: 82,
     pressureId: 'radiation',
     normX: 0.62,
-    normY: 0.63,
+    normY: 0.86,
   },
 ]
 
@@ -171,7 +171,21 @@ function drawTelemetryCurve() {
   }
 }
 
-onMounted(drawTelemetryCurve)
+let sparkObserver: ResizeObserver | null = null
+
+onMounted(() => {
+  drawTelemetryCurve()
+  if (typeof ResizeObserver !== 'undefined' && sparkCanvas.value) {
+    sparkObserver = new ResizeObserver(() => drawTelemetryCurve())
+    sparkObserver.observe(sparkCanvas.value)
+  }
+})
+
+onBeforeUnmount(() => {
+  sparkObserver?.disconnect()
+  sparkObserver = null
+})
+
 watch(selectedFigureId, drawTelemetryCurve)
 
 const heightRules = [

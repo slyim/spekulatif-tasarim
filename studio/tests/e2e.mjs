@@ -201,8 +201,8 @@ try {
   assert.match((await page.locator('.literal-note').textContent()) || '', /Faturaya eklendi/)
 
   await page.goto(`${base}/#/slides?slide=4`, { waitUntil: 'networkidle' })
-  await page.getByRole('button', { name: /02 · Colani Eğri/ }).click()
-  assert.equal(await page.getByRole('button', { name: /02 · Colani Eğri/ }).getAttribute('aria-pressed'), 'true')
+  await page.getByRole('button', { name: /02 · Colani Biyodinamik/ }).click()
+  assert.equal(await page.getByRole('button', { name: /02 · Colani Biyodinamik/ }).getAttribute('aria-pressed'), 'true')
 
   await page.goto(`${base}/#/slides?slide=5`, { waitUntil: 'networkidle' })
   await page.locator('[data-stage="yetki"]').click()
@@ -304,6 +304,12 @@ try {
   assert.ok(Math.max(spaceborneAudit.habitatImgs, spaceborneAudit.habitatText) >= 5, `Spaceborne habitats < 5 (imgs=${spaceborneAudit.habitatImgs}, text=${spaceborneAudit.habitatText})`)
   assert.ok(spaceborneImgs.length >= 1, 'Spaceborne image panels missing')
 
+  // Verify Dünya Bugün 1.00G baseline calibration returns exact 172 cm / 0.0 cm / %100
+  await page.locator('.sb-anthro-item', { hasText: 'Dünya Bugün' }).click()
+  const earthReadoutText = (await page.locator('.sb-live-readouts').textContent()) || ''
+  assert.match(earthReadoutText, /172 cm/)
+  assert.match(earthReadoutText, /%100/)
+
   await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({ path: shot('spaceborne.png') })
 
@@ -320,7 +326,7 @@ try {
   const roomCode = (await page.locator('[data-host-room-code]').textContent()).trim()
   assert.equal(roomCode.length, 4)
   assert.equal(await page.locator('.qr-frame svg').count(), 1)
-  assert.match((await page.locator('.quiz-shell').textContent()) || '', /#\/spaceborne\?room=/)
+  assert.match((await page.locator('.quiz-shell').textContent()) || '', /#\/quiz\?role=player&room=/)
   await assertNoOverflow(page, 'Quiz Host desktop')
   await page.screenshot({ path: shot('quiz-host.png') })
 
@@ -384,7 +390,7 @@ print('BLOOKET CSV OK: 20 rows valid')
       'LandingHub Exo 2 typography, YTU logo, hero figure plates, mosaic portraits, live telemetry clicks & 3D workbench',
       'All 18 slides zero horizontal overflow, WebGL renders on [1,4,5,6,7], Slide 16 Spaceborne/Quiz handoff & QR',
       'Spaceborne (#/spaceborne & #/hub alias): >=5 pressures, >=6 lineages, >=6 anatomical features, >=5 habitats, live WebGL & loaded images',
-      'LiveQuiz host room creation (#/spaceborne QR), solo flow & WebGL specimen',
+      'LiveQuiz host room creation (#/quiz?role=player&room= QR), solo flow & WebGL specimen',
       'Mobile 390x844 zero horizontal overflow (<=392px) across #/, #/spaceborne, #/slides?slide=1, #/quiz',
     ],
   }, null, 2))

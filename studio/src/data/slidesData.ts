@@ -143,7 +143,7 @@ export const SLIDES_META: SlideMeta[] = [
     cumulativeTime: '5:00',
     specimen: 'colani-morph',
     specimenCaption: 'Ortogonal Kutu → Colani Biyodinamik Eğrisi → Canlı ve Eleştirel Biyo-Spekülasyon (özgün karşılaştırma şeması).',
-    interactionHint: 'Kaydırıcıyla kutudan eğriye, eğriden ev içi metabolik döngüye geçin.',
+    interactionHint: 'Düğmelerle kutudan eğriye, eğriden ev içi metabolik döngüye geçin.',
     blocks: [
       { heading: 'Biçim', text: 'Dunne ve Raby, Colani’yi spekülatif endüstriyel tasarımın öncüleri arasında anar. Canon T90’ın kıvrımlı gövdesi bu biyodinamik dili elde tutulur kılar.', meta: 'Canon T90 · 1986' },
       { heading: 'Öneri', text: 'Colani’nin Passenger Aircraft (1977) konsepti, bir yolcu uçağının dik açılı kabuk dışında nasıl biçimlenebileceğini yeniden sorar.', meta: 'Passenger Aircraft · 1977' },
