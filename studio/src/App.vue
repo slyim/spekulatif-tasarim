@@ -69,12 +69,12 @@ const activeTab = computed(() => {
             width="32"
             height="32"
           />
-          <span>YTÜ · ILT_3811 // SPEKÜLATİF TASARIM</span>
+          <span>YTÜ · ILT_3811 · SPEKÜLATİF TASARIM</span>
         </a>
 
-        <nav class="obs-nav" aria-label="Ana uygulama gezinmesi">
+        <nav class="obs-nav" aria-label="Ana menü">
           <a href="#/" :aria-current="activeTab === 'home' ? 'page' : undefined" @click.prevent="navigate('/')">Araştırma</a>
-          <a href="#/slides" :aria-current="activeTab === 'slides' ? 'page' : undefined" @click.prevent="navigate('/slides')">Sunum (18)</a>
+          <a href="#/slides" :aria-current="activeTab === 'slides' ? 'page' : undefined" @click.prevent="navigate('/slides')">Sunum</a>
           <a href="#/spaceborne" :aria-current="activeTab === 'spaceborne' ? 'page' : undefined" @click.prevent="navigate('/spaceborne')">Uzay İnsanları</a>
           <a href="#/?section=rapor" :aria-current="activeTab === 'rapor' ? 'page' : undefined" @click.prevent="navigate('/?section=rapor')">Rapor</a>
           <a href="#/quiz" :aria-current="activeTab === 'quiz' ? 'page' : undefined" @click.prevent="navigate('/quiz')">Quiz</a>

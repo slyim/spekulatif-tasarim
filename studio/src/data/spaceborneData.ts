@@ -80,7 +80,7 @@ export const ENVIRONMENTAL_PRESSURES: EnvironmentalPressure[] = [
     title: 'Mikro Yerçekimi',
     summary: '0G omurga uzaması, kemik mineral yoğunluğu ve denge değişimi',
     detail:
-      'Sürekli ağırlıksızlık omurlar arası diskleri genişletir, yük taşımayan iskelet kaslarını inceltir ve iç kulaktaki denge organını üç boyutlu yönelime göre yeniden kalibre eder.',
+      'Sürekli ağırlıksızlık omurlar arası diskleri genişletir, yük taşımayan kasları inceltir ve iç kulaktaki denge organını üç boyutlu harekete göre yeniden düzenler.',
     affectedLineages: ['orbital', 'lunar', 'deepspace'],
     affectedFeatures: ['bone', 'ear', 'proportions'],
   },
@@ -105,15 +105,15 @@ export const ENVIRONMENTAL_PRESSURES: EnvironmentalPressure[] = [
   {
     id: 'pathogen',
     title: 'Düşük Patojen Maruziyeti',
-    summary: 'İzole habitatlarda hedeflenmiş bağışıklık yeniden kalibrasyonu',
+    summary: 'Yalıtılmış ortamlarda bağışıklık sisteminin yeniden düzenlenmesi',
     detail:
-      'Yalıtılmış ve steril ekosistemler bağışıklık sistemini geniş spektrumlu savunmadan kontrollü mikrobiyom eşiklerine ve hedeflenmiş hücresel yanıtlara doğru dönüştürür.',
+      'Yalıtılmış ve steril ekosistemler bağışıklık sistemini geniş spektrumlu savunmadan kontrollü mikrobiyom eşiklerine ve hedefli hücresel yanıtlara doğru dönüştürür.',
     affectedLineages: ['lunar', 'martian', 'genship', 'habitat'],
     affectedFeatures: ['skin'],
   },
   {
     id: 'gravity',
-    title: 'Farklı Yerçekimi Rejimleri',
+    title: 'Farklı Yerçekimi',
     summary: 'Yörünge 0G, Ay 1/6G, Mars 3/8G ve dönen yapay yerçekimi',
     detail:
       'Her gezegenin ve dönen silindirin özgün çekim ivmesi; boy ortalamasını, kortikal kemik kalınlığını, dolaşım basıncını ve günlük hareket ergonomisini kalıcı biçimde ayrıştırır.',
@@ -140,7 +140,7 @@ export const SPACEBORNE_LINEAGES: SpaceborneLineage[] = [
     features: ['eyes', 'skin', 'bone', 'ear', 'proportions'],
     traits: [
       'Daha uzun, ince ve narin gövde geometrisi',
-      'Uzamış kol-bacak segmentleri ve azalmış kas kütlesi',
+      'Uzamış kol ve bacak uzuvları, azalmış kas kütlesi',
       'Düşük ışık koşullarına uyarlanmış daha geniş gözler',
       'Radyasyona dirençli pigmentlerle soluk cilt yüzeyi',
       'Gelişmiş kalsiyum tutma ve kemik yoğunluğu koruma mekanizması',
@@ -265,10 +265,10 @@ export const SPACEBORNE_LINEAGES: SpaceborneLineage[] = [
       'Doğal güneş sirkadiyen ritmine bağlılığın büyük ölçüde azalması',
       'Karanlık derin uzay koşulları için daha iri gözler ve keskin düşük ışık görüşü',
       'Geri dönüştürülmüş kapalı besin döngüsüne uyarlanmış metabolizma',
-      'Uzun süreli yalıtım için nöral uyum ve yapay seçilimle çeşitlenen dış görünüm',
+      'Uzun süreli yalıtım için nöral uyum ve seçici uyumla çeşitlenen dış görünüm',
     ],
     diegeticRule:
-      'Yıldızlararası Seyir Zaman Çizelgesi §3: Gemi içinde 24 saatlik Dünya günü yerine 9 saatlik üç vardiya döngüsü geçerlidir; sirkadiyen uyumsuzluk bildiren mürettebat yapay melatonin kalibrasyonuna alınır.',
+      'Yıldızlararası Seyir Zaman Çizelgesi §3: Gemi içinde 24 saatlik Dünya günü yerine 9 saatlik üç vardiya döngüsü geçerlidir; uyku ritmi bozulan mürettebat yapay melatonin düzenlemesine alınır.',
     criticalQuestion:
       'Güneşin hiç doğmadığı bir rotada biyolojik saat mühendislikle yeniden yazıldığında, insanın zaman ve dinlenme hakkı kimin tasarım kararıdır?',
     dunneRabyLens:
@@ -300,7 +300,7 @@ export const SPACEBORNE_LINEAGES: SpaceborneLineage[] = [
     pressures: ['closed', 'pathogen', 'gravity'],
     features: ['eyes', 'skin', 'ear', 'hair'],
     traits: [
-      'Tamamen kapalı döngü yaşam alanları için optimize edilmiş fizyoloji',
+      'Tamamen kapalı döngü yaşam alanlarına uyarlanmış fizyoloji',
       'Doğal güneş ışığına düşük bağımlılık ve yeniden biçimlenmiş uyku döngüleri',
       'Çok kuşaklı kapalı yaşam için artırılmış psikolojik dayanıklılık',
       'Yüksek metabolik verimlilik ve düşük kaynak kaybı',
@@ -344,10 +344,10 @@ export const SPACEBORNE_LINEAGES: SpaceborneLineage[] = [
       'Farklı halkalardaki değişken yapay yerçekimi rejimlerine uyum',
       'Geniş ten tonu, saç dokusu ve kültürel estetik çeşitliliği',
       'Coriolis ivmesine dayanıklı güçlü kalp-damar ve vestibüler sistem',
-      'Her habitatın iklimi ve kültürüyle ayrışan yüksek fenotipik çeşitlilik',
+      'Her habitatın iklimi ve kültürüyle ayrışan yüksek görünüm çeşitliliği',
     ],
     diegeticRule:
-      'O’Neill Silindiri Katman Geçiş Tarifesi §5: Merkezdeki 0.10G rekreasyon ekseninden dış çeperdeki 0.85G konut halkasına geçiş, vestibüler baş dönmesi sensörü onayına bağlıdır.',
+      'O’Neill Silindiri Katman Geçiş Tarifesi §5: Merkezdeki 0.10G dinlenme ekseninden dış çeperdeki 0.85G konut halkasına geçiş, vestibüler baş dönmesi sensörü onayına bağlıdır.',
     criticalQuestion:
       'Dönen bir silindirde merkeze yakın düşük çekimli katmanlarla dış çeperin fiziği ayrıştığında, mimari geometri yeni bir mekânsal hiyerarşi üretir mi?',
     dunneRabyLens:
@@ -449,7 +449,7 @@ export const ANATOMICAL_FEATURES: AnatomicalFeature[] = [
     traits: [
       'Kalsiyum kaybını dengeleyen yeniden düzenlenmiş kemik yoğunluğu',
       'Düşük çekimli sıvı dağılımına uyumlu hafifçe uzamış kafatası formu',
-      'Ağırlık-dayanım oranı optimize edilmiş daha hafif, dirençli kafes yapı',
+      'Ağırlık-dayanım dengesi güçlendirilmiş daha hafif, dirençli kafes yapı',
     ],
   },
   {
@@ -459,7 +459,7 @@ export const ANATOMICAL_FEATURES: AnatomicalFeature[] = [
     pressures: ['microgravity', 'gravity'],
     primaryLineageId: 'habitat',
     traits: [
-      'Sıfır yerçekimi ve dönen silindirler için yeniden kalibre edilmiş vestibüler sistem',
+      'Sıfır yerçekimi ve dönen silindirlere uyarlanmış denge sistemi',
       'Coriolis ivmesine uyarlanmış farklılaşmış iç kulak geometrisi',
       'Doğrusal ve açısal hareket değişimlerine karşı artırılmış mikro hassasiyet',
     ],
@@ -472,8 +472,8 @@ export const ANATOMICAL_FEATURES: AnatomicalFeature[] = [
     primaryLineageId: 'orbital',
     traits: [
       '0G rejiminde daha uzun, ince gövde ve genişlemiş omurga aralığı',
-      'Uzamış kol ve bacak segmentleri ile azaltılmış kaba kas kütlesi',
-      'Yaşanılan gezegenin çekim ivmesine göre esneyen orantı mimarisi',
+      'Uzamış kol ve bacak uzuvları ile azalmış kaba kas kütlesi',
+      'Yaşanılan gezegenin çekim ivmesine göre esneyen beden oranları',
     ],
   },
   {

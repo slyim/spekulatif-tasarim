@@ -8,7 +8,7 @@ web
 Vue 3 + TypeScript + Vite + Three.js (`studio/`), statically deployed to GitHub Pages (`slyim/spekulatif-tasarim` root `index.html`, `assets/`, and optional `images/`). Primary language: Turkish (`tr`).
 
 ## Users
-Yıldız Teknik Üniversitesi (YTÜ) Sanat ve Tasarım Fakültesi, İletişim ve Tasarımı Bölümü students and course instructor (Arş. Gör. Dr. Fatih KILAVUZ); presenter Lila Aydın (`2308A025`), ILT_3811 Tasarım Teorisi (2026 Güz, Hafta 12 — *Eleştirel ve Alternatif Tasarım*).
+Yıldız Teknik Üniversitesi (YTÜ) Sanat ve Tasarım Fakültesi, İletişim ve Tasarımı Bölümü students and course instructor (Arş. Gör. Dr. Fatih KILAVUZ); student `2308A025`, ILT_3811 Tasarım Teorisi (2026 Güz, Hafta 12 — *Eleştirel ve Alternatif Tasarım*).
 
 ## Product Purpose
 A dual-track Turkish academic and speculative design studio portal combining rigorous course research with an original speculative exo-anthropology design project:

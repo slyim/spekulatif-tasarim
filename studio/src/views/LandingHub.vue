@@ -197,11 +197,11 @@ const heightRules = [
 ]
 
 const showcaseSpecimens: Array<{ id: SpecimenKind; label: string; desc: string }> = [
-  { id: 'colani-morph', label: 'Colani Biyodinamik Morf', desc: 'Kutu biçimini kıran aerodinamik formun sınırları' },
-  { id: 'bio-gradient', label: 'Anlamsal Gradyan', desc: 'Tanıdıklık ile yadırgatma arasındaki Z0–Z3 kuşağı' },
-  { id: 'umk-biocar', label: 'BioCar (UmK)', desc: 'Biyoliberal mikro krallığın biyofactürlü yavaş aracı' },
-  { id: 'futures-cone', label: 'Gelecekler Konisi', desc: 'Muhtemel, Makul, Mümkün ve Tercih Edilen ufuklar' },
-  { id: 'receipt', label: 'Digiland Yolculuk Fişi', desc: 'Gündelik bir kâğıt parçasından toplumsal düzen okuması' },
+  { id: 'colani-morph', label: 'Colani Biyodinamik Form', desc: 'Dik açılı kutu biçimini kıran aerodinamik form' },
+  { id: 'bio-gradient', label: 'Anlamsal Gradyan', desc: 'Tanıdık nesne ile yadırgatıcı kurgu arasındaki Z0–Z3 geçişi' },
+  { id: 'umk-biocar', label: 'BioCar (UmK)', desc: 'Biyoliberallerin biyolojik üretimle büyütülen yavaş aracı' },
+  { id: 'futures-cone', label: 'Gelecekler Konisi', desc: 'Muhtemel, makul, mümkün ve tercih edilen gelecek ayrımı' },
+  { id: 'receipt', label: 'Digiland Yolculuk Fişi', desc: 'Sıradan bir ulaşım belgesinden toplumsal düzen okuması' },
 ]
 const selectedSpecimenIdx = ref(0)
 const activeSpecimen = computed(() => showcaseSpecimens[selectedSpecimenIdx.value].id)
@@ -222,32 +222,32 @@ const widerAtlasCards = [
     refLabel: 'Kunstformen der Natur · On Growth and Form',
   },
   {
-    title: 'Colani ve Ross Lovegrove (Biyodinamik)',
-    summary: 'Luigi Colani (1977/1986) el yontusu aerodinamik kabuklarla; Ross Lovegrove CAD/CNC tabanlı Organik Özselcilik ile kutuyu kırdı—ikisi de hâlâ cansız polimerde kalır.',
+    title: 'Luigi Colani ve Ross Lovegrove',
+    summary: 'Colani (1977, 1986) el yapımı aerodinamik kabuklarla, Lovegrove ise bilgisayar destekli organik formlarla dik açılı kutuyu kırdı; ancak ikisi de cansız polimerde kaldı.',
     refLabel: 'colani.ch · rosslove' + 'grove.com',
     href: 'https://colani.ch/',
   },
   {
     title: 'Formafantasma, Collet ve Natsai Audrey Chieza',
-    summary: 'Botanica (2011) petrol-öncesi reçineleri; Carole Collet’in Biolace’i kök-tekstil hibritini; Faber Futures ise Streptomyces bakterileriyle boyamayı araştırır.',
+    summary: 'Botanica (2011) petrol öncesi reçineleri, Carole Collet’in Biolace projesi kök-tekstil birleşimini, Faber Futures ise Streptomyces bakterileriyle boyamayı inceler.',
     refLabel: 'formafantasma.com · faberfutures.com',
     href: 'https://formafantasma.com/work/botanica',
   },
   {
-    title: 'Elvin Karana ve DREAM: Yaşayan Nesneler',
-    summary: 'Karana, Barati ve Giaccardi (2020), öldürülmeden kullanım boyunca yaşayan nesneler için Living Aesthetics, Mutualistic Care ve Habitabilities kavramlarını tanımlar.',
+    title: 'Elvin Karana: Yaşayan Nesneler',
+    summary: 'Karana, Barati ve Giaccardi (2020), kullanım boyunca canlı kalan nesneler için yaşayan estetik, karşılıklı bakım ve yaşama elverişlilik kavramlarını tanımlar.',
     refLabel: 'International Journal of Design, 14(3)',
     href: 'https://www.ijdesign.org/index.php/IJDesign/article/view/3957',
   },
   {
     title: 'Orkan Telhan ve İstanbul Tasarım Bienali',
-    summary: '2016 30-Day Simit Diet ve 2020 Microbial Fruits of Istanbul işleri, mikrobiyom ve sentetik biyoloji siyasetini İstanbul’un bostan ve simit kültürüne taşır.',
+    summary: '2016’daki 30-Day Simit Diet ve 2020’deki Microbial Fruits of Istanbul işleri, mikrobiyom ve sentetik biyoloji tartışmasını İstanbul’un bostan ve simit kültürüne taşır.',
     refLabel: 'DOI: 10.1017/9781316481165.012',
     href: 'https://doi.org/10.1017/9781316481165.012',
   },
   {
-    title: 'Andrew Adamatzky ve Organoid Islak Yazılım',
-    summary: 'Adamatzky (2022–2025) mantar miselyumu elektroniğini ve rezervuar hesaplamasını araştırır; Cortical Labs CL1 (2025) ile birlikte donör rızası ve yaşam etikleri gündeme gelir.',
+    title: 'Andrew Adamatzky ve Biyolojik Hesaplama',
+    summary: 'Adamatzky (2022–2025) mantar miselyumu elektroniğini inceler; Cortical Labs CL1 (2025) ile birlikte donör rızası ve yaşam etiği tasarım gündemine girer.',
     refLabel: 'DOI: 10.1016/j.biosystems.2021.104588',
     href: 'https://doi.org/10.1016/j.biosystems.2021.104588',
   },
@@ -263,7 +263,7 @@ const widerAtlasCards = [
           <div class="hero-lead">
             <h1>Nasıl bir dünya?<br />Spekülatif Tasarım</h1>
             <p class="hero-subtitle">
-              ILT_3811 Hafta 12 · Kuramsal Araştırma &amp; Uzay İnsanları Projesi
+              ILT_3811 Hafta 12 · Kuramsal Araştırma ve Uzay İnsanları Projesi
             </p>
           </div>
 
@@ -281,7 +281,7 @@ const widerAtlasCards = [
           </div>
 
           <div class="console-block console-block--target">
-            <span class="console-label">AKTİF ÖRNEK</span>
+            <span class="console-label">SEÇİLİ ÖRNEK</span>
             <div class="target-console-card">
               <div class="target-console-head">
                 <span class="target-console-name">{{ activeFigure.title }}</span>
@@ -293,7 +293,7 @@ const widerAtlasCards = [
 
               <dl class="target-metrics-row">
                 <div class="target-metric">
-                  <dt>BOY ARTIŞI</dt>
+                  <dt>BOY FARKI</dt>
                   <dd>{{ activeFigure.heightDelta }}</dd>
                 </div>
                 <div class="target-metric">
@@ -351,7 +351,7 @@ const widerAtlasCards = [
           </div>
 
           <div class="console-block console-block--pressures">
-            <span class="console-label">ÇEVRESEL BASKI MODLARI</span>
+            <span class="console-label">ÇEVRESEL BASKILAR</span>
             <div class="pressures-strip" role="group" aria-label="Çevresel baskı modları">
               <button
                 v-for="mode in pressureModes"
@@ -437,9 +437,9 @@ const widerAtlasCards = [
     <section class="obs-band" aria-label="Kuramsal Araştırma ve Uygulamalı Stüdyo Projesi">
       <div class="obs-band-head">
         <div>
-          <h2>Araştırma Eksenimiz ve Uygulamalı Proje</h2>
+          <h2>Kuramsal Araştırma ve Stüdyo Projesi</h2>
           <p class="obs-band-lead">
-            Çalışma iki net katmandan oluşur: Dunne ve Raby geleneğinde Spekülatif Tasarım kuramı (araştırma raporu ve 18 slaytlık sunum) ile bu kuramın 1.000.000 yıl sonrasına uygulandığı Uzay İnsanları projesi.
+            Bu çalışma iki ayrı bölümden oluşur: Dunne ve Raby çizgisindeki Spekülatif Tasarım araştırması ile bu yaklaşımın bir milyon yıl sonrasına uygulandığı Uzay İnsanları projesi.
           </p>
         </div>
       </div>
@@ -447,25 +447,25 @@ const widerAtlasCards = [
       <div class="tracks-split">
         <article class="track-panel">
           <div>
-            <h3>Kuramsal Araştırma: Spekülatif Tasarım</h3>
+            <h3>Kuramsal Araştırma</h3>
             <p>
-              Gündelik bir nesneyi veya kurumsal fişi toplumsal bir düzenin kanıtı olarak okuyan; Biyomorfizm, United Micro Kingdoms (UmK), Anlamsal Gradyan (Z0–Z3) ve İstanbullu mikro-tasarım örneklerini inceleyen ana akademik omurga.
+              Gündelik nesnelerden ve belgelerden toplumsal kuralları okuyan ders araştırması: Biyomorfizm, United Micro Kingdoms (UmK), Anlamsal Gradyan (Z0–Z3) ve İstanbul’dan güncel örnekler.
             </p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
-            <a href="#/slides" class="obs-btn-primary" @click.prevent="emit('navigate', '/slides')">18 Slaytlık 3B Sunumu Başlat</a>
-            <a href="./downloads/Spekulatif_Tasarim_Arastirma_Raporu_TR.pdf" target="_blank" rel="noopener" class="obs-btn-ghost">APA 7 Rapor (PDF)</a>
+            <a href="#/slides" class="obs-btn-primary" @click.prevent="emit('navigate', '/slides')">18 Slaytı Aç</a>
+            <a href="./downloads/Spekulatif_Tasarim_Arastirma_Raporu_TR.pdf" target="_blank" rel="noopener" class="obs-btn-ghost">Araştırma Raporu (PDF)</a>
           </div>
         </article>
 
         <article class="track-panel">
           <div>
-            <h3>Uygulamalı Stüdyo Projesi: Uzay İnsanları</h3>
+            <h3>Uzay İnsanları Projesi</h3>
             <p>
-              Dünya-dışı çevrelerin (mikro yerçekimi, kozmik radyasyon, kapalı döngü yaşam) insan anatomisi ve gündelik yaşam kuralları üzerindeki uzun erimli morfolojik sonuçlarını irdeleyen 6 nesil soyağacı atlası ve etkileşimli 3B morfoloji laboratuvarı.
+              Mikro yerçekimi, radyasyon ve kapalı yaşam alanlarının insan bedeni ile gündelik kuralları nasıl dönüştürebileceğini inceleyen 6 uzay insanı dosyası ve etkileşimli 3B iskelet modeli.
             </p>
           </div>
-          <div class="lineage-mosaic" aria-label="Altı uzay insanı soyu önizlemesi">
+          <div class="lineage-mosaic" aria-label="Altı uzay insanı önizlemesi">
             <div v-for="tile in mosaicLineages" :key="tile.alt" class="lineage-mosaic-tile">
               <img :src="tile.img" :alt="tile.alt" loading="lazy" />
             </div>
@@ -481,21 +481,21 @@ const widerAtlasCards = [
       <dl class="course-ledger">
         <div><dt>Ders</dt><dd>{{ COURSE_META.course }} ({{ COURSE_META.term }})</dd></div>
         <div><dt>Yürütücü</dt><dd>{{ COURSE_META.instructor }}</dd></div>
-        <div><dt>Hazırlayan</dt><dd>{{ COURSE_META.author }} · {{ COURSE_META.studentNo }}</dd></div>
+        <div><dt>Öğrenci No</dt><dd>{{ COURSE_META.studentNo }}</dd></div>
         <div><dt>Teslim</dt><dd>15 Aralık 2026</dd></div>
       </dl>
     </section>
 
     <!-- Band 2: Interactive 3D Speculative Theory Workbench -->
-    <section class="obs-band" aria-label="Etkileşimli 3B Kuram Laboratuvarı">
+    <section class="obs-band" aria-label="3B Kuram Modelleri">
       <div class="obs-band-head">
         <div>
-          <h2>Etkileşimli 3B Kuram Nesneleri</h2>
+          <h2>3B Kuram Modelleri</h2>
           <p class="obs-band-lead">
-            Sunumun omurgasını oluşturan beş kuramsal model ve mikro krallık aracını gerçek zamanlı WebGL sahnesinde döndürüp kesitlerini inceleyin.
+            Sunumda geçen beş kuramsal nesneyi sahnede döndürüp inceleyin.
           </p>
         </div>
-        <a href="#/slides" class="obs-btn-ghost" @click.prevent="emit('navigate', '/slides')">Tüm 18 Slayta Git →</a>
+        <a href="#/slides" class="obs-btn-ghost" @click.prevent="emit('navigate', '/slides')">Tüm Slaytları Gör →</a>
       </div>
 
       <div class="workbench-split">
@@ -522,12 +522,12 @@ const widerAtlasCards = [
     </section>
 
     <!-- Band 3: Extended Bio-Design & Speculation Atlas Ledger -->
-    <section class="obs-band" aria-label="Genişletilmiş Biyo-Tasarım ve Spekülasyon Atlası">
+    <section class="obs-band" aria-label="Biyo-Tasarım ve Spekülasyon Kaynakları">
       <div class="obs-band-head">
         <div>
-          <h2>Biyo-Tasarım ve Spekülasyon Soyağacı (1899–2026)</h2>
+          <h2>Biyo-Tasarım ve Spekülasyon Kaynakları (1899–2026)</h2>
           <p class="obs-band-lead">
-            Morfogenezden yaşayan nesnelere, İstanbul Tasarım Bienali mikrobiyal pratiklerinden miselyum hesaplamasına uzanan kuramsal referans dizini.
+            Haeckel’in doğa çizimlerinden yaşayan malzemelere ve miselyum araştırmalarına kadar altı temel referans.
           </p>
         </div>
       </div>
@@ -549,12 +549,12 @@ const widerAtlasCards = [
     </section>
 
     <!-- Band 4: Archive & Optional Classroom Tools -->
-    <section id="rapor" class="obs-band" aria-label="Akademik Rapor Arşivi ve Sınıf Araçları">
+    <section id="rapor" class="obs-band" aria-label="Araştırma Raporu ve Sınıf Araçları">
       <div class="obs-band-head">
         <div>
-          <h2>Akademik Rapor ve İsteğe Bağlı Sınıf Araçları</h2>
+          <h2>Araştırma Raporu ve Sınıf Araçları</h2>
           <p class="obs-band-lead">
-            YTÜ APA 7 formatlı tam Türkçe araştırma raporunu inceleyin veya sunum sırasında kullanılmak üzere hazırlanan yardımcı sınıf araçlarına erişin.
+            APA 7 biçiminde hazırlanan Türkçe raporu okuyun ya da ders içi quiz araçlarına geçin.
           </p>
         </div>
       </div>
@@ -562,26 +562,26 @@ const widerAtlasCards = [
       <div class="archive-grid">
         <article class="archive-panel">
           <div>
-            <h3>Akademik Araştırma Raporu (APA 7 · Türkçe)</h3>
+            <h3>Türkçe Araştırma Raporu (APA 7)</h3>
             <p>
-              Birincil sayfa numaraları doğrulama protokolüyle denetlenmiş tam kuramsal metin, 4 analitik vektör diyagram (Şekil 1–4) ve doğrulanmış kaynakça.
+              Birincil kaynak sayfa numaraları tek tek denetlenmiş tam metin, dört analitik diyagram (Şekil 1–4) ve kaynakça.
             </p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
-            <a href="./downloads/Spekulatif_Tasarim_Arastirma_Raporu_TR.pdf" target="_blank" rel="noopener" class="obs-btn-primary">PDF İndir / Aç</a>
-            <a href="./sources/arastirma-raporu-tr.md" target="_blank" rel="noopener" class="obs-btn-ghost">Markdown Kaynağı Oku</a>
+            <a href="./downloads/Spekulatif_Tasarim_Arastirma_Raporu_TR.pdf" target="_blank" rel="noopener" class="obs-btn-primary">PDF’i Aç</a>
+            <a href="./sources/arastirma-raporu-tr.md" target="_blank" rel="noopener" class="obs-btn-ghost">Markdown Metnini Oku</a>
           </div>
         </article>
 
         <article class="archive-panel">
           <div>
-            <h3>İsteğe Bağlı Sınıf Etkinliği</h3>
+            <h3>Sınıf Quizi (İsteğe Bağlı)</h3>
             <p>
-              Sunum sonu tartışmalarını desteklemek için hazırlanmış gerçek zamanlı çok oyunculu sınıf sınavı ve dışa aktarılabilir 20 soruluk Blooket soru seti.
+              Sunum sonu tartışmaları için 12 soruluk canlı sınıf quizi ve 20 soruluk Blooket soru dosyası (CSV).
             </p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
-            <a href="#/quiz" class="obs-btn-ghost" @click.prevent="emit('navigate', '/quiz')">Canlı Quiz Odası Aç</a>
+            <a href="#/quiz" class="obs-btn-ghost" @click.prevent="emit('navigate', '/quiz')">Canlı Quizi Aç</a>
             <a href="./downloads/Spekulatif_Tasarim_Blooket_TR.csv" download="Spekulatif_Tasarim_Blooket_TR.csv" class="obs-btn-ghost">Blooket CSV İndir</a>
           </div>
         </article>
@@ -589,8 +589,8 @@ const widerAtlasCards = [
     </section>
 
     <footer class="obs-footer">
-      <span>YTÜ Sanat ve Tasarım Fakültesi · İletişim ve Tasarımı Bölümü — ILT_3811 Tasarım Teorisi (2026 Güz)</span>
-      <span>Hazırlayan: {{ COURSE_META.author }} ({{ COURSE_META.studentNo }}) · Yürütücü: {{ COURSE_META.instructor }}</span>
+      <span>YTÜ Sanat ve Tasarım Fakültesi · İletişim ve Tasarımı Bölümü · ILT_3811 Tasarım Teorisi (2026 Güz)</span>
+      <span>Öğrenci No: {{ COURSE_META.studentNo }} · Yürütücü: {{ COURSE_META.instructor }}</span>
     </footer>
   </div>
 </template>

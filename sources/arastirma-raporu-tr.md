@@ -2,7 +2,7 @@
 
 ## Eleştirel Gelecekler, Anlamsal Gradyan ve Biyo-Tasarım Ekseninde Kuramsal Bir İnceleme
 
-**Yazar:** Lila Aydın · Öğrenci No: 2308A025  
+**Öğrenci No:** 2308A025  
 **Kurum:** Yıldız Teknik Üniversitesi, Sanat ve Tasarım Fakültesi, İletişim ve Tasarımı Bölümü  
 **Ders:** ILT_3811 — Tasarım Teorisi (2026 Güz)  
 **Öğretim Elemanı:** Arş. Gör. Dr. Fatih KILAVUZ  

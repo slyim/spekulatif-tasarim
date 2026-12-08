@@ -46,14 +46,13 @@ export const COURSE_META = {
   course: 'ILT_3811 Tasarım Teorisi',
   term: '2026 Güz',
   week: '12. Hafta',
-  author: 'Lila Aydın',
   studentNo: '2308A025',
   instructor: 'Arş. Gör. Dr. Fatih KILAVUZ',
   deckTitle: 'Nasıl bir dünya? — Spekülatif Tasarım',
 } as const
 
 export const JOURNEY_RECEIPT = {
-  heading: ['Digiland', 'Yolculuk makbuzu'],
+  heading: ['Digiland', 'Yolculuk Fişi'],
   fictionLabel: 'United Micro Kingdoms işinden esinlenen, bu derse özgü kurgudur.',
   entries: [
     ['Mesafe', '8,4 km'],
@@ -565,7 +564,7 @@ export const READING_ROUTES: ReadingRoute[] = [
   { heading: 'Dunne & Raby · Speculative Everything', links: [{ label: 'basılı s. 2–6, 44', href: SE(13) }, { label: '28–29', href: SE(39) }, { label: '90–94', href: SE(101) }, { label: '173–188', href: SE(184), textAfter: ' (PDF = s. + 11)' }] },
   { heading: 'Colani · Lovegrove · T90', links: [{ label: 'Kitap s. 29 (PDF 40)', href: SE(40) }, { label: 'Colani Arşivi', href: 'https://colani.ch/' }, { label: 'Canon T90', href: CANON_T90 }, { label: 'Lovegrove', href: 'https://www.rosslovegrove.com/' }] },
   { heading: 'Anlam ve yaşayan biyo-tasarım', links: [{ label: 'Semantic Turn', href: 'https://doi.org/10.4324/9780203299951' }, { label: 'Myers', href: 'https://www.biology-design.com/' }, { label: 'Karana vd. (2020)', href: 'https://www.ijdesign.org/index.php/IJDesign/article/view/3957' }, { label: 'Botanica', href: 'https://formafantasma.com/work/botanica' }] },
-  { heading: 'Biyo-tekstil ve İstanbul / ıslak donanım', links: [{ label: 'Collet (2017)', href: 'https://doi.org/10.21606/eksig2017.101' }, { label: 'Faber Futures', href: 'https://faberfutures.com/' }, { label: 'Telhan (2017)', href: 'https://doi.org/10.1017/9781316481165.012' }, { label: 'Adamatzky (2022)', href: 'https://doi.org/10.1016/j.biosystems.2021.104588' }] },
+  { heading: 'Biyo-tekstil, İstanbul ve biyolojik hesaplama', links: [{ label: 'Collet (2017)', href: 'https://doi.org/10.21606/eksig2017.101' }, { label: 'Faber Futures', href: 'https://faberfutures.com/' }, { label: 'Telhan (2017)', href: 'https://doi.org/10.1017/9781316481165.012' }, { label: 'Adamatzky (2022)', href: 'https://doi.org/10.1016/j.biosystems.2021.104588' }] },
   { heading: 'Gelecek yöntemleri', links: [{ label: 'Balagtas, Making Futures Work', href: 'https://www.oreilly.com/library/view/making-futures-work/9781098148898/' }, { label: 'Auger (2013)', href: 'https://doi.org/10.1080/14626268.2013.767276' }] },
   { heading: 'Düşünce gelenekleri ve hesap verebilirlik', links: [{ label: 'Beyond Speculative Design (2021)', href: 'https://speculativeedu.eu/beyond-speculative-design/' }, { label: 'Ginsberg & Pohflepp', href: GROWTH }] },
   { heading: 'Superflux ve Prado/Oliveira', links: [{ label: 'Mitigation of Shock', href: 'https://superflux.in/index.php/work/mitigation-of-shock/' }, { label: 'Prado & Oliveira (2015)', href: 'https://modesofcriticism.org/futuristic-gizmos-conservative-ideals/' }] },

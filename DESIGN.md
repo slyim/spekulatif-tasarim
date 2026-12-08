@@ -196,7 +196,7 @@ Surfaces remain **flat by default**, separated through luminance steps (`#07070A
 - **Style:** `.mono-input` on `#07070A` background with `1px solid #2B2F3D`, `8px` radius, `0.52rem 0.75rem` padding. Continuous range slider (`.sb-range`) uses Approach Blue -> Photon Gold -> Recession Ember track gradient with explicit `:focus-visible` outline.
 
 ### Navigation
-- Single sticky/top row (`62px` on desktop) aligned to `--wrap-gutter`, official circular YTÜ 1911 crest (`32px`), inline links (`Araştırma`, `Sunum (18)`, `Uzay İnsanları`, `Rapor`, `Quiz`) marked by `#FFC857` `1.5px` bottom underline on `aria-current="page"`, and one pill CTA (hidden below `640px` to prevent duplicate above-the-fold buttons).
+- Single sticky/top row (`62px` on desktop) aligned to `--wrap-gutter`, official circular YTÜ 1911 crest (`32px`), inline links (`Araştırma`, `Sunum`, `Uzay İnsanları`, `Rapor`, `Quiz`) marked by `#FFC857` `1.5px` bottom underline on `aria-current="page"`, and one pill CTA (hidden below `640px` to prevent duplicate above-the-fold buttons).
 
 ### Dual-Chamber Telemetry Console & 3D Stages
 - Left chamber displays `Exo 2` display hero, live active-specimen card with a single-line smooth Bézier HTML `<canvas>` Doppler curve (Approach Blue -> Gold -> Ember), interactive gravity readout pills (`>= 44px` on mobile), and 5 environmental pressure toggles; right chamber layers the split-Doppler orbital horizon backdrop with 4 height-calibrated radiographic plates and a radial-backed foot scale.

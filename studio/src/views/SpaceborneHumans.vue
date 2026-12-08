@@ -126,7 +126,7 @@ function resetStageView() {
   materialMode.value = 'solid'
   stagePaused.value = false
   morphStageRef.value?.resetCamera()
-  exportStatus.value = 'Kamera ve yerçekimi kalibrasyonu sıfırlandı.'
+  exportStatus.value = 'Kamera ve yerçekimi ayarları sıfırlandı.'
 }
 
 function exportMorphPng() {
@@ -154,7 +154,7 @@ function exportMorphPng() {
         <div class="sb-header-copy">
           <h1>Uzay İnsanları — 1.000.000 Yıl İleride</h1>
           <p class="sb-lead">
-            Bu bölüm ILT_3811 Tasarım Teorisi dersinin kuramsal araştırmasından ayrı, Spekülatif Tasarım ilkelerinin Dünya-dışı evrim ve biyo-uyum senaryosuna uygulandığı stüdyo projesidir.
+            ILT_3811 kuramsal araştırmasından ayrı tutulan bu stüdyo projesi, spekülatif tasarım yöntemini farklı gezegen ve yörünge koşullarına uyarlanan insan bedenleri üzerinden uygular.
           </p>
         </div>
         <div class="sb-header-actions">
@@ -162,7 +162,7 @@ function exportMorphPng() {
             <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M11.5 4.5L7 9l4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <span>Kuramsal Sunuma Dön (18 Slayt)</span>
+            <span>18 Slaytlık Sunuma Dön</span>
           </button>
         </div>
       </div>
@@ -173,16 +173,16 @@ function exportMorphPng() {
           <dd>+1.000.000 Yıl</dd>
         </div>
         <div>
-          <dt>Uzmanlaşmış Soy</dt>
+          <dt>İnsan Tipi</dt>
           <dd>6 Uzay İnsanı</dd>
         </div>
         <div>
-          <dt>Çevresel Rejim</dt>
-          <dd>5 Temel Baskı</dd>
+          <dt>Çevresel Baskı</dt>
+          <dd>5 Temel Etken</dd>
         </div>
         <div>
-          <dt>Yerleşim Tipi</dt>
-          <dd>5 Habitat Sistemi</dd>
+          <dt>Yerleşim</dt>
+          <dd>5 Habitat Tipi</dd>
         </div>
       </dl>
     </header>
@@ -193,7 +193,7 @@ function exportMorphPng() {
         <div>
           <h2 id="sb-pressures-title">Uzaydaki Temel Çevresel Baskılar</h2>
           <p class="sb-section-lead">
-            Bir çevresel baskı seçerek etki alanındaki insan soylarını ve anatomik sistemleri süzün.
+            Bir çevresel baskı seçerek etkilediği insan tiplerini ve anatomik değişimleri filtreleyin.
           </p>
         </div>
         <button
@@ -247,7 +247,7 @@ function exportMorphPng() {
       <div v-if="activePressure" class="sb-pressure-readout" role="status">
         <p>{{ activePressure.detail }}</p>
         <span class="sb-telemetry-tag">
-          {{ activePressure.affectedLineages.length }} soy · {{ activePressure.affectedFeatures.length }} anatomik sistem vurgulandı
+          {{ activePressure.affectedLineages.length }} insan tipi · {{ activePressure.affectedFeatures.length }} anatomik sistem vurgulandı
         </span>
       </div>
     </section>
@@ -256,9 +256,9 @@ function exportMorphPng() {
     <section id="lineages-dossier" class="sb-band" aria-labelledby="sb-lineages-title">
       <div class="sb-section-head">
         <div>
-          <h2 id="sb-lineages-title">Altı Uzay İnsanı Soyu</h2>
+          <h2 id="sb-lineages-title">Altı Uzay İnsanı Tipi</h2>
           <p class="sb-section-lead">
-            Bir milyon yıllık evrim, biyomühendislik ve çevresel seçilim sonucunda ayrışan altı insan soyunun biyolojik özellikleri ve toplumsal kuralları.
+            Bir milyon yıl boyunca farklı yerçekimi, radyasyon ve kapalı yaşam koşullarına uyarlanan altı insan tipinin bedensel özellikleri ve toplumsal kuralları.
           </p>
         </div>
       </div>
@@ -334,25 +334,25 @@ function exportMorphPng() {
           </dl>
 
           <div class="sb-dossier-block">
-            <h4 class="sb-sublabel">Biyolojik ve Morfolojik Uyumlar</h4>
+            <h4 class="sb-sublabel">Bedensel ve Biyolojik Değişimler</h4>
             <ul class="sb-trait-list">
               <li v-for="trait in activeLineage.traits" :key="trait">{{ trait }}</li>
             </ul>
           </div>
 
           <div class="sb-dossier-block sb-speculative-frame">
-            <h4 class="sb-sublabel">Spekülatif Tasarım Çerçevesi</h4>
+            <h4 class="sb-sublabel">Spekülatif Tasarım Okuması</h4>
             <dl class="sb-speculative-dl">
               <div>
-                <dt>Gündelik Kural (Diegetik Protokol)</dt>
+                <dt>Gündelik Kural</dt>
                 <dd>{{ activeLineage.diegeticRule }}</dd>
               </div>
               <div>
-                <dt>Eleştirel Jüri Sorusu</dt>
+                <dt>Tartışma Sorusu</dt>
                 <dd class="sb-critical-q">{{ activeLineage.criticalQuestion }}</dd>
               </div>
               <div>
-                <dt>Dunne &amp; Raby Merceği</dt>
+                <dt>Kuramsal Bağlam</dt>
                 <dd>{{ activeLineage.dunneRabyLens }}</dd>
               </div>
             </dl>
@@ -360,7 +360,7 @@ function exportMorphPng() {
 
           <div class="sb-dossier-actions">
             <button type="button" class="obs-btn-primary" @click="jumpToMorphLab(activeLineage.id)">
-              3B Morfometri Laboratuvarında İncele
+              3B Modelde İncele
             </button>
           </div>
         </div>
@@ -371,9 +371,9 @@ function exportMorphPng() {
     <section id="morphometry-lab" class="sb-band" aria-labelledby="sb-lab-title">
       <div class="sb-section-head">
         <div>
-          <h2 id="sb-lab-title">3B Beden ve İskelet Morfometri Laboratuvarı</h2>
+          <h2 id="sb-lab-title">3B Beden ve İskelet Karşılaştırması</h2>
           <p class="sb-section-lead">
-            Yerçekimi sürgüsünü 0.00G ile 1.00G arasında kaydırarak omurga uzamasını, kortikal kemik kalınlığını ve Dünya 1G referans silüetine göre boy değişimini gerçek zamanlı inceleyin.
+            Yerçekimi sürgüsünü 0.00G ile 1.00G arasında hareket ettirerek boy, omurga aralığı ve kemik yoğunluğu değişimini Dünya 1G referansıyla karşılaştırın.
           </p>
         </div>
       </div>
@@ -393,8 +393,8 @@ function exportMorphPng() {
 
         <div class="sb-lab-controls">
           <div class="sb-control-row">
-            <span class="sb-control-label">Soy Kalibrasyonu</span>
-            <div class="sb-pill-grid" role="group" aria-label="3B sahne soy seçimi">
+            <span class="sb-control-label">İnsan Tipi</span>
+            <div class="sb-pill-grid" role="group" aria-label="3B sahne için insan tipi seçimi">
               <button
                 v-for="lineage in SPACEBORNE_LINEAGES"
                 :key="lineage.id"
@@ -410,7 +410,7 @@ function exportMorphPng() {
 
           <div class="sb-control-row">
             <div class="sb-slider-head">
-              <label for="sb-gravity-slider" class="sb-control-label">Sürekli Yerçekimi Rejimi</label>
+              <label for="sb-gravity-slider" class="sb-control-label">Yerçekimi Düzeyi</label>
               <output for="sb-gravity-slider" class="sb-mono-value">{{ gravityG.toFixed(2) }}G</output>
             </div>
             <input
@@ -436,11 +436,11 @@ function exportMorphPng() {
                 <dd>{{ liveTelemetry.heightCm }} cm</dd>
               </div>
               <div>
-                <dt>Omurga Sapması</dt>
-                <dd>{{ liveTelemetry.spineDeltaCm >= 0 ? '+' : '' }}{{ liveTelemetry.spineDeltaCm }} cm</dd>
+                <dt>Omurga Değişimi</dt>
+                <dd>{{ liveTelemetry.spineDeltaCm === 0 ? '0.0' : (liveTelemetry.spineDeltaCm > 0 ? `+${liveTelemetry.spineDeltaCm}` : liveTelemetry.spineDeltaCm) }} cm</dd>
               </div>
               <div>
-                <dt>Kortikal Yoğunluk</dt>
+                <dt>Kemik Yoğunluğu</dt>
                 <dd>%{{ liveTelemetry.corticalPct }}</dd>
               </div>
               <div>
@@ -451,7 +451,7 @@ function exportMorphPng() {
           </div>
 
           <div class="sb-control-row">
-            <span class="sb-control-label">Materyal ve Karşılaştırma</span>
+            <span class="sb-control-label">Görünüm ve Karşılaştırma</span>
             <div class="sb-btn-cluster">
               <button
                 v-for="m in materialModes"
@@ -483,19 +483,19 @@ function exportMorphPng() {
                 <circle cx="9" cy="4.2" r="2.2" />
                 <path d="M5.2 10.2h7.6M7.2 7.4l-.8 7.8M10.8 7.4l.8 7.8" stroke-linecap="round" />
               </svg>
-              <span>Dünya 1G Hayalet Karşılaştırma</span>
+              <span>Dünya 1G Referans Silüeti</span>
               <span class="sb-toggle-state">{{ showEarthGhost ? 'Açık' : 'Kapalı' }}</span>
             </button>
           </div>
 
           <div class="sb-control-row">
-            <span class="sb-control-label">Kamera Açıları ve Dışa Aktarım</span>
+            <span class="sb-control-label">Kamera ve Dışa Aktarım</span>
             <div class="sb-btn-cluster">
               <button type="button" class="sb-tool-btn" @click="setCameraPreset('front')">Ön</button>
               <button type="button" class="sb-tool-btn" @click="setCameraPreset('side')">Yan</button>
-              <button type="button" class="sb-tool-btn" @click="setCameraPreset('skeleton')">İskelet Odak</button>
+              <button type="button" class="sb-tool-btn" @click="setCameraPreset('skeleton')">İskelet</button>
               <button type="button" class="sb-tool-btn" @click="resetStageView">Sıfırla</button>
-              <button type="button" class="sb-tool-btn sb-tool-accent" @click="exportMorphPng">PNG Dışa Aktar</button>
+              <button type="button" class="sb-tool-btn sb-tool-accent" @click="exportMorphPng">PNG İndir</button>
             </div>
             <p v-if="exportStatus" class="sb-status-note" role="status">{{ exportStatus }}</p>
           </div>
@@ -529,9 +529,9 @@ function exportMorphPng() {
     <section class="sb-band" aria-labelledby="sb-features-title">
       <div class="sb-section-head">
         <div>
-          <h2 id="sb-features-title">Ayırt Edici Anatomik Özellikler</h2>
+          <h2 id="sb-features-title">Altı Anatomik Değişim</h2>
           <p class="sb-section-lead">
-            Düşük yerçekimi, radyasyon ve kapalı atmosfer koşullarında insan anatomisinde belirginleşen altı makro yapısal değişim.
+            Düşük yerçekimi, radyasyon ve kapalı ortamların insan bedeninde öne çıkardığı altı yapısal değişim.
           </p>
         </div>
       </div>
@@ -556,7 +556,7 @@ function exportMorphPng() {
               class="sb-inline-link"
               @click="jumpToMorphLab(feat.primaryLineageId)"
             >
-              3B sahnede ilgili soyu aç →
+              3B modelde gör →
             </button>
           </div>
         </article>
@@ -567,9 +567,9 @@ function exportMorphPng() {
     <section class="sb-band sb-band-last" aria-labelledby="sb-habitats-title">
       <div class="sb-section-head">
         <div>
-          <h2 id="sb-habitats-title">Uzayda Yaşam ve Habitat Mimarisi</h2>
+          <h2 id="sb-habitats-title">Uzay Habitatları ve Gündelik Yaşam</h2>
           <p class="sb-section-lead">
-            Her insan soyu yalnızca bir gezegenin fiziğine değil, içinde yaşadığı kapalı mimarinin gündelik bakım kurallarına göre biçimlenir.
+            Her insan tipi yalnızca gezegenin fiziğine değil, içinde yaşadığı kapalı mimarinin bakım kurallarına göre biçimlenir.
           </p>
         </div>
       </div>
@@ -613,12 +613,12 @@ function exportMorphPng() {
           <p class="sb-habitat-telemetry">{{ activeHabitat.telemetry }}</p>
 
           <div class="sb-habitat-block">
-            <h4 class="sb-sublabel">Mimari ve Çevresel Uyum</h4>
+            <h4 class="sb-sublabel">Mekân ve Uyum</h4>
             <p>{{ activeHabitat.adaptation }}</p>
           </div>
 
           <div class="sb-habitat-block">
-            <h4 class="sb-sublabel">Gündelik Kural ve Bakım Gerilimi</h4>
+            <h4 class="sb-sublabel">Gündelik Kural ve Bakım Yükü</h4>
             <p>{{ activeHabitat.socialTension }}</p>
           </div>
 
@@ -628,7 +628,7 @@ function exportMorphPng() {
               class="obs-btn-ghost"
               @click="jumpToLineageDossier(activeHabitat.linkedLineageId)"
             >
-              İlgili Soyu İncele: {{ linkedHabitatLineage.name }}
+              İlgili İnsan Tipini İncele: {{ linkedHabitatLineage.name }}
             </button>
           </div>
         </div>

@@ -163,7 +163,7 @@ for p in pdfs:
     src.close()
 out.set_metadata({
     'title': 'Nasıl bir dünya? — Spekülatif Tasarım 3B Monokrom Sunum (YTÜ ILT_3811)',
-    'author': 'Lila Aydın (2308A025)',
+    'author': 'Öğrenci No: 2308A025',
     'subject': 'Spekülatif Tasarım — Monokrom Siyah-Beyaz 3B Araştırma Sunumu',
 })
 out.save(${JSON.stringify(outPdf)}, garbage=4, deflate=True)

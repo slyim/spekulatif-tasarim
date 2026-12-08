@@ -226,8 +226,8 @@ const FIGURES = {
   '4': `
 <figure class="report-figure">
   <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig4-t fig4-d">
-    <title id="fig4-t">Genişletilmiş Biyo-Morfogenez, Yaşayan Nesneler ve Islak Yazılım Atlası</title>
-    <desc id="fig4-d">Haeckel ve Thompson morfoloji geleneğinden Colani/Lovegrove biyodinamik biçimine, Formafantasma/Collet/Chieza/Karana yaşayan nesne ve İstanbul Tasarım Bienali bağlamına, oradan Adamatzky mantar elektroniği ile organoid ıslak yazılımına uzanan dört eksenli harita.</desc>
+    <title id="fig4-t">Genişletilmiş Biyo-Morfogenez, Yaşayan Nesneler ve Biyolojik Hesaplama Atlası</title>
+    <desc id="fig4-d">Haeckel ve Thompson morfoloji geleneğinden Colani/Lovegrove biyodinamik biçimine, Formafantasma/Collet/Chieza/Karana yaşayan nesne ve İstanbul Tasarım Bienali bağlamına, oradan Adamatzky mantar elektroniği ile organoid biyolojik hesaplamaya uzanan dört eksenli harita.</desc>
     <rect x="0" y="0" width="720" height="220" rx="6" fill="#000000" stroke="#000000" stroke-width="1.2"/>
     <text x="18" y="23" font-family="MuseoModerno, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#ffffff" letter-spacing="0.04em">GENİŞLETİLMİŞ BİYO-TASARIM &amp; SPEKÜLATİF MİMARİ ATLASI (1899–2026)</text>
 
@@ -792,7 +792,7 @@ for idx in range(total):
         h = p.rect.height
         font_tr = os.path.join(r'${ROOT}', 'fonts', 'Manrope.ttf')
         p.draw_line((56, 36), (w - 56, 36), color=(0.7, 0.7, 0.7), width=0.5)
-        p.insert_text((56, 30), 'YTÜ ILT_3811 · Tasarım Teorisi (2026 Güz) — Lila Aydın (2308A025)', fontsize=7.5, fontname='ManropeTR', fontfile=font_tr, color=(0.25, 0.25, 0.25))
+        p.insert_text((56, 30), 'YTÜ ILT_3811 · Tasarım Teorisi (2026 Güz) · Öğrenci No: 2308A025', fontsize=7.5, fontname='ManropeTR', fontfile=font_tr, color=(0.25, 0.25, 0.25))
         p.draw_line((56, h - 36), (w - 56, h - 36), color=(0.7, 0.7, 0.7), width=0.5)
         p.insert_text((w - 110, h - 24), f'Sayfa {idx + 1} / {total}', fontsize=7.5, fontname='ManropeTR', fontfile=font_tr, color=(0.25, 0.25, 0.25))
     pix = p.get_pixmap(dpi=144)
