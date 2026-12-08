@@ -1,0 +1,140 @@
+{
+  "regions": [
+    {
+      "id": "orbital-ring-backdrop",
+      "kind": "plate",
+      "pixelBox": { "x": 580, "y": 40, "w": 796, "h": 728 },
+      "note": "Painted glowing concentric orbital accretion horizon rings with radial degree ticks, ice-blue approach arc on left and ember-red recession arc on right over deep obsidian void"
+    },
+    {
+      "id": "figure-earth",
+      "kind": "plate",
+      "pixelBox": { "x": 742, "y": 286, "w": 144, "h": 356 },
+      "note": "Translucent ice-blue anatomical wireframe and skeleton human figure for Dünya 1G baseline standing upright"
+    },
+    {
+      "id": "figure-orbital",
+      "kind": "plate",
+      "pixelBox": { "x": 886, "y": 234, "w": 114, "h": 408 },
+      "note": "Translucent warm photon-gold skeletal wireframe human figure with realistic natural human proportions (not artificially lengthened) for Yörünge 0G"
+    },
+    {
+      "id": "figure-lunar",
+      "kind": "plate",
+      "pixelBox": { "x": 1020, "y": 262, "w": 124, "h": 380 },
+      "note": "Translucent cool-blue anatomical wireframe human figure for Ay 1/6G lunar gravity adaptation"
+    },
+    {
+      "id": "figure-martian",
+      "kind": "plate",
+      "pixelBox": { "x": 1152, "y": 274, "w": 132, "h": 368 },
+      "note": "Translucent warm amber-outlined skeletal human figure for Mars 3/8G Martian gravity adaptation"
+    },
+    {
+      "id": "nav-brand",
+      "kind": "chrome",
+      "pixelBox": { "x": 16, "y": 14, "w": 392, "h": 38 },
+      "note": "Official Yıldız Technical University (YTÜ) crest logo (images/ytu-logo.svg) paired with YTÜ · ILT_3811 // SPEKÜLATİF TASARIM wordmark (no planet icon)"
+    },
+    {
+      "id": "nav-links",
+      "kind": "control",
+      "pixelBox": { "x": 450, "y": 18, "w": 470, "h": 30 },
+      "note": "Top navigation bar links Araştırma, Sunum (18), Uzay İnsanları, Rapor, Quiz"
+    },
+    {
+      "id": "nav-cta",
+      "kind": "control",
+      "pixelBox": { "x": 1166, "y": 10, "w": 186, "h": 54 },
+      "note": "Top-right glowing gold-to-ember capsule CTA button reading 18 Slaytı Aç"
+    },
+    {
+      "id": "hero-headline",
+      "kind": "text",
+      "pixelBox": { "x": 46, "y": 108, "w": 556, "h": 148 },
+      "note": "Thin geometric display headline reading Nasıl bir dünya? Spekülatif Tasarım"
+    },
+    {
+      "id": "hero-subtitle",
+      "kind": "text",
+      "pixelBox": { "x": 48, "y": 264, "w": 392, "h": 54 },
+      "note": "Two-line muted sans subtitle ILT_3811 Hafta 12 · Kuramsal Araştırma & Uzay İnsanları Projesi"
+    },
+    {
+      "id": "hero-cta-primary",
+      "kind": "control",
+      "pixelBox": { "x": 48, "y": 332, "w": 196, "h": 54 },
+      "note": "Primary photon-gold and ember-rimmed capsule button reading 18 Slaytı Aç"
+    },
+    {
+      "id": "hero-cta-secondary",
+      "kind": "control",
+      "pixelBox": { "x": 256, "y": 332, "w": 284, "h": 54 },
+      "note": "Secondary hairline capsule button reading Uzay İnsanları Projesini İncele"
+    },
+    {
+      "id": "target-kicker",
+      "kind": "text",
+      "pixelBox": { "x": 48, "y": 398, "w": 118, "h": 24 },
+      "note": "Small uppercase label AKTİF ÖRNEK above target card"
+    },
+    {
+      "id": "target-card",
+      "kind": "chrome",
+      "container": true,
+      "pixelBox": { "x": 48, "y": 424, "w": 450, "h": 192 },
+      "note": "Shadow-blue rounded observatory target card framing metrics and sparkline"
+    },
+    {
+      "id": "target-title",
+      "kind": "text",
+      "parentId": "target-card",
+      "pixelBox": { "x": 62, "y": 436, "w": 422, "h": 42 },
+      "note": "Target card header reading YÖRÜNGE İNSANI (0.00G) with right orbital ring indicator"
+    },
+    {
+      "id": "target-metrics",
+      "kind": "text",
+      "parentId": "target-card",
+      "pixelBox": { "x": 62, "y": 486, "w": 410, "h": 50 },
+      "note": "Three-column tabular readout BOY ARTIŞI +18 cm, KEMİK YOĞUNLUĞU DÜŞÜK, RADYASYON YÜKSEK"
+    },
+    {
+      "id": "target-sparkline",
+      "kind": "chrome",
+      "parentId": "target-card",
+      "pixelBox": { "x": 54, "y": 542, "w": 438, "h": 68 },
+      "note": "Clean single runtime SVG data line chart with zero decorative background lines behind the curve and always-visible numeric data labels and active point values (0.00G, 0.17G, 0.38G, 1.00G)"
+    },
+    {
+      "id": "pressures-kicker",
+      "kind": "text",
+      "pixelBox": { "x": 48, "y": 626, "w": 220, "h": 26 },
+      "note": "Small uppercase label ÇEVRESEL BASKI MODLARI"
+    },
+    {
+      "id": "pressures-bar",
+      "kind": "control",
+      "pixelBox": { "x": 46, "y": 656, "w": 566, "h": 80 },
+      "note": "Five-segment horizontal pressure mode selector bar Mikro Yerçekimi through Farklı Yerçekimi"
+    },
+    {
+      "id": "scale-axis",
+      "kind": "text",
+      "pixelBox": { "x": 684, "y": 222, "w": 54, "h": 254 },
+      "note": "Vertical centimeter axis numbers reading 200 cm, 180 cm, 160 cm, 140 cm, 120 cm"
+    },
+    {
+      "id": "scale-callout",
+      "kind": "text",
+      "pixelBox": { "x": 968, "y": 244, "w": 56, "h": 26 },
+      "note": "Monospace text reading +18 cm"
+    },
+    {
+      "id": "scale-labels",
+      "kind": "text",
+      "pixelBox": { "x": 756, "y": 652, "w": 524, "h": 48 },
+      "note": "Four gravity labels beneath figures: Dünya 1G, Yörünge 0G ~18 cm, Ay 1/6G, Mars 3/8G"
+    }
+  ]
+}

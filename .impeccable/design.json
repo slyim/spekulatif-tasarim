@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T05:06:00.000Z",
+  "title": "Design System: Spekülatif Tasarım — Yörünge Ufku Gözlemevi",
+  "extensions": {
+    "colorMeta": {
+      "void-bg": {
+        "role": "neutral",
+        "displayName": "Vacuum Void Black",
+        "canonical": "oklch(12% 0.006 265)",
+        "tonalRamp": ["#050508", "#07070A", "#0D0E14", "#151721", "#1F2330", "#2E3446", "#4A526A", "#77819B"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Observatory Slate Surface",
+        "canonical": "oklch(17% 0.015 262)",
+        "tonalRamp": ["#0A0C12", "#0E1017", "#151924", "#1E2434", "#2B3247", "#414C69", "#657499", "#98A7C8"]
+      },
+      "surface-recessed": {
+        "role": "neutral",
+        "displayName": "Active Chamber Slate",
+        "canonical": "oklch(24% 0.042 266)",
+        "tonalRamp": ["#101422", "#1A1F33", "#242C47", "#313C60", "#42507E", "#5A6C9E", "#8193BF", "#B6C3E0"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Starlight Ice Ink",
+        "canonical": "oklch(95% 0.02 252)",
+        "tonalRamp": ["#243142", "#3D516B", "#5B7494", "#7F99BA", "#A4BBD8", "#C8DAF0", "#E6F1FF", "#F5FAFF"]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Orbital Slate",
+        "canonical": "oklch(71% 0.045 252)",
+        "tonalRamp": ["#1E2938", "#324359", "#4D6380", "#6B82A1", "#8FA3BF", "#B0C0D6", "#CFDCEB", "#ECF2F9"]
+      },
+      "approach-blue": {
+        "role": "secondary",
+        "displayName": "Doppler Approach Blue",
+        "canonical": "oklch(57% 0.125 258)",
+        "tonalRamp": ["#122136", "#1D3454", "#2C4E7D", "#3B649D", "#4A79BB", "#6A95D1", "#95B6E3", "#C9DCF5"]
+      },
+      "approach-bright": {
+        "role": "secondary",
+        "displayName": "Ice Telemetry Blue",
+        "canonical": "oklch(75% 0.12 252)",
+        "tonalRamp": ["#152945", "#244370", "#35609D", "#4E82CA", "#7BB3FF", "#9EC8FF", "#C3DFFF", "#E6F2FF"]
+      },
+      "recession-ember": {
+        "role": "secondary",
+        "displayName": "Doppler Recession Ember",
+        "canonical": "oklch(63% 0.235 30)",
+        "tonalRamp": ["#3B0C05", "#691509", "#9B200F", "#CD2D16", "#FF3E1F", "#FF6D54", "#FFA08F", "#FFD5CE"]
+      },
+      "photon-gold": {
+        "role": "primary",
+        "displayName": "Photon Calibration Gold",
+        "canonical": "oklch(85% 0.145 84)",
+        "tonalRamp": ["#3B2B08", "#61470E", "#8F6A18", "#BD8F25", "#E5B03B", "#FFC857", "#FFD985", "#FFF0C7"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Instrument Hairline",
+        "canonical": "oklch(31% 0.028 265)",
+        "tonalRamp": ["#12141B", "#1C202B", "#2B2F3D", "#3E4457", "#565E76", "#747E99", "#9BA4BD", "#CBD2E3"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Exo 2 Extralight Display", "purpose": "Hero headline and Spaceborne title (<h1>) only." },
+      "headline": { "displayName": "Exo 2 Light Headline", "purpose": "Section-level headings (<h2>) across tracks, workbench, and studio." },
+      "title": { "displayName": "Exo 2 Regular Title", "purpose": "Card headings, anatomical features, habitats, and slide blocks (<h3>)." },
+      "body": { "displayName": "Manrope Regular Prose", "purpose": "Turkish academic narrative, trait lists, and Dunne & Raby questions." },
+      "label": { "displayName": "Chivo Mono Telemetry", "purpose": "Gravity readouts, metric labels, citations, and navigation controls." }
+    },
+    "shadows": [
+      { "name": "cta-primary-rest", "value": "0 0 0 1px rgba(255, 62, 31, 0.24), 0 8px 24px rgba(0, 0, 0, 0.55)", "purpose": "Subtle warm perimeter grounding primary Observatory capsule buttons." },
+      { "name": "cta-primary-hover", "value": "0 0 18px rgba(255, 200, 87, 0.24), 0 0 0 1px rgba(255, 62, 31, 0.45)", "purpose": "Photon-gold hover luminescence on primary actions." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Primary easing curve for buttons, hover scales, and control transitions (160ms–300ms)." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "900px" },
+      { "name": "lg", "value": "1119px" },
+      { "name": "xl", "value": "1376px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Observatory Capsule",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Hero and topbar primary action pill with Photon Gold border and subtle ember gradient.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">18 Slaytı Aç <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 44px; padding: 0.68rem 1.35rem; border-radius: var(--radius-pill, 999px); border: 1px solid var(--accent, #FFC857); background: radial-gradient(circle at 82% 50%, rgba(255, 62, 31, 0.16), rgba(14, 18, 30, 0.94) 68%); color: var(--ink, #E6F1FF); font: 500 0.88rem/1.2 var(--font-sans, sans-serif); box-shadow: 0 0 0 1px rgba(255, 62, 31, 0.24), 0 8px 24px rgba(0, 0, 0, 0.55); cursor: pointer; transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease; } .ds-btn-primary:hover { border-color: #ffe29a; box-shadow: 0 0 18px rgba(255, 200, 87, 0.24), 0 0 0 1px rgba(255, 62, 31, 0.45); transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #FFC857); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Observatory Capsule",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary pill button transitioning to bright Doppler Approach Blue on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn-ghost\">Uzay İnsanları Projesini İncele</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.68rem 1.25rem; border-radius: var(--radius-pill, 999px); border: 1px solid var(--line, #2B2F3D); background: rgba(14, 16, 23, 0.72); color: var(--ink, #E6F1FF); font: 400 0.88rem/1.2 var(--font-sans, sans-serif); cursor: pointer; transition: border-color 180ms ease, background-color 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-ghost:hover { border-color: var(--approach-bright, #7BB3FF); background: rgba(26, 31, 51, 0.78); transform: translateY(-1px); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--accent, #FFC857); outline-offset: 3px; }"
+    },
+    {
+      "name": "Active Specimen Console Card",
+      "kind": "card",
+      "refersTo": "console-card",
+      "description": "Compact left-chamber telemetry readout card with tabular metrics and interactive point pills.",
+      "html": "<div class=\"ds-console-card\"><div class=\"ds-console-head\"><strong>YÖRÜNGE İNSANI (0.00G)</strong><span>0.00G</span></div><dl class=\"ds-console-metrics\"><div><dt>BOY ARTIŞI</dt><dd>+18 cm</dd></div><div><dt>KEMİK YOĞUNLUĞU</dt><dd>DÜŞÜK</dd></div><div><dt>RADYASYON</dt><dd>YÜKSEK</dd></div></dl><div class=\"ds-spark-row\"><button type=\"button\" class=\"ds-spark-pill\" aria-pressed=\"true\"><span>0.00G</span><strong>+18 cm</strong></button><button type=\"button\" class=\"ds-spark-pill\" aria-pressed=\"false\"><span>0.38G</span><strong>-4 cm</strong></button></div></div>",
+      "css": ".ds-console-card { border: 1px solid var(--line, #2B2F3D); border-radius: 14px; background: rgba(13, 17, 29, 0.88); padding: 0.75rem 0.95rem; color: var(--ink, #E6F1FF); } .ds-console-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.4rem; border-bottom: 1px solid rgba(43, 47, 61, 0.65); } .ds-console-head strong { font: 200 1.08rem/1.2 var(--font-display, sans-serif); color: #C7D6EA; text-transform: uppercase; } .ds-console-head span { font: 400 0.75rem/1 var(--font-mono, monospace); color: var(--accent, #FFC857); } .ds-console-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; margin: 0.5rem 0; } .ds-console-metrics dt { font: 400 0.7rem/1.2 var(--font-mono, monospace); color: var(--ink-muted, #8FA3BF); letter-spacing: 0.08em; text-transform: uppercase; } .ds-console-metrics dd { margin: 0.1rem 0 0; font: 300 1rem/1.2 var(--font-sans, sans-serif); font-variant-numeric: tabular-nums; } .ds-spark-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.42rem; } .ds-spark-pill { display: flex; flex-direction: column; align-items: center; padding: 0.35rem 0.4rem; border: 1px solid rgba(43, 47, 61, 0.72); border-radius: 7px; background: rgba(7, 7, 10, 0.45); color: var(--ink-muted, #8FA3BF); font: 400 0.72rem/1.2 var(--font-mono, monospace); cursor: pointer; } .ds-spark-pill strong { color: var(--ink, #E6F1FF); } .ds-spark-pill[aria-pressed=\"true\"] { border-color: rgba(255, 200, 87, 0.55); background: rgba(255, 200, 87, 0.1); color: var(--accent, #FFC857); } .ds-spark-pill[aria-pressed=\"true\"] strong { color: var(--accent, #FFC857); } .ds-spark-pill:focus-visible { outline: 2px solid var(--accent, #FFC857); outline-offset: 2px; }"
+    },
+    {
+      "name": "Observatory Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Shared gutter observatory header with inline routes and photon-gold current page underline.",
+      "html": "<header class=\"ds-topbar\"><span class=\"ds-brand\">YTÜ · ILT_3811 // SPEKÜLATİF TASARIM</span><nav class=\"ds-nav\"><a href=\"#/\" aria-current=\"page\">Araştırma</a><a href=\"#/slides\">Sunum (18)</a><a href=\"#/spaceborne\">Uzay İnsanları</a><a href=\"#/quiz\">Quiz</a></nav></header>",
+      "css": ".ds-topbar { height: 62px; padding: 0 clamp(1rem, 2.4vw, 2.5rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid rgba(43, 47, 61, 0.55); background: rgba(7, 7, 10, 0.78); color: var(--ink, #E6F1FF); } .ds-brand { font: 400 0.76rem/1 var(--font-mono, monospace); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; } .ds-nav { display: flex; align-items: center; gap: 1.25rem; } .ds-nav a { position: relative; font: 400 0.88rem/1 var(--font-sans, sans-serif); color: var(--ink-muted, #8FA3BF); text-decoration: none; padding: 0.35rem 0.2rem; } .ds-nav a:hover, .ds-nav a[aria-current=\"page\"] { color: var(--ink, #E6F1FF); } .ds-nav a[aria-current=\"page\"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px; background: var(--accent, #FFC857); } .ds-nav a:focus-visible { outline: 2px solid var(--accent, #FFC857); outline-offset: 3px; }"
+    },
+    {
+      "name": "Environmental Pressure Toggle Bar",
+      "kind": "chip",
+      "refersTo": "button-ghost",
+      "description": "Edge-to-edge 1px hairline strip switching cosmic environmental pressure filters.",
+      "html": "<div class=\"ds-pressure-strip\"><button type=\"button\" class=\"ds-pressure-btn\" aria-pressed=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"6\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"3.6\" transform=\"rotate(-22 12 12)\"/></svg><span>Mikro Yerçekimi</span></button><button type=\"button\" class=\"ds-pressure-btn\" aria-pressed=\"false\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M12 3v5M12 16v5M4.2 7.5l4.3 2.5M15.5 14l4.3 2.5M19.8 7.5l-4.3 2.5M8.5 14l-4.3 2.5\"/></svg><span>Radyasyon</span></button></div>",
+      "css": ".ds-pressure-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line, #2B2F3D); border: 1px solid var(--line, #2B2F3D); border-radius: 12px; overflow: hidden; } .ds-pressure-btn { border: 0; background: rgba(11, 13, 20, 0.94); padding: 0.65rem 0.5rem; min-height: 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem; font: 400 0.75rem/1.15 var(--font-sans, sans-serif); color: var(--ink-muted, #8FA3BF); cursor: pointer; } .ds-pressure-btn:hover { background: var(--surface-2, #1A1F33); color: var(--ink, #E6F1FF); } .ds-pressure-btn[aria-pressed=\"true\"] { background: linear-gradient(180deg, rgba(255, 200, 87, 0.15), rgba(14, 16, 23, 0.96)); color: var(--ink, #E6F1FF); box-shadow: inset 0 0 0 1px var(--accent, #FFC857); } .ds-pressure-btn[aria-pressed=\"true\"] svg { color: var(--accent, #FFC857); } .ds-pressure-btn:focus-visible { outline: 2px solid var(--accent, #FFC857); outline-offset: -3px; }"
+    },
+    {
+      "name": "Observatory Form Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "High-contrast void input field for quiz room join codes and tension cards.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-room-input\">Oda Kodu</label><input id=\"ds-room-input\" class=\"ds-input\" placeholder=\"Örn. 7K4P\" />",
+      "css": ".ds-field-label { display: block; font: 400 0.75rem/1.3 var(--font-mono, monospace); color: var(--ink-muted, #8FA3BF); letter-spacing: 0.05em; margin-bottom: 0.35rem; } .ds-input { width: 100%; background: var(--bg, #07070A); color: var(--ink, #E6F1FF); border: 1px solid var(--line, #2B2F3D); border-radius: 8px; padding: 0.52rem 0.75rem; font: 400 0.9rem/1.3 var(--font-sans, sans-serif); caret-color: var(--accent, #FFC857); } .ds-input:focus-visible { outline: 2px solid var(--accent, #FFC857); outline-offset: 2px; border-color: var(--accent, #FFC857); }"
+    },
+    {
+      "name": "Gravity Morphometry Range Slider",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Continuous 0.00G–1.00G Doppler spectrum range input with accessible keyboard focus ring.",
+      "html": "<div class=\"ds-slider-wrap\"><label class=\"ds-field-label\" for=\"ds-grav\">SÜREKLİ YERÇEKİMİ REJİMİ</label><input id=\"ds-grav\" type=\"range\" class=\"ds-range\" min=\"0\" max=\"1\" step=\"0.01\" value=\"0.17\" /></div>",
+      "css": ".ds-slider-wrap { display: flex; flex-direction: column; gap: 0.45rem; } .ds-field-label { font: 400 0.75rem/1.2 var(--font-mono, monospace); color: var(--ink-muted, #8FA3BF); letter-spacing: 0.08em; } .ds-range { width: 100%; height: 6px; appearance: none; border-radius: 999px; background: linear-gradient(90deg, var(--approach-bright, #7BB3FF) 0%, var(--accent, #FFC857) 42%, var(--recession, #FF3E1F) 100%); cursor: pointer; } .ds-range::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--ink, #E6F1FF); border: 2px solid var(--bg, #07070A); box-shadow: 0 0 0 1px var(--accent, #FFC857); } .ds-range:focus-visible { outline: 2px solid var(--accent, #FFC857); outline-offset: 4px; }"
+    },
+    {
+      "name": "Diegetic Thermal Paper Receipt",
+      "kind": "custom",
+      "refersTo": "paper-receipt",
+      "description": "Unbordered high-contrast thermal paper slip inlaid inside Slide 1 to expose hidden norms in everyday transit tariffs.",
+      "html": "<div class=\"ds-receipt\"><strong class=\"ds-receipt-h\">Digiland Yolculuk makbuzu</strong><button type=\"button\" class=\"ds-receipt-row\" aria-pressed=\"true\"><span>Mesafe</span><strong>8,4 km</strong></button><button type=\"button\" class=\"ds-receipt-row\" aria-pressed=\"false\"><span>Mahremiyet</span><strong>Faturaya eklendi</strong></button></div>",
+      "css": ".ds-receipt { background: var(--paper, #F5F7FA); color: var(--ink-dark, #07070A); border: 0; border-radius: 2px; padding: 0.9rem 1.05rem; font-family: var(--font-mono, monospace); } .ds-receipt-h { display: block; font: 500 1.05rem/1.2 var(--font-display, sans-serif); margin-bottom: 0.5rem; color: #07070A; } .ds-receipt-row { width: 100%; display: flex; justify-content: space-between; align-items: center; background: transparent; color: #07070A; border: 0; border-bottom: 1px dashed #64748b; padding: 0.42rem 0.35rem; border-radius: 4px; font: 400 0.82rem/1.28 var(--font-mono, monospace); cursor: pointer; } .ds-receipt-row:hover, .ds-receipt-row[aria-pressed=\"true\"] { background: var(--surface-2, #1A1F33); color: var(--ink, #E6F1FF); } .ds-receipt-row:focus-visible { outline: 2px solid var(--accent, #FFC857); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Yörünge Ufku Gözlemevi",
+    "overview": "The Observatory system turns Yıldız Teknik Üniversitesi's ILT_3811 Speculative Design course research and the Uzay İnsanları — 1.000.000 Yıl İleride studio project into a calibrated astronomical and exo-anthropological bench. Instead of slide templates or generic SaaS chrome, every screen reads like an optical instrument bay inside deep vacuum black (#07070A), where cold Doppler-approaching blues (#4A79BB, #7BB3FF) and receding embers (#FF3E1F, #FF6B4A) frame glowing anatomical specimens and tabular telemetry without atmospheric clutter.\n\nTypography pairs ultra-light geometric Exo 2 headlines (200–300) with readable Manrope Turkish prose (400) and strict Chivo Mono tabular readouts (0.75rem minimum). Interactive elements rest flat inside 1px #2B2F3D grid hairlines, reserving luminous photon gold (#FFC857) strictly for active state, focus indicators, and key callouts. Unverified violet, purple, magenta gradients, decorative eyebrow labels above headings, section numbers, nested cards, and captions beneath photographic or radiographic plates are excluded across the entire system.",
+    "keyCharacteristics": [
+      "Split-spectrum astronomical palette pairing ice-blue approach (#4A79BB), ember recession (#FF3E1F), and photon-gold focus (#FFC857) over deep void black (#07070A).",
+      "Ultra-light Exo 2 display headings (wght 130–300) contrasted with clean Manrope body prose and tabular-nums Chivo Mono telemetry.",
+      "Flat structural grid divided by 1px #2B2F3D hairlines and mix-blend-mode: lighten / screen volumetric silhouette compositing.",
+      "Unbordered high-contrast thermal paper surface (#F5F7FA) reserved exclusively for the diegetic Digiland transport receipt and print views."
+    ],
+    "rules": [
+      {
+        "name": "The Zero-Violet Rule.",
+        "body": "Violet, purple, pink, and magenta hues—including gradients, subtle shadows, and 3D materials—are strictly banned across CSS tokens, illustrations, and Three.js shaders so the ice-blue vs. ember-orange Doppler tension stays unambiguous.",
+        "section": "colors"
+      },
+      {
+        "name": "The 12px Floor Rule.",
+        "body": "Functional UI labels, metric <dt> tags, chart point readouts, and navigation links never render below 0.70rem (11.2px) inside compact console readouts or 0.75rem (12px) for interactive labels and inline metadata.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule.",
+        "body": "Regular cards, dossier panes, and selector strips never stack elevation shadows or border boxes inside parent cards; multi-column panels share a single 1px solid #2B2F3D divider grid (gap: 1px; background: var(--line)).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do align every major section gutter to --wrap-gutter (clamp(1rem, 2.4vw, 2.5rem)) and pair tabular Chivo Mono numbers (font-variant-numeric: tabular-nums) cleanly with units.",
+      "Do frame photographic and portrait panels (images/spaceborne/*.png) edge-to-edge inside border-divided grids with zero prose captions underneath them.",
+      "Do distinguish theoretical Speculative Design research (#/slides, APA 7 PDF) clearly from the applied exo-anthropology studio project (#/spaceborne) and optional live quiz (#/quiz).",
+      "Do ensure keyboard :focus-visible rings (#FFC857), prefers-reduced-motion pauses on 3D stages, and >= 44px touch targets below 640px."
+    ],
+    "donts": [
+      "Don't introduce violet, purple, or magenta tones, gradient display headlines, eyebrow/kicker labels above h1–h3, or arbitrary section numbers (01 //, 02 //).",
+      "Don't nest rounded bordered cards inside .slide-frame or .quiz-shell (keep diegetic .receipt-paper as a sharp unbordered 2px slip and flatten columns with 1px dividers).",
+      "Don't stretch or squash silhouette aspect ratios, leave unreferenced raster assets, or invert metric sparkline coordinates relative to numeric labels."
+    ]
+  }
+}

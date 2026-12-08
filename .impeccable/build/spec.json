@@ -1,0 +1,1365 @@
+{
+  "tool": "comp-spec",
+  "version": 1,
+  "createdAt": "2026-12-07T20:15:43.057Z",
+  "comp": ".impeccable/mocks/comp-dual-chamber.png",
+  "warnings": [
+    "region target-card: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)"
+  ],
+  "uncoveredInkCells": [
+    "B5"
+  ],
+  "compSize": {
+    "width": 1376,
+    "height": 768
+  },
+  "aspect": 1.7917,
+  "orientation": "landscape",
+  "palette": [
+    {
+      "hex": "#0a0a0c",
+      "coverage": 0.896
+    },
+    {
+      "hex": "#1b2838",
+      "coverage": 0.0358
+    },
+    {
+      "hex": "#43464d",
+      "coverage": 0.033
+    },
+    {
+      "hex": "#331611",
+      "coverage": 0.0208
+    },
+    {
+      "hex": "#6d737c",
+      "coverage": 0.0143
+    }
+  ],
+  "bands": [
+    {
+      "y": 0.0563,
+      "strength": 0.2512
+    }
+  ],
+  "regions": [
+    {
+      "id": "orbital-ring-backdrop",
+      "kind": "plate",
+      "note": "Painted glowing concentric orbital accretion horizon rings with radial degree ticks, ice-blue approach arc on left and ember-red recession arc on right over deep obsidian void",
+      "grid": null,
+      "box": {
+        "x": 0.4215,
+        "y": 0.0521,
+        "w": 0.5785,
+        "h": 0.9479
+      },
+      "px": {
+        "x": 580,
+        "y": 40,
+        "w": 796,
+        "h": 728
+      },
+      "aspect": 1.0934,
+      "palette": [
+        {
+          "hex": "#0a0a0c",
+          "coverage": 0.8153
+        },
+        {
+          "hex": "#212b36",
+          "coverage": 0.0752
+        },
+        {
+          "hex": "#40526a",
+          "coverage": 0.0462
+        },
+        {
+          "hex": "#341712",
+          "coverage": 0.035
+        },
+        {
+          "hex": "#5a5350",
+          "coverage": 0.0283
+        }
+      ],
+      "detail": {
+        "energy": 23.8182
+      },
+      "medium": "raster",
+      "plate": "assets/plates/orbital-ring-backdrop.png",
+      "text": null
+    },
+    {
+      "id": "figure-earth",
+      "kind": "plate",
+      "note": "Translucent ice-blue anatomical wireframe and skeleton human figure for Dünya 1G baseline standing upright",
+      "grid": null,
+      "box": {
+        "x": 0.5392,
+        "y": 0.3724,
+        "w": 0.1047,
+        "h": 0.4635
+      },
+      "px": {
+        "x": 742,
+        "y": 286,
+        "w": 144,
+        "h": 356
+      },
+      "aspect": 0.4045,
+      "palette": [
+        {
+          "hex": "#080809",
+          "coverage": 0.5785
+        },
+        {
+          "hex": "#212d3c",
+          "coverage": 0.1483
+        },
+        {
+          "hex": "#768da5",
+          "coverage": 0.1474
+        },
+        {
+          "hex": "#4a5d75",
+          "coverage": 0.0879
+        },
+        {
+          "hex": "#a3bbd2",
+          "coverage": 0.0379
+        }
+      ],
+      "detail": {
+        "energy": 19.4698
+      },
+      "medium": "raster",
+      "plate": "assets/plates/figure-earth.png",
+      "text": null
+    },
+    {
+      "id": "figure-orbital",
+      "kind": "plate",
+      "note": "Translucent warm photon-gold skeletal wireframe human figure with realistic natural human proportions (not artificially lengthened) for Yörünge 0G",
+      "grid": null,
+      "box": {
+        "x": 0.6439,
+        "y": 0.3047,
+        "w": 0.0828,
+        "h": 0.5313
+      },
+      "px": {
+        "x": 886,
+        "y": 234,
+        "w": 114,
+        "h": 408
+      },
+      "aspect": 0.2794,
+      "palette": [
+        {
+          "hex": "#100d0b",
+          "coverage": 0.534
+        },
+        {
+          "hex": "#3b3733",
+          "coverage": 0.2038
+        },
+        {
+          "hex": "#6e6b64",
+          "coverage": 0.1608
+        },
+        {
+          "hex": "#c4baab",
+          "coverage": 0.0532
+        },
+        {
+          "hex": "#9b8e82",
+          "coverage": 0.0482
+        }
+      ],
+      "detail": {
+        "energy": 19.9504
+      },
+      "medium": "raster",
+      "plate": "assets/plates/figure-orbital.png",
+      "text": null
+    },
+    {
+      "id": "figure-lunar",
+      "kind": "plate",
+      "note": "Translucent cool-blue anatomical wireframe human figure for Ay 1/6G lunar gravity adaptation",
+      "grid": null,
+      "box": {
+        "x": 0.7413,
+        "y": 0.3411,
+        "w": 0.0901,
+        "h": 0.4948
+      },
+      "px": {
+        "x": 1020,
+        "y": 262,
+        "w": 124,
+        "h": 380
+      },
+      "aspect": 0.3263,
+      "palette": [
+        {
+          "hex": "#080809",
+          "coverage": 0.5886
+        },
+        {
+          "hex": "#3e4c5c",
+          "coverage": 0.198
+        },
+        {
+          "hex": "#1e2632",
+          "coverage": 0.1304
+        },
+        {
+          "hex": "#7b8c9d",
+          "coverage": 0.0616
+        },
+        {
+          "hex": "#acbed0",
+          "coverage": 0.0213
+        }
+      ],
+      "detail": {
+        "energy": 16.7056
+      },
+      "medium": "raster",
+      "plate": "assets/plates/figure-lunar.png",
+      "text": null
+    },
+    {
+      "id": "figure-martian",
+      "kind": "plate",
+      "note": "Translucent warm amber-outlined skeletal human figure for Mars 3/8G Martian gravity adaptation",
+      "grid": null,
+      "box": {
+        "x": 0.8372,
+        "y": 0.3568,
+        "w": 0.0959,
+        "h": 0.4792
+      },
+      "px": {
+        "x": 1152,
+        "y": 274,
+        "w": 132,
+        "h": 368
+      },
+      "aspect": 0.3587,
+      "palette": [
+        {
+          "hex": "#0c0b0c",
+          "coverage": 0.7012
+        },
+        {
+          "hex": "#483f3e",
+          "coverage": 0.1349
+        },
+        {
+          "hex": "#6e6661",
+          "coverage": 0.0844
+        },
+        {
+          "hex": "#9d8c84",
+          "coverage": 0.0438
+        },
+        {
+          "hex": "#252333",
+          "coverage": 0.0357
+        }
+      ],
+      "detail": {
+        "energy": 17.6212
+      },
+      "medium": "raster",
+      "plate": "assets/plates/figure-martian.png",
+      "text": null
+    },
+    {
+      "id": "nav-brand",
+      "kind": "chrome",
+      "note": "Official Yıldız Technical University (YTÜ) crest logo (images/ytu-logo.svg) paired with YTÜ · ILT_3811 // SPEKÜLATİF TASARIM wordmark (no planet icon)",
+      "grid": null,
+      "box": {
+        "x": 0.0116,
+        "y": 0.0182,
+        "w": 0.2849,
+        "h": 0.0495
+      },
+      "px": {
+        "x": 16,
+        "y": 14,
+        "w": 392,
+        "h": 38
+      },
+      "aspect": 10.3158,
+      "palette": [
+        {
+          "hex": "#080809",
+          "coverage": 0.9194
+        },
+        {
+          "hex": "#b0b1b6",
+          "coverage": 0.0308
+        },
+        {
+          "hex": "#454749",
+          "coverage": 0.0219
+        },
+        {
+          "hex": "#7b7a7f",
+          "coverage": 0.0184
+        },
+        {
+          "hex": "#262635",
+          "coverage": 0.0095
+        }
+      ],
+      "detail": {
+        "energy": 34.4897
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "nav-links",
+      "kind": "control",
+      "note": "Top navigation bar links Araştırma, Sunum (18), Uzay İnsanları, Rapor, Quiz",
+      "grid": null,
+      "box": {
+        "x": 0.327,
+        "y": 0.0234,
+        "w": 0.3416,
+        "h": 0.0391
+      },
+      "px": {
+        "x": 450,
+        "y": 18,
+        "w": 470,
+        "h": 30
+      },
+      "aspect": 15.6667,
+      "palette": [
+        {
+          "hex": "#08080b",
+          "coverage": 0.9325
+        },
+        {
+          "hex": "#39393e",
+          "coverage": 0.0229
+        },
+        {
+          "hex": "#c4c5cb",
+          "coverage": 0.0223
+        },
+        {
+          "hex": "#66686a",
+          "coverage": 0.0127
+        },
+        {
+          "hex": "#9d9da2",
+          "coverage": 0.0096
+        }
+      ],
+      "detail": {
+        "energy": 30.1449
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "nav-cta",
+      "kind": "control",
+      "note": "Top-right glowing gold-to-ember capsule CTA button reading 18 Slaytı Aç",
+      "grid": null,
+      "box": {
+        "x": 0.8474,
+        "y": 0.013,
+        "w": 0.1352,
+        "h": 0.0703
+      },
+      "px": {
+        "x": 1166,
+        "y": 10,
+        "w": 186,
+        "h": 54
+      },
+      "aspect": 3.4444,
+      "palette": [
+        {
+          "hex": "#0e0b0b",
+          "coverage": 0.715
+        },
+        {
+          "hex": "#2a110a",
+          "coverage": 0.1727
+        },
+        {
+          "hex": "#846f50",
+          "coverage": 0.0432
+        },
+        {
+          "hex": "#c7b698",
+          "coverage": 0.0393
+        },
+        {
+          "hex": "#924c3f",
+          "coverage": 0.0298
+        }
+      ],
+      "detail": {
+        "energy": 28.0311
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "hero-headline",
+      "kind": "text",
+      "note": "Thin geometric display headline reading Nasıl bir dünya? Spekülatif Tasarım",
+      "grid": null,
+      "box": {
+        "x": 0.0334,
+        "y": 0.1406,
+        "w": 0.4041,
+        "h": 0.1927
+      },
+      "px": {
+        "x": 46,
+        "y": 108,
+        "w": 556,
+        "h": 148
+      },
+      "aspect": 3.7568,
+      "palette": [
+        {
+          "hex": "#080808",
+          "coverage": 0.9309
+        },
+        {
+          "hex": "#f6f6f6",
+          "coverage": 0.0321
+        },
+        {
+          "hex": "#47474a",
+          "coverage": 0.0137
+        },
+        {
+          "hex": "#79797a",
+          "coverage": 0.0127
+        },
+        {
+          "hex": "#cacacb",
+          "coverage": 0.0106
+        }
+      ],
+      "detail": {
+        "energy": 40.3497
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 24,
+          "capHeightPx": 44,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.615,
+          "advTall": 0.6136,
+          "advX": 0.6364,
+          "gap": 0.2275,
+          "xRatio": 0.744,
+          "stemW": 0.0477,
+          "contrast": 1.0892,
+          "serif": 0.9955,
+          "densTall": 0.1549,
+          "densX": 0.2064,
+          "weight": 0.1549
+        },
+        "widthClass": "normal",
+        "weightClass": "light",
+        "chosen": {
+          "family": "Exo 2",
+          "weight": 200,
+          "fontSizePx": 63,
+          "source": "index",
+          "fp": {
+            "lines": 1,
+            "glyphs": 26,
+            "capHeightPx": 43.4,
+            "inkIsDark": true,
+            "allCaps": false,
+            "advance": 0.5639,
+            "advTall": 0.5294,
+            "advX": 0.5754,
+            "gap": 0.2302,
+            "xRatio": 0.693,
+            "stemW": 0.0612,
+            "contrast": 1.1169,
+            "serif": 1,
+            "densTall": 0.215,
+            "densX": 0.2555,
+            "weight": 0.215
+          },
+          "stamp": "c73e3f9c482f"
+        }
+      }
+    },
+    {
+      "id": "hero-subtitle",
+      "kind": "text",
+      "note": "Two-line muted sans subtitle ILT_3811 Hafta 12 · Kuramsal Araştırma & Uzay İnsanları Projesi",
+      "grid": null,
+      "box": {
+        "x": 0.0349,
+        "y": 0.3438,
+        "w": 0.2849,
+        "h": 0.0703
+      },
+      "px": {
+        "x": 48,
+        "y": 264,
+        "w": 392,
+        "h": 54
+      },
+      "aspect": 7.2593,
+      "palette": [
+        {
+          "hex": "#080809",
+          "coverage": 0.8902
+        },
+        {
+          "hex": "#747783",
+          "coverage": 0.0596
+        },
+        {
+          "hex": "#515858",
+          "coverage": 0.0192
+        },
+        {
+          "hex": "#282c33",
+          "coverage": 0.0158
+        },
+        {
+          "hex": "#404151",
+          "coverage": 0.0153
+        }
+      ],
+      "detail": {
+        "energy": 31.0794
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 53,
+          "capHeightPx": 14.2,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.5558,
+          "advTall": 0.3995,
+          "advX": 0.5558,
+          "gap": 0.143,
+          "xRatio": 0.7405,
+          "stemW": 0.1533,
+          "contrast": 1.0986,
+          "serif": 0.3214,
+          "densTall": 0.5259,
+          "densX": 0.5607,
+          "weight": 0.5259
+        },
+        "widthClass": "condensed",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "hero-cta-primary",
+      "kind": "control",
+      "note": "Primary photon-gold and ember-rimmed capsule button reading 18 Slaytı Aç",
+      "grid": null,
+      "box": {
+        "x": 0.0349,
+        "y": 0.4323,
+        "w": 0.1424,
+        "h": 0.0703
+      },
+      "px": {
+        "x": 48,
+        "y": 332,
+        "w": 196,
+        "h": 54
+      },
+      "aspect": 3.6296,
+      "palette": [
+        {
+          "hex": "#0a0a0d",
+          "coverage": 0.8138
+        },
+        {
+          "hex": "#2d100c",
+          "coverage": 0.1312
+        },
+        {
+          "hex": "#c9b69e",
+          "coverage": 0.0193
+        },
+        {
+          "hex": "#9c4a3c",
+          "coverage": 0.0183
+        },
+        {
+          "hex": "#978678",
+          "coverage": 0.0174
+        }
+      ],
+      "detail": {
+        "energy": 26.4413
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "hero-cta-secondary",
+      "kind": "control",
+      "note": "Secondary hairline capsule button reading Uzay İnsanları Projesini İncele",
+      "grid": null,
+      "box": {
+        "x": 0.186,
+        "y": 0.4323,
+        "w": 0.2064,
+        "h": 0.0703
+      },
+      "px": {
+        "x": 256,
+        "y": 332,
+        "w": 284,
+        "h": 54
+      },
+      "aspect": 5.2593,
+      "palette": [
+        {
+          "hex": "#080808",
+          "coverage": 0.866
+        },
+        {
+          "hex": "#2a2838",
+          "coverage": 0.0585
+        },
+        {
+          "hex": "#4c4c4f",
+          "coverage": 0.0374
+        },
+        {
+          "hex": "#95969c",
+          "coverage": 0.0369
+        },
+        {
+          "hex": "#b8c0c8",
+          "coverage": 0.0012
+        }
+      ],
+      "detail": {
+        "energy": 24.8298
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "target-kicker",
+      "kind": "text",
+      "note": "Small uppercase label AKTİF ÖRNEK above target card",
+      "grid": null,
+      "box": {
+        "x": 0.0349,
+        "y": 0.5182,
+        "w": 0.0858,
+        "h": 0.0313
+      },
+      "px": {
+        "x": 48,
+        "y": 398,
+        "w": 118,
+        "h": 24
+      },
+      "aspect": 4.9167,
+      "palette": [
+        {
+          "hex": "#080809",
+          "coverage": 0.8188
+        },
+        {
+          "hex": "#424552",
+          "coverage": 0.0625
+        },
+        {
+          "hex": "#6d7482",
+          "coverage": 0.0563
+        },
+        {
+          "hex": "#1e2131",
+          "coverage": 0.0469
+        },
+        {
+          "hex": "#222e2e",
+          "coverage": 0.0156
+        }
+      ],
+      "detail": {
+        "energy": 14.4597
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 11,
+          "capHeightPx": 9.8,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.5794,
+          "advTall": 0.5794,
+          "advX": null,
+          "gap": 0.2386,
+          "xRatio": null,
+          "stemW": 0.1888,
+          "contrast": 1.0134,
+          "serif": 0.2965,
+          "densTall": 0.5563,
+          "densX": null,
+          "weight": 0.5563
+        },
+        "widthClass": "condensed",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "target-card",
+      "kind": "chrome",
+      "note": "Shadow-blue rounded observatory target card framing metrics and sparkline",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0.0349,
+        "y": 0.5521,
+        "w": 0.327,
+        "h": 0.25
+      },
+      "px": {
+        "x": 48,
+        "y": 424,
+        "w": 450,
+        "h": 192
+      },
+      "aspect": 2.3438,
+      "palette": [
+        {
+          "hex": "#0a1019",
+          "coverage": 0.8864
+        },
+        {
+          "hex": "#2e343d",
+          "coverage": 0.0667
+        },
+        {
+          "hex": "#9ba2b3",
+          "coverage": 0.0178
+        },
+        {
+          "hex": "#3e1c1f",
+          "coverage": 0.0173
+        },
+        {
+          "hex": "#152242",
+          "coverage": 0.0118
+        }
+      ],
+      "detail": {
+        "energy": 20.5842
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": true
+      }
+    },
+    {
+      "id": "target-title",
+      "kind": "text",
+      "note": "Target card header reading YÖRÜNGE İNSANI (0.00G) with right orbital ring indicator",
+      "grid": null,
+      "parentId": "target-card",
+      "box": {
+        "x": 0.0451,
+        "y": 0.5677,
+        "w": 0.3067,
+        "h": 0.0547
+      },
+      "px": {
+        "x": 62,
+        "y": 436,
+        "w": 422,
+        "h": 42
+      },
+      "aspect": 10.0476,
+      "palette": [
+        {
+          "hex": "#080d18",
+          "coverage": 0.8902
+        },
+        {
+          "hex": "#353f50",
+          "coverage": 0.0412
+        },
+        {
+          "hex": "#9eaabc",
+          "coverage": 0.0356
+        },
+        {
+          "hex": "#71798a",
+          "coverage": 0.0285
+        },
+        {
+          "hex": "#161838",
+          "coverage": 0.0046
+        }
+      ],
+      "detail": {
+        "energy": 31.2956
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 19,
+          "capHeightPx": 21.7,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.5992,
+          "advTall": 0.4724,
+          "advX": 0.5992,
+          "gap": 0.2074,
+          "xRatio": 0.8135,
+          "stemW": 0.0925,
+          "contrast": 0.9743,
+          "serif": 0.913,
+          "densTall": 0.3103,
+          "densX": 0.3872,
+          "weight": 0.3103
+        },
+        "widthClass": "normal",
+        "weightClass": "light"
+      }
+    },
+    {
+      "id": "target-metrics",
+      "kind": "text",
+      "note": "Three-column tabular readout BOY ARTIŞI +18 cm, KEMİK YOĞUNLUĞU DÜŞÜK, RADYASYON YÜKSEK",
+      "grid": null,
+      "parentId": "target-card",
+      "box": {
+        "x": 0.0451,
+        "y": 0.6328,
+        "w": 0.298,
+        "h": 0.0651
+      },
+      "px": {
+        "x": 62,
+        "y": 486,
+        "w": 410,
+        "h": 50
+      },
+      "aspect": 8.2,
+      "palette": [
+        {
+          "hex": "#091118",
+          "coverage": 0.9064
+        },
+        {
+          "hex": "#353646",
+          "coverage": 0.0348
+        },
+        {
+          "hex": "#676877",
+          "coverage": 0.0209
+        },
+        {
+          "hex": "#bbbec8",
+          "coverage": 0.0191
+        },
+        {
+          "hex": "#7d8589",
+          "coverage": 0.0187
+        }
+      ],
+      "detail": {
+        "energy": 30.0575
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 16,
+          "capHeightPx": 16.4,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6115,
+          "advTall": 0.6115,
+          "advX": 0.5809,
+          "gap": 0.1529,
+          "xRatio": 0.8349,
+          "stemW": 0.1424,
+          "contrast": 1.0404,
+          "serif": 0.3938,
+          "densTall": 0.4487,
+          "densX": 0.5069,
+          "weight": 0.4487
+        },
+        "widthClass": "condensed",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "target-sparkline",
+      "kind": "chrome",
+      "note": "Clean single runtime SVG data line chart with zero decorative background lines behind the curve and always-visible numeric data labels and active point values (0.00G, 0.17G, 0.38G, 1.00G)",
+      "grid": null,
+      "parentId": "target-card",
+      "box": {
+        "x": 0.0392,
+        "y": 0.7057,
+        "w": 0.3183,
+        "h": 0.0885
+      },
+      "px": {
+        "x": 54,
+        "y": 542,
+        "w": 438,
+        "h": 68
+      },
+      "aspect": 6.4412,
+      "palette": [
+        {
+          "hex": "#0e121b",
+          "coverage": 0.8942
+        },
+        {
+          "hex": "#3f1c20",
+          "coverage": 0.0515
+        },
+        {
+          "hex": "#182440",
+          "coverage": 0.0364
+        },
+        {
+          "hex": "#5f1915",
+          "coverage": 0.012
+        },
+        {
+          "hex": "#25415c",
+          "coverage": 0.0059
+        }
+      ],
+      "detail": {
+        "energy": 16.1431
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "pressures-kicker",
+      "kind": "text",
+      "note": "Small uppercase label ÇEVRESEL BASKI MODLARI",
+      "grid": null,
+      "box": {
+        "x": 0.0349,
+        "y": 0.8151,
+        "w": 0.1599,
+        "h": 0.0339
+      },
+      "px": {
+        "x": 48,
+        "y": 626,
+        "w": 220,
+        "h": 26
+      },
+      "aspect": 8.4615,
+      "palette": [
+        {
+          "hex": "#080808",
+          "coverage": 0.9685
+        },
+        {
+          "hex": "#535864",
+          "coverage": 0.0135
+        },
+        {
+          "hex": "#151b2b",
+          "coverage": 0.0075
+        },
+        {
+          "hex": "#757e88",
+          "coverage": 0.0075
+        },
+        {
+          "hex": "#303838",
+          "coverage": 0.003
+        }
+      ],
+      "detail": {
+        "energy": 10.0353
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": null,
+        "measuredAt": "2026-12-07T19:46:36.248Z",
+        "note": "no separable lettering in the crop; size by the region box"
+      }
+    },
+    {
+      "id": "pressures-bar",
+      "kind": "control",
+      "note": "Five-segment horizontal pressure mode selector bar Mikro Yerçekimi through Farklı Yerçekimi",
+      "grid": null,
+      "box": {
+        "x": 0.0334,
+        "y": 0.8542,
+        "w": 0.4113,
+        "h": 0.1042
+      },
+      "px": {
+        "x": 46,
+        "y": 656,
+        "w": 566,
+        "h": 80
+      },
+      "aspect": 7.075,
+      "palette": [
+        {
+          "hex": "#090909",
+          "coverage": 0.8753
+        },
+        {
+          "hex": "#343639",
+          "coverage": 0.0784
+        },
+        {
+          "hex": "#727278",
+          "coverage": 0.0243
+        },
+        {
+          "hex": "#b6a38b",
+          "coverage": 0.0124
+        },
+        {
+          "hex": "#281708",
+          "coverage": 0.0096
+        }
+      ],
+      "detail": {
+        "energy": 21.1642
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "scale-axis",
+      "kind": "text",
+      "note": "Vertical centimeter axis numbers reading 200 cm, 180 cm, 160 cm, 140 cm, 120 cm",
+      "grid": null,
+      "box": {
+        "x": 0.4971,
+        "y": 0.2891,
+        "w": 0.0392,
+        "h": 0.3307
+      },
+      "px": {
+        "x": 684,
+        "y": 222,
+        "w": 54,
+        "h": 254
+      },
+      "aspect": 0.2126,
+      "palette": [
+        {
+          "hex": "#08080a",
+          "coverage": 0.868
+        },
+        {
+          "hex": "#1b2433",
+          "coverage": 0.0853
+        },
+        {
+          "hex": "#4b5870",
+          "coverage": 0.0187
+        },
+        {
+          "hex": "#95989f",
+          "coverage": 0.0173
+        },
+        {
+          "hex": "#434545",
+          "coverage": 0.0107
+        }
+      ],
+      "detail": {
+        "energy": 4.6353
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 4,
+          "glyphs": 20,
+          "capHeightPx": 9.5,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6551,
+          "advTall": 0.6366,
+          "advX": 0.8225,
+          "gap": 0.1932,
+          "xRatio": 0.7528,
+          "stemW": 0.1557,
+          "contrast": 0.9937,
+          "serif": 0.3617,
+          "densTall": 0.5162,
+          "densX": 0.4779,
+          "weight": 0.5162
+        },
+        "widthClass": "wide",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "scale-callout",
+      "kind": "text",
+      "note": "Monospace text reading +18 cm",
+      "grid": null,
+      "box": {
+        "x": 0.7035,
+        "y": 0.3177,
+        "w": 0.0407,
+        "h": 0.0339
+      },
+      "px": {
+        "x": 968,
+        "y": 244,
+        "w": 56,
+        "h": 26
+      },
+      "aspect": 2.1538,
+      "palette": [
+        {
+          "hex": "#0b0a09",
+          "coverage": 0.8503
+        },
+        {
+          "hex": "#887561",
+          "coverage": 0.0719
+        },
+        {
+          "hex": "#5c4c3a",
+          "coverage": 0.0479
+        },
+        {
+          "hex": "#b3a398",
+          "coverage": 0.018
+        },
+        {
+          "hex": "#605858",
+          "coverage": 0.012
+        }
+      ],
+      "detail": {
+        "energy": 11.3097
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 6,
+          "capHeightPx": 9.5,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6334,
+          "advTall": 0.2463,
+          "advX": 0.6862,
+          "gap": 0.3343,
+          "xRatio": 0.7834,
+          "stemW": 0.1893,
+          "contrast": 1.0531,
+          "serif": null,
+          "densTall": 0.692,
+          "densX": 0.5277,
+          "weight": 0.692
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "scale-labels",
+      "kind": "text",
+      "note": "Four gravity labels beneath figures: Dünya 1G, Yörünge 0G ~18 cm, Ay 1/6G, Mars 3/8G",
+      "grid": null,
+      "box": {
+        "x": 0.5494,
+        "y": 0.849,
+        "w": 0.3808,
+        "h": 0.0625
+      },
+      "px": {
+        "x": 756,
+        "y": 652,
+        "w": 524,
+        "h": 48
+      },
+      "aspect": 10.9167,
+      "palette": [
+        {
+          "hex": "#090809",
+          "coverage": 0.9391
+        },
+        {
+          "hex": "#575658",
+          "coverage": 0.0199
+        },
+        {
+          "hex": "#b8bcc3",
+          "coverage": 0.0188
+        },
+        {
+          "hex": "#2c140f",
+          "coverage": 0.0111
+        },
+        {
+          "hex": "#84858b",
+          "coverage": 0.0111
+        }
+      ],
+      "detail": {
+        "energy": 21.4594
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 30,
+          "capHeightPx": 12.7,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6318,
+          "advTall": 0.6712,
+          "advX": 0.5923,
+          "gap": 0.1579,
+          "xRatio": 0.7726,
+          "stemW": 0.1682,
+          "contrast": 1.0447,
+          "serif": 0.6731,
+          "densTall": 0.5044,
+          "densX": 0.5767,
+          "weight": 0.5044
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    }
+  ],
+  "compSha256": "34ae4c013972d4647a03b1c3506ed93aa25b0dc2f19498b169baf7b2db6c8947",
+  "regionsSource": {
+    "path": ".impeccable/build/regions.json",
+    "sha256": "acdf5614c45e95e1bc5cc679d9dc6d56b5ba56f5d25946e65c165bfc2e0490d4"
+  }
+}
