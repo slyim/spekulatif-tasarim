@@ -162,7 +162,7 @@ export const LIVE_QUIZ_QUESTIONS: QuizQuestion[] = [
     topic: 'Eleştiri · İlişkisellik',
     question: 'Indigenous Protocol and AI (IP//AI) belgesinin doğru künyesi hangisidir?',
     options: [
-      'Critical Design Lab manifestosu',
+      'United Micro Kingdoms sergi metni',
       'Tek yazarlı bir Dunne & Raby metni',
       'UK spekülatif tasarımının son aşaması',
       'Jason Edward Lewis ve katkı sunanlar, 2020',

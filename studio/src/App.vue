@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import LandingHub from './views/LandingHub.vue'
+import Seminar from './views/Seminar.vue'
 import InteractiveDeck from './views/InteractiveDeck.vue'
-import SpaceborneHumans from './views/SpaceborneHumans.vue'
+import Ornithopter from './views/Ornithopter.vue'
 import LiveQuiz from './views/LiveQuiz.vue'
 import TurntableCapture from './views/TurntableCapture.vue'
 
@@ -35,7 +36,7 @@ function navigate(path: string) {
     nextTick(() => {
       document.getElementById('rapor')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     })
-  } else if (!clean.includes('?')) {
+  } else {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 }
@@ -49,8 +50,11 @@ const isExportOrGif = computed(
 
 const activeTab = computed(() => {
   const r = currentHash.value.route
-  if (r.startsWith('/slides')) return 'slides'
-  if (r.startsWith('/spaceborne') || r.startsWith('/hub')) return 'spaceborne'
+  if (r.startsWith('/slides')) {
+    const q = currentHash.value.query
+    return q.has('slide') || q.has('research') || isExportOrGif.value ? 'archive' : 'slides'
+  }
+  if (r === '/ornitopter' || r.startsWith('/spaceborne') || r.startsWith('/hub')) return 'ornitopter'
   if (r.startsWith('/quiz')) return 'quiz'
   if (currentHash.value.query.get('section') === 'rapor') return 'rapor'
   return 'home'
@@ -59,7 +63,7 @@ const activeTab = computed(() => {
 
 <template>
   <div class="obs-app">
-    <header v-if="!isExportOrGif" class="obs-topbar">
+    <header v-if="!isExportOrGif && activeTab !== 'slides'" class="obs-topbar">
       <div class="obs-topbar-inner">
         <a href="#/" class="obs-brand" @click.prevent="navigate('/')">
           <img
@@ -69,31 +73,25 @@ const activeTab = computed(() => {
             width="32"
             height="32"
           />
-          <span>YTÜ · ILT_3811 · SPEKÜLATİF TASARIM</span>
+          <span>YTÜ · Tasarım Teorisi</span>
         </a>
 
         <nav class="obs-nav" aria-label="Ana menü">
-          <a href="#/" :aria-current="activeTab === 'home' ? 'page' : undefined" @click.prevent="navigate('/')">Araştırma</a>
+          <a href="#/" :aria-current="activeTab === 'home' ? 'page' : undefined" @click.prevent="navigate('/')">Ana sayfa</a>
           <a href="#/slides" :aria-current="activeTab === 'slides' ? 'page' : undefined" @click.prevent="navigate('/slides')">Sunum</a>
-          <a href="#/spaceborne" :aria-current="activeTab === 'spaceborne' ? 'page' : undefined" @click.prevent="navigate('/spaceborne')">Uzay İnsanları</a>
-          <a href="#/?section=rapor" :aria-current="activeTab === 'rapor' ? 'page' : undefined" @click.prevent="navigate('/?section=rapor')">Rapor</a>
+          <a href="#/ornitopter" :aria-current="activeTab === 'ornitopter' ? 'page' : undefined" @click.prevent="navigate('/ornitopter')">Projem</a>
+          <a href="#/?section=rapor" :aria-current="activeTab === 'rapor' ? 'page' : undefined" @click.prevent="navigate('/?section=rapor')">Kaynaklar</a>
           <a href="#/quiz" :aria-current="activeTab === 'quiz' ? 'page' : undefined" @click.prevent="navigate('/quiz')">Quiz</a>
         </nav>
 
-        <a href="#/slides" class="obs-btn-primary obs-nav-cta" @click.prevent="navigate('/slides')">
-          <span>18 Slaytı Aç</span>
-          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <circle cx="9" cy="9" r="6.5" />
-            <circle cx="9" cy="9" r="2.2" />
-          </svg>
-        </a>
       </div>
     </header>
 
     <main>
       <TurntableCapture v-if="currentHash.route === '/gif' || currentHash.query.get('gif') === '1'" :query="currentHash.query" />
-      <InteractiveDeck v-else-if="activeTab === 'slides'" :query="currentHash.query" @navigate="navigate" />
-      <SpaceborneHumans v-else-if="activeTab === 'spaceborne'" :query="currentHash.query" @navigate="navigate" />
+      <Seminar v-else-if="activeTab === 'slides'" :step="currentHash.query.get('step')" @navigate="navigate" />
+      <InteractiveDeck v-else-if="activeTab === 'archive'" :query="currentHash.query" @navigate="navigate" />
+      <Ornithopter v-else-if="activeTab === 'ornitopter'" />
       <LiveQuiz v-else-if="activeTab === 'quiz'" :query="currentHash.query" @navigate="navigate" />
       <LandingHub v-else @navigate="navigate" />
     </main>

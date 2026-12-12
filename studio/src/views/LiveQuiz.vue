@@ -3,7 +3,6 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch 
 import QRCode from 'qrcode'
 import BioMotifs from '../components/BioMotifs.vue'
 import CharacterStage from '../three/CharacterStage.vue'
-import SlideSpecimenCanvas from '../three/SlideSpecimenCanvas.vue'
 import { DEFAULT_AVATAR, decodeAvatarDna, encodeAvatarDna } from '../three/avatarTypes'
 import { LIVE_QUIZ_QUESTIONS } from '../data/quizData'
 import { createRoomChannel, generateRoomCode, type LeaderboardEntry, type RoomChannelHandle, type RoomMessage } from '../lib/roomSync'
@@ -435,9 +434,6 @@ const myLeaderboardEntry = computed(() =>
               </div>
             </div>
 
-            <div>
-              <SlideSpecimenCanvas :specimen="currentQuestion.specimenKind" :label="currentQuestion.topic" />
-            </div>
           </div>
         </div>
 
@@ -465,9 +461,6 @@ const myLeaderboardEntry = computed(() =>
             <div style="width: 180px;">
               <CharacterStage :config="playerConfig" :miniature="true" label="Seçili 3B figür" />
             </div>
-            <button type="button" class="obs-btn-ghost" @click="emit('navigate', '/spaceborne')">
-              Uzay İnsanları Stüdyosunu Aç →
-            </button>
           </div>
           <form style="display:flex; flex-direction:column; gap:.75rem;" @submit.prevent="joinAsPlayer">
             <div>
@@ -564,16 +557,13 @@ const myLeaderboardEntry = computed(() =>
               <button type="button" class="obs-btn-primary" style="margin-top:.65rem;" @click="nextSolo">Sonraki Soru →</button>
             </div>
           </div>
-          <div>
-            <SlideSpecimenCanvas :specimen="currentQuestion.specimenKind" :label="currentQuestion.topic" />
-          </div>
         </div>
         <div v-else class="mono-box inverted" style="margin-top: 1rem;">
           <h2>Alıştırma Tamamlandı — {{ soloScore }} / {{ LIVE_QUIZ_QUESTIONS.length * 100 }} Puan</h2>
-          <p>Canlı sınıf oturumuna katılmak için Oyuncu / Telefon sekmesine geçebilir veya Uzay İnsanları stüdyosuna dönebilirsiniz.</p>
+          <p>Canlı sınıf oturumuna katılmak için Oyuncu / Telefon sekmesine geçebilirsiniz.</p>
           <div class="quiz-actions">
             <button type="button" class="obs-btn-primary" @click="resetSolo">Tekrar Çöz</button>
-            <button type="button" class="obs-btn-ghost" @click="emit('navigate', '/spaceborne')">Uzay İnsanları Stüdyosu →</button>
+            <button type="button" class="obs-btn-ghost" @click="emit('navigate', '/slides')">Sunuma dön</button>
           </div>
         </div>
       </template>
@@ -600,7 +590,7 @@ const myLeaderboardEntry = computed(() =>
 
 .quiz-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  grid-template-columns: 1fr;
   gap: 1.25rem;
   align-items: start;
 }

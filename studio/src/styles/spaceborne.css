@@ -134,7 +134,7 @@
 }
 
 .sb-pressure-btn[aria-pressed="true"] {
-  background: linear-gradient(180deg, rgba(255, 200, 87, 0.14), rgba(14, 16, 23, 0.98));
+  background: var(--surface-2);
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 
@@ -157,7 +157,7 @@
 }
 
 .sb-pressure-name {
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-weight: 500;
   font-size: 0.98rem;
   line-height: 1.22;
@@ -236,7 +236,7 @@
 }
 
 .sb-lineage-tab-name {
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-weight: 500;
   font-size: 0.92rem;
   color: var(--ink);
@@ -655,7 +655,7 @@
 
 .sb-ghost-toggle[aria-pressed="true"] {
   border-color: var(--approach-bright);
-  background: rgba(74, 121, 187, 0.16);
+  background: var(--surface-2);
 }
 
 .sb-toggle-state {
@@ -709,7 +709,7 @@
 }
 
 .sb-anthro-label {
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--ink);
@@ -829,7 +829,7 @@
   border-radius: 0;
   background: var(--surface);
   padding: 0.78rem 0.75rem;
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-size: 0.9rem;
   font-weight: 400;
   color: var(--ink-muted);

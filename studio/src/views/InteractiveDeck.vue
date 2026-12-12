@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import QRCode from 'qrcode'
-import BioMotifs, { type BioMotifVariant } from '../components/BioMotifs.vue'
-import SlideSpecimenCanvas from '../three/SlideSpecimenCanvas.vue'
 import {
+  photos,
+  rooms,
   ARTIFACT_STAGES,
   AUDIT_QUESTIONS,
   BIO_GRADIENT_DISCLAIMER,
@@ -35,21 +34,16 @@ const isExport = computed(() =>
   (typeof document !== 'undefined' && (new URLSearchParams(location.search).get('export') === '1' || document.documentElement.classList.contains('export-mode')))
 )
 
-const slideIdx = ref(0)
-watch(() => props.query.get('slide'), (s) => {
-  const n = Number(s)
-  if (Number.isInteger(n) && n >= 1 && n <= SLIDES_META.length) {
-    slideIdx.value = n - 1
-  }
-}, { immediate: true })
-
-const current = computed(() => SLIDES_META[slideIdx.value])
+const slides = SLIDES_META
+const current = computed(() => SLIDES_META[Number(props.query.get('slide')) - 1] ?? SLIDES_META[0])
+const position = computed(() => slides.indexOf(current.value) + 1)
+const slideIdx = computed(() => current.value.num - 1)
 const showNotes = ref(false)
 const showTable = computed(() => deckSettings.textMode || isExport.value)
 
 // Per-slide local interactive states (strictly clean resets/isolation)
 const receiptRow = ref(0)
-const abSide = ref<'both' | 'A' | 'B'>('both')
+
 const colaniStep = ref(0)
 const bioStop = ref(0)
 const worldIdx = ref(0)
@@ -66,7 +60,6 @@ const selectedAudits = ref<number[]>([])
 const workedFocus = ref(0)
 const cardStatus = ref('')
 const caseFilter = ref<'all' | 'bio' | 'plural'>('all')
-const qrSvg16 = ref('')
 
 // Synchronize illustrative static export states when ?export=1 renders specific slides
 watch([slideIdx, isExport], ([idx, exp]) => {
@@ -83,30 +76,6 @@ watch([slideIdx, isExport], ([idx, exp]) => {
   }
 }, { immediate: true })
 
-onMounted(async () => {
-  try {
-    const baseUrl = `${location.origin}${location.pathname}`
-    qrSvg16.value = await QRCode.toString(`${baseUrl}#/spaceborne`, {
-      type: 'svg',
-      margin: 1,
-      color: { dark: '#07070A', light: '#ffffff' },
-    })
-  } catch {
-    qrSvg16.value = ''
-  }
-})
-
-const activeSpecimen = computed(() => {
-  if (current.value.num === 6) return UMK_WORLDS[worldIdx.value].specimen
-  return current.value.specimen
-})
-
-const activeMorph = computed(() => {
-  if (current.value.num === 4) return colaniStep.value
-  if (current.value.num === 5) return bioStop.value
-  return 0
-})
-
 const filteredCases = computed(() => {
   if (caseFilter.value === 'all' || isExport.value) return CASE_LIBRARY
   if (caseFilter.value === 'bio') {
@@ -115,24 +84,13 @@ const filteredCases = computed(() => {
   return CASE_LIBRARY.filter(c => /Yerli|crip|Siyah|feminist/i.test(c.tradition))
 })
 
-const wideSlides = new Set([5, 6, 8, 10, 13, 14, 15, 17, 18])
-const isWide = computed(() => wideSlides.has(current.value.num) && (showTable.value || [10, 14, 15, 17, 18].includes(current.value.num)))
-
-const actMotif = computed<BioMotifVariant>(() => {
-  switch (current.value.act) {
-    case 'PROVOKASYON': return 'colani-flow'
-    case 'BİYO-EKSEN': return 'radiolarian'
-    case 'ELEŞTİRİ': return 'mycelium'
-    default: return 'cell-grid'
-  }
-})
+const photo = computed(() => photos[current.value.num === 6 ? worldIdx.value : 0])
+const room = computed(() => rooms[artifactStage.value])
 
 function goSlide(n: number) {
-  const target = Math.max(1, Math.min(SLIDES_META.length, n))
-  slideIdx.value = target - 1
-  if (!isExport.value) {
-    emit('navigate', `/slides?slide=${target}`)
-  }
+  const target = slides[n - 1]
+  if (!target || isExport.value) return
+  emit('navigate', `/slides?slide=${target.num}&research=1`)
 }
 
 function toggleAudit(i: number) {
@@ -157,13 +115,13 @@ function clearTension() {
 
 function onKeyDown(e: KeyboardEvent) {
   const tag = (e.target as HTMLElement | null)?.tagName
-  if (tag && ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(tag)) return
+  if (tag && ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return
   if (e.key === 'ArrowRight' || e.key === 'PageDown') {
     e.preventDefault()
-    goSlide(current.value.num + 1)
+    goSlide(position.value + 1)
   } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
     e.preventDefault()
-    goSlide(current.value.num - 1)
+    goSlide(position.value - 1)
   } else if (e.key.toLowerCase() === 'n') {
     showNotes.value = !showNotes.value
   }
@@ -177,18 +135,18 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
   <section class="mono-stage">
     <div class="slide-stage-wrap">
       <article class="slide-frame" :class="[`slide-${current.id}`, { 'export-mode': isExport }]">
-        <BioMotifs :variant="actMotif" placement="top-right" />
+
         <header class="slide-head">
           <div class="slide-head-title">
             <h1>{{ current.title }}</h1>
             <p class="slide-sub">{{ current.subtitle }}</p>
           </div>
           <div class="slide-meta-stamp">
-            {{ String(current.num).padStart(2, '0') }}/18 · {{ current.act }} · {{ current.cumulativeTime }}
+            {{ position }} / {{ slides.length }}
           </div>
         </header>
 
-        <div class="slide-main" :class="{ 'wide-only': isWide }">
+        <div class="slide-main" :class="{ 'wide-only': ![1, 6, 9].includes(current.num) || showTable }">
           <div class="slide-left">
             <!-- SLIDE 1: Digiland Receipt -->
             <template v-if="current.num === 1">
@@ -215,24 +173,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
               </p>
             </template>
 
-            <!-- SLIDE 2: A/B Definition + Critical/Speculative -->
             <template v-else-if="current.num === 2">
-              <p style="margin: 0; font-size: .92rem;">{{ current.lead }}</p>
-              <div v-if="!isExport" class="pill-strip" role="group" aria-label="Odak seçimi">
-                <button type="button" :aria-pressed="abSide === 'both'" @click="abSide = 'both'">A + B Karşılaştır</button>
-                <button type="button" :aria-pressed="abSide === 'A'" @click="abSide = 'A'">Yalnız A (Mevcut Kural)</button>
-                <button type="button" :aria-pressed="abSide === 'B'" @click="abSide = 'B'">Yalnız B (Soru Kuran)</button>
-              </div>
+              <p class="definition">{{ current.lead }}</p>
               <div class="card-grid-3">
-                <section v-for="b in (current.blocks || []).slice(0, 3)" :key="b.heading" class="mono-box">
-                  <h3>{{ b.heading }}</h3>
-                  <p v-if="abSide === 'both'">{{ b.text }}</p>
-                  <p v-else-if="abSide === 'A'">{{ b.text.split(' B: ')[0] }}</p>
-                  <p v-else>B: {{ b.text.split(' B: ')[1] }}</p>
-                </section>
-              </div>
-              <div class="card-grid-2">
-                <section v-for="b in (current.blocks || []).slice(3)" :key="b.heading" class="mono-box inverted">
+                <section v-for="b in current.blocks" :key="b.heading" class="mono-box">
                   <h3>{{ b.heading }}</h3>
                   <p>{{ b.text }}</p>
                 </section>
@@ -266,7 +210,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
 
             <!-- SLIDE 4: Colani & Bio-Design Roots -->
             <template v-else-if="current.num === 4">
-              <div v-if="!isExport" class="pill-strip" role="group" aria-label="3B biçim geçişi">
+              <div v-if="!isExport" class="pill-strip" role="group" aria-label="Biçim örnekleri">
                 <button type="button" :aria-pressed="colaniStep === 0" @click="colaniStep = 0">01 · Kutu (Biçim)</button>
                 <button type="button" :aria-pressed="colaniStep === 1" @click="colaniStep = 1">02 · Colani Biyodinamik (1977)</button>
                 <button type="button" :aria-pressed="colaniStep === 2" @click="colaniStep = 2">03 · Ev İçi Döngü (2011)</button>
@@ -623,10 +567,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
               <p v-if="cardStatus && !isExport" class="mono-index-tag" role="status" style="color: var(--accent);">{{ cardStatus }}</p>
             </template>
 
-            <!-- SLIDE 16: Close + QR to Spaceborne Humans Project & Optional Live Quiz -->
             <template v-else-if="current.num === 16">
               <div class="mono-prompt-bar" style="border-top: 0; padding-top: 0; font-size: 1.35rem;">
-                Üç soruluk stüdyo kapanışı: varsayımı, topluluğu ve açık gerilimi adlandırın.
+                Yarın sabah aynı fişi alsaydınız yolculuğunuzda neyi değiştirirdiniz?
               </div>
               <div class="card-grid-3">
                 <section v-for="b in current.blocks" :key="b.heading" class="mono-box">
@@ -634,16 +577,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
                   <p>{{ b.text }}</p>
                 </section>
               </div>
-              <div class="mono-box inverted slide16-handoff">
-                <div>
-                  <h3>Uzay İnsanları Projesi ve Sınıf Etkinliği</h3>
-                  <p>Kuramsal çerçeveyi 1.000.000 yıl sonrasına uygulayan Uzay İnsanları stüdyosunu inceleyin veya isteğe bağlı canlı sınıf sınavına geçin.</p>
-                  <div v-if="!isExport" class="pill-strip slide16-actions">
-                    <button type="button" class="obs-btn-primary deck-cta-btn" @click="emit('navigate', '/spaceborne')">Uzay İnsanları Stüdyosu →</button>
-                    <button type="button" class="obs-btn-ghost deck-cta-btn" @click="emit('navigate', '/quiz')">İsteğe Bağlı Canlı Quiz →</button>
-                  </div>
-                </div>
-                <div v-if="qrSvg16" class="slide16-qr" v-html="qrSvg16" aria-label="Uzay İnsanları stüdyosu karekodu"></div>
+              <div v-if="!isExport" class="pill-strip">
+                <button @click="emit('navigate', '/quiz')">Canlı quiz</button>
               </div>
             </template>
 
@@ -684,18 +619,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
             </template>
           </div>
 
-          <div v-if="!isWide" class="slide-right">
-            <SlideSpecimenCanvas
-              :specimen="activeSpecimen"
-              :morph-stage="activeMorph"
-              :material-mode="deckSettings.materialMode"
-              :paused="deckSettings.pausedMotion || isExport"
-              :show-controls="!isExport"
-              :label="current.specimenCaption"
-            />
-            <p class="specimen-caption">{{ current.specimenCaption }}</p>
-            <p class="interaction-hint">{{ current.interactionHint }}</p>
-          </div>
+          <figure v-if="!showTable && [1, 6].includes(current.num)" class="project-photo">
+            <img :src="`./images/projects/${photo.file}.png`" :alt="photo.alt" />
+            <figcaption>Dunne &amp; Raby, <a :href="`./sources/speculative-everything.pdf#page=${photo.page}`">United Micro Kingdoms</a>, 2013 · Fotoğraf Jason Evans</figcaption>
+          </figure>
+          <figure v-if="!showTable && current.num === 9" class="project-photo">
+            <img :src="`./images/projects/${room.file}.jpg`" :alt="room.alt" />
+            <figcaption>Superflux, <a href="https://superflux.in/work/mitigation-of-shock/">Mitigation of Shock (London)</a>, 2017–2019</figcaption>
+          </figure>
         </div>
 
         <footer class="slide-foot">
@@ -711,17 +642,17 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
 
       <div v-if="!isExport" class="deck-toolbar">
         <div class="group">
-          <button type="button" :disabled="current.num <= 1" @click="goSlide(current.num - 1)">← Önceki</button>
+          <button type="button" :disabled="position <= 1" @click="goSlide(position - 1)">← Önceki</button>
           <select
             aria-label="Slayt seçimi"
-            :value="current.num"
+            :value="position"
             @change="e => goSlide(Number((e.target as HTMLSelectElement).value))"
           >
-            <option v-for="s in SLIDES_META" :key="s.num" :value="s.num">
-              {{ String(s.num).padStart(2, '0') }}/18 · {{ s.title }}
+            <option v-for="(s, i) in slides" :key="s.num" :value="i + 1">
+              {{ i + 1 }}/{{ slides.length }} · {{ s.title }}
             </option>
           </select>
-          <button type="button" :disabled="current.num >= SLIDES_META.length" @click="goSlide(current.num + 1)">Sonraki →</button>
+          <button type="button" :disabled="position >= slides.length" @click="goSlide(position + 1)">Sonraki →</button>
         </div>
         <div class="group">
           <button type="button" :aria-pressed="deckSettings.textMode" @click="deckSettings.textMode = !deckSettings.textMode">
@@ -730,9 +661,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
           <button type="button" :aria-pressed="deckSettings.literalMode" @click="deckSettings.literalMode = !deckSettings.literalMode">
             Açık anlatım
           </button>
-          <button type="button" :aria-pressed="deckSettings.pausedMotion" @click="deckSettings.pausedMotion = !deckSettings.pausedMotion">
-            Hareketi Durdur
-          </button>
           <button type="button" :aria-pressed="showNotes" @click="showNotes = !showNotes">
             Konuşmacı Notları (N)
           </button>
@@ -740,7 +668,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
       </div>
 
       <aside v-if="showNotes && !isExport" class="presenter-drawer" aria-label="Konuşmacı notları">
-        <h2>Konuşmacı Notu · Slayt {{ current.num }} ({{ current.cumulativeTime }})</h2>
+        <h2>Konuşmacı Notu · Slayt {{ position }} · {{ current.durationMin }} dk</h2>
         <p style="margin: 0;">{{ current.presenterNote }}</p>
       </aside>
     </div>
@@ -768,39 +696,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
 
 .deck-row-active th {
   color: var(--accent);
-}
-
-.slide16-handoff {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.slide16-actions {
-  margin-top: 0.55rem;
-}
-
-.deck-cta-btn {
-  min-height: 36px;
-  padding: 0.42rem 0.92rem;
-  font-size: 0.78rem;
-}
-
-.slide16-qr {
-  width: 82px;
-  height: 82px;
-  flex-shrink: 0;
-  background: #ffffff;
-  padding: 4px;
-  border-radius: 8px;
-}
-
-.slide16-qr :deep(svg) {
-  width: 100%;
-  height: 100%;
-  display: block;
 }
 
 .case-row a {

@@ -90,22 +90,6 @@ async function assertNoOverflow(p, label, maxWidth = null) {
   )
 }
 
-async function assertWebGLDrawn(p, label) {
-  const ok = await p.evaluate(() => {
-    const preferred = Array.from(document.querySelectorAll('.specimen-port canvas'))
-    const candidates = preferred.length ? preferred : Array.from(document.querySelectorAll('canvas'))
-    return candidates.some(c => {
-      if (c.width === 0 || c.height === 0) return false
-      try {
-        return c.toDataURL('image/png').length > 2000
-      } catch {
-        return false
-      }
-    })
-  })
-  assert.equal(ok, true, `${label}: WebGL canvas failed to render geometry`)
-}
-
 async function assertAllVisibleImagesLoaded(p, label, requiredSrcFragments = []) {
   // Scroll through the document once so loading="lazy" images decode cleanly
   await p.evaluate(async () => {
@@ -147,35 +131,85 @@ try {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(250)
   assert.equal(await page.locator('html').getAttribute('lang'), 'tr')
-  assert.match(await page.locator('h1').first().evaluate(e => getComputedStyle(e).fontFamily), /Exo 2/)
+  assert.match(await page.locator('h1').first().evaluate(e => getComputedStyle(e).fontFamily), /Book Display/)
+  assert.equal(await page.locator('.cover h1').evaluate(e => getComputedStyle(e).textTransform), 'uppercase')
+  assert.ok(await page.evaluate(() => document.fonts.check('48px "Book Display"', 'SPEKÜLATİF TASARIM')))
   await assertNoOverflow(page, 'LandingHub desktop')
 
-  await assertAllVisibleImagesLoaded(page, 'LandingHub', [
-    'ytu-logo.svg',
-    'figure-earth.png',
-    'figure-orbital.png',
-    'figure-lunar.png',
-    'figure-martian.png',
-    'lineage-orbital.png',
-    'lineage-lunar.png',
-    'lineage-martian.png',
-    'lineage-deepspace.png',
-    'lineage-genship.png',
-    'lineage-habitat.png',
-  ])
-
-  // Hero figure selection telemetry updates
-  for (const [btnLabel, expectedName] of [
-    ['Dünya 1G', /DÜNYA İNSANI/i],
-    ['Ay 1/6G', /AY İNSANI/i],
-    ['Mars 3/8G', /MARS İNSANI/i],
-    ['Yörünge 0G', /YÖRÜNGE İNSANI/i],
-  ]) {
-    await page.locator('.figure-select-btn', { hasText: btnLabel }).click()
-    assert.match((await page.locator('.target-console-name').textContent()) || '', expectedName)
+  await assertAllVisibleImagesLoaded(page, 'LandingHub', ['ytu-logo.svg', 'kitchen.jpg'])
+  assert.equal(await page.locator('canvas').count(), 0)
+  assert.equal(await page.locator('.cover img').evaluate(img => getComputedStyle(img).filter), 'none')
+  await page.locator('.cover a.obs-btn-primary').click()
+  await page.setViewportSize({ width: 1280, height: 720 })
+  const seminar = page.locator('.seminar')
+  const click = name => seminar.getByRole('button', { name, exact: true }).click()
+  await seminar.waitFor()
+  assert.equal(await seminar.locator('option').count(), 11)
+  await page.keyboard.press('f')
+  await page.waitForFunction(() => !!document.fullscreenElement)
+  await page.keyboard.press('f')
+  await page.waitForFunction(() => !document.fullscreenElement)
+  for (let step = 1; step <= 11; step++) {
+    await seminar.locator(`[data-step="${step}"]`).waitFor()
+    assert.equal(await page.locator('.obs-topbar').count(), 0)
+    assert.doesNotMatch(await seminar.textContent(), /Dune|ornitopter|stillsuit/i)
+    if (step === 2) {
+      const toggle = seminar.getByRole('checkbox')
+      assert.equal(await toggle.isChecked(), false)
+      assert.match(await seminar.locator('dl').textContent(), /30 TL$/)
+      await toggle.check()
+      assert.match(await seminar.locator('dl').textContent(), /40 TL$/)
+      await seminar.getByRole('slider').press('ArrowRight')
+      assert.match(await seminar.locator('dl').textContent(), /80 TL$/)
+    } else if (step === 3) {
+      assert.match(await seminar.locator('h1').textContent(), /Spekülatif tasarım nedir/)
+      await page.keyboard.press('n')
+      assert.ok(await seminar.locator('dialog').isVisible())
+      await page.keyboard.press('Escape')
+    } else if (step === 4) {
+      await click('Tercih edilen')
+      assert.match(await seminar.locator('.diagram').textContent(), /Kimin için/)
+    } else if (step === 5) {
+      for (const name of ['Biocar','Bisiklet','Tren']) {
+        await click(name)
+        await seminar.locator('img').evaluate(img => img.decode())
+      }
+      assert.match(await seminar.locator('img').getAttribute('src'), /train.png/)
+    } else if (step === 6) {
+      await click('Gazete')
+      await click('Mutfak')
+      assert.match(await seminar.locator('article').textContent(), /2050/)
+    } else if (step === 7) {
+      await seminar.getByRole('slider').press('End')
+      assert.ok(await seminar.locator('.rotor.stopped').count())
+      assert.match(await seminar.locator('article').textContent(), /ücreti/)
+    } else if (step === 8) {
+      await click('Nesne')
+      await click('Sonuç')
+    } else if (step === 9) {
+      const duration = seminar.getByRole('slider')
+      for (let i = 1; i < 5; i++) await duration.press('ArrowRight')
+      assert.match(await seminar.locator('figure').textContent(), /00.00/)
+      assert.match(await seminar.locator('b').textContent(), /bitmiş/)
+      await duration.press('ArrowRight')
+      assert.match(await seminar.locator('figure').textContent(), /01.00/)
+      assert.match(await seminar.locator('b').textContent(), /oy verebilir/)
+      await duration.press('End')
+      assert.match(await seminar.locator('figcaption').textContent(), /19.00 → 19.00/)
+    } else if (step === 10) {
+      const discussion = seminar.locator('article')
+      assert.equal((await discussion.textContent()).trim(), 'Daha fazla sorun yaratmak için tasarım yapar mıydınız?')
+      assert.equal(await discussion.locator('textarea, input, button').count(), 0)
+    } else if (step === 11) {
+      assert.match(await seminar.locator('.statement').textContent(), /20 TL ödediniz/)
+    }
+    await page.evaluate(() => document.fonts.ready)
+    await assertNoOverflow(page, 'Seminar ' + step)
+    assert.ok(await page.evaluate(() => document.body.scrollHeight <= innerHeight + 1), 'Projector height on ' + step)
+    await page.screenshot({ path: shot('seminar-' + step + '.png') })
+    if (step < 11) await page.keyboard.press([2,7,9].includes(step) ? 'PageDown' : 'ArrowRight')
   }
-
-  await assertWebGLDrawn(page, 'LandingHub 3D workbench')
+  await page.goto(`${base}/#/`, { waitUntil: 'networkidle' })
   await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({ path: shot('landing.png') })
 
@@ -186,9 +220,9 @@ try {
     await page.locator('.slide-frame').waitFor()
     await page.waitForTimeout(160)
     await assertNoOverflow(page, `Slide ${n}`)
-    if ([1, 4, 5, 6, 7].includes(n)) {
-      await assertWebGLDrawn(page, `Slide ${n}`)
-    }
+    assert.doesNotMatch(await page.locator('.slide-frame').textContent(), /Dune|ornitopter|stillsuit/i)
+    assert.equal(await page.locator('canvas').count(), 0)
+    if ([1, 6, 9].includes(n)) await assertAllVisibleImagesLoaded(page, 'Slide ' + n, [n === 9 ? 'kitchen.jpg' : 'digicars.png'])
     if ([1, 4, 5, 6, 7, 10, 16].includes(n)) {
       await page.evaluate(() => window.scrollTo(0, 0))
       await page.screenshot({ path: shot(`slide-${String(n).padStart(2, '0')}.png`) })
@@ -213,6 +247,8 @@ try {
 
   await page.goto(`${base}/#/slides?slide=6`, { waitUntil: 'networkidle' })
   await page.getByRole('button', { name: 'Communo-Nuclearists', exact: true }).click()
+  await assertAllVisibleImagesLoaded(page, 'Train photo', ['train.png'])
+  assert.equal(await page.locator('.project-photo img').evaluate(img => getComputedStyle(img).filter), 'none')
   assert.match((await page.locator('.slide-left').textContent()) || '', /3 km’lik toryumla çalışan tren/)
 
   await page.goto(`${base}/#/slides?slide=10`, { waitUntil: 'networkidle' })
@@ -229,15 +265,14 @@ try {
   ])
   assert.ok((await fs.readFile(await dlCard.path(), 'utf8')).includes('Test kural değişikliği'))
 
-  await page.goto(`${base}/#/slides?slide=16`, { waitUntil: 'networkidle' })
-  assert.equal(await page.getByRole('button', { name: /Uzay İnsanları Stüdyosu/ }).count(), 1)
-  assert.equal(await page.getByRole('button', { name: /İsteğe Bağlı Canlı Quiz/ }).count(), 1)
-  assert.equal(await page.locator('.slide16-qr svg').count(), 1)
+  await page.goto(`${base}/#/slides?slide=16&research=1`, { waitUntil: 'networkidle' })
+  assert.doesNotMatch(await page.locator('.slide-frame').textContent(), /Dune|ornitopter/i)
 
   // Local served static resources byte checks
   for (const rel of [
     '/sources/arastirma-raporu-tr.md',
     '/sources/research-report.md',
+    '/sources/ornitopter-tr.md',
     '/sources/speculative-everything.pdf',
     '/downloads/Spekulatif_Tasarim_Arastirma_Raporu_TR.pdf',
     '/downloads/Spekulatif_Tasarim_Blooket_TR.csv',
@@ -248,77 +283,37 @@ try {
     assert.equal(txt.includes('<!doctype html'), false, `${rel} served HTML fallback!`)
   }
 
-  // 3. Spaceborne Humans Studio (#/spaceborne) & backward-compatible #/hub alias
-  await page.setViewportSize({ width: 1280, height: 800 })
-  await page.goto(`${base}/#/spaceborne`, { waitUntil: 'networkidle' })
-  await page.waitForTimeout(260)
-  await assertNoOverflow(page, 'Spaceborne desktop')
-  const spaceborneImgs = await assertAllVisibleImagesLoaded(page, 'Spaceborne')
-  await assertWebGLDrawn(page, 'Spaceborne 3D stage')
-
-  const spaceborneAudit = await page.evaluate(() => {
-    const text = document.body.innerText
-    const imgSrcs = Array.from(document.querySelectorAll('img')).map(i => i.getAttribute('src') || i.src)
-    const countMatches = patterns => patterns.filter(re => re.test(text)).length
-    return {
-      h1: (document.querySelector('h1')?.textContent || '').trim(),
-      pressuresMatched: countMatches([
-        /mikro\s*yerçekimi|microgravity/i,
-        /radyasyon|radiation/i,
-        /kapalı\s*(ortam|çevre)|closed\s*env/i,
-        /patojen|pathogen/i,
-        /farklı\s*yerçekimi|different\s*gravity/i,
-      ]),
-      lineageImgs: new Set(imgSrcs.filter(s => /lineage-/.test(s))).size,
-      lineageText: countMatches([
-        /yörünge\s*insan|orbital\s*human/i,
-        /ay\s*insan|lunar\s*human/i,
-        /mars\s*insan|martian\s*human/i,
-        /derin\s*uzay|deep\s*space/i,
-        /kuşak\s*gemi|generation\s*ship/i,
-        /yapay\s*habitat|artificial\s*habitat/i,
-      ]),
-      featureImgs: new Set(imgSrcs.filter(s => /feature-/.test(s))).size,
-      featureText: countMatches([
-        /göz|eyes/i,
-        /deri|cilt|skin/i,
-        /kemik|iskelet|bone/i,
-        /kulak|denge|ear/i,
-        /beden\s*oran|vücut\s*oran|oranlar|body\s*proportion/i,
-        /saç|hair/i,
-      ]),
-      habitatImgs: new Set(imgSrcs.filter(s => /habitat-/.test(s))).size,
-      habitatText: countMatches([
-        /yörünge\s*(habitat|istasyon)|orbital\s*habitat/i,
-        /ay\s*(kent|şehir|yerleşim)|lunar\s*cit/i,
-        /mars\s*(yerleşim|koloni)|martian\s*settlement/i,
-        /kuşak\s*gemi|generation\s*ship/i,
-        /yapay\s*habitat|artificial\s*habitat/i,
-      ]),
-    }
-  })
-
-  assert.ok(spaceborneAudit.pressuresMatched >= 5, `Spaceborne pressures < 5 (got ${spaceborneAudit.pressuresMatched})`)
-  assert.ok(Math.max(spaceborneAudit.lineageImgs, spaceborneAudit.lineageText) >= 6, `Spaceborne lineages < 6 (imgs=${spaceborneAudit.lineageImgs}, text=${spaceborneAudit.lineageText})`)
-  assert.ok(Math.max(spaceborneAudit.featureImgs, spaceborneAudit.featureText) >= 6, `Spaceborne macro features < 6 (imgs=${spaceborneAudit.featureImgs}, text=${spaceborneAudit.featureText})`)
-  assert.ok(Math.max(spaceborneAudit.habitatImgs, spaceborneAudit.habitatText) >= 5, `Spaceborne habitats < 5 (imgs=${spaceborneAudit.habitatImgs}, text=${spaceborneAudit.habitatText})`)
-  assert.ok(spaceborneImgs.length >= 1, 'Spaceborne image panels missing')
-
-  // Verify Dünya Bugün 1.00G baseline calibration returns exact 172 cm / 0.0 cm / %100
-  await page.locator('.sb-anthro-item', { hasText: 'Dünya Bugün' }).click()
-  const earthReadoutText = (await page.locator('.sb-live-readouts').textContent()) || ''
-  assert.match(earthReadoutText, /172 cm/)
-  assert.match(earthReadoutText, /%100/)
-
-  await page.evaluate(() => window.scrollTo(0, 0))
-  await page.screenshot({ path: shot('spaceborne.png') })
-
-  // Backward-compatible #/hub alias
-  await page.goto(`${base}/#/hub`, { waitUntil: 'networkidle' })
-  await page.waitForTimeout(200)
-  await assertNoOverflow(page, 'Spaceborne #/hub alias')
-  await assertWebGLDrawn(page, 'Spaceborne #/hub alias')
-  assert.equal((await page.locator('h1').first().textContent())?.trim(), spaceborneAudit.h1)
+  // 3. The student's project is separate from both decks.
+  await page.getByRole('link', { name: 'Projem' }).click()
+  await page.waitForURL('**/#/ornitopter')
+  await assertNoOverflow(page, 'Ornithopter desktop')
+  await assertAllVisibleImagesLoaded(page, 'Project', ['dune-stillsuit.jpg'])
+  assert.match(await page.locator('.flight h1').textContent(), /Dune/)
+  const modelFile = await page.request.get(`${base}/downloads/Ornitopter.glb`)
+  const glb = await modelFile.body()
+  assert.equal(glb.toString('ascii',0,4), 'glTF')
+  assert.equal(glb.readUInt32LE(8), glb.length)
+  const model = page.locator('.flight canvas')
+  const open = await model.screenshot({ path: shot('ornithopter.png') })
+  assert.ok(open.length > 10000, 'Expected a rendered aircraft')
+  await page.getByRole('button', { name: 'Üstten' }).click()
+  const top = await model.screenshot({ path: shot('ornithopter-top.png') })
+  assert.ok(!top.equals(open))
+  await page.getByRole('slider').press('Home')
+  const folded = await model.screenshot({ path: shot('ornithopter-folded.png') })
+  assert.ok(!folded.equals(top))
+  await page.getByRole('button', { name: 'Kararını ver' }).click()
+  const result = page.locator('#sefer dd')
+  assert.deepEqual(await result.allTextContents(), ['İşçi','İşçi','Sağlık görevlisi'])
+  await page.getByRole('button', { name: 'Sağlık hizmeti önceliği' }).click()
+  assert.deepEqual(await result.allTextContents(), ['İşçi','Sağlık görevlisi','İşçi'])
+  await page.getByRole('button', { name: 'Başvuru sırasını değiştir' }).click()
+  await page.getByRole('button', { name: 'İlk başvuran' }).click()
+  assert.deepEqual(await result.allTextContents(), ['Sağlık görevlisi','Sağlık görevlisi','İşçi'])
+  for (const route of ['hub','spaceborne']) {
+    await page.goto(`${base}/#/${route}`)
+    await page.locator('.flight canvas').waitFor()
+  }
 
   // 4. Live Quiz (#/quiz) — Host room creation & Solo flow
   await page.goto(`${base}/#/quiz`, { waitUntil: 'networkidle' })
@@ -333,7 +328,7 @@ try {
   await page.getByRole('button', { name: 'Tek Başına Oyna', exact: true }).click()
   await page.locator('.quiz-opt-btn').first().waitFor()
   assert.equal(await page.locator('.quiz-opt-btn').count(), 4)
-  await assertWebGLDrawn(page, 'Quiz Solo 3D specimen')
+  assert.equal(await page.locator('.quiz-split canvas').count(), 0)
   await page.locator('.quiz-opt-btn').first().click()
   await page.getByRole('button', { name: /Sonraki Soru/ }).waitFor()
   await assertNoOverflow(page, 'Quiz Solo desktop')
@@ -344,8 +339,9 @@ try {
   // 5. Mobile 390x844 responsive overflow & render verification
   for (const [route, file] of [
     ['/#/', 'mobile-landing.png'],
-    ['/#/spaceborne', 'mobile-spaceborne.png'],
+    ['/#/ornitopter', 'mobile-ornitopter.png'],
     ['/#/slides?slide=1', 'mobile-slide-01.png'],
+    ['/#/slides?step=5', 'mobile-seminar.png'],
     ['/#/quiz', 'mobile-quiz.png'],
   ]) {
     await mobilePage.goto(`${base}${route}`, { waitUntil: 'networkidle' })
@@ -381,20 +377,19 @@ print('BLOOKET CSV OK: 20 rows valid')
     status: 'pass',
     checkedAt: new Date().toISOString(),
     servedRoot: rootDir,
-    slides: 18,
+    seminar: 11, archive: 18,
     roomCode,
-    spaceborneAudit,
     errors,
     checks: [
       'Root deployment server + static assets + Blooket 20-row CSV',
-      'LandingHub Exo 2 typography, YTU logo, hero figure plates, mosaic portraits, live telemetry clicks & 3D workbench',
-      'All 18 slides zero horizontal overflow, WebGL renders on [1,4,5,6,7], Slide 16 Spaceborne/Quiz handoff & QR',
-      'Spaceborne (#/spaceborne & #/hub alias): >=5 pressures, >=6 lineages, >=6 anatomical features, >=5 habitats, live WebGL & loaded images',
-      'LiveQuiz host room creation (#/quiz?role=player&room= QR), solo flow & WebGL specimen',
-      'Mobile 390x844 zero horizontal overflow (<=392px) across #/, #/spaceborne, #/slides?slide=1, #/quiz',
+      'LandingHub book typography, YTU logo, Superflux image and focused presentation route',
+      '11 seminar slides and 18 separate archive slides, photographs and interactive exercises',
+      'Ornithopter views, wing positions, legacy links and seating rules',
+      'LiveQuiz host room creation (#/quiz?role=player&room= QR), solo flow',
+      'Mobile 390x844 zero horizontal overflow (<=392px) across #/, #/ornitopter, #/slides?slide=1, #/quiz',
     ],
   }, null, 2))
-  console.log('E2E PASS: Observatory portal, 18 slides, Spaceborne studio, Live Quiz & mobile verified')
+  console.log('E2E PASS: 11 seminar slides, 18 archive slides, separate Dune project, quiz and mobile verified')
 } finally {
   await hostCtx.close()
   await mobileCtx.close()

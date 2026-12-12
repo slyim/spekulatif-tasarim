@@ -1,42 +1,37 @@
-/* Yörünge Ufku Gözlemevi — Core Design Tokens & Primitives */
 :root {
-  color-scheme: dark;
-  --bg: #07070A;
-  --surface: #0E1017;
-  --surface-2: #1A1F33;
-  --surface-elevated: rgba(14, 18, 30, 0.86);
-  --ink: #E6F1FF;
-  --ink-muted: #8FA3BF;
-  --ink-dim: #5F728F;
-  --ink-dark: #07070A;
-  --ink-dark-muted: #3A4252;
-  --paper: #F5F7FA;
-
-  /* Observatory Spectrum: Ice Approach, Accretion Disk Blue, Ember Recession, Photon Gold */
-  --approach: #4A79BB;
-  --approach-bright: #7BB3FF;
-  --recession: #FF3E1F;
-  --recession-soft: #FF6B4A;
-  --accent: #FFC857;
-  --accent-dim: rgba(255, 200, 87, 0.22);
-
-  /* Structural Hairlines */
-  --line: #2B2F3D;
-  --line-soft: rgba(43, 47, 61, 0.65);
-  --line-strong: rgba(230, 241, 255, 0.34);
+  color-scheme: light;
+  --bg: #fff;
+  --surface: #fff;
+  --surface-2: #eee;
+  --surface-elevated: #fff;
+  --ink: #000;
+  --ink-muted: #333;
+  --ink-dim: #555;
+  --ink-dark: #000;
+  --ink-dark-muted: #333;
+  --paper: #fff;
+  --approach: #000;
+  --approach-bright: #000;
+  --recession: #000;
+  --recession-soft: #333;
+  --accent: #000;
+  --accent-dim: #eee;
+  --line: #ccc;
+  --line-soft: #ddd;
+  --line-strong: #000;
 
   /* Typography */
-  --font-display: 'Exo 2', 'Manrope', sans-serif;
-  --font-sans: 'Manrope', 'Segoe UI', sans-serif;
-  --font-mono: 'Chivo Mono', ui-monospace, Consolas, monospace;
+  --font-display: 'Book Display', 'Chivo Mono', monospace;
+  --font-mono: 'Book Text', 'Chivo Mono', ui-monospace, Consolas, monospace;
+  --font-sans: var(--font-mono);
 
   /* Spacing & Layout Gutters */
   --wrap-gutter: clamp(1rem, 2.4vw, 2.5rem);
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --radius-panel: 14px;
-  --radius-pill: 999px;
+  --radius-panel: 0;
+  --radius-pill: 0;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -44,7 +39,7 @@
 /* Themed browser surfaces */
 ::selection {
   background: var(--accent);
-  color: var(--ink-dark);
+  color: #fff;
 }
 
 html {
@@ -72,11 +67,16 @@ html, body {
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--approach); }
 
-h1, h2, h3 {
+h1, h2 {
   font-family: var(--font-display);
+  text-transform: uppercase;
+  font-synthesis: none;
+}
+
+h1, h2, h3 {
   font-weight: 300;
   line-height: 1.08;
-  letter-spacing: -0.025em;
+  letter-spacing: normal;
   text-wrap: balance;
   color: var(--ink);
   margin-block: 0 0.45em;
@@ -85,7 +85,7 @@ h1, h2, h3 {
 h1 {
   font-weight: 200;
   font-size: clamp(2.25rem, 4.58vw, 4.1rem);
-  letter-spacing: -0.028em;
+  letter-spacing: normal;
 }
 
 h2 {
@@ -148,52 +148,19 @@ button:disabled {
   outline-offset: 3px;
 }
 
-/* Primary glowing observatory capsule & hairline ghost capsule */
-.obs-btn-primary {
+.obs-btn-primary, .obs-btn-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  border-radius: var(--radius-pill);
-  padding: 0.68rem 1.35rem;
+  padding: .8rem 1.4rem;
   min-height: 44px;
-  background: radial-gradient(circle at 82% 50%, rgba(255, 62, 31, 0.16), rgba(14, 18, 30, 0.94) 68%);
-  border: 1px solid var(--accent);
-  color: var(--ink);
-  font: 500 0.88rem/1.2 var(--font-sans);
-  letter-spacing: 0.01em;
+  font: 600 1rem/1.3 var(--font-sans);
   text-decoration: none;
-  box-shadow: 0 0 0 1px rgba(255, 62, 31, 0.24), 0 8px 24px rgba(0, 0, 0, 0.55);
-  transition: transform 200ms var(--ease-out-expo), box-shadow 200ms var(--ease-out-expo), border-color 200ms ease;
+  border: 1px solid;
+  border-radius: 0;
 }
-
-.obs-btn-primary:hover {
-  border-color: #ffe29a;
-  box-shadow: 0 0 18px rgba(255, 200, 87, 0.24), 0 0 0 1px rgba(255, 62, 31, 0.45);
-  transform: translateY(-1px);
-}
-
-.obs-btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: var(--radius-pill);
-  padding: 0.68rem 1.25rem;
-  min-height: 44px;
-  background: rgba(14, 16, 23, 0.72);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  font: 400 0.88rem/1.2 var(--font-sans);
-  text-decoration: none;
-  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms var(--ease-out-expo);
-}
-
-.obs-btn-ghost:hover {
-  border-color: var(--approach-bright);
-  background: rgba(26, 31, 51, 0.78);
-  transform: translateY(-1px);
-}
+.obs-btn-primary { color: white; background: black; }
+.obs-btn-primary:hover, .obs-btn-ghost:hover { text-decoration: underline; text-underline-offset: .25em; }
 
 /* Shared container for deck/quiz/below-fold views */
 .mono-stage {

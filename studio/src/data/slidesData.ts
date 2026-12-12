@@ -76,36 +76,32 @@ export const SLIDES_META: SlideMeta[] = [
     specimenCaption: 'Bu ders için yazılmış özgün kurgusal ulaşım fişi; Dunne ve Raby’nin özgün nesnesi veya gerçek bir tarife değildir.',
     interactionHint: 'Fişi çevirin; satırların varsaydığı kural üzerine iki gözlem paylaşın.',
     prompt: 'Bu toplum neye “kolaylık” derdi? Bu kuralı kim reddedebilirdi?',
-    presenterNote: 'Fişi yorumlamaya geçmeden önce üzerindeki kurgu uyarısını sesli okuyun: Bu belge eğitim amacıyla yazılmış özgün bir kurgudur; Dunne ve Raby’nin kendi nesnesi ya da gerçek bir tarife değildir. Dinleyicilerden fişin varsaydığı görünmez kural üzerine iki kısa gözlem isteyin. Kimin zamanının, parasının, verisinin ya da bedensel kapasitesinin olağan sayıldığını sorun. Kısa bir sözlü gözlem yeterlidir; sınıf sessiz kalırsa iki gözlemi de sunucu örnekleyebilir. “Doğru” bir toplum tanımına varmak yerine soruyu açık bırakın. Not: Kitap PDF’inde sayfa numarası, basılı sayfa + 11’dir.',
+    presenterNote: 'Önce fişin bu ders için kurgulandığını söyleyin. “Mahremiyet” ve “Rota verileri” satırlarını birlikte okuyun. “Hiçbir seçim yapmazsam ne olur? Bunu değiştirmek için ne öderim?” Digicar’da mahremiyet, yolculuğu başkalarıyla paylaşma biçimiyle ilgilidir. Biz bu fikri rota verilerine taşıdık. Sınıftan bu iki satırın ima ettiği kuralı bir cümleyle anlatmasını isteyin.',
     sourceItems: [
-      { label: 'Dunne & Raby’nin United Micro Kingdoms: A Design Fiction (2013) eserinden esinlenen özgün eğitim kurgusu; ' },
-      { label: 'basılı s. 173–188', href: SE(184), textAfter: '.' },
+      { label: 'Dunne & Raby, Speculative Everything (2013), Digicar ve P5 tarifesi, s. 175–176', href: SE(186), textAfter: '. Rota verileri ve fiş metni ders kurgusudur.' },
     ],
   },
   {
     num: 2,
     id: 'definition',
-    title: 'Tasarım bir soruyu somutlaştırabilir',
-    subtitle: 'Eleştirel ve spekülatif tasarım',
+    title: 'Spekülatif tasarım nedir?',
+    subtitle: 'Bir olasılıktan gündelik hayata',
     act: 'PROVOKASYON',
     durationMin: 1,
     cumulativeTime: '3:00',
-    specimen: 'ab-prism',
-    specimenCaption: 'A/B prizması: aynı nesne, iki farklı tasarım görevi.',
-    interactionHint: 'Prizmayı çevirin; her yüzde A ve B yaklaşımlarını karşılaştırın.',
-    lead: 'Dunne ve Raby’ye göre bir nesne, “sanki varmış gibi” bir dünyayı maddi kılarak bugünün verili varsayımlarını tartışmaya açar.',
+    specimen: 'receipt',
+    specimenCaption: 'Digiland yolculuk fişi',
+    interactionHint: 'Fişteki mahremiyet satırına dönün.',
+    lead: 'Spekülatif tasarım, olası bir dünyayı gündelik nesnelerle görünür kılar. Bu dünyada yaşamanın ne anlama geleceğini birlikte tartışırız.',
     blocks: [
-      { heading: 'Tasarım görevi', text: 'A: Verili bir sorunu çözmek. B: Neyin sorun sayıldığını sorgulamak.' },
-      { heading: 'Nesne', text: 'A: Tüketilecek bir ürün. B: Kamusal tartışmayı tetikleyen bir araç.' },
-      { heading: 'Kural', text: 'A: Mevcut kurallar içinde üretmek. B: Kuralın kendisini tartışılabilir kılmak.' },
-      { heading: 'Eleştirel tasarım (Critical Design)', text: 'Gündelik ürünlerin doğal ve kaçınılmaz gösterdiği değerleri sorgular.' },
-      { heading: 'Spekülatif tasarım (Speculative Design)', text: 'Olası bir dünyayı somut bir nesneyle kurar ve toplumsal sonuçlarını tartışmaya açar.' },
+      { heading: 'Varsayım', text: 'Ya yolculuk verilerimizi gizlemek ücretli olsaydı?' },
+      { heading: 'Nesne', text: 'Fişte mahremiyet için ayrı bir ücret görünür.' },
+      { heading: 'Sonuç', text: 'Ek ücreti ödeyemeyen biri her gün iz bırakır.' },
     ],
-    prompt: 'B, ticari tasarımın karşısında değil yanında durur; A’nın yerini almaz.',
-    presenterNote: 'Dunne ve Raby ilk bölümü Stephen Duncombe’ın şu sözüyle açar: “Dreams are powerful. They are repositories of our desire.” (Duncombe, 2007, s. 182; akt. Dunne & Raby, 2013, basılı s. 1 / PDF 12 ve bölüm 1 not 1, basılı s. 190 / PDF 201). Az önceki fişte kimin arzusu kurala dönüşmüştü? Bu çerçeveyi sunumdaki tüm geleneklerin tek evrensel tanımı gibi değil, Dunne ve Raby’nin konumu olarak aktarın. İlk iki başlık (Tasarım görevi ve Nesne) onların A/B karşılaştırmasını özetler; “Kural” başlığı ve eleştirel–spekülatif tasarım ayrımı bu derse özgü kısa özetlerdir. B’nin A’nın yerini almak için tasarlanmadığını vurgulayın: İşleyen kamu hizmetleri ve güncel altyapılar da eleştirel gelecek pratiği üretebilir. Kapanışta “Kent içi ulaşım verimliliğini artırın” görevini “Kimin verimliliği önemseniyor?” sorusuna çevirince tasarım brief’inin nasıl değiştiğini sorun; sessiz düşünmeye de alan tanıyın.',
+    prompt: 'Bu koşullarda siz nasıl yolculuk ederdiniz?',
+    presenterNote: '“Ya yolculuk verilerimizi gizlemek ücretli olsaydı?” Fişte bu varsayımı görünür kılan satırı gösterin. Şimdi fişin son iki satırını değiştirin. “Verileriniz yalnızca izin verirseniz paylaşılır” yazsaydı karar kimin elinde olurdu? Bu iki durumda yolcunun ne yapması gerektiğini karşılaştırın. Ardından tasarımcıların bu tür soruları hangi tarihsel koşullarda sorduğuna geçin.',
     sourceItems: [
-      { label: 'Dunne & Raby, Speculative Everything (2013), ' },
-      { label: 'basılı s. 2–6, 44', href: SE(13), textAfter: '. Karşılaştırmalar eğitim için kısaltılmıştır. Ders bağlamı: ILT_3811, 12. hafta.' },
+      { label: 'Dunne & Raby, Speculative Everything (2013), “Ya … olsaydı?” sorusu ve bugünü tartışmak, s. 2–3', href: SE(13), textAfter: '. İki fişin karşılaştırılması ders alıştırmasıdır.' },
     ],
   },
   {
@@ -121,11 +117,10 @@ export const SLIDES_META: SlideMeta[] = [
     interactionHint: 'Bir damarın üzerine gelin; komşu pratiklerle kesişim noktalarını izleyin.',
     blocks: [
       { heading: 'Beş damar', text: 'Radikal mimarlık ve kavramsal ürünler · Gelecek çalışmaları · Bilimkurgu ve sinemada prototipleme · Sorgulayıcı kamusal sanat · Kurumsal ve gündelik gelecek kurma' },
-      { heading: 'Eleştirel tasarım', text: 'Gündelik teknoloji normlarını maddi nesnelerle sorgular.' },
       { heading: 'Tasarım kurgusu', text: 'Kurgusal bir dünyayı sıradan nesneler üzerinden okunur kılar.' },
       { heading: 'Deneyimsel gelecekler', text: 'Soyut bir senaryoyu doğrudan yaşanabilir bir karşılaşmaya çevirir.' },
     ],
-    presenterNote: 'Bu beş damarı eksiksiz bir tarihçe ya da kaçınılmaz biçimde RCA’da noktalanan bir ilerleme çizgisi gibi anlatmayın. Organik biçim düşüncesi tarafında Ernst Haeckel’in (1899–1904) radyolarya ve doğa levhaları ile D’Arcy Wentworth Thompson’ın (1917, On Growth and Form) büyüme fiziği yasalarının da kuramsal besleyiciler arasında olduğunu anın. Gündelik gelecek kurma, kıt kaynakla ve yerel bilgiyle geliştirilen pratikleri de kapsar; kurumsal vizyon filmlerinin erişim gücü ve amacı ise bambaşkadır. Eleştirel tasarım, tasarım kurgusu ve deneyimsel gelecekler birbirine temas eder ama eş anlamlı değildir; Dunne ve Raby bazı tasarım kurgusu örneklerini eleştirse de United Micro Kingdoms projesinin A Design Fiction alt başlığını korumuştur. İlerleyen slaytlardaki Yerli, crip ve Siyah düşünce gelenekleri bu haritanın devamı değil, kendi koşullarıyla yanında duran bağımsız hatlardır.',
+    presenterNote: 'Bu beş damarı eksiksiz bir tarihçe ya da kaçınılmaz biçimde RCA’da noktalanan bir ilerleme çizgisi gibi anlatmayın. Organik biçim düşüncesi tarafında Ernst Haeckel’in (1899–1904) radyolarya ve doğa levhaları ile D’Arcy Wentworth Thompson’ın (1917, On Growth and Form) büyüme fiziği yasalarının da kuramsal besleyiciler arasında olduğunu anın. Gündelik gelecek kurma, kıt kaynakla ve yerel bilgiyle geliştirilen pratikleri de kapsar; kurumsal vizyon filmlerinin erişim gücü ve amacı ise bambaşkadır. İlerleyen slaytlardaki Yerli, crip ve Siyah düşünce gelenekleri bu haritanın devamı değil, kendi koşullarıyla yanında duran bağımsız hatlardır.',
     sourceItems: [
       { label: 'Tek bir köken anlatısı değil, seçici bir harita. ' },
       { label: 'Beyond Speculative Design (2021), s. 24–84', href: BEYOND, textAfter: '; Dunne (1997), Bleecker (2009), Candy (2010): ' },
@@ -141,7 +136,7 @@ export const SLIDES_META: SlideMeta[] = [
     durationMin: 1,
     cumulativeTime: '5:00',
     specimen: 'colani-morph',
-    specimenCaption: 'Ortogonal Kutu → Colani Biyodinamik Eğrisi → Canlı ve Eleştirel Biyo-Spekülasyon (özgün karşılaştırma şeması).',
+    specimenCaption: 'Ortogonal Kutu → Colani Biyodinamik Eğrisi → Canlı ve Biyo-Spekülasyon (özgün karşılaştırma şeması).',
     interactionHint: 'Düğmelerle kutudan eğriye, eğriden ev içi metabolik döngüye geçin.',
     blocks: [
       { heading: 'Biçim', text: 'Dunne ve Raby, Colani’yi spekülatif endüstriyel tasarımın öncüleri arasında anar. Canon T90’ın kıvrımlı gövdesi bu biyodinamik dili elde tutulur kılar.', meta: 'Canon T90 · 1986' },
@@ -179,7 +174,7 @@ export const SLIDES_META: SlideMeta[] = [
   {
     num: 6,
     id: 'worlds',
-    title: 'Dört siyasal fabl',
+    title: 'Ulaşım için dört farklı gelecek',
     subtitle: 'United Micro Kingdoms: A Design Fiction (2013)',
     act: 'BİYO-EKSEN',
     durationMin: 3,
@@ -187,11 +182,12 @@ export const SLIDES_META: SlideMeta[] = [
     specimen: 'umk-digicar',
     specimenCaption: 'Siyasal kural değiştikçe araç da değişir: Digicars · Biocars · Very Large Bikes · 3 km’lik toryumla çalışan tren.',
     interactionHint: 'Dört dünya arasında geçiş yapın; kuralı, gerilimi ve dışarıda kalanları karşılaştırın.',
-    presenterNote: 'Bunlar geleceği tahmin eden toplumsal simülasyonlar değil, tasarlanmış dört siyasal fabldır. Önce iki karşıt dünyayı ekranda gösterin, ardından dört dünyanın kuralını, ulaşım aracını, gerilimini ve dışarıda bıraktıklarını karşılaştırma tablosuyla birlikte görünür tutun. Eşleştirmeleri hatasız aktarın: Digitarians, P5 fiyatlandırmalı Digicars kullanır; Bioliberals, yavaş, tankta yetiştirilen/biyoyakıtlı Biocars kullanır; Anarcho-Evolutionists, Very Large Bikes kullanır; Communo-Nuclearists ise sıfır büyüme ve nüfus sınırlarıyla 3 km’lik toryumla çalışan tren kullanır. Treni asla Bioliberals’a atamayın. Her yönetim kuralının kendi aracını nasıl sıradanlaştırdığını ve hangi insanları dışarıda bıraktığını sorun; seçilecek bir “en iyi dünya” yoktur. Statik sunumda tüm tabloyu okuyun, yalnızca isimlere ve araçlara indirgemeyin.',
+    presenterNote: '“Aynı yere gitmek istiyoruz. Neden bir dünyada göstergeye, diğerinde yol arkadaşlarımıza bakıyoruz?” Digitarians’ın Digicar’ında gösterge para ile zamanı karşılaştırır. P5 tarifesinde fiyat, hız, kişisel alan, öncelik ve mahremiyet hesaba katılır. Anarcho-Evolutionists’in büyük bisikletinde herkes aracın bir bölümünden sorumludur. Şimdi diğer iki dünyaya geçin. Bioliberals’ın yetiştirdiği biyoyakıtlı araçlarda hız önceliğini kaybeder. Communo-Nuclearists’in üç kilometrelik treninde nüfus sabittir. “Trende her ihtiyacınız karşılansa bile içeri kimin alınacağına kim karar verir?” Her araçtan onu olağan kılan toplumsal kurala dönün.',
     sourceItems: [
-      { label: 'Dunne & Raby, United Micro Kingdoms: A Design Fiction (2013). ' },
-      { label: 'Design Museum arşivi', href: 'https://designmuseum.org/exhibitions/2013/united-micro-kingdoms-umk', textAfter: '; ' },
-      { label: 'Speculative Everything, basılı s. 173–188', href: SE(184), textAfter: '. Yeni fiş metinleri ve sorular eğitim yorumlarıdır.' },
+      { label: 'Dunne & Raby, Speculative Everything (2013), United Micro Kingdoms, s. 173–176', href: SE(184), textAfter: ' · ' },
+      { label: 'Biocars, s. 180–182', href: SE(191), textAfter: ' · ' },
+      { label: 'Very Large Bikes, s. 183–184', href: SE(194), textAfter: ' · ' },
+      { label: 'Tren, s. 185–187', href: SE(196), textAfter: '.' },
     ],
   },
   {
@@ -212,12 +208,13 @@ export const SLIDES_META: SlideMeta[] = [
       { heading: 'Tercih edilen (Preferable)', text: 'Kimin için ve hangi değerlere göre arzu edilir? Muhtemel, makul ya da mümkün alanlarla kesişebilir.', meta: 'Değer' },
     ],
     prompt: 'Bunlar yüzdelik tahminler değil, nitel bakış açılarıdır; birbirini dışlayan dört kutu oluşturmazlar.',
-    presenterNote: 'Dört terimi sayısal olasılık yüzdelerine indirgemeden tanımlayın. Muhtemel, makul ve mümkün beklentiyle ilgilidir; tercih edilen ise normatif bir değer yargısıdır ve bu üç katmanın herhangi biriyle kesişebilir. Alttaki şema üç ayrı kaynağı tek ders görselinde yan yana getirir: Gelecekler konisi Candy ile Dunne & Raby uyarlamasıdır; geriye dönük planlama (backcasting) Phil Balagtas’ın tasarım çerçevesini referans alır; algısal köprü (perceptual bridge) ise James Auger’a (2013) aittir. Backcasting, algısal köprü, fantezi ya da Joseph Voros’un sonradan eklediği Projected ve Preposterous terimlerini Dunne & Raby’nin PPPP kategorileriymiş gibi sunmayın.',
+    presenterNote: '“Yolculuk verilerinin paylaşılması sizce yaygınlaşır mı? Peki bunu kim ister?” İlk yanıt beklentiyi, ikincisi değerleri tartışmaya açar. Dunne ve Raby’nin çiziminde tercih edilen alan muhtemel ve makul alanlarla kesişir. Şimdi iki ayrı yöntemi deneyin. “Verilerin yolcuda kaldığı bir gelecek için bugün hangi kural değişmeli?” Bu, gelecekten geriye planlama örneği. Tanıdık bir fişin bizi yabancı bir kurala götürmesi ise algısal köprüye örnek.',
     sourceItems: [
-      { label: 'Dunne & Raby’nin PPPP’si, Stuart Candy’den uyarlanır ve Joseph Voros’a atıf yapar: ' },
-      { label: '2013, basılı s. 3–6; s. 190, not 3', href: SE(14), textAfter: '. “Projected” ve “Preposterous”, Voros’un genişletilmiş terimleridir; burada ek PPPP kategorileri değildir. ' },
-      { label: 'Auger (2013)', href: 'https://doi.org/10.1080/14626268.2013.767276', textAfter: ' · ' },
-      { label: 'Balagtas, Making Futures Work', href: 'https://www.oreilly.com/library/view/making-futures-work/9781098148898/' },
+      { label: 'Dunne & Raby, Speculative Everything (2013), Stuart Candy’den uyarlanan PPPP, s. 3–5', href: SE(14), textAfter: ' · ' },
+      { label: 'Şema, s. 5', href: SE(16), textAfter: ' · ' },
+      { label: 'Voros atfı, s. 190, not 3', href: SE(201), textAfter: ' · ' },
+      { label: 'Auger (2013), Speculative Design: Crafting the Speculation', href: 'https://doi.org/10.1080/14626268.2013.767276', textAfter: ' · ' },
+      { label: 'UK Government Office for Science, The Futures Toolkit, Backcasting', href: 'https://www.gov.uk/government/publications/futures-toolkit-for-policy-makers-and-analysts/the-futures-toolkit-html', textAfter: '.' },
     ],
   },
   {
@@ -246,13 +243,11 @@ export const SLIDES_META: SlideMeta[] = [
     durationMin: 2,
     cumulativeTime: '14:00',
     specimen: 'hydro-pod',
-    specimenCaption: 'Ders için çizilmiş özgün şema; yerleştirmenin birebir planı değildir.',
+    specimenCaption: 'Superflux, Mitigation of Shock (London), 2017–2019.',
     interactionHint: 'Üç adımda ilerleyin: nesne ayrıntısı, bağlam ve birbirine rakip iki okuma.',
-    presenterNote: 'Yazmayı zorunlu kılmadan sınıftan kısa bir ilk gözlem alın ve üç adımda ilerleyin: nesne ayrıntısı, kurgusal bağlam ve birbiriyle yarışan iki okuma. Superflux, 2050 yılına ait kurgusal bir Londra dairesinde fiilen çalışan gıda yetiştirme sistemleri belgelemiştir; ancak bir düzeneğin teknik olarak çalışması o geleceği meşrulaştırmaz. Projede belgelenen yaratıcı uyum yaklaşımı ile sistemik sorumluluğun haneye devredilmesine dair ders içi karşı okumamızı açıkça ayırın. Tek bir “doğru” yorumu seçmek yerine her iki okumayı yan yana tutun. Sunucu bir varsayım örnekleyebilir ya da bu adımı atlayabilir. 10. slayta geçmeden önce içerik notunu kısaca duyurun ve dileyenlerin doğrudan 11. slayta geçebileceğini belirtin. Statik sunumda numaralı metin sırasını izleyin.',
+    presenterNote: 'Önce düzeneğe bakın. “Bu düzeneğin evde çalışması için neler gerekir?” Ardından bağlamı açın. Superflux, 2050 civarında geçen Londra dairesinde rafları, sis üreteçlerini ve bilgisayar fanlarını bir araya getirerek çalışan yetiştirme düzenekleri kurdu. Ekip, eldeki malzemelerle harekete geçebilmenin verdiği umudu vurguluyor. Biz de aynı rafa bakıp soralım. “Evinizde buna yer yoksa gıdaya nasıl erişirsiniz?” Sonraki örneğin içerik uyarısını okuyun ve dileyenlerin örneği atlayabileceğini belirtin.',
     sourceItems: [
-      { label: 'Superflux’ın Mitigation of Shock (Londra, 2017–2019) eserinden esinlenen özgün şema. ' },
-      { label: 'Proje belgeleri', href: 'https://superflux.in/index.php/work/mitigation-of-shock/', textAfter: ' ve ' },
-      { label: 'işleyen gıda yetiştirme sistemleri', href: 'https://www.instructables.com/Mitigation-of-Shock/', textAfter: '. Şema, yerleştirmenin planı değildir.' },
+      { label: 'Superflux, Mitigation of Shock (London), 2017–2019, yerleştirme ve çalışan düzenekler', href: 'https://superflux.in/work/mitigation-of-shock/', textAfter: '. Evdeki alan ve erişim sorusu ders yorumudur.' },
     ],
   },
   {
@@ -266,7 +261,7 @@ export const SLIDES_META: SlideMeta[] = [
     specimen: 'contested-split',
     specimenCaption: 'Önerme ile itiraz aynı görünümde; eleştiri gizli bir doğru yanıt değil, konumlanmış bir argümandır.',
     interactionHint: 'Önce içerik notunu okuyun; tam örnek, kısa özet veya bu örneği geçmek eşit derecede geçerlidir.',
-    presenterNote: 'Tam örneği açmadan önce gıda güvencesizliği ve tayınlamaya ilişkin içerik notunu okuyun. Kısa özet ya da bu örneği geçmek tam metinle eşit derecede geçerlidir; kimsenin tercihini açıklaması gerekmez. Projeyi Prado ve Oliveira’nın eleştirisiyle aynı ekranda yan yana tutun. Devlet eliyle karne dağıtımı kurgusunu Burton ve Nitta’ya, “felaket turizmi” itirazını ise Prado ve Oliveira’ya açıkça atfedin; sunucunun anonim hükmü gibi aktarmayın. Kimin bugün yaşadığı gerçekliğin bir başkası için distopik gelecek uyarısına dönüştüğünü sorun. Şok etkisini dikkat çekme aracı yapmayın ve eleştiriyi gizli bir doğru cevaba indirgemeyin. Örnek geçilirse, yalnızca bir provokasyonun sorguladığı hiyerarşiyi yeniden üretebileceğini belirtip 11. slayta devam edin.',
+    presenterNote: 'Tam örneği açmadan önce gıda güvencesizliği ve tayınlamaya ilişkin içerik notunu okuyun. Kısa özet ya da bu örneği geçmek tam metinle eşit derecede geçerlidir; kimsenin tercihini açıklaması gerekmez. Projeyi Prado ve Oliveira’nın eleştirisiyle aynı ekranda yan yana tutun. Devlet eliyle karne dağıtımı kurgusunu Burton ve Nitta’ya, “felaket turizmi” itirazını ise Prado ve Oliveira’ya açıkça atfedin; sunucunun anonim hükmü gibi aktarmayın. Kimin bugün yaşadığı gerçekliğin bir başkası için distopik gelecek uyarısına dönüştüğünü sorun. Şok etkisini dikkat çekme aracı yapmayın ve eleştiriyi gizli bir doğru cevaba indirgemeyin. Örnek geçilirse, yalnızca bir provokasyonun sorguladığı hiyerarşiyi yeniden üretebileceğini belirtip bir sonraki slayta geçin.',
     sourceItems: [
       { label: 'Michael Burton & Michiko Nitta, Republic of Salivation (2010–2011): ' },
       { label: 'proje söyleşisi', href: 'https://we-make-money-not-art.com/after_agri/', textAfter: '. Luiza Prado & Pedro Oliveira, ' },
@@ -327,11 +322,10 @@ export const SLIDES_META: SlideMeta[] = [
     specimen: 'maintenance-loop',
     specimenCaption: 'Çıkarımlar kesin tahminler değil, araştırılacak stüdyo varsayımlarıdır.',
     interactionHint: 'İki sorgu seçin; kural → yer değiştiren yük → etkilenen topluluk zincirini kurun.',
-    presenterNote: '9. slayttaki gıda yetiştiren daireye kısa bir dönüş yapın. Sınıftan dört sorgudan herhangi ikisini seçmesini isteyin: bakım, dışlanma, geçici çözüm ya da görünmezleşen mücadele. Somut bir akış izleyin: değişen kural, yer değiştiren iş yükü ve bundan etkilenen topluluk. Örneğin evde gıda yetiştirmek günlük bakım süresi gerektirir ve ücretsiz emeği kendi programını en az yönetebilenlere kaydırabilir. Bu zinciri kesin bir etki tahmini gibi değil, araştırılacak bir varsayım olarak çerçeveleyin. Katılım olmazsa iki sorguyu sunucu örnekleyebilir. Puanlama yapmayın ya da “kazanan” bir tasarım optimize etmeyin: Ward hesap verebilirlik sorgusunu, Glenn ise ikinci dereceden sonuçları düşünmeyi destekler; hiçbiri nedensel kesinlik vaat etmez.',
+    presenterNote: 'Superflux’ın dairesine dönün ve dört sorudan ikisini seçin. “Her hane kendi sebzesini yetiştirmek zorunda olsaydı ne değişirdi?” İlk sonucu örnekleyin. Fan bozulduğunda birinin onu onarması gerekir. Sonra bir adım daha gidin. “Tamirciyi beklemek için vardiyasını kaçıran birinin ücret kaybını kim karşılar?” Bu, derste kurduğumuz bir varsayım. “Bu varsayımı sınamak için kiminle konuşurduk?”',
     sourceItems: [
-      { label: 'Matt Ward, ' },
-      { label: 'Beyond Speculative Design (2021), s. 172–198', href: BEYOND, textAfter: ' ve Jerome C. Glenn, ' },
-      { label: 'Futures Research Methodology / Futures Wheel', href: 'https://millennium-project.org/publications-2/futures-research-methodology-version-3-0/', textAfter: ' temelinde eğitim sentezi. Sonuçlar hesaplanmış çıktılar değil, araştırılacak varsayımlardır.' },
+      { label: 'Superflux, Mitigation of Shock (London)', href: 'https://superflux.in/work/mitigation-of-shock/', textAfter: ' · ' },
+      { label: 'Jerome C. Glenn, The Futures Wheel, Futures Research Methodology 3.0', href: 'https://millennium-project.org/publications-2/futures-research-methodology-version-3-0/', textAfter: '. Bakım soruları ve vardiya örneği ders için geliştirildi.' },
     ],
   },
   {
@@ -343,8 +337,8 @@ export const SLIDES_META: SlideMeta[] = [
     durationMin: 1,
     cumulativeTime: '21:00',
     specimen: 'tension-cube',
-    specimenCaption: 'Dört yüz, dört alan: kural · topluluk · nesne · açık soru.',
-    interactionHint: 'Küpün yüzlerini sırayla okuyun; dört alanın birbirini nasıl gerdiğini izleyin.',
+    specimenCaption: 'Kural · Topluluk · Nesne · Açık soru',
+    interactionHint: 'Kartın dört alanını sırayla okuyun. Kuralı değiştirince kimin etkilendiğini tartışın.',
     presenterNote: 'Katılımcıları kendi kartlarına geçirmeden önce dört alanı da işlenmiş bu kurgusal örneği birlikte okuyun. Buradaki yer, kurum ve belge bütünüyle eğitim amacıyla kurgulanmıştır. Dört unsura tek tek dikkat çekin: küçük ve somut kural değişikliği, evrensel olmayan belirli bir topluluk ve onun bakım/dışlanma yükü, sıradan bir belge ve gerçekten açık bırakılmış bir soru. Katılımcılara ücret ödenmesi bakım nöbetlerini veya kimlik kaynaklı dışlanmayı kendiliğinden çözmez. Bu örnek bir yönetişim çözümü değil, görünür kılınmış bir gerilimdir. Öğrenciler örneği dönüştürebilir, bambaşka bir önerme seçebilir ya da kartı boş bırakabilir; örnek gösterilirken hiçbir öğrencinin taslağının üzerine yazılmaz.',
     sourceItems: [
       { label: 'Özgün eğitim kurgusu; ayrıntılar: ' },
@@ -387,11 +381,9 @@ export const SLIDES_META: SlideMeta[] = [
       { heading: 'Bir topluluk', text: 'Kimin zamanı, emeği veya söz hakkı görünmez bırakıldı?' },
       { heading: 'Bir soru', text: 'Sonraki stüdyo araştırmanız hangi gerilimi açık tutmalı?' },
     ],
-    presenterNote: '25 dakikalık ana akışı bu slaytta kapatın. Açılıştaki kurgusal ulaşım fişini ve verimlilik brief’ini kısaca hatırlatın; sınıftan bir varsayım, etkilenen bir topluluk ve yanıtı açık bir stüdyo sorusu düşünmesini isteyin, sessiz yanıtları da açıkça kabul edin. Amaç gelecek tahmini ustalığı ya da “daha iyi” bir geleceği kanıtlamak değil, konumlanmış nesne okuması ve üretken bir stüdyo sorusu kurabilmektir. Kanıt sınırını incelenen kaynaklarla sınırlı tutun: Araştırmalar belirli atölye bağlamlarında müzakereyi desteklediğini gösterse de sergilerin tek başına uzun vadeli politika ya da piyasa dönüşümü yarattığını bu kaynaklar kanıtlamaz; elbette hiçbir yerde böyle bir kanıt olamayacağı da iddia edilmez. 17. ve 18. slaytların ana sürenin dışında kalan isteğe bağlı başvuru sayfaları olduğunu belirtin ve uzun soluklu üretim çalışmasını sonraki stüdyo oturumuna bırakın.',
+    presenterNote: 'Fişteki “Varsayılan olarak paylaşılır” satırına dönün. “Gece vardiyasından çıktınız. Rotanızı gizlemek için her gün ek ücret öder miydiniz?” Birkaç saniye bekleyin. Bugünün ulaşımında kimin hangi koşulları belirlediğini düşünmelerini isteyin. Bugünkü bir ulaşım kartında hangi satırı değiştirmek istediklerini sorun.',
     sourceItems: [
-      { label: 'İncelenen çalışmalar sınırlı bağlamlarda düşünme ve müzakereyi destekler; sergilerin tek başına politika veya piyasaları değiştirdiğini kanıtlamaz. ' },
-      { label: 'Elsden vd. (2017)', href: 'https://doi.org/10.1145/3025453.3025503', textAfter: '; ' },
-      { label: 'Harrington & Dillahunt (2021)', href: 'https://doi.org/10.1145/3411764.3445723', textAfter: '. Bu sunumun öğrenmeye etkisi ölçülmedi.' },
+      { label: 'Dunne & Raby, Speculative Everything (2013), ulaşım üzerinden toplumsal değerleri tartışmak, s. 173–174', href: SE(184), textAfter: '. Fiş ders için hazırlandı.' },
     ],
   },
   {
@@ -541,7 +533,7 @@ export interface CaseEntry {
 
 export const CASE_LIBRARY: CaseEntry[] = [
   { title: 'United Micro Kingdoms: A Design Fiction', maker: 'Dunne & Raby', tradition: 'Birleşik Krallık spekülatif tasarımı', href: 'https://designmuseum.org/exhibitions/2013/united-micro-kingdoms-umk' },
-  { title: 'Republic of Salivation', maker: 'Burton & Nitta', tradition: 'spekülatif / eleştirel tasarım', href: 'https://we-make-money-not-art.com/after_agri/' },
+  { title: 'Republic of Salivation', maker: 'Burton & Nitta', tradition: 'spekülatif tasarım', href: 'https://we-make-money-not-art.com/after_agri/' },
   { title: 'TBD Catalog', maker: 'Near Future Laboratory, ed. Bleecker', tradition: 'tasarım kurgusu' },
   { title: 'Mitigation of Shock', maker: 'Superflux', tradition: 'deneyimsel iklim gelecekleri', href: 'https://superflux.in/index.php/work/mitigation-of-shock/' },
   { title: 'Tiger Penis Project', maker: 'Kuang-Yi Ku', tradition: 'sosyal tasarım / biyo-sanat', advisory: 'Dış kaynaklarda anatomik heykeller içerir.' },
@@ -551,7 +543,7 @@ export const CASE_LIBRARY: CaseEntry[] = [
   { title: 'Remote Access', maker: 'Critical Design Lab', tradition: 'engelli öncülüğünde crip teknobilim', href: 'https://www.criticaldesignlab.com/project/remote-access-party' },
   { title: 'Time Zone Protocols', maker: 'Black Quantum Futurism', tradition: 'Siyah kronopolitika', href: 'https://timezoneprotocols.space/about/' },
   { title: 'WE ARE HERE BECAUSE OF THOSE THAT ARE NOT (Black Trans Archive)', maker: 'Danielle Brathwaite-Shirley', tradition: 'Siyah trans karşı-arşivcilik', href: 'https://blacktransarchive.com/' },
-  { title: 'Growth Assembly', maker: 'Alexandra Daisy Ginsberg ve Sascha Pohflepp (çizim: Sion Ap Tomos)', tradition: 'eleştirel biyo-spekülasyon ve sentetik biyoloji', href: GROWTH },
+  { title: 'Growth Assembly', maker: 'Alexandra Daisy Ginsberg ve Sascha Pohflepp (çizim: Sion Ap Tomos)', tradition: 'biyo-spekülasyon ve sentetik biyoloji', href: GROWTH },
 ]
 
 export interface ReadingRoute {
@@ -572,4 +564,16 @@ export const READING_ROUTES: ReadingRoute[] = [
   { heading: 'Critical Design Lab · Remote Access', links: [{ label: 'Remote Access', href: 'https://www.criticaldesignlab.com/project/remote-access-party' }, { label: 'Crip Technoscience Manifesto', href: 'https://doi.org/10.28968/cftt.v5i1.29607' }] },
   { heading: 'Zaman standartları ve ret', links: [{ label: 'Time Zone Protocols', href: 'https://timezoneprotocols.space/about/' }, { label: 'WE ARE HERE BECAUSE OF THOSE THAT ARE NOT (Black Trans Archive)', href: 'https://blacktransarchive.com/' }] },
   { heading: 'Stüdyo yöntemleri', links: [{ label: 'Bendor & Lupetti (2024)', href: 'https://doi.org/10.1007/s10798-024-09908-3' }, { label: 'The Thing From The Future', href: THING }] },
+]
+
+export const photos = [
+  { file: 'digicars', page: 189, alt: 'Bir masa etrafında Digicar maketleri' },
+  { file: 'biocar', page: 191, alt: 'Biocar için hazırlanan biyolojik malzemeler' },
+  { file: 'bike', page: 194, alt: 'Çok kişilik bisikletin pedal düzeneği' },
+  { file: 'train', page: 198, alt: 'Tren maketinin yanında bir ziyaretçi' },
+]
+export const rooms = [
+  { file: 'kitchen', alt: 'Mutfakta bitki yetiştirme düzeneği' },
+  { file: 'lounge', alt: 'Londra dairesinin oturma odası' },
+  { file: 'newspaper', alt: 'Sehpadaki gazetenin gıda kıtlığına ilişkin manşeti' },
 ]

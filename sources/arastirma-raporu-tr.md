@@ -1,6 +1,6 @@
 # SPEKÜLATİF TASARIM
 
-## Eleştirel Gelecekler, Anlamsal Gradyan ve Biyo-Tasarım Ekseninde Kuramsal Bir İnceleme
+## Olası Dünyaları Gündelik Nesnelerle Düşünmek
 
 **Öğrenci No:** 2308A025  
 **Kurum:** Yıldız Teknik Üniversitesi, Sanat ve Tasarım Fakültesi, İletişim ve Tasarımı Bölümü  
@@ -245,35 +245,27 @@ Spekülatif ve eleştirel tasarıma yöneltilen temel akademik eleştiriler **ü
 
 ## 6. Etkileşimli Sunum Metodolojisi ve Pedagojik Tasarım
 
-TU Delft’te yürütülen ampirik yüksek lisans dersi, öğrencilerin bağımsız bir spekülatif tasarım nesnesi üretebilmesi için ortalama **84 çalışma saatine** gereksinim duyduğunu göstermiştir (Bendor & Lupetti, 2024). Bu nedenle 15 Aralık 2026 tarihli **25 dakikalık** sınıf içi sunum (16 ana slayt + 2 isteğe bağlı başvuru slaytı), pedagojik hedefini **UNESCO Gelecek Okuryazarlığı Laboratuvarları (FLL) 1–3. aşamalarıyla** (*Açığa Çıkarma / Reveal → Yeniden Çerçeveleme / Reframe → Yeniden Düşünme / Rethink*; Miller, 2018, s. 95–109; Carleton & Miller, 2023) sınırlar; uzun soluklu tasarım üretimini ise ders sonrası stüdyo çalışmasına bırakır.
+Sınıfta başlangıç noktası bir yolculuk fişidir. “Mahremiyet” satırını ek bir ücret olarak gören yolcu ne yapar? Öğrenci önce fişte gördüğünü tarif eder, sonra bu satırı olağan kılacak bir dünya kurar. Son adımda kendi ulaşım deneyimine dönerek bugün hangi verilerin hangi koşullarda paylaşıldığını sorar. Bu üç adım, geleceği düşünürken varsayımları açığa çıkarma, yeniden çerçeveleme ve yeniden düşünme yaklaşımından yararlanır (Miller, 2018, s. 95–109).
 
-### 6.1. Etkileşimli Web Portalı ve Beş Teslimatlı Ders Ekosistemi
+### 6.1. Sunum ve araştırma arşivi
 
-Ders paketi, herhangi bir yazılım kurulumu veya sunucu bağımlılığı olmadan doğrudan tarayıcıdan erişilebilen statik web portalı (`https://slyim.github.io/spekulatif-tasarim/`) üzerinde **çift kulvarlı** bir yapı kurar: **Araştırma kulvarı** birincil kaynaklarla doğrulanmış Spekülatif Tasarım kuramını merkeze alırken, **uygulamalı stüdyo projesi** bu kuramsal çerçeveyi spekülatif bir ekso-antropoloji incelemesine dönüştürür. Portalda erişilebilirlik, gerçek zamanlı **Three.js** WebGL 3B inceleme ve pedagojik şeffaflık ilkeleriyle birleştirilmiş beş teslimat yer alır:
+25 dakikalık seminerin 11 slaytı üç soruyu izler. Olası bir dünyayı nasıl kurarız? Bu dünyayı hangi nesne görünür kılar? O nesneyle yaşamanın sonuçlarını nasıl tartışırız? Açılışta sınıf kurgusal bir yolculuk fişinde bir tercih yapar. Gelecekler konisi, beklenen ile arzulanan arasındaki farkı gösterir. *United Micro Kingdoms* ve *Mitigation of Shock* üzerinden ulaşım ve gıda örnekleri incelenir. Son bölümde sınıfa tek bir soru yöneltilir. “Daha fazla sorun yaratmak için tasarım yapar mıydınız?”
 
-1. **18 Slaytlık Etkileşimli 3B Araştırma Sunumu (ve 18 Sayfalık PDF + Dönen 3B GIF Çıktıları):** 16 ana slayt (25 dakika) ve 2 isteğe bağlı başvuru slaytından oluşan sunumda her sahne sürüklenebilir, `Katı / Kafes / Röntgen` görünüm modları arasında geçiş yapabilen özgün bir 3B WebGL örneğini altı kuramsal etkileşimle birleştirir: (a) *Yolculuk Makbuzu* ve *A/B* önerme karşılaştırması (Slayt 1–2); (b) *Luigi Colani Biyo-Tasarım* biçim dönüşümü ve 5 duraklı *Anlamsal Gradyan* geçişi (Slayt 4–5); (c) *United Micro Kingdoms* dört siyasal fablı ve *Digicar / Biocar / Very Large Bike / 3 km’lik toryumla çalışan tren* 3B araç modelleri (Slayt 6); (d) etkileşimli *PPPP / Backcasting / Algısal Köprü* konisi ve *Konum Karşılaştırması* (Slayt 7–8); (e) *Mitigation of Shock* hidroponik modülü ve içerik uyarılı *Republic of Salivation* tartışması (Slayt 9–10); (f) *Ward / Glenn Bakım Denetimi* ve yalnızca tarayıcı belleğinde kalan dört alanlı *Stüdyo Gerilim Kartı* (Slayt 13–15). `Metin / tablo` ve `Hareketi Durdur` (`prefers-reduced-motion` uyumlu) denetimleri her slaytta erişilebilir tutulur ve renk hiçbir zaman tek bilgi taşıyıcısı olarak kullanılmaz.
-2. **Akademik Araştırma Raporu (A4 PDF + Markdown):** Birincil kaynaklarla doğrulanmış Spekülatif Tasarım kuramsal incelemesi, dört özgün analitik diyagram (Şekil 1–4) ve genişletilmiş YTÜ APA 7 kaynakça.
-3. **Uzay İnsanları: 1.000.000 Yıl İleride — Spekülatif Ekso-Antropoloji ve İnsan Morfolojisi Projesi (`#/spaceborne`):** Bu araştırma raporunun kuramsal merkezi **Spekülatif Tasarım** olmayı sürdürürken, bu modül kuramı gezegen ölçekli bir tasarım araştırmasına taşıyan **uygulamalı stüdyo projesi eşlikçisi** olarak konumlanır. Etkileşimli 3B morfoloji ve iskelet incelemesiyle desteklenen proje dört yapısal katmandan oluşur:
-   - **5 Temel Uzay Çevresel Baskısı:** *Mikro yerçekimi*, *radyasyon*, *kapalı çevreler*, *düşük patojen maruziyeti* ve *farklı yerçekimi düzeyleri* — insan bedenini yeniden biçimlendiren maddi ve fiziksel kısıtlar olarak ele alınır.
-   - **6 Uzay İnsanı Soyu:** *Yörünge İnsanı* (0G), *Ay İnsanı* (1/6G), *Mars İnsanı* (3/8G), *Derin Uzay İnsanı* (çok kuşaklı), *Kuşak Gemisi İnsanı* ve *Yapay Habitat İnsanı*.
-   - **6 Ayırt Edici Anatomik İnceleme ve Karşılaştırmalı Ölçek Modelleri:** *Gözler*, *deri*, *kemik yapısı*, *kulak ve denge*, *beden oranları* ve *saç* ekseninde uzun erimli uyarlanmalar ile Dünya insanı referanslı karşılaştırmalı **beden ve iskelet** ölçek modelleri.
-   - **5 Uzayda Yaşam Habitatı:** *Yörünge habitatları*, *Ay kentleri*, *Mars yerleşimleri*, *kuşak gemileri* ve *yapay habitatlar* — her anatomik değişimin yalnızca bilimkurgu estetiği değil, yeni toplumsal kurallar, gündelik ritüeller ve bakım emeği gerilimleri ürettiğini görünür kılar.
-4. **Canlı Çok Oyunculu Sınıf Sınavı (`#/quiz` — İsteğe Bağlı İkincil Sınıf Aracı):** Stüdyo içeriğiyle eşgüdümlü, ders sonrası pekiştirme ve tartışma için isteğe bağlı bir ikincil sınıf aracıdır. Sunucu ekranında üretilen 4 haneli oda kodu ve SVG karekod aracılığıyla katılımcılar kendi telefonlarından kurulum gerektirmeden bağlanabilir; sunucusuz `WSS / MQTT` ve yerel `BroadcastChannel` altyapısı üzerinden 12 soruluk etkileşimli geri bildirim akışı yürütülür.
-5. **Blooket Hazır Soru Seti (`Spekulatif_Tasarim_Blooket_TR.csv` — İsteğe Bağlı İkincil Sınıf Aracı):** Stüdyoyla senkronize ikinci bir isteğe bağlı sınıf eşlikçisi olarak, resmî 8 sütunlu Blooket CSV şablonuna uygun, doğrulanmış 20 çoktan seçmeli Türkçe sorudan oluşur.
+Araştırma arşivi 18 slaytın tamamını içerir. Arşivdeki biyo-tasarım karşılaştırmaları, ek örnekler ve kaynak dizini ders sonrası okumayı destekler. İsteyen katılımcılar 12 soruluk sınıf quizini ya da 20 soruluk Blooket setini kullanabilir.
 
-### 6.2. Erişilebilirlik, Etik ve Telif Hijyeni
+### 6.2. Katılım ve kaynak sınırları
 
-Sunum ve araştırma raporu, **WCAG 2.2 AA** (W3C, 2023) ve **W3C COGA** (W3C, 2021) ilkeleri doğrultusunda zamanlayıcı, otomatik slayt geçişi, puanlama, engellilik simülasyonu ve birinci kişi kimlik canlandırmasını kesin olarak dışlar (Nario-Redmond vd., 2017; Harrington vd., 2022). Tüm etkileşimli bileşenlerde klavye erişimi, görünür odak halkası, `Metin / tablo` ve `Açık anlatım` seçenekleri ile cezasız atlama veya boş bırakma yolları sunulur. Üçüncü taraf telifli görseller kopyalanıp gömülmemiş; yalnızca özgün analitik diyagramlar, köken ve lisans kaydı belgeli görseller ile doğrulanmış dış kaynak bağlantıları kullanılmıştır. Sınıf içi değerlendirme yaklaşımı olarak Ash ve Clayton’ın (2009) **DEAL** çerçevesi ve Eriksson vd.’nin (2021) **ipsatif değerlendirme** ölçütleri benimsenir; estetik parıltı veya "doğru geleceği seçme" yerine kuramsal doğruluk, kapsam ve toplumsal adalet duyarlılığı esas alınır.
+Sözlü tartışmaya katılım isteğe bağlıdır. Araştırma arşivindeki stüdyo kartını kullanmak isteyenler metni kendi cihazlarına indirebilir.
+
+Proje fotoğraflarının altında ilgili tasarımcı ve kaynak bağlantısı bulunur.
 
 ---
 
 ## 7. Sonuç
 
-Spekülatif tasarım, geleceği isabetle öngördüğü ya da tek başına kamu politikasını dönüştürdüğü için değil, bugünün doğal ve kaçınılmaz görünen sosyo-teknik varsayımlarını maddi önermelerle tartışılabilir kıldığı için tasarım kuramında özgün bir konum tutar. Birinci araştırma sorusunun gösterdiği üzere eleştirel tasarım (*post-optimal* nesne ve somutlaştırılmış eleştiri), spekülatif tasarım (*algısal köprü* ve *toplumsal düş kurma*), tasarım kurgusu (*diejetik prototip*), söylemsel tasarım (*düşünme aracı*), muhalif tasarım (*agonistik çoğulculuk*) ve deneyimsel gelecekler arasındaki sınırları korumak, alanın politik ve yöntemsel keskinliğini yitirmemesinin ön koşuludur.
+Spekülatif tasarım, bir varsayımı insanların gündelik hayatta karşılaşabileceği bir nesneye dönüştürür. Yolculuk fişine bir mahremiyet ücreti eklemek, verisini paylaşmadan seyahat etmenin kimin için mümkün olduğunu tartışmaya açar. Ücreti kaldırdığımızda bu kez paylaşım kararını kimin verdiğini sorabiliriz.
 
-İkinci soruya yanıt olarak geliştirilen özgün iki eksenli **Anlamsal Gradyan** (*Z0–Z3* × *L1–L4*) çerçevesi, Krippendorff ve Butter’ın ürün anlambilimini Anthony Dunne’ın yadırgatma süreklilikleri ve James Auger’in algısal köprüsüyle buluşturur; bir tasarımın ne zaman ticari olağanlıkta (*Z0*) soğurulup ne zaman güzel sanat sınırında (*Z3*) gündelik yaşamdan koptuğunu izleyici ve mekân göreliliğini gizlemeden çözümleyen açık bir ders aracı sunar. Üçüncü sorunun izlediği üzere Luigi Colani’nin 1970–1980’lerdeki biyodinamik form kırılmasından canlı malzeme ekolojilerine ve 2022–2026 organoid biyo-hesaplama tartışmalarına uzanan hat, biyolojiye yönelimin biçimsel bir taklit değil *"yaşamı tasarlamanın"* doğurduğu etik ve ekolojik kırılmalarla yüzleşme zorunluluğu olduğunu ortaya koyar.
-
-Bu çerçeve — etkileşimli 18 slaytlık kuramsal sunum ve *Uzay İnsanları: 1.000.000 Yıl İleride* stüdyo eşlikçisiyle desteklenerek — İstanbul’da yürütülen bir iletişim tasarımı seminerinde çoğul evrenli karşı-pratiklerle (Yerli protokoller, crip teknobilim, Siyah kronopolitika, karşı-arşivcilik ve *Critical Jugaad*) ve kentin kendi tasarım bienali geleneğiyle yan yana okunduğunda öğrencilere risksiz vitrin estetiği ya da kestirme gelecek haritaları değil; her *"tercih edilen"* gelecek iddiasının ardında **kimin bedel ödediğini, kimin bakım emeğini üstlendiğini ve kimin reddedebildiğini soran eleştirel pusulalar** kazandırır.
+*Mitigation of Shock* örneğinde aynı yöntem bizi bir mutfak rafından ev içi emeğe götürür. Gıda yetiştiren düzenek elektrik, alan ve düzenli bakım ister. Bu koşullara erişemeyen bir haneyi düşündüğümüzde geleceğe dair ilk önerimizi yeniden gözden geçiririz. Tartışmadan bugüne taşıyabileceğimiz şey, böyle bir sistemi tasarlarken kimin gündelik hayatını başlangıç noktası aldığımız sorusudur.
 
 ---
 
