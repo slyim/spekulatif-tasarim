@@ -1,8 +1,19 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { playCue } from '../lib/soundscape'
 
 const snoozed = ref(false)
 const replay = ref(false)
+
+function toggleClock(dream: boolean) {
+  if (dream) {
+    replay.value = !replay.value
+    playCue(replay.value ? 'dream' : 'select')
+  } else {
+    snoozed.value = !snoozed.value
+    playCue('select')
+  }
+}
 </script>
 
 <template>
@@ -12,7 +23,7 @@ const replay = ref(false)
       <h2>{{ dream ? 'Spekülatif tasarım' : 'Geleneksel tasarım' }}</h2>
       <strong>{{ dream ? 'Ya başka türlü olsaydı?' : 'Bir problemi nasıl çözebiliriz?' }}</strong>
       <button type="button" :aria-pressed="dream ? replay : snoozed"
-        @click="dream ? replay = !replay : snoozed = !snoozed">
+        @click="toggleClock(dream)">
         <span class="case" aria-hidden="true">
           <span class="glass">
             <span v-if="dream" class="film">

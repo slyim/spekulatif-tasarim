@@ -590,6 +590,7 @@ watch(index, (i, oldVal) => {
 watch([privacy, trips], () => playCue('receipt'))
 watch(chain, v => playCue(v === 0 ? 'fan-fault' : 'fan-stop'))
 watch(growthIdx, () => playCue('growth'))
+watch(shared, () => playCue('dream'))
 watch([concept, abMode, systemIdx, historyIdx, bridge, coneIdx, colaniIdx, augerIdx, hoaxMode, critiqueIdx, pluralIdx, lens, choice], () => playCue('select'))
 onMounted(() => {
   document.addEventListener('fullscreenchange', syncFull)

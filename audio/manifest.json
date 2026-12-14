@@ -1,1 +1,12 @@
-{"cues":{}}
+{
+  "cues": {
+    "step": "./audio/step.mp3",
+    "select": "./audio/select.mp3",
+    "receipt": "./audio/receipt.mp3",
+    "fan-fault": "./audio/fan-fault.mp3",
+    "fan-stop": "./audio/fan-stop.mp3",
+    "growth": "./audio/growth.mp3",
+    "dream": "./audio/dream.mp3",
+    "toggle": "./audio/toggle.mp3"
+  }
+}

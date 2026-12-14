@@ -15,33 +15,60 @@ const notes: Record<SoundCue, number[]> = {
 }
 
 let context: AudioContext | undefined
-let manifestRequested = false
+let manifestPromise: Promise<void> | undefined
 let cues: Partial<Record<SoundCue, unknown>> = {}
+const preloaded = new Map<SoundCue, HTMLAudioElement>()
 const playing = new Set<HTMLAudioElement>()
 
-async function loadManifest() {
-  try {
-    const response = await fetch('./audio/manifest.json')
-    if (response.ok) cues = (await response.json())?.cues ?? {}
-  } catch {
-    // The synth works offline and without a manifest.
+function isAudioPath(url: unknown): url is string {
+  if (typeof url !== 'string' || !/^(?:\.\/)?audio\//.test(url)) return false
+  return url.replace(/^\.\//, '').split('/').every(part =>
+    part.trim() && part !== '.' && part !== '..' && !/[\\%?#:\x00-\x1f\x7f]/.test(part)
+  )
+}
+
+function preloadManifestAudio() {
+  for (const [key, url] of Object.entries(cues) as [SoundCue, unknown][]) {
+    if (!isAudioPath(url) || preloaded.has(key)) continue
+    const audio = new Audio(url)
+    audio.preload = 'auto'
+    preloaded.set(key, audio)
   }
+}
+
+function loadManifest(): Promise<void> {
+  if (manifestPromise) return manifestPromise
+  manifestPromise = fetch('./audio/manifest.json')
+    .then(async response => {
+      if (response.ok) {
+        cues = (await response.json())?.cues ?? {}
+        preloadManifestAudio()
+      }
+    })
+    .catch(() => {
+      // The synth works offline and without a manifest.
+    })
+  return manifestPromise
+}
+
+function stopPlaying() {
+  for (const audio of playing) {
+    audio.pause()
+    audio.currentTime = 0
+  }
+  playing.clear()
 }
 
 export function setSoundEnabled(on: boolean): void {
   soundEnabled.value = on
   if (!on) {
-    for (const audio of playing) audio.pause()
-    playing.clear()
+    stopPlaying()
     void context?.close().catch(() => {})
     context = undefined
     return
   }
 
-  if (!manifestRequested) {
-    manifestRequested = true
-    void loadManifest()
-  }
+  void loadManifest()
   try {
     context ??= new AudioContext()
     if (context.state === 'suspended') void context.resume().catch(() => {})
@@ -77,20 +104,23 @@ function synthesize(ctx: AudioContext, cue: SoundCue) {
   })
 }
 
-function isAudioPath(url: unknown): url is string {
-  if (typeof url !== 'string' || !/^(?:\.\/)?audio\//.test(url)) return false
-  return url.replace(/^\.\//, '').split('/').every(part =>
-    part.trim() && part !== '.' && part !== '..' && !/[\\%?#:\x00-\x1f\x7f]/.test(part)
-  )
-}
-
-export function playCue(cue: SoundCue): void {
+async function triggerCue(cue: SoundCue): Promise<void> {
+  await loadManifest()
   if (!soundEnabled.value) return
+  if (cue === 'step') stopPlaying()
+
   const url = cues[cue]
   try {
     if (isAudioPath(url)) {
-      const audio = new Audio(url)
-      audio.volume = 0.32
+      let audio = preloaded.get(cue)
+      if (!audio) {
+        audio = new Audio(url)
+        audio.preload = 'auto'
+        preloaded.set(cue, audio)
+      }
+      audio.pause()
+      audio.currentTime = 0
+      audio.volume = cue === 'step' ? 0.28 : 0.36
       playing.add(audio)
       const release = () => playing.delete(audio)
       audio.onended = audio.onerror = release
@@ -101,4 +131,9 @@ export function playCue(cue: SoundCue): void {
   } catch {
     // Missing audio devices must never interrupt a slide change.
   }
+}
+
+export function playCue(cue: SoundCue): void {
+  if (!soundEnabled.value) return
+  void triggerCue(cue)
 }
