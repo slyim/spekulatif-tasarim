@@ -7,6 +7,7 @@ const ROOT_ASSET_PREFIXES = ['/sources/', '/downloads/', '/fonts/', '/gifs/', '/
 const REPO_ROOT = path.resolve(__dirname, '..')
 
 const MIME_TYPES: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
   '.pdf': 'application/pdf',
   '.md': 'text/markdown; charset=utf-8',
   '.csv': 'text/csv; charset=utf-8',

@@ -21,6 +21,7 @@ const emit = defineEmits<{ navigate: [path: string] }>()
     <section id="rapor">
       <h2>Kaynaklar</h2>
       <div class="links">
+        <a href="./sources/ortak-ruya.html" target="_blank" rel="noopener">Bu rüya kimin? (İsteğe bağlı sınıf etkinliği)</a>
         <a href="./downloads/Spekulatif_Tasarim_Arastirma_Raporu_TR.pdf">Araştırma raporu (PDF)</a>
         <a href="./sources/arastirma-raporu-tr.md">Rapor metni (Markdown)</a>
         <a href="#/slides?research=1" @click.prevent="emit('navigate', '/slides?research=1')">Araştırma arşivi (18 slayt)</a>

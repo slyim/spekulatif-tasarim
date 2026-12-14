@@ -7,7 +7,7 @@ const emit = defineEmits<{ navigate: [path: string] }>()
 const lesson = [
   { title: 'Spekülatif Tasarım', time: 1, source: 9, note: 'Bu mutfakta hangi ayrıntı size alışılmadık geliyor? Birkaç gözlem alın. Tasarımın bir gelecek tahmininden çok, farklı bir hayatı hayal edip tartışmaya yarayabileceğini söyleyin. Bu mutfağa birazdan döneceğiz.' },
   { title: 'Mahremiyet için ödeme yapar mıydınız?', time: 2, source: 1, note: 'Önce sınıftan el kaldırarak bir tercih yapmasını isteyin. Rota kaydını kapatın. Ayda 60 yolculuk için farkı gösterin. Ücret ve rota kaydı bu dersin varsayımları. Her gün bu yolu kullanan biri için seçim değişir mi?' },
-  { title: 'Spekülatif tasarım nedir?', time: 2, source: 2, note: 'Ya böyle olsaydı diye sorun. Bir koşulu değiştirip sonuçlarını gündelik bir nesneyle görünür kılıyoruz. Fiş, tartışmayı herkesin kendi deneyimiyle ilişkilendirebileceği bir karara dönüştürdü.' },
+  { title: 'Spekülatif tasarım nedir?', time: 2, source: 2, note: 'Aynı fişi dört açıdan okuyalım. Fişle bir tartışma başlatmak söylemsel tasarımın amacı. “Ya mahremiyet her yolculukta 10 TL olsaydı?” sorusu spekülatif tasarımın çıkış noktası. Bu dünyadan elimize geçen fiş bir tasarım kurgusu örneği. Peki rota kaydının kendiliğinden açık olmasını neden normal karşılıyoruz? Bu da eleştirel tasarımın sorusu.' },
   { title: 'Hangi gelecek?', time: 3, source: 7, note: 'Koni bugünden sağa doğru genişliyor. Aynı yolculuğu dört farklı soruyla okuyun. Tercih edilen bölgeyi kimin çizdiğini sorun. Bir kişinin beklediği gelecek, istediği gelecekten farklı olabilir.' },
   { title: 'Dört toplum, dört araç', time: 3, source: 6, note: 'Dunne ve Raby’nin 2013 tarihli United Micro Kingdoms projesinde ulaşım, dört farklı toplumsal düzeni görünür kılar. İki aracı karşılaştırın. Hangi araçta kiminle yolculuk edeceğinize siz karar verebiliyorsunuz?' },
   { title: 'Bu evde ne değişmiş?', time: 3, source: 9, note: 'Önce gördükleri bir ayrıntıyı tarif etmelerini isteyin. Sonra gazete ve mutfak fotoğraflarını gösterin. Superflux’ın kurguladığı Londra dairesi 2050 civarında geçiyor. Yerleştirmedeki yetiştirme düzenekleri gerçekten çalışıyordu.' },
@@ -125,13 +125,14 @@ onBeforeUnmount(() => {
         </template>
         <template v-else-if="index === 2">
           <p class="statement">Spekülatif tasarım, olası bir dünyayı nesneler ve deneyimler aracılığıyla somutlaştırır. Bu dünyada yaşamanın sonuçlarını tartışmaya açar.</p>
-          <b>“Ya böyle olsaydı?” sorusunu bir fişle deneyelim.</b>
+          <b>Aynı fişe dört açıdan bakalım.</b>
           <div class="sequence">
-            <p><b>Varsayım</b>Mahremiyet ücretli.</p>
-            <p><b>Nesne</b>Fişte yeni bir satır var.</p>
-            <p><b>Sonuç</b>Ödeyemeyen yolcu iz bırakıyor.</p>
+            <p><b>Spekülatif tasarım</b>Ya mahremiyet her yolculukta 10 TL olsaydı?</p>
+            <p><b>Tasarım kurgusu</b>Fişte “Mahremiyet +10 TL” yazıyor.</p>
+            <p><b>Söylemsel tasarım</b>Mahremiyetin bir fiyatı olmalı mı?</p>
+            <p><b>Eleştirel tasarım</b>Rota kaydı neden baştan açık?</p>
           </div>
-          <small>Dunne ve Raby · Speculative Everything, 2013, s. 2–6 · Ders yorumu</small>
+          <small>Ders yorumu · Dunne ve Raby (2013), Tharp ve Tharp (2019), Bleecker (2024)</small>
         </template>
         <template v-else-if="index === 3">
           <small>Bir bölge seçin. Aynı yolculuğu dört farklı açıdan düşünün.</small>
@@ -259,6 +260,7 @@ onBeforeUnmount(() => {
       <h2>Konuşmacı notları</h2>
       <small>{{ slide.time }} dk · {{ slide.title }}</small>
       <p>{{ slide.note }}</p>
+      <p v-if="index === lesson.length - 1"><a href="./sources/ortak-ruya.html" target="_blank" rel="noopener">İsteğe bağlı etkinliği aç · Bu rüya kimin?</a></p>
       <div class="sources">
         <template v-for="(item,i) in SLIDES_META[slide.source-1].sourceItems" :key="i">
           <a v-if="item.href" :href="item.href" target="_blank" rel="noopener">{{ item.label }}</a>
@@ -310,7 +312,7 @@ figcaption a:hover { text-decoration: underline; }
 button, select { font-size: max(.76em, 15px); border-radius: 0; padding: .6em .9em; min-height: 42px; width: fit-content; }
 button.forward { background: black; color: white; border-color: black; }
 button:hover:not(:disabled) { background: #eee; color: black; }
-.sequence { display: grid; grid-template-columns: repeat(3,1fr); gap: 2em; border-top: 1px solid; padding-top: 1em; margin-block: 2vh; }
+.sequence { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.3em; border-top: 1px solid; padding-top: 1em; }
 .sequence b { display: block; margin-bottom: .4em; }
 .diagram { display: grid; grid-template-columns: 1.1fr 1fr; gap: 5vw; align-items: center; }
 .diagram svg { width: 100%; max-height: 42vh; font-size: 16px; }

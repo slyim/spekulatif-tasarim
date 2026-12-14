@@ -66,8 +66,8 @@ Sjef van Gaalen’in 2018 taraması bu alanda 80 ayrı etiket saymıştır (Mitr
 |---|---|---|---|
 | **Eleştirel Tasarım** (Dunne, 1997; Dunne & Raby, 2001) | RCA CRD / Design Interactions | "Post-optimal" elektronik nesneler, fotoğraf, galeri | *Design noir* ve belirsizlik yoluyla tüketici/teknoloji normlarını sorgular. |
 | **Spekülatif Tasarım** (Auger, 2012/2013; Dunne & Raby, 2013) | RCA Design Interactions | Nesneler, senaryolar, sergiler, düşünce deneyleri | *Algısal köprü* (Auger) veya *toplumsal düş kurma* (D&R) ile "ya şöyle olsaydı?" sorusunu somutlaştırır. |
-| **Tasarım Kurgusu** (*Design Fiction*; Sterling, 2005/2012; Bleecker, 2009) | Bilimkurgu, HCI, Near Future Laboratory | Diejetik prototipler, kataloglar, kılavuzlar, kısa filmler | Kurgusal bir dünya içinden çıkmış sıradan nesnelerle inançsızlığı askıya alır; teknoloji sektörüne daha yakındır. |
-| **Söylemsel Tasarım** (*Discursive Design*; Tharp & Tharp, 2009/2019) | ABD Endüstriyel Tasarım | İşlevsel görünümlü nesneler + söylem çerçevesi | Ticari, sorumlu ve deneysel alanların yanında yalnızca fikir/söylem iletmeyi amaçlayan en geniş endüstriyel tasarım şemsiyesi. |
+| **Tasarım Kurgusu** (*Design Fiction*; Sterling, 2005/2012; Bleecker, 2009, 2024) | Bilimkurgu, HCI, Near Future Laboratory | Kataloglar, kılavuzlar, kısa filmler | İzleyici, kurgu dünyasında kullanılan gündelik nesnelerden o dünyanın nasıl işlediğini çıkarır. |
+| **Söylemsel Tasarım** (*Discursive Design*; Tharp & Tharp, 2009/2019) | ABD Endüstriyel Tasarım | Düşünme ve tartışma aracı olarak nesne | Tharp ve Tharp, öncelikle düşünmeye davet eden farklı tasarım pratiklerini bu başlık altında bir araya getirir. |
 | **Muhalif Tasarım** (*Adversarial Design*; DiSalvo, 2012) | STS, Siyaset Kuramı, Sivil HCI | Veri görselleştirmeleri, sivil yazılımlar, robotlar | Chantal Mouffe’un *agonistik çoğulculuğu* doğrultusunda yapısal güç çatışmasını ve uzlaşmazlığı görünür kılar. |
 | **Sorgulayıcı Tasarım** (*Interrogative Design*; Wodiczko, 1999) | Kamusal Sanat ve Tasarım (MIT) | İşlevsel sokak protezleri, kamusal projeksiyonlar | Dışlanmış topluluklarla doğrudan sokakta müdahale eder; pratik araç ile kamusal provokasyonu birleştirir. |
 | **Deneyimsel Gelecekler** (*Experiential Futures*; Candy, 2010) | Gelecek Çalışmaları / Manoa Okulu | Canlı yerleştirmeler, gerilla vitrinler, kart oyunları | Soyut senaryoları gündelik ortamlarda birinci elden duyusal karşılaşmalara çevirir (*"gelecekler yararına tasarım"*). |
@@ -80,6 +80,17 @@ Bu pratikler arasındaki **yöntemsel ve politik sınırlar** özellikle beş fi
 - **Tharp & Tharp’ın Sınıflandırması:** Bruce ve Stephanie Tharp (2009; 2019), *Core77*’de tanımladıkları *"Endüstriyel Tasarımın Dört Alanı"* (*ticari, sorumlu, deneysel, söylemsel*) üzerinden söylemsel tasarımı (*discursive design*) Londra/RCA’nın belirli estetik kodlarının ötesinde tüm endüstriyel tasarım disiplinine açılan bir *"düşünme aracı"* kategorisi olarak kurar.
 
 Son olarak, MoMA’nın *Design and the Elastic Mind* (2008) ve *Talk to Me* (2011) sergileri ile *Wired*’ın *"Artifacts from the Future"* köşesinin beslediği **galeri–blog geri bildirim döngüsü**, RCA tarzı işleri küreselleştirirken steril ve fotojenik beyaz küp estetiğini de istemeden ödüllendirmiştir (Mitrović vd., 2021, s. 8–9, 80–82). 2015 sonrasında alan **gündelik gelecek** (*future mundane*; Foster, 2013), **katılımcı spekülatif canlandırmalar** (Elsden vd., 2017; Farias vd., 2022) ve **insan-ötesi gelecekler** (Clarke vd., 2018; Akama vd., 2020) yönünde genişlemiş — ancak Serina Tarkhanian (2026), Batılı insan-ötesi tasarımın Yerli ilişkisel epistemolojileri atıfsız yeniden paketlediğine dikkat çekerek bu yönelimi uyarır. İstanbul’da ise 2012–2021 arasındaki beş **İstanbul Tasarım Bienali** (*Adhocracy*’den *Empatiye Dönüş*’e; İKSV, 2012–2021), spekülatif ve eleştirel tasarımı beyaz küp vitrininden çıkarıp kent, emek, pedagoji ve ekoloji tartışmalarıyla yüzleştirerek yerel iletişim tasarımı stüdyoları için eleştirel bir referans zemini kurmuştur (krş. Uyan Dur, 2021).
+
+**Bir fiş hangi anlamlarda tasarımdır?**
+
+Seminerdeki yolculuk fişinde yolcu, rotası kaydedilmesin diye ek ücret öder. Aynı fişi dört soruyla okuyabiliriz. Bu okuma, farklı yazarların yaklaşımlarını karşılaştırmak için derste kullandığımız bir yorumdur. Bir çalışma bu yaklaşımların birkaçını birden taşıyabilir.
+
+- **Söylemsel tasarım** (*discursive design*) nesnenin hangi tartışmayı başlattığıyla ilgilenir. Fişi gören iki yolcu, mahremiyetin fiyatı olup olamayacağını tartışmaya başlar (Tharp & Tharp, 2019).
+- **Spekülatif tasarım** (*speculative design*) bir koşulu değiştirip o dünyada yaşamanın sonuçlarını araştırır. Her yolculukta bu bedeli ödeseydik, bir ayın sonunda kimler rotasını gizleyebilirdi (Dunne & Raby, 2013, s. 2–6)?
+- **Tasarım kurgusu** (*design fiction*) o dünyanın içinde kullanılan bir nesne sunar. Yolcuya uzatılan fişteki tek satırdan ulaşım sisteminin hangi veriyi topladığını ve hangi seçeneği ücretlendirdiğini anlarız (Bleecker, 2024).
+- **Eleştirel tasarım** (*critical design*) bugün olağan saydığımız bir kabulü sorgular. Fişteki ücret neden tuhaf geliyor da bir uygulamanın varsayılan olarak konumumuzu kaydetmesi bize tanıdık geliyor (Dunne & Raby, 2013, s. 33–35)?
+
+Fişten ücret satırını kaldırıp sadece “Mahremiyet önemli midir?” diye sorsaydık sınıf yine tartışabilirdi. Fişin katkısı, bu genel soruya bir yolcu, bir bütçe ve her sabah tekrarlanan bir karar eklemesidir.
 
 ### 2.3. Gelecekler Konisi (PPPP vs. Voros), Geriye Dönük Planlama (*Backcasting*) ve Stüdyo Yöntemleri
 
@@ -259,6 +270,18 @@ Sözlü tartışmaya katılım isteğe bağlıdır. Araştırma arşivindeki st�
 
 Proje fotoğraflarının altında ilgili tasarımcı ve kaynak bağlantısı bulunur.
 
+### 6.3. İsteğe bağlı sınıf deneyi — Bu rüya kimin?
+
+Dunne ve Raby, *Speculative Everything*’in sonunda tasarımın gündelik hayatın başka türlü olabileceğini hayal etmemize nasıl yardım ettiğini anlatır. Buna *social dreaming* (toplumsal düş kurma) derler (2013, s. 189). Bu alıştırmada “düş” sözcüğünün iki anlamı arasında geçiş yapıyoruz. Uykuda gördüğümüz bir rüyadan tek bir sözcük alıp birlikte nasıl bir kampüste yaşamak istediğimizi tartışıyoruz. “Kolektif bilinç” burada bir benzetmedir. Üretilen görselden sınıfın ortak bir zihinsel durumu olduğu sonucunu çıkaramayız.
+
+MIT Media Lab’in Critical Matter grubunun *Ocean of Dreams* projesinde insanlar geleceğe dair dileklerini yazar. Katkılar, sözcüklerin ve dalgaların yer aldığı, sürekli değişen bir kamusal projeksiyona katılır (Critical Matter, t.y.). Bizim sınıf deneyimizde ise çok sayıda katkıdan tek bir kare çıkar. Bu fark, bir görüntünün ne zaman bir topluluk adına konuşmaya başladığını sormamızı sağlar.
+
+**Uygulama.** Seminerin ardından isteyenler Genially’de bir rüyadan hatırladıkları ya da uydurdukları tek bir kelimeyi paylaşır. Katılımcılar kelimelerin sınıfta gösterileceğini ve bir görsel üretim aracına aktarılacağını önceden bilir. Sunucu kişisel bilgileri ayıklar, tekrarları korur ve tüm uygun kelimeleri aynı isteme ekler. Sınıf önce kelime listesini görselle karşılaştırır. Hangi kelime bütün sahneyi değiştirdi? Hangisini bulamadık? Hangi ayrıntıyı kimse yazmadı?
+
+**Kurgusal duyuru.** “Yıl 2035. Her sabah ders başlamadan önce sınıfın ortak rüyası kampüs ekranlarında yayımlanır. Bugünkü yayına itiraz süresi saat 09.00’da doldu.” Görseli bu duyuruyla ikinci kez gösteririz. İlk dersine saat 10.00’da gelen biri kendi kelimesinin nasıl kullanıldığına itiraz edebilir mi?
+
+**Karşılaştırma.** Görsel aynı kalır. Bu kez duyurudaki tek kuralı değiştiririz. “Görsel ancak kelime gönderen herkes onay verirse yayımlanır.” Fikrini değiştiren bir kişiyle hiç yanıt vermeyen bir kişi için ne olur? Sınıftan her iki durumda da işleyen bir yayın kuralı yazmasını isteriz. Spekülatif önerme kampüsün bu uygulamayı benimsemesi, tasarım kurgusu ekrandaki duyuru, söylemsel amaç ise temsil yetkisini tartışmaya açmaktır.
+
 ---
 
 ## 7. Sonuç
@@ -311,6 +334,8 @@ Black Quantum Futurism. (2020–2026). *Time Zone Protocols*. https://timezonepr
 
 Bleecker, J. (2009). *Design fiction: A short essay on design, science, fact and fiction*. Near Future Laboratory. https://drbfw5wfjlxon.cloudfront.net/writing/DesignFiction_WebEdition.pdf
 
+Bleecker, J. (2024, 6 Ekim). *IFTF foresight talk: Design fiction, imagine the future mundane*. Near Future Laboratory. https://www.nearfuturelaboratory.com/talks/2022/04/iftf-future-mundane-talk/
+
 Blythe, M., Andersen, K., Clarke, R., & Wright, P. (2016). Anti-solutionist strategies: Seriously silly design fiction. *Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems* (s. 4968–4978). ACM. https://doi.org/10.1145/2858036.2858482
 
 Brathwaite-Shirley, D. (2020–günümüz). *WE ARE HERE BECAUSE OF THOSE THAT ARE NOT* (*Black Trans Archive*). https://blacktransarchive.com/
@@ -348,6 +373,8 @@ Cortical Labs. (2025). *CL1 Synthetic Biological Intelligence platform*. https:/
 Coulton, P., Lindley, J., & Akmal, H. A. (2016). Design fiction: Does the search for plausibility lead to deception? *Proceedings of DRS 2016*. https://doi.org/10.21606/drs.2016.148
 
 Critical Design Lab. (2020–günümüz). *Remote Access* ve *Access Statement*. https://www.criticaldesignlab.com/project/remote-access-party
+
+Critical Matter. (t.y.). *Ocean of Dreams*. MIT Media Lab. https://www.media.mit.edu/projects/ocean-of-dreams/overview/
 
 DiSalvo, C. (2012). *Adversarial design*. MIT Press. https://doi.org/10.7551/mitpress/8732.001.0001
 
