@@ -9,7 +9,7 @@ interface CityScene {
   color: string
   side: 'past' | 'today' | 'future'
   alt: string
-  question: string
+  caption: string
 }
 
 const scenes: CityScene[] = [
@@ -19,8 +19,8 @@ const scenes: CityScene[] = [
     file: 'gecmis-mumkun',
     color: '#81e1fa',
     side: 'past',
-    alt: '1940–50’lerde köprüsüz Boğaz’da yelkenli rüzgar vapurları, gelgit değirmenli iskele ve yüzen bostanlar.',
-    question: 'Ya Boğaz köprüleri yerine rüzgar vapurları seçilseydi?',
+    alt: 'Köprüsüz Boğaz’da yelkenli tekneler, ahşap iskeleler ve kıyıdaki yüzen bahçeler.',
+    caption: 'Köprüsüz Boğaz · Yelkenli deniz ulaşımı ve yüzen kıyı bahçeleri',
   },
   {
     name: 'Geçmiş · Makul',
@@ -29,7 +29,7 @@ const scenes: CityScene[] = [
     color: '#ffc177',
     side: 'past',
     alt: '1970’lerde Kız Kulesi karşısında sahil bostanları, bordo tramvay ve ahşap deniz hamamları.',
-    question: 'Ya sahiller otoyol yerine bostan ve tramvay kalsaydı?',
+    caption: '1970’ler · Otoyol yerine kıyı bostanları ve sahil tramvayı',
   },
   {
     name: 'Geçmiş · Muhtemel',
@@ -38,7 +38,7 @@ const scenes: CityScene[] = [
     color: '#ff9588',
     side: 'past',
     alt: '1960’larda köprüsüz ve gökdelensiz Boğaz kıyısı, klasik ahşap vapurlar ve düşük katlı Üsküdar.',
-    question: 'Ya İstanbul dikey yapılaşma olmadan büyüseydi?',
+    caption: '1960’lar · Dikey yapılaşmasız, alçak katlı Boğaz kıyısı',
   },
   {
     name: 'Bugün',
@@ -47,7 +47,7 @@ const scenes: CityScene[] = [
     color: '#fff',
     side: 'today',
     alt: 'İstanbul Boğazı, Üsküdar kıyısı ve Kız Kulesi’nin havadan görünümü.',
-    question: 'Bugünkü İstanbul’dan neyi korurdunuz?',
+    caption: 'Bugün · Üsküdar kıyısı ve Kız Kulesi’nden mevcut durum',
   },
   {
     name: 'Mümkün',
@@ -56,7 +56,7 @@ const scenes: CityScene[] = [
     color: '#81e1fa',
     side: 'future',
     alt: 'Kız Kulesi çevresinde köprülerle birbirine bağlanan yüzen mahalleler.',
-    question: 'Ya İstanbul denize yayılsaydı?',
+    caption: '2050 · Kız Kulesi çevresinde denize yayılan yüzen mahalleler',
   },
   {
     name: 'Makul',
@@ -65,7 +65,7 @@ const scenes: CityScene[] = [
     color: '#ffc177',
     side: 'future',
     alt: 'Gece vapurları ve ışıklarla aydınlanan kıyı pazarı.',
-    question: 'Ya iklim krizi hayatı geceye taşısaydı?',
+    caption: '2050 · İklim kriziyle geceye taşınan kıyı ve vapur hayatı',
   },
   {
     name: 'Muhtemel',
@@ -74,7 +74,7 @@ const scenes: CityScene[] = [
     color: '#ff9588',
     side: 'future',
     alt: 'Gün batımında iki kıyıyı da kaplayan otoyollar ve yoğun trafik.',
-    question: 'Ya kıyılar otoyola dönüşseydi?',
+    caption: '2050 · İki kıyıyı kaplayan otoyollar ve yoğun trafik',
   },
   {
     name: 'Tercih edilen',
@@ -83,7 +83,7 @@ const scenes: CityScene[] = [
     color: '#80efbe',
     side: 'future',
     alt: 'Ağaçların arasından geçen tramvay, sahil bahçeleri ve halka açık plajlar.',
-    question: 'Ya İstanbul kimin hayalindeki şehir olsaydı?',
+    caption: 'Tercih edilen · Yeşil sahil, ağaçlar arası tramvay ve kamusal kıyılar',
   },
 ]
 
@@ -113,11 +113,14 @@ function choose(i: number) {
         decoding="sync" :fetchpriority="i === today ? 'high' : 'auto'" :alt="scene.alt" :aria-hidden="current !== i"
         :class="{ visible: current === i, today: i === today }" />
     </div>
-    <h1 aria-live="polite">
-      <Transition name="question" mode="out-in">
-        <span :key="current">{{ scenes[current].question }}</span>
-      </Transition>
-    </h1>
+    <header class="city-head">
+      <h1>İstanbul 2050</h1>
+      <p class="scene-caption" aria-live="polite">
+        <Transition name="question" mode="out-in">
+          <span :key="current">{{ scenes[current].caption }}</span>
+        </Transition>
+      </p>
+    </header>
     <svg viewBox="0 0 920 330" role="group" aria-label="Alternatif geçmişten bugüne ve 2050’ye İstanbul · Çift yönlü koni" @click.stop>
       <line x1="60" y1="24" x2="860" y2="24" class="axis" />
       <line x1="460" y1="24" x2="460" y2="176" class="axis" />
@@ -168,10 +171,21 @@ function choose(i: number) {
   content: ''; z-index: -1;
   background: linear-gradient(#000d, #000a 20%, transparent 38%);
 }
+.city-head {
+  padding: 4.2vh 4vw 0;
+  text-align: center;
+}
 h1 {
-  color: white; text-transform: none; text-align: center; text-wrap: balance;
-  font: 500 clamp(1.55rem,3.1vw,4.2rem)/1.18 var(--font-mono);
-  max-width: 40ch; margin: 0 auto; padding: 5vh 4vw 0;
+  color: white;
+  text-wrap: balance;
+  font-size: clamp(1.85rem, 3.6vw, 3.6rem);
+  margin: 0;
+}
+.scene-caption {
+  font: 500 clamp(1rem, 1.55vw, 1.4rem)/1.3 var(--font-mono);
+  color: #e8eff8;
+  max-width: 52ch;
+  margin: 0.55rem auto 0;
 }
 svg { position: absolute; bottom: 1.5vh; right: 2vw; width: min(52vw, 76vh, 880px); }
 .axis { stroke: rgb(255 255 255 / 45%); stroke-width: 1.4; }

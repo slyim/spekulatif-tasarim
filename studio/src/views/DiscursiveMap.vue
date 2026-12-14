@@ -29,7 +29,7 @@ const approaches: Approach[] = [
   {
     name: 'Critical Design',
     tr: 'Eleştirel tasarım · Gündelik nesnelerle bugünün kabullerini sorgular (Dunne).',
-    clock: 'Neden her anımızı kaydetmek istiyoruz?',
+    clock: 'Her anımızı kaydetmek istememizin ardındaki alışkanlıkları sorguluyoruz.',
     core: true,
   },
   {
@@ -71,8 +71,8 @@ const approaches: Approach[] = [
   },
   {
     name: 'Speculative Design',
-    tr: 'Spekülatif tasarım · “Ya … olsaydı?” diye sorar ve cevabı elle tutulur bir nesneye çevirir (Dunne & Raby).',
-    clock: 'Ya her sabah rüyamızı tekrar izleyebilseydik?',
+    tr: 'Spekülatif tasarım · Olası bir geleceği gündelik bir nesnede somutlaştırır (Dunne ve Raby).',
+    clock: 'Saat çalınca dün geceki rüyamızı yeniden izleyebiliyoruz.',
     core: true,
   },
   {
@@ -106,8 +106,8 @@ function chooseApproach(item: Approach, idx: number) {
 <template>
   <figure class="map">
     <div class="intro">
-      <h1>Spekülatif tasarım nerede?</h1>
-      <p>Tharp ve Tharp, nesneyle tartışma açan bütün yaklaşımları tek bir şemsiyenin altına alıyor; spekülatif tasarım bunlardan sadece biri. Birine tıklayın, aynı çalar saatin nasıl değiştiğini görün.</p>
+      <h1>Söylemsel Tasarım Haritası</h1>
+      <p>Tharp ve Tharp, nesnelerle tartışma başlatan yaklaşımları bir araya getirir. Bir yaklaşım seçin ve aynı çalar saatin nasıl değiştiğine bakın.</p>
     </div>
     <div class="root"><strong lang="en">Discursive Design</strong><span>Söylemsel tasarım</span></div>
     <div class="example" aria-live="polite">
@@ -154,8 +154,7 @@ p { margin: 0; text-wrap: pretty; }
   align-self: start;
   margin-top: 1.8vh;
   border-left: 3px solid #80efbe;
-  padding: .3em 0 .3em 1em;
-  background: rgb(8 12 18 / 42%);
+  padding: .3em 1em;
 }
 .example small { display: block; color: #80efbe; font-size: .78em; font-family: var(--font-mono); }
 .example .desc { margin-top: .35em; font-size: .82em; color: #d5e2f0; line-height: 1.42; }

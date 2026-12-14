@@ -145,7 +145,7 @@ const traditions = [
         <p class="band-note">Dune projem, canlı rüya atölyesi ve sınıf quizi seminerin içinde değil; her birinin kendi sayfası var.</p>
         <div class="portal-grid">
           <a class="portal-card" href="#/slides" @click.prevent="emit('navigate', '/slides')">
-            <strong>26 sayfalık etkileşimli seminer</strong>
+            <strong>27 sayfalık etkileşimli seminer</strong>
             <span>Tam ekran görseller, Tasarım Sistemleri matrisi, 15 yaklaşımlı Söylemsel Tasarım haritası, çift yönlü geçmiş/gelecek konisi ve 3B modeller.</span>
           </a>
           <a class="portal-card" href="#/ornitopter" @click.prevent="emit('navigate', '/ornitopter')">
@@ -162,7 +162,7 @@ const traditions = [
           </a>
           <a class="portal-card" href="#/belgeler" @click.prevent="emit('navigate', '/belgeler')">
             <strong>Belgeler ve istem kaydı</strong>
-            <span>Tüm yapay zekâ görsel istemleri, özgün fotoğraf şeffaflığı ve 26 slaytlık kaynak haritası.</span>
+            <span>Tüm yapay zekâ görsel istemleri, özgün fotoğraf şeffaflığı ve 27 slaytlık kaynak haritası.</span>
           </a>
           <a class="portal-card" href="#/slides?research=1" @click.prevent="emit('navigate', '/slides?research=1')">
             <strong>Araştırma arşivi (18 slayt)</strong>

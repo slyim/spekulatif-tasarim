@@ -6,6 +6,7 @@ import { playCue } from '../lib/soundscape'
 const props = defineProps<{
   kind: 'clock' | 'tooth'
   title: string
+  titleLang?: 'en' | 'tr'
   phase: number
   labels: string[]
   stories: string[]
@@ -469,7 +470,7 @@ onBeforeUnmount(disposeScene)
     </div>
 
     <header class="overlay-copy">
-      <h1>{{ title }}</h1>
+      <h1 :lang="titleLang || 'en'">{{ title }}</h1>
       <p :key="phase" aria-live="polite">{{ stories[phase] }}</p>
       <small>
         <a :href="creditHref" target="_blank" rel="noopener">{{ creditLabel }}</a>

@@ -63,12 +63,13 @@ try {
 
       await futureMuhtemel.click()
       assert.equal(await futureMuhtemelGroup.getAttribute('aria-pressed'), 'true')
-      await page.getByRole('heading', { name: 'Ya kıyılar otoyola dönüşseydi?' }).waitFor({ timeout: 3000 })
+      await page.getByRole('heading', { name: 'İstanbul 2050' }).waitFor({ timeout: 3000 })
+      await page.getByText('2050 · İki kıyıyı kaplayan otoyollar ve yoğun trafik').waitFor({ timeout: 3000 })
 
       await bugun.click()
       await page.mouse.move(5, 5)
       await check('bugun')
-      await page.getByRole('heading', { name: 'Bugünkü İstanbul’dan neyi korurdunuz?' }).waitFor({ timeout: 3000 })
+      await page.getByText('Bugün · Üsküdar kıyısı ve Kız Kulesi’nden mevcut durum').waitFor({ timeout: 3000 })
       await page.waitForFunction(() => getComputedStyle(document.querySelector('.city img.visible')).opacity === '1', null, { timeout: 3000 })
     }
     await page.keyboard.press('ArrowRight')

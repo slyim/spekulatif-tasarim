@@ -154,10 +154,16 @@ try {
   await page.waitForFunction(() => !!document.fullscreenElement)
   await page.keyboard.press('f')
   await page.waitForFunction(() => !document.fullscreenElement)
-  for (let step = 1; step <= 26; step++) {
+  for (let step = 1; step <= 27; step++) {
     await seminar.locator(`[data-step="${step}"]`).waitFor()
     assert.equal(await page.locator('.obs-topbar').count(), 0)
     assert.equal(await seminar.getByRole('link', { name: 'Projem' }).count(), 0)
+    const heading = seminar.locator('h1')
+    if (step <= 25) assert.doesNotMatch(await heading.textContent(), /\?/, 'Question in heading on slide ' + step)
+    if ([11, 15, 16, 17, 19, 21, 22].includes(step)) {
+      assert.equal(await heading.getAttribute('lang'), 'en', 'Title language on ' + step)
+      assert.doesNotMatch(await heading.innerText(), /İ/, 'Turkish uppercase in English heading on ' + step)
+    }
     if (step === 1) {
       assert.match(await seminar.locator('h1').textContent(), /Spekülatif Tasarım/)
       assert.equal(await seminar.locator('canvas').count(), 1)
@@ -167,7 +173,7 @@ try {
       await click('Rüyayı izle')
       assert.equal(await seminar.locator('.dream button').getAttribute('aria-pressed'), 'true')
     } else if (step === 3) {
-      assert.match(await seminar.locator('h1').textContent(), /Spekülatif tasarım nedir/)
+      assert.match(await seminar.locator('h1').textContent(), /Spekülatif Tasarım/)
       await seminar.getByRole('button', { name: /Sonuç/ }).click()
       assert.match(await seminar.locator('.statement').textContent(), /toplumsal ve etik/)
       assert.match(await seminar.locator('.reading').textContent(), /Aynı odada/)
@@ -176,13 +182,13 @@ try {
       assert.match(await seminar.locator('.ab-list').textContent(), /Sorun çözmek/)
       await click('B · Spekülatif tasarım')
     } else if (step === 5) {
-      assert.match(await seminar.locator('h1').textContent(), /Tasarım sistemleri/)
+      assert.match(await seminar.locator('h1').textContent(), /Tasarım Sistemleri/)
       await seminar.getByRole('button', { name: /Ürün tasarımı/ }).click()
       assert.match(await seminar.locator('.reading').textContent(), /Tasarım odaklı düşünme/)
       await seminar.getByRole('button', { name: /Spekülatif tasarım/ }).click()
       assert.match(await seminar.locator('.reading').textContent(), /toplumu ve amacı/)
     } else if (step === 6) {
-      assert.match(await seminar.locator('h1').textContent(), /Spekülatif tasarım nerede/)
+      assert.match(await seminar.locator('h1').textContent(), /Söylemsel Tasarım/)
       assert.equal(await seminar.locator('ul li button').count(), 15)
       assert.equal(await seminar.getByRole('button', { name: 'Speculative Design', exact: true }).getAttribute('aria-pressed'), 'true')
       await click('Critical Design')
@@ -210,7 +216,7 @@ try {
     } else if (step === 10) {
       await click('Eleştirel tasarım')
       assert.match(await seminar.locator('.reading').textContent(), /Rota kaydı/)
-      assert.match(await seminar.locator('h1').textContent(), /Bir fiş/)
+      assert.match(await seminar.locator('h1').textContent(), /Bir Fiş/)
       await page.keyboard.press('n')
       assert.ok(await seminar.locator('dialog').isVisible())
       await page.keyboard.press('Escape')
@@ -257,9 +263,12 @@ try {
         assert.ok(await portrait.evaluate(img => img.complete && img.naturalWidth > 0), file)
         assert.equal(await portrait.evaluate(img => getComputedStyle(img).filter), 'none', file)
       }
+      assert.match(await seminar.locator('.reading').textContent(), /Alex Zivanovic/)
       await click('Deney')
       assert.match(await seminar.locator('.reading').textContent(), /Time/)
     } else if (step === 16) {
+      assert.match(await heading.textContent(), /Flypaper Robotic Clock/)
+      assert.match(await seminar.locator('.overlay-copy a').textContent(), /Alex Zivanovic/)
       await click('Tartışma')
       assert.equal(await seminar.locator('canvas').count(), 1)
       await click('Fotoğraf')
@@ -307,19 +316,29 @@ try {
       assert.match(await seminar.locator('.reading').textContent(), /Vapur/)
       assert.match(await seminar.locator('.consent-note').textContent(), /Rıza notu/)
     } else if (step === 26) {
+      assert.equal(await heading.textContent(), 'Son Kritik Soru')
+      assert.equal((await seminar.locator('.statement').textContent()).match(/\?/g)?.length, 1)
       await click('Açık')
       assert.match(await seminar.locator('.reading').textContent(), /izin/)
+      await click('Kapalı')
+      assert.equal(await seminar.locator('.clock-switch').getAttribute('data-state'), 'Kapalı')
+    } else if (step === 27) {
+      assert.equal(await heading.textContent(), 'Kaynakça')
+      const refs = await seminar.locator('.bib-grid li').count()
+      assert.ok(refs >= 14 && refs <= 16, 'Expected 14–16 bibliography entries')
+      assert.equal(await seminar.locator('.bib-links a[href="#/belgeler"]').count(), 1)
+      assert.equal(await seminar.locator('.bib-links a[href$=".pdf"]').count(), 1)
     }
-    assert.equal(await seminar.locator('.page-number').innerText(), step + ' / 26')
+    assert.equal(await seminar.locator('.page-number').innerText(), step + ' / 27')
     await page.evaluate(async () => {
       await document.fonts.ready
       await Promise.all([...document.images].filter(i => i.complete && i.naturalWidth).map(i => i.decode().catch(() => {})))
       await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))
     })
     await assertNoOverflow(page, 'Seminar ' + step)
-    assert.ok(await page.evaluate(() => document.body.scrollHeight <= innerHeight + 1), 'Projector height on ' + step)
+    assert.ok(await page.evaluate(() => Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) <= 720), 'Projector height on ' + step)
     await page.screenshot({ path: shot('seminar-' + step + '.png') })
-    if (step < 26) await page.keyboard.press([8,9,18].includes(step) ? 'PageDown' : 'ArrowRight')
+    if (step < 27) await page.keyboard.press([8,9,18].includes(step) ? 'PageDown' : 'ArrowRight')
   }
   await page.keyboard.press('Escape')
   await page.locator('.cover').waitFor()
@@ -498,6 +517,7 @@ try {
   await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))
   assert.equal(await page.locator('.obs-topbar').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(11, 15, 22)')
   assert.equal(await page.locator('.prompt-row').count(), 14)
+  assert.equal(await page.locator('.docs-page tbody tr').count(), 27)
   await assertNoOverflow(page, 'Documentation desktop')
   await page.screenshot({ path: shot('belgeler.png') })
 
@@ -513,6 +533,13 @@ try {
   await assertNoOverflow(page, 'Ortak Ruya fallback desktop')
 
   // 5. Mobile 390x844 responsive overflow & render verification
+  await mobilePage.goto(`${base}/#/slides`)
+  for (let step = 1; step <= 27; step++) {
+    await mobilePage.locator(`.seminar [data-step="${step}"]`).waitFor()
+    await mobilePage.evaluate(() => document.fonts.ready)
+    await assertNoOverflow(mobilePage, 'Mobile seminar ' + step, 390)
+    if (step < 27) await mobilePage.keyboard.press('PageDown')
+  }
   for (const [route, file] of [
     ['/#/', 'mobile-landing.png'],
     ['/#/belgeler', 'mobile-belgeler.png'],
@@ -527,6 +554,7 @@ try {
     ['/#/slides?step=18', 'mobile-fan.png'],
     ['/#/slides?step=21', 'mobile-growth.png'],
     ['/#/slides?step=23', 'mobile-plural.png'],
+    ['/#/slides?step=27', 'mobile-references.png'],
     ['/#/quiz', 'mobile-quiz.png'],
     ['/#/ruya', 'mobile-ruya.png'],
   ]) {
@@ -576,19 +604,19 @@ print(f'BLOOKET CSV OK: 20 rows valid, slots=5/5/5/5, longest={longest}/20')
     status: 'pass',
     checkedAt: new Date().toISOString(),
     servedRoot: rootDir,
-    seminar: 26, archive: 18,
+    seminar: 27, archive: 18,
     roomCode,
     errors,
     checks: [
       'Root deployment server + static assets + Blooket 20-row CSV (5/5/5/5 slots, <=4/20 longest)',
       'LandingHub book typography, YTU logo, Superflux image and focused presentation route',
-      '26 seminar slides (incl. Design Systems & mirrored cone) and 18 archive slides',
+      '27 seminar slides (incl. Design Systems & mirrored cone) and 18 archive slides',
       'Global dark editorial system across #/ornitopter, #/quiz, #/slides, #/ruya, and /sources/ortak-ruya.html',
       'LiveQuiz host room creation (#/quiz?role=player&room= QR), solo flow',
-      'Mobile 390x844 zero horizontal overflow (<=392px) across all routes including #/ruya',
+      'Mobile 390x844 zero horizontal overflow on all 27 seminar slides and responsive checks across other routes',
     ],
   }, null, 2))
-  console.log('E2E PASS: 26 seminar slides, 18 archive slides, dark system, Dune project, quiz and mobile verified')
+  console.log('E2E PASS: 27 seminar slides, 18 archive slides, dark system, Dune project, quiz and mobile verified')
 } finally {
   await hostCtx.close()
   await mobileCtx.close()
