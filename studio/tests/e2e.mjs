@@ -149,7 +149,7 @@ try {
   await page.waitForFunction(() => !!document.fullscreenElement)
   await page.keyboard.press('f')
   await page.waitForFunction(() => !document.fullscreenElement)
-  for (let step = 1; step <= 12; step++) {
+  for (let step = 1; step <= 13; step++) {
     await seminar.locator(`[data-step="${step}"]`).waitFor()
     assert.equal(await page.locator('.obs-topbar').count(), 0)
     assert.doesNotMatch(await seminar.textContent(), /Dune|ornitopter|stillsuit/i)
@@ -163,6 +163,16 @@ try {
       await click('Sonuç')
       assert.match(await seminar.locator('.reading').textContent(), /Aynı odada/)
     } else if (step === 3) {
+      assert.match(await seminar.locator('h1').textContent(), /Spekülatif tasarım nerede/)
+      assert.equal(await seminar.locator('ul li').count(), 15)
+      assert.equal(await seminar.getByRole('button', { name: 'Speculative Design', exact: true }).getAttribute('aria-pressed'), 'true')
+      await click('Critical Design')
+      assert.match(await seminar.locator('.example').textContent(), /kaydetmek/)
+      await click('Design Fiction')
+      assert.match(await seminar.locator('.example').textContent(), /30 gün/)
+      await click('Speculative Design')
+      assert.match(await seminar.locator('figcaption').textContent(), /Tharp.*2019.*s\. 84/)
+    } else if (step === 4) {
       const toggle = seminar.getByRole('checkbox')
       assert.equal(await toggle.isChecked(), false)
       assert.match(await seminar.locator('dl').textContent(), /30 TL$/)
@@ -170,47 +180,47 @@ try {
       assert.match(await seminar.locator('dl').textContent(), /40 TL$/)
       await seminar.getByRole('slider').press('ArrowRight')
       assert.match(await seminar.locator('dl').textContent(), /80 TL$/)
-    } else if (step === 4) {
+    } else if (step === 5) {
       await click('Eleştirel tasarım')
       assert.match(await seminar.locator('.reading').textContent(), /Rota kaydı/)
       assert.match(await seminar.locator('h1').textContent(), /Bir fiş/)
       await page.keyboard.press('n')
       assert.ok(await seminar.locator('dialog').isVisible())
       await click('Kapat')
-    } else if (step === 5) {
+    } else if (step === 6) {
       await click('Tercih edilen')
       await seminar.locator('img.visible').waitFor()
       assert.match(await seminar.locator('img.visible').getAttribute('src'), /tercih.webp/)
-    } else if (step === 6) {
+    } else if (step === 7) {
       await click('Tartışma')
       assert.match(await seminar.locator('img').getAttribute('src'), /clock.png/)
-    } else if (step === 7) {
+    } else if (step === 8) {
       await click('Gazete')
       await click('Mutfak')
       assert.match(await seminar.locator('article').textContent(), /2050/)
-    } else if (step === 8) {
+    } else if (step === 9) {
       await seminar.getByRole('slider').press('End')
       assert.ok(await seminar.locator('.rotor.stopped').count())
       assert.match(await seminar.locator('article').textContent(), /ücreti/)
-    } else if (step === 9) {
+    } else if (step === 10) {
       await click('Kurgu')
       assert.match(await seminar.locator('article').textContent(), /MIBEC/)
-    } else if (step === 10) {
+    } else if (step === 11) {
       await click('Tüm sınıf')
       assert.match(await seminar.locator('.reading').textContent(), /iznini/)
-    } else if (step === 11) {
+    } else if (step === 12) {
       await click('Örneği göster')
       assert.match(await seminar.locator('.reading').textContent(), /Vapur/)
-    } else if (step === 12) {
+    } else if (step === 13) {
       await click('Açık')
       assert.match(await seminar.locator('.reading').textContent(), /izin/)
     }
-    assert.equal(await seminar.locator('.page-number').innerText(), step + ' / 12')
+    assert.equal(await seminar.locator('.page-number').innerText(), step + ' / 13')
     await page.evaluate(() => document.fonts.ready)
     await assertNoOverflow(page, 'Seminar ' + step)
     assert.ok(await page.evaluate(() => document.body.scrollHeight <= innerHeight + 1), 'Projector height on ' + step)
     await page.screenshot({ path: shot('seminar-' + step + '.png') })
-    if (step < 12) await page.keyboard.press([3,8].includes(step) ? 'PageDown' : 'ArrowRight')
+    if (step < 13) await page.keyboard.press([4,9].includes(step) ? 'PageDown' : 'ArrowRight')
   }
   await page.keyboard.press('Escape')
   await page.locator('.cover').waitFor()
@@ -345,7 +355,8 @@ try {
     ['/#/', 'mobile-landing.png'],
     ['/#/ornitopter', 'mobile-ornitopter.png'],
     ['/#/slides?slide=1', 'mobile-slide-01.png'],
-    ['/#/slides?step=6', 'mobile-seminar.png'],
+    ['/#/slides?step=3', 'mobile-umbrella.png'],
+    ['/#/slides?step=7', 'mobile-seminar.png'],
     ['/#/quiz', 'mobile-quiz.png'],
   ]) {
     await mobilePage.goto(`${base}${route}`, { waitUntil: 'networkidle' })
@@ -359,16 +370,19 @@ try {
   const csvCheck = execFileSync('python', ['-'], {
     input: `
 import csv
-with open(r'${path.join(rootDir, 'downloads', 'Spekulatif_Tasarim_Blooket_TR.csv')}', 'r', encoding='utf-8', newline='') as f:
-    r = csv.DictReader(f)
-    expected = ['Question #', 'Question Text', 'Answer 1', 'Answer 2', 'Answer 3 (Optional)', 'Answer 4 (Optional)', 'Time Limit (sec) (Max: 300 seconds)', 'Correct Answer(s) (Only include Answer #)']
-    assert r.fieldnames == expected, f'Bad headers: {r.fieldnames}'
-    rows = list(r)
-    assert len(rows) == 20, f'Expected 20 rows, got {len(rows)}'
-    for row in rows:
-        assert row['Question Text'].strip()
-        assert row['Answer 1'].strip() and row['Answer 2'].strip()
-        assert row['Correct Answer(s) (Only include Answer #)'] in {'1', '2', '3', '4'}
+with open(r'${path.join(rootDir, 'downloads', 'Spekulatif_Tasarim_Blooket_TR.csv')}', 'r', encoding='utf-8-sig', newline='') as f:
+    rows = list(csv.reader(f))
+    if rows and not any(c.strip() for c in rows[0]):
+        rows = rows[1:]
+    headers = [' '.join(h.split()).lower() for h in rows[0]]
+    expected = ['question #', 'question text', 'answer 1', 'answer 2', 'answer 3 (optional)', 'answer 4 (optional)', 'time limit (sec) (max: 300 seconds)', 'correct answer(s) (only include answer #)']
+    assert headers == expected, f'Bad headers: {headers}'
+    data = [dict(zip(headers, r)) for r in rows[1:]]
+    assert len(data) == 20, f'Expected 20 rows, got {len(data)}'
+    for row in data:
+        assert row['question text'].strip()
+        assert row['answer 1'].strip() and row['answer 2'].strip()
+        assert row['correct answer(s) (only include answer #)'] in {'1', '2', '3', '4'}
 print('BLOOKET CSV OK: 20 rows valid')
 `,
     env: { ...process.env, PYTHONUTF8: '1' },
@@ -381,19 +395,19 @@ print('BLOOKET CSV OK: 20 rows valid')
     status: 'pass',
     checkedAt: new Date().toISOString(),
     servedRoot: rootDir,
-    seminar: 12, archive: 18,
+    seminar: 13, archive: 18,
     roomCode,
     errors,
     checks: [
       'Root deployment server + static assets + Blooket 20-row CSV',
       'LandingHub book typography, YTU logo, Superflux image and focused presentation route',
-      '12 seminar slides and 18 separate archive slides, photographs and interactive exercises',
+      '13 seminar slides and 18 separate archive slides, photographs and interactive exercises',
       'Ornithopter views, wing positions, legacy links and seating rules',
       'LiveQuiz host room creation (#/quiz?role=player&room= QR), solo flow',
       'Mobile 390x844 zero horizontal overflow (<=392px) across #/, #/ornitopter, #/slides?slide=1, #/quiz',
     ],
   }, null, 2))
-  console.log('E2E PASS: 12 seminar slides, 18 archive slides, separate Dune project, quiz and mobile verified')
+  console.log('E2E PASS: 13 seminar slides, 18 archive slides, separate Dune project, quiz and mobile verified')
 } finally {
   await hostCtx.close()
   await mobileCtx.close()

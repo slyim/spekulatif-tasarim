@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import AlarmComparison from './AlarmComparison.vue'
+import DiscursiveMap from './DiscursiveMap.vue'
 import IstanbulFutures from './IstanbulFutures.vue'
 import { SLIDES_META, rooms } from '../data/slidesData'
 
@@ -8,9 +9,10 @@ const props = defineProps<{ step: string | null }>()
 const emit = defineEmits<{ navigate: [path: string] }>()
 const lesson = [
   { id: 'alarm', title: 'Spekülatif Tasarım', time: '00:00–01:15', source: 0, note: 'Hocam, “Rüyalarımızı okuyup izleyebilsek nasıl olurdu?” diye sorduğunda ben de çok merak ettim. İki saate bakalım. Solda ertelemeye basın. Sağda rüyayı oynatın. Bu, İstanbul görselleriyle hazırladığım kurgusal bir kayıt. Sizce bu kaydı kimler izleyebilmeli? Burada aynı nesneye iki farklı soruyla yaklaşıyoruz. Bir tasarım ikisini de sorabilir.' },
-  { id: 'definition', title: 'Spekülatif tasarım nedir?', time: '01:15–02:30', source: 2, note: 'Az önce saatten rüyamızı izledik. Peki bu özellik yarın hayatımıza girseydi neler değişirdi? Üç başlığı sırayla açın. Varsayımımızı elle tutulur kılan şey, saatin üstündeki “Rüyayı izle” düğmesi. Düğmeye kimin basabildiğini sorduğumuz an bugünkü mahremiyet tercihlerimizi de konuşmaya başlıyoruz. Şimdi aynı soruyu her gün aldığımız bir bilete taşıyalım.' },
-  { id: 'receipt', title: 'Mahremiyet için ödeme yapar mıydınız?', time: '02:30–04:15', source: 1, note: 'Önce sınıftan el kaldırarak bir tercih yapmasını isteyin. Rota kaydını kapatın. Ayda 60 yolculuk için farkı gösterin. Ücret ve rota kaydı bu dersin varsayımları. Her gün bu yolu kullanan biri için seçim değişir mi?' },
-  { id: 'lenses', title: 'Bir fiş, dört bakış açısı', time: '04:15–06:15', source: 2, note: 'Aynı fişi dört açıdan okuyalım. Fişle bir tartışma başlatmak söylemsel tasarımın amacı. “Ya mahremiyet her yolculukta 10 TL olsaydı?” sorusu spekülatif tasarımın çıkış noktası. Bu dünyadan elimize geçen fiş bir tasarım kurgusu örneği. Peki rota kaydının kendiliğinden açık olmasını neden normal karşılıyoruz? Bu da eleştirel tasarımın sorusu.' },
+  { id: 'definition', title: 'Spekülatif tasarım nedir?', time: '01:15–02:30', source: 2, note: 'Az önce saatten rüyamızı izledik. Peki bu özellik yarın hayatımıza girseydi neler değişirdi? Üç başlığı sırayla açın. Varsayımımızı elle tutulur kılan şey, saatin üstündeki “Rüyayı izle” düğmesi. Düğmeye kimin basabildiğini sorduğumuz an bugünkü mahremiyet tercihlerimizi de konuşmaya başlıyoruz. Şimdi bu yaklaşımın diğer eleştirel ve alternatif tasarımlar arasındaki yerine bakalım.' },
+  { id: 'umbrella', title: 'Spekülatif tasarım nerede?', time: '02:30–03:30', source: 0, note: 'Bruce ve Stephanie Tharp, nesneler üzerinden tartışma başlatan 15 yaklaşımı “Söylemsel Tasarım” (Discursive Design) çatısı altında topluyor. Bizim önümüzde sunulan Eleştirel Tasarım da, Tasarım Kurgusu da, Spekülatif Tasarım da bu şemsiyenin içinde. Çalar saat örneğimiz üzerinden üçüne sırayla basın: eleştirel tasarım bugünkü alışkanlığı sorgular, tasarım kurgusu kurgusal dünyanın ayrıntısını gösterir, spekülatif tasarım “Ya … olsaydı?” diye sorar. Kaynak: Tharp ve Tharp (2019), Discursive Design, MIT Press, s. 84. Şimdi bu bakış açısını her gün aldığımız bir bilete taşıyalım.' },
+  { id: 'receipt', title: 'Mahremiyet için ödeme yapar mıydınız?', time: '03:30–04:45', source: 1, note: 'Önce sınıftan el kaldırarak bir tercih yapmasını isteyin. Rota kaydını kapatın. Ayda 60 yolculuk için farkı gösterin. Ücret ve rota kaydı bu dersin varsayımları. Her gün bu yolu kullanan biri için seçim değişir mi?' },
+  { id: 'lenses', title: 'Bir fiş, dört bakış açısı', time: '04:45–06:15', source: 2, note: 'Aynı fişi dört açıdan okuyalım. Fişle bir tartışma başlatmak söylemsel tasarımın amacı. “Ya mahremiyet her yolculukta 10 TL olsaydı?” sorusu spekülatif tasarımın çıkış noktası. Bu dünyadan elimize geçen fiş bir tasarım kurgusu örneği. Peki rota kaydının kendiliğinden açık olmasını neden normal karşılıyoruz? Bu da eleştirel tasarımın sorusu.' },
   { id: 'city', title: 'İstanbul 2050', time: '06:15–07:45', source: 7, note: 'Koninin geniş alanı mümkün, onun içindeki alan makul, dar alan muhtemel gelecekleri gösteriyor. Kesikli alan bir değer yargısı. Sınıftan bir kıyı seçmesini isteyin. Hangisini bekliyoruz, hangisinde yaşamak istiyoruz? Kıyı yeşillendiğinde orada yaşayanlar mahallede kalabilecek mi? Başlangıçtaki fotoğraf günümüz İstanbul’unu temsil ediyor. Dört gelecek senaryosunun görselleri Gemini ile üretildi. Dunne ve Raby, Speculative Everything, s. 5.' },
   { id: 'clock', title: 'Bir saatin çalışması için kaç sinek feda ederdin?', time: '07:45–09:30', source: 0, note: 'Önce fotoğrafı gösterin. Bu bir tuzak mı, saat mi? Sinekleri evden uzaklaştırmakla bir saati çalıştırmak için yakalamak arasındaki farkı sorun.' },
   { id: 'home', title: 'Bu evde ne değişmiş?', time: '09:30–10:15', source: 9, note: 'Önce gördükleri bir ayrıntıyı tarif etmelerini isteyin. Sonra gazete ve mutfak fotoğraflarını gösterin. Superflux’ın kurguladığı Londra dairesi 2050 civarında geçiyor. Yerleştirmedeki yetiştirme düzenekleri gerçekten çalışıyordu.' },
@@ -160,6 +162,7 @@ onBeforeUnmount(() => {
       :key="index" :data-step="index+1" :data-topic="slide.id" :class="{ split: ['receipt','clock','home','fan','tooth'].includes(slide.id) }">
       <IstanbulFutures v-if="slide.id === 'city'" />
       <AlarmComparison v-else-if="slide.id === 'alarm'" />
+      <DiscursiveMap v-else-if="slide.id === 'umbrella'" />
       <div v-else class="copy">
         <h1 aria-live="polite">{{ slide.title }}</h1>
         <template v-if="slide.id === 'definition'">
