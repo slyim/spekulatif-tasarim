@@ -121,12 +121,12 @@ export function ornithopter() {
       for(const z of [.25,.65,.85]) block([0,0,z],[.25,.21,.07],plate,wing)
     }
   }
-  function spread(open: number) {
+  function spread(open: number, beat = 0) {
     hinges.forEach((wing,n)=>{
       const i=n%4
       wing.rotation.order='YXZ'
       wing.rotation.y=wing.scale.z*((1-open)*(1.36+.052*i)+open*(-.38+i*.33))
-      wing.rotation.x=wing.scale.z*(i-1.5)*.042
+      wing.rotation.x=wing.scale.z*((i-1.5)*.042+beat*(i%2===0?1:-1))
     })
   }
   spread(1)

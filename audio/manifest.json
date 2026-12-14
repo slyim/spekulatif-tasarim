@@ -43,6 +43,9 @@
     ],
     "toggle": [
       "./audio/toggle.mp3"
+    ],
+    "ornithopter": [
+      "./audio/ornithopter-flight.mp3"
     ]
   }
 }

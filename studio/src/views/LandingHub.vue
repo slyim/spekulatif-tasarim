@@ -150,7 +150,7 @@ const traditions = [
           </a>
           <a class="portal-card" href="#/ornitopter" @click.prevent="emit('navigate', '/ornitopter')">
             <strong>Projem: Dune / Ornitopter</strong>
-            <span>Seminerden ayrı tasarım projem — 3B ornitopter modeli ve erişim kuralları alıştırması.</span>
+            <span>Seminerden ayrı tasarım projem — çöl ortamında etkileşimli 3B ornitopter modeli ve kanat sesi.</span>
           </a>
           <a class="portal-card" href="#/ruya" @click.prevent="emit('navigate', '/ruya')">
             <strong>Bu rüya kimin? (Canlı atölye)</strong>

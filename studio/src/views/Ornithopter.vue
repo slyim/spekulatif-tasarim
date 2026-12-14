@@ -1,198 +1,469 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { ornithopter } from '../three/ornithopter'
 
-const exercise = ref<HTMLElement>()
 const canvas = ref<HTMLCanvasElement>()
 const unavailable = ref(false)
 const opening = ref(100)
-const reversed = ref(false)
-const rule = ref(0)
-const first = computed(() => reversed.value ? 'Sağlık görevlisi' : 'İşçi')
-const seat = computed(() => rule.value ? 'Sağlık görevlisi' : first.value)
-const camera = new THREE.OrthographicCamera(-12,12,8,-8,.1,120)
-let controls: OrbitControls
-let model: ReturnType<typeof ornithopter>
+const soundOn = ref(false)
+
+const HERO_POS = new THREE.Vector3(-16.5, 9.2, 13.5)
+const HERO_TARGET = new THREE.Vector3(0, 2.7, 0)
+const TOP_POS = new THREE.Vector3(0, 32, 0.01)
+
+const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.2, 260)
+let controls: OrbitControls | undefined
+let model: ReturnType<typeof ornithopter> | undefined
 let cleanup: (() => void) | undefined
 let draw = () => {}
+let flightAudio: HTMLAudioElement | null = null
+
+function syncAudioParams() {
+  if (!flightAudio) return
+  const open = Math.max(0, Math.min(1, opening.value / 100))
+  flightAudio.volume = 0.14 + 0.42 * open
+  flightAudio.playbackRate = 0.72 + 0.38 * open
+}
+
+async function toggleAudio() {
+  if (!flightAudio) {
+    flightAudio = new Audio('./audio/ornithopter-flight.mp3')
+    flightAudio.loop = true
+    flightAudio.preload = 'auto'
+  }
+  if (soundOn.value) {
+    flightAudio.pause()
+    soundOn.value = false
+    return
+  }
+  syncAudioParams()
+  try {
+    await flightAudio.play()
+    soundOn.value = true
+  } catch {
+    soundOn.value = false
+  }
+}
 
 function view(top = false) {
-  if (top) camera.position.set(0,30,.01)
-  else camera.position.set(-18,17,12)
-  camera.zoom = top ? Math.min(1, camera.top / 11.6) : 1
-  camera.updateProjectionMatrix()
+  if (!controls) return
+  const damping = controls.enableDamping
+  controls.enableDamping = false
+  camera.position.copy(top ? TOP_POS : HERO_POS)
+  controls.target.copy(HERO_TARGET)
   controls.update()
+  controls.enableDamping = damping
   draw()
 }
-watch(opening, value => {
-  model.spread(value / 100)
+
+watch(opening, (value) => {
+  model?.spread(value / 100, 0)
+  syncAudioParams()
   draw()
 })
 
+function createDustTexture(): THREE.CanvasTexture | null {
+  const texCanvas = document.createElement('canvas')
+  texCanvas.width = texCanvas.height = 32
+  const ctx = texCanvas.getContext('2d')
+  if (!ctx) return null
+  const grad = ctx.createRadialGradient(16, 16, 1, 16, 16, 16)
+  grad.addColorStop(0, 'rgba(235, 200, 145, 0.9)')
+  grad.addColorStop(0.5, 'rgba(230, 196, 142, 0.35)')
+  grad.addColorStop(1, 'rgba(230, 196, 142, 0)')
+  ctx.fillStyle = grad
+  ctx.fillRect(0, 0, 32, 32)
+  return new THREE.CanvasTexture(texCanvas)
+}
+
 onMounted(() => {
-  const el = canvas.value!
-  const context = el.getContext('webgl2', { antialias: true, alpha: true })
-  if (!context) { unavailable.value = true; return }
-  const renderer = new THREE.WebGLRenderer({ canvas: el, context, alpha: true })
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+  const el = canvas.value
+  if (!el) return
+  const context = el.getContext('webgl2', { antialias: true, alpha: false })
+  if (!context) {
+    unavailable.value = true
+    return
+  }
+
+  const renderer = new THREE.WebGLRenderer({ canvas: el, context, alpha: false })
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.12
+
   const scene = new THREE.Scene()
-  scene.environmentIntensity = 1.15
+  scene.background = new THREE.Color(0x0c1118)
+  scene.fog = new THREE.FogExp2(0x282018, 0.0115)
+  scene.environmentIntensity = 0.95
+
   const room = new RoomEnvironment()
   const pmrem = new THREE.PMREMGenerator(renderer)
   const env = pmrem.fromScene(room)
   scene.environment = env.texture
   room.dispose()
   pmrem.dispose()
-  const sun = new THREE.DirectionalLight(0xfff3d9,2.15)
-  sun.position.set(-5,9,4)
-  const rim = new THREE.DirectionalLight(0x81e1fa,1.45)
-  rim.position.set(10,6,-12)
-  const bounce = new THREE.DirectionalLight(0xffc177,.75)
-  bounce.position.set(2,-8,6)
+
+  // Dusk desert sky dome (slate zenith to warm copper-amber horizon)
+  const skyGeo = new THREE.SphereGeometry(160, 32, 20)
+  const skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    fog: false,
+    uniforms: {
+      uZenith: { value: new THREE.Color(0x0c1118) },
+      uMid: { value: new THREE.Color(0x242933) },
+      uHorizon: { value: new THREE.Color(0xb98048) },
+      uSunDir: { value: new THREE.Vector3(-18, 5, -10).normalize() },
+    },
+    vertexShader: `
+      varying vec3 vDir;
+      void main() {
+        vDir = normalize(position);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uZenith, uMid, uHorizon, uSunDir;
+      varying vec3 vDir;
+      void main() {
+        float h = clamp(vDir.y, 0.0, 1.0);
+        vec3 col = mix(uHorizon, uMid, smoothstep(0.0, 0.24, h));
+        col = mix(col, uZenith, smoothstep(0.18, 0.72, h));
+        float sun = pow(max(dot(normalize(vDir), uSunDir), 0.0), 18.0);
+        col += vec3(0.45, 0.28, 0.12) * sun;
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `,
+  })
+  const sky = new THREE.Mesh(skyGeo, skyMat)
+  scene.add(sky)
+
+  // Procedural sculpted Arrakis sand dunes
+  const duneGeo = new THREE.PlaneGeometry(240, 240, 120, 120)
+  duneGeo.rotateX(-Math.PI / 2)
+  const posAttr = duneGeo.attributes.position
+  const colors = new Float32Array(posAttr.count * 3)
+  const crest = new THREE.Color(0xb68d57)
+  const trough = new THREE.Color(0x483725)
+  const tint = new THREE.Color()
+  for (let i = 0; i < posAttr.count; i++) {
+    const x = posAttr.getX(i)
+    const z = posAttr.getZ(i)
+    const primary = Math.sin(x * 0.055 + z * 0.032) * 2.1 + Math.cos(z * 0.048 - x * 0.022) * 1.4
+    const ridge = (1 - Math.abs(Math.sin(x * 0.038 - z * 0.029))) * 1.15
+    const ripple = Math.sin(x * 0.42 + z * 0.16) * 0.08
+    const y = primary + ridge + ripple - 1.35
+    posAttr.setY(i, y)
+    const blend = THREE.MathUtils.clamp((y + 3.2) / 5.4, 0, 1)
+    tint.copy(trough).lerp(crest, blend)
+    colors[i * 3] = tint.r
+    colors[i * 3 + 1] = tint.g
+    colors[i * 3 + 2] = tint.b
+  }
+  duneGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3))
+  duneGeo.computeVertexNormals()
+  const duneMat = new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    roughness: 0.94,
+    metalness: 0.02,
+  })
+  scene.add(new THREE.Mesh(duneGeo, duneMat))
+
+  // Drifting warm sand dust motes
+  const moteCount = 360
+  const motePositions = new Float32Array(moteCount * 3)
+  for (let i = 0; i < moteCount; i++) {
+    motePositions[i * 3] = (Math.random() - 0.5) * 90
+    motePositions[i * 3 + 1] = 0.2 + Math.random() * 14
+    motePositions[i * 3 + 2] = (Math.random() - 0.5) * 90
+  }
+  const moteGeo = new THREE.BufferGeometry()
+  moteGeo.setAttribute('position', new THREE.BufferAttribute(motePositions, 3))
+  const dustTex = createDustTexture()
+  const moteMat = new THREE.PointsMaterial({
+    color: 0xe6c48e,
+    size: 0.28,
+    map: dustTex ?? undefined,
+    transparent: true,
+    opacity: 0.58,
+    depthWrite: false,
+  })
+  const motes = new THREE.Points(moteGeo, moteMat)
+  scene.add(motes)
+
+  // Three-point warm desert illumination
+  const sun = new THREE.DirectionalLight(0xffcf8b, 2.7)
+  sun.position.set(-18, 12, -10)
+  const rim = new THREE.DirectionalLight(0x81e1fa, 1.15)
+  rim.position.set(14, 9, 14)
+  const bounce = new THREE.DirectionalLight(0xd99b52, 0.85)
+  bounce.position.set(0, -6, 4)
+  const hemi = new THREE.HemisphereLight(0x9fb2c7, 0x6b4b2a, 1.0)
+
   model = ornithopter()
-  scene.add(model.body,sun,rim,bounce,new THREE.HemisphereLight(0xe6f1ff,0x1a2233,1.15))
-  controls = new OrbitControls(camera,el)
+  model.body.position.y = 2.9
+  model.spread(opening.value / 100, 0)
+  scene.add(model.body, sun, rim, bounce, hemi)
+
+  controls = new OrbitControls(camera, el)
   controls.enablePan = false
-  controls.minZoom = .6
-  controls.maxZoom = 3
-  draw = () => renderer.render(scene,camera)
-  controls.addEventListener('change',draw)
-  view()
+  controls.enableDamping = true
+  controls.dampingFactor = 0.07
+  controls.minDistance = 9
+  controls.maxDistance = 36
+  controls.maxPolarAngle = Math.PI * 0.485
+
+  draw = () => renderer.render(scene, camera)
+  controls.addEventListener('change', draw)
+  view(false)
+
   const resize = new ResizeObserver(() => {
-    const w = el.clientWidth, h = el.clientHeight
+    const w = el.clientWidth
+    const h = el.clientHeight
     if (!w || !h) return
-    const aspect = w/h
-    const half = Math.max(8.2,11.4/aspect)
-    camera.left = -half*aspect
-    camera.right = half*aspect
-    camera.top = half
-    camera.bottom = -half
-    if (camera.position.y > 29.99) camera.zoom = Math.min(1, half / 11.6)
+    const aspect = w / h
+    camera.fov = aspect < 1 ? Math.min(84, Math.round(52 / Math.pow(aspect, 0.72))) : 42
+    camera.aspect = aspect
     camera.updateProjectionMatrix()
-    renderer.setSize(w,h,false)
+    renderer.setSize(w, h, false)
     draw()
   })
   resize.observe(el)
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  let rafId = 0
+  let startMs = 0
+
+  function animate(now: number) {
+    if (!startMs) startMs = now
+    const t = (now - startMs) * 0.001
+    const open = opening.value / 100
+    if (model) {
+      model.body.position.y = 2.9 + Math.sin(t * 1.7) * 0.16 * (0.35 + 0.65 * open)
+      model.body.rotation.z = Math.sin(t * 1.1) * 0.032 * open
+      const beat = open > 0 ? Math.sin(t * 26) * 0.045 * open : 0
+      model.spread(open, beat)
+    }
+    const attr = moteGeo.getAttribute('position') as THREE.BufferAttribute
+    for (let i = 0; i < moteCount; i++) {
+      let x = attr.getX(i) + 0.03
+      if (x > 45) x = -45
+      attr.setX(i, x)
+    }
+    attr.needsUpdate = true
+    controls?.update()
+    draw()
+    rafId = requestAnimationFrame(animate)
+  }
+
+  if (!reduced) {
+    rafId = requestAnimationFrame(animate)
+  }
+
   cleanup = () => {
+    if (rafId) cancelAnimationFrame(rafId)
     resize.disconnect()
-    controls.removeEventListener('change',draw)
-    controls.dispose()
+    controls?.removeEventListener('change', draw)
+    controls?.dispose()
     const resources = new Set<THREE.BufferGeometry | THREE.Material>()
-    model.body.traverse(obj => {
-      if (obj instanceof THREE.Mesh) {
+    scene.traverse((obj) => {
+      if (obj instanceof THREE.Mesh || obj instanceof THREE.Points) {
         resources.add(obj.geometry)
-        resources.add(obj.material)
+        if (Array.isArray(obj.material)) obj.material.forEach(m => resources.add(m))
+        else resources.add(obj.material)
       }
     })
-    resources.forEach(resource => resource.dispose())
+    resources.forEach(r => r.dispose())
+    dustTex?.dispose()
     env.dispose()
     renderer.dispose()
   }
 })
-onBeforeUnmount(() => cleanup?.())
+
+onBeforeUnmount(() => {
+  if (flightAudio) {
+    flightAudio.pause()
+    flightAudio.src = ''
+    flightAudio = null
+  }
+  cleanup?.()
+})
 </script>
 
 <template>
   <article class="flight">
-    <section class="study">
-      <header>
-        <h1>Dune</h1>
-        <strong>Spekülatif tasarım projem</strong>
-        <p>Arrakis’te son ornitopter kalkmak üzere. İki yolcu, tek boş koltuk. Kimin bineceğine kim karar verir?</p>
-        <button class="obs-btn-primary" @click="exercise?.focus()">Kararını ver</button>
-      </header>
-      <figure>
-        <p v-if="unavailable">Bu tarayıcı 3B görünümü açamadı. Sekiz uzun kanat, camlı bir kabinin iki yanında gövdeye doğru katlanıyor.</p>
-        <template v-else>
-          <canvas ref="canvas" role="img" aria-label="Cam kabinli, dört çift katlanır kanatlı ornitopter. Döndürmek için sürükleyin." />
-          <div class="tools">
-            <label>Kanat açıklığı <input type="range" v-model.number="opening" aria-label="Kanat açıklığı" /></label>
-            <button @click="view(true)">Üstten</button>
-            <button @click="view()">İlk açı</button>
+    <figure class="desert-stage">
+      <div v-if="unavailable" class="desert-fallback">
+        <h1>Dune · Ornitopter</h1>
+        <p>Bu tarayıcı 3B görünümü açamadı. Sekiz uzun kanat, camlı bir kabinin iki yanında gövdeye doğru katlanıyor.</p>
+      </div>
+      <template v-else>
+        <canvas
+          ref="canvas"
+          role="img"
+          aria-label="Arrakis çöl ortamında süzülen cam kabinli ve dört çift katlanır kanatlı 3B ornitopter. Döndürmek için sürükleyin."
+        />
+        <header class="desert-hud-top">
+          <h1>Dune · Ornitopter</h1>
+          <figcaption class="desert-caption">Arrakis çöl ortamında 3B model · döndürmek için sürükle</figcaption>
+        </header>
+        <div class="desert-dock">
+          <label class="wing-control">
+            <span>Kanat açıklığı</span>
+            <input type="range" min="0" max="100" v-model.number="opening" aria-label="Kanat açıklığı" />
+          </label>
+          <div class="dock-actions">
+            <button type="button" @click="view(true)">Üstten</button>
+            <button type="button" @click="view(false)">İlk açı</button>
+            <button type="button" :aria-pressed="soundOn" @click="toggleAudio">
+              {{ soundOn ? '🔊 Kanat sesi açık' : '🔇 Kanat sesi' }}
+            </button>
+            <a class="dock-link" href="./downloads/Ornitopter.glb" download>GLB indir</a>
           </div>
-        </template>
-        <figcaption>Atreides ornitopteri · Dune (2021) tasarımının benim 3B yorumum. Döndürmek için sürükleyin.</figcaption>
-      </figure>
-    </section>
-
-    <section class="study reading">
-      <h2>Bir aracı inandırıcı kılan ne?</h2>
-      <div>
-        <p>Yusufçuğu andıran kanatların altında tanıdık bir kokpit var. Yapım tasarımcısı Patrice Vermette, çekim için iki Atreides ornitopterinin kanatlar dışında tam boy üretildiğini anlatıyor. <a href="https://www.pushing-pixels.org/2024/04/10/production-design-of-dune-interview-with-patrice-vermette.html">Vermette ile söyleşi</a></p>
-        <p>Kanatların sesi de tanıdık parçalardan oluşuyor. Ses ekibi böcek kanatlarını, kedi mırıltısını ve rüzgârda titreşen bir kayışı bir araya getirdi. <a href="https://www.motionpictures.org/2022/03/dune-oscar-nominated-sound-team-on-sandworms-ornithopters-more/">Mangini ve Green ile söyleşi</a></p>
-      </div>
-    </section>
-
-    <section id="sefer" ref="exercise" tabindex="-1" aria-label="Son koltuk deneyi" class="study reading">
-      <div>
-        <h2>Son koltuk</h2>
-        <p>Bu senaryoda bir işçi ve uzak bir yerleşimin tek sağlık görevlisi aynı yere gitmek istiyor. İkisi de yarınki ilk uçuşa kadar başka bir araç bulamayacak.</p>
-        <p>Önce bir kural seç. Sonra başvuru sırasını değiştir. Aynı kural hâlâ adil mi?</p>
-      </div>
-      <div>
-        <div class="tools" role="group" aria-label="Koltuk tahsis kuralı">
-          <button :aria-pressed="rule === 0" @click="rule = 0">İlk başvuran</button>
-          <button :aria-pressed="rule === 1" @click="rule = 1">Sağlık hizmeti önceliği</button>
         </div>
-        <dl aria-live="polite">
-          <div><dt>İlk başvuru</dt><dd>{{ first }}</dd></div>
-          <div><dt>Uçuşa kabul edilen</dt><dd>{{ seat }}</dd></div>
-          <div><dt>Yarın gidecek</dt><dd>{{ seat === 'İşçi' ? 'Sağlık görevlisi' : 'İşçi' }}</dd></div>
-        </dl>
-        <button @click="reversed = !reversed">Başvuru sırasını değiştir</button>
-      </div>
-    </section>
-    <section class="study reading">
-      <figure class="project-photo">
-        <img :src="'./images/projects/dune-stillsuit.jpg'" alt="Fremen giysisinin maskesinden göğse uzanan hortumlar" />
-        <figcaption>Stillsuit · Warner Bros. Pictures / <a href="https://www.vogue.com/slideshow/dune-costume-designers-interview-definitive-science-fiction-fantasy">Vogue</a></figcaption>
-      </figure>
-      <div>
-        <h2>Giysin bozulursa yola çıkabilir misin?</h2>
-        <p>Arrakis’te Fremenlerin giydiği stillsuit teri içme suyuna dönüştürür. Bu projede bir koşulu değiştiriyorum. Giysileri yalnızca tek bir atölye onarabilseydi ne olurdu?</p>
-        <p>Giysinin bileğindeki etikette en erken onarım tarihi yazıyor. Uzakta yaşayan birinin atölyeye ulaşmak için bile sağlam bir giysiye ihtiyacı var. Her yerleşim kendi giysilerini onarabilseydi etiketin anlamı nasıl değişirdi?</p>
-      </div>
-    </section>
-    <footer>
-      <p>Yolcu önceliği ve onarım etiketi bu projeye ait iki varsayım. Dunne ve Raby’nin <a href="./sources/speculative-everything.pdf#page=91">düşünce deneyi yöntemini</a> kullanarak ulaşım hakkının hangi kurallara bağlı olduğunu araştırıyorum.</p>
-      <a href="./downloads/Ornitopter.glb" download>3B modeli indir (GLB)</a>
-      <a href="./sources/ornitopter-tr.md">Araştırma notları ve kaynaklar</a>
-      <a href="#/">Ana sayfa</a>
-    </footer>
+      </template>
+    </figure>
   </article>
 </template>
 
 <style scoped>
-.flight { width: min(100%,1376px); margin: auto; padding: 0 var(--wrap-gutter); }
-.study { display: grid; grid-template-columns: 34fr 66fr; align-items: center; gap: 3vw; padding: 3rem 0; }
-.study:first-child { min-height: calc(95svh - 62px); }
-h1 { font-size: clamp(2.4rem,5vw,4.65rem); line-height: 1.13; }
-header p { font-size: clamp(1rem,1.45vw,1.28rem); margin: 1.5rem 0 2rem; }
-canvas { display: block; width: 100%; height: clamp(360px,57vh,660px); cursor: grab; background: radial-gradient(ellipse at 50% 48%, #1d2736 0%, #101723 56%, #0b0f16 100%); border: 1px solid rgb(255 255 255 / 14%); }
-canvas:active { cursor: grabbing; }
-.tools, label { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
-figure .tools { border-top: 1px solid var(--line); padding-top: .9rem; }
-label { margin-right: auto; color: var(--ink); }
-button { border-radius: 0; font-size: .9rem; }
-button[aria-pressed=true] { background: #80efbe; color: #081117; border-color: #80efbe; font-weight: 600; }
-.reading, footer { border-top: 1px solid var(--line); padding-block: 3rem; }
-.reading { grid-template-columns: 2fr 3fr; align-items: start; gap: 6vw; }
-.reading p { margin-top: 0; }
-.project-photo img { border: 1px solid var(--line); filter: none; }
-dl > div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed var(--line-strong); padding-block: .7rem; }
-dd { margin: 0; font-weight: 600; text-align: right; color: #fff; }
-footer > a { display: inline-block; margin: .8rem 2rem 0 0; color: var(--approach-bright); }
-@media(max-width: 850px) {
-  .study { grid-template-columns: 1fr; gap: 1rem; padding-block: 2rem; }
-  .study:first-child { min-height: auto; }
-  h1 { font-size: min(8.8vw,3.4rem); }
-  canvas { height: min(82vw,470px); }
-  label { width: 100%; }
-  input { flex: 1; min-width: 5rem; }
+.flight {
+  position: relative;
+  width: 100%;
+  height: calc(100svh - 62px);
+  min-height: 540px;
+  overflow: hidden;
+  background: #0c1118;
+}
+.desert-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  background: #0c1118;
+}
+canvas:active {
+  cursor: grabbing;
+}
+.desert-fallback {
+  min-height: 100%;
+  padding: 2rem var(--wrap-gutter);
+  display: grid;
+  align-content: center;
+  gap: 0.75rem;
+}
+.desert-hud-top {
+  position: absolute;
+  top: clamp(1rem, 2.5vw, 1.8rem);
+  left: var(--wrap-gutter);
+  max-width: min(88vw, 48rem);
+  pointer-events: none;
+  z-index: 2;
+}
+.desert-hud-top h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.4vw, 3.8rem);
+  line-height: 1.08;
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgb(7 9 14 / 75%);
+}
+.desert-caption {
+  margin: 0.4rem 0 0;
+  font-size: 0.94rem;
+  color: #e6dfd5;
+  text-shadow: 0 1px 10px rgb(7 9 14 / 85%);
+}
+.desert-dock {
+  position: absolute;
+  left: var(--wrap-gutter);
+  right: var(--wrap-gutter);
+  bottom: clamp(0.85rem, 2.2vw, 1.5rem);
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 0.65rem 0.95rem;
+  background: rgb(11 15 22 / 80%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgb(255 255 255 / 16%);
+}
+.wing-control {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #e6f0fa;
+  font-size: 0.88rem;
+  flex: 1 1 220px;
+}
+.wing-control input[type="range"] {
+  flex: 1;
+  min-width: 7rem;
+  accent-color: #80efbe;
+}
+.dock-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.dock-actions button {
+  border-radius: 0;
+  font-size: 0.86rem;
+  min-height: 36px;
+}
+.dock-actions button[aria-pressed="true"] {
+  background: #80efbe;
+  color: #081117;
+  border-color: #80efbe;
+  font-weight: 600;
+}
+.dock-link {
+  color: #81e1fa;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding-inline: 0.45rem;
+  text-underline-offset: 0.25em;
+}
+@media (max-width: 850px) {
+  .flight {
+    height: calc(100svh - 104px);
+    min-height: 460px;
+  }
+  .desert-hud-top h1 {
+    font-size: min(8.6vw, 2.2rem);
+  }
+  .desert-dock {
+    padding: 0.55rem 0.65rem;
+    gap: 0.45rem;
+    bottom: 0.75rem;
+  }
+  .wing-control {
+    flex-basis: 100%;
+    font-size: 0.8rem;
+  }
+  .dock-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+  .dock-actions button {
+    font-size: 0.76rem;
+    min-height: 32px;
+    padding: 0.32rem 0.55rem;
+  }
+  .dock-link {
+    font-size: 0.75rem;
+    padding-inline: 0.25rem;
+  }
 }
 </style>

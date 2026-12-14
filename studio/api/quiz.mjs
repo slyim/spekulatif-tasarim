@@ -11,7 +11,7 @@ function sanitizeRoom(value) {
 
 export default async function quiz(req, res) {
   res.setHeader('Cache-Control', 'no-store')
-  const fail = status => res.status(status).json({ ok: false })
+  const fail = (status, code) => res.status(status).json({ ok: false, ...(code ? { code } : {}) })
   if (req.method !== 'POST') return fail(405)
   if (!req.headers['content-type']?.startsWith('application/json')) return fail(415)
 
@@ -83,7 +83,22 @@ export default async function quiz(req, res) {
       }),
       signal: AbortSignal.timeout(8000),
     })
-    if (!response.ok) return fail(502)
+    if (!response.ok) {
+      const rawText = await response.text().catch(() => '')
+      let parsed = null
+      try {
+        parsed = rawText ? JSON.parse(rawText) : null
+      } catch {
+        parsed = null
+      }
+      const sbCode = typeof parsed?.code === 'string' ? parsed.code : ''
+      const sbMessage = typeof parsed?.message === 'string' ? parsed.message : rawText.slice(0, 200)
+      console.error('[quiz] supabase rpc failed', response.status, sbCode, sbMessage)
+      if (sbMessage.includes('Access denied')) return fail(502, 'supabase_secret_mismatch')
+      if (response.status === 404 || sbCode === 'PGRST202') return fail(502, 'supabase_rpc_missing')
+      if (response.status === 401 || response.status === 403) return fail(502, 'supabase_auth')
+      return fail(502, 'supabase_error')
+    }
     const result = await response.json()
     if (!result) return fail(409)
     return res.status(200).json(result)

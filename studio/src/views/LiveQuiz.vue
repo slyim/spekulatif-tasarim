@@ -31,7 +31,19 @@ const presenterPin = ref(sessionStorage.getItem('presenter') || '')
 const authError = ref('')
 
 // Shared player & room state
-const clientId = `u_${Math.random().toString(36).slice(2, 9)}`
+function getClientId(): string {
+  const fallback = `u_${Math.random().toString(36).slice(2, 9)}`
+  try {
+    const existing = sessionStorage.getItem('quiz_client_id')
+    if (existing) return existing
+    sessionStorage.setItem('quiz_client_id', fallback)
+  } catch {
+    // Ignore storage restriction errors in private mobile windows.
+  }
+  return fallback
+}
+const clientId = getClientId()
+const hasQrRoom = computed(() => Boolean(props.query.get('room')?.trim()))
 const hostRoomCode = ref((props.query.get('room') || generateRoomCode()).toUpperCase())
 const joinRoomInput = ref((props.query.get('room') || '').toUpperCase())
 const playerName = ref(props.query.get('name') || '')
@@ -203,6 +215,7 @@ function connectRoom(code: string) {
     role: role.value === 'host' ? 'host' : 'player',
     presenterPin: presenterPin.value,
     onAuthError: (msg) => { authError.value = msg },
+    onError: (msg) => { authError.value = msg },
   })
 }
 
@@ -317,7 +330,13 @@ watch(() => props.query.toString(), () => {
   if (av) playerDna.value = av
   if (nm) playerName.value = nm
   if (rm) {
-    joinRoomInput.value = rm.toUpperCase()
+    const upper = rm.toUpperCase()
+    if (joined.value && upper !== joinRoomInput.value) {
+      joined.value = false
+      playerPhase.value = 'lobby'
+      playerChoice.value = null
+    }
+    joinRoomInput.value = upper
     if (props.query.get('role') === 'player') role.value = 'player'
   }
 })
@@ -358,11 +377,14 @@ const myLeaderboardEntry = computed(() =>
 
       <!-- HOST MODE -->
       <template v-if="role === 'host'">
-        <form v-if="apiHost && syncStatus !== 'api'" class="quiz-pin-bar" @submit.prevent="unlockHostApi">
-          <label for="quiz-pin" class="mono-index-tag">Sunucu anahtarı</label>
-          <input id="quiz-pin" v-model="presenterPin" type="password" class="mono-input" autocomplete="off" placeholder="Telefonların bağlanması için anahtar" />
-          <button type="submit" class="obs-btn-ghost quiz-cta" :disabled="!presenterPin.trim()">Sunucu odasını aç</button>
-        </form>
+        <template v-if="apiHost && syncStatus !== 'api'">
+          <form class="quiz-pin-bar" @submit.prevent="unlockHostApi">
+            <label for="quiz-pin" class="mono-index-tag">Sunucu anahtarı</label>
+            <input id="quiz-pin" v-model="presenterPin" type="password" class="mono-input" autocomplete="off" placeholder="Telefonların bağlanması için anahtar" />
+            <button type="submit" class="obs-btn-ghost quiz-cta" :disabled="!presenterPin.trim()">Sunucu odasını aç</button>
+          </form>
+          <p class="quiz-sync-hint">Telefonların canlı katılması için sunucu anahtarıyla odayı aç.</p>
+        </template>
         <p v-if="authError" role="alert" style="color: var(--amber); margin: .4rem 0 0;">{{ authError }}</p>
 
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.6rem; margin-top:.75rem;">
@@ -495,7 +517,11 @@ const myLeaderboardEntry = computed(() =>
             </div>
           </div>
           <form style="display:flex; flex-direction:column; gap:.75rem;" @submit.prevent="joinAsPlayer">
-            <div>
+            <div v-if="hasQrRoom" class="locked-room-box">
+              <span class="mono-index-tag">ODA KODU (KAREKODLA KİLİTLENDİ)</span>
+              <strong class="locked-room-code" data-locked-room>{{ joinRoomInput }}</strong>
+            </div>
+            <div v-else>
               <label for="player-room" class="mono-index-tag">Oda kodu</label>
               <input id="player-room" v-model="joinRoomInput" class="mono-input" required maxlength="8" placeholder="Örn. 7K4P" />
             </div>
@@ -512,10 +538,17 @@ const myLeaderboardEntry = computed(() =>
             <span class="mono-index-tag">{{ playerName }} · ODA: {{ joinRoomInput }} · {{ syncStatusLabel.toUpperCase() }}</span>
             <span class="mono-index-tag" v-if="myLeaderboardEntry" style="color: var(--accent);">PUAN: {{ myLeaderboardEntry.score }}</span>
           </div>
+          <p v-if="authError" role="alert" class="quiz-sync-warn">{{ authError }}</p>
 
           <div v-if="playerPhase === 'lobby'" class="mono-box inverted">
-            <h2>Odadasın; sunucunun başlatmasını bekliyoruz</h2>
-            <p>Şu ana kadar {{ remoteRosterCount || 1 }} kişi katıldı. Sunucu başlattığında ilk soru otomatik açılır.</p>
+            <template v-if="apiHost && syncStatus !== 'api'">
+              <h2>Odaya bağlanılıyor…</h2>
+              <p>Sunucu odası açıldığında otomatik katılacaksın.</p>
+            </template>
+            <template v-else>
+              <h2>Odadasın; sunucunun başlatmasını bekliyoruz</h2>
+              <p>Şu ana kadar {{ remoteRosterCount || 1 }} kişi katıldı. Sunucu başlattığında ilk soru otomatik açılır.</p>
+            </template>
           </div>
 
           <div v-else-if="playerPhase === 'question'">
@@ -622,6 +655,32 @@ const myLeaderboardEntry = computed(() =>
   width: min(100%, 16rem);
   min-height: 36px;
   padding: 0.35rem 0.65rem;
+}
+
+.quiz-sync-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.quiz-sync-warn {
+  color: var(--amber);
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+}
+
+.locked-room-box {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 0.7rem 0.9rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.locked-room-code {
+  font: 700 1.45rem/1.1 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--accent);
 }
 
 .quiz-subtitle {

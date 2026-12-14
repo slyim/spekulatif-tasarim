@@ -81,4 +81,16 @@ assert.equal(studentState.body.totalPlayers, 1)
 
 delete process.env.SUPABASE_URL
 assert.equal((await callQuiz({ action: 'state', room: 'SPEC1' })).code, 503)
+
+process.env.SUPABASE_URL = 'https://example.invalid'
+global.fetch = async () => Response.json({ code: 'PGRST202', message: 'Could not find public.quiz_room' }, { status: 404 })
+const missingRpc = await callQuiz({ action: 'open', room: 'SPEC1' }, 'test-pin')
+assert.equal(missingRpc.code, 502)
+assert.equal(missingRpc.body.code, 'supabase_rpc_missing')
+
+global.fetch = async () => Response.json({ message: 'Access denied' }, { status: 400 })
+const badHash = await callQuiz({ action: 'open', room: 'SPEC1' }, 'test-pin')
+assert.equal(badHash.code, 502)
+assert.equal(badHash.body.code, 'supabase_secret_mismatch')
+
 console.log('QUIZ API UNIT CHECK OK')

@@ -422,6 +422,7 @@ try {
     '/audio/chime-bright-3.mp3',
     '/audio/dream.mp3',
     '/audio/toggle.mp3',
+    '/audio/ornithopter-flight.mp3',
     '/images/istanbul/gecmis-muhtemel.webp',
     '/images/istanbul/gecmis-makul.webp',
     '/images/istanbul/gecmis-mumkun.webp',
@@ -434,21 +435,21 @@ try {
   const fallbackHtml = await page.request.get(`${base}/sources/ortak-ruya.html`)
   assert.equal(fallbackHtml.status(), 200)
 
-  // 3. The student's project is separate from both decks.
+  // 3. The student's project is separate from both decks (pure 3D desert showcase + flight audio).
   await page.getByRole('link', { name: 'Projem' }).click()
   await page.waitForURL('**/#/ornitopter')
   assert.equal(await page.locator('.obs-topbar').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(11, 15, 22)')
   assert.equal(await page.locator('.obs-app').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(11, 15, 22)')
   assert.ok(await page.locator('.flight figcaption').first().evaluate(e => getComputedStyle(e).color.match(/\d+/g).slice(0, 3).every(n => Number(n) > 120)))
-  assert.equal(await page.locator('#sefer button[aria-pressed="true"]').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(128, 239, 190)')
+  assert.equal(await page.locator('#sefer').count(), 0)
   await assertNoOverflow(page, 'Ornithopter desktop')
-  await assertAllVisibleImagesLoaded(page, 'Project', ['dune-stillsuit.jpg'])
   assert.match(await page.locator('.flight h1').textContent(), /Dune/)
   const modelFile = await page.request.get(`${base}/downloads/Ornitopter.glb`)
   const glb = await modelFile.body()
   assert.equal(glb.toString('ascii',0,4), 'glTF')
   assert.equal(glb.readUInt32LE(8), glb.length)
   const model = page.locator('.flight canvas')
+  await model.waitFor()
   const open = await model.screenshot({ path: shot('ornithopter.png') })
   assert.ok(open.length > 10000, 'Expected a rendered aircraft')
   await page.getByRole('button', { name: 'Üstten' }).click()
@@ -457,14 +458,9 @@ try {
   await page.getByRole('slider').press('Home')
   const folded = await model.screenshot({ path: shot('ornithopter-folded.png') })
   assert.ok(!folded.equals(top))
-  await page.getByRole('button', { name: 'Kararını ver' }).click()
-  const result = page.locator('#sefer dd')
-  assert.deepEqual(await result.allTextContents(), ['İşçi','İşçi','Sağlık görevlisi'])
-  await page.getByRole('button', { name: 'Sağlık hizmeti önceliği' }).click()
-  assert.deepEqual(await result.allTextContents(), ['İşçi','Sağlık görevlisi','İşçi'])
-  await page.getByRole('button', { name: 'Başvuru sırasını değiştir' }).click()
-  await page.getByRole('button', { name: 'İlk başvuran' }).click()
-  assert.deepEqual(await result.allTextContents(), ['Sağlık görevlisi','Sağlık görevlisi','İşçi'])
+  const audioBtn = page.getByRole('button', { name: /Kanat sesi/ })
+  await audioBtn.waitFor()
+  await audioBtn.click()
   for (const route of ['hub','spaceborne']) {
     await page.goto(`${base}/#/${route}`)
     await page.locator('.flight canvas').waitFor()
