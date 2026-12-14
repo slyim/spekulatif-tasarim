@@ -7,20 +7,33 @@ import { SLIDES_META, rooms } from '../data/slidesData'
 const props = defineProps<{ step: string | null }>()
 const emit = defineEmits<{ navigate: [path: string] }>()
 const lesson = [
-  { title: 'Spekülatif Tasarım', time: 1.25, source: 0, note: 'Hocam, “Rüyalarımızı okuyup izleyebilsek nasıl olurdu?” diye sorduğunda ben de çok merak ettim. İki saate bakalım. Solda ertelemeye basın. Sağda rüyayı oynatın. Bu, İstanbul görselleriyle hazırladığım kurgusal bir kayıt. Sizce bu kaydı kimler izleyebilmeli? Burada aynı nesneye iki farklı soruyla yaklaşıyoruz. Bir tasarım ikisini de sorabilir.' },
-  { title: 'Mahremiyet için ödeme yapar mıydınız?', time: 1.75, source: 1, note: 'Önce sınıftan el kaldırarak bir tercih yapmasını isteyin. Rota kaydını kapatın. Ayda 60 yolculuk için farkı gösterin. Ücret ve rota kaydı bu dersin varsayımları. Her gün bu yolu kullanan biri için seçim değişir mi?' },
-  { title: 'Spekülatif tasarım nedir?', time: 3.25, source: 2, note: 'Aynı fişi dört açıdan okuyalım. Fişle bir tartışma başlatmak söylemsel tasarımın amacı. “Ya mahremiyet her yolculukta 10 TL olsaydı?” sorusu spekülatif tasarımın çıkış noktası. Bu dünyadan elimize geçen fiş bir tasarım kurgusu örneği. Peki rota kaydının kendiliğinden açık olmasını neden normal karşılıyoruz? Bu da eleştirel tasarımın sorusu.' },
-  { title: 'İstanbul 2050', time: 1.5, source: 7, note: 'Koninin geniş alanı mümkün, onun içindeki alan makul, dar alan muhtemel gelecekleri gösteriyor. Kesikli alan bir değer yargısı. Sınıftan bir kıyı seçmesini isteyin. Hangisini bekliyoruz, hangisinde yaşamak istiyoruz? Kıyı yeşillendiğinde orada yaşayanlar mahallede kalabilecek mi? Başlangıçtaki fotoğraf günümüz İstanbul’unu temsil ediyor. Dört gelecek senaryosunun görselleri Gemini ile üretildi. Dunne ve Raby, Speculative Everything, s. 5.' },
-  { title: 'Bir saatin çalışması için kaç sinek feda ederdin?', time: 1.75, source: 0, note: 'Önce fotoğrafı gösterin. Bu bir tuzak mı, saat mi? Sinekleri evden uzaklaştırmakla bir saati çalıştırmak için yakalamak arasındaki farkı sorun.' },
-  { title: 'Bu evde ne değişmiş?', time: 0.75, source: 9, note: 'Önce gördükleri bir ayrıntıyı tarif etmelerini isteyin. Sonra gazete ve mutfak fotoğraflarını gösterin. Superflux’ın kurguladığı Londra dairesi 2050 civarında geçiyor. Yerleştirmedeki yetiştirme düzenekleri gerçekten çalışıyordu.' },
-  { title: 'Fan bozulursa ne olur?', time: 0.75, source: 13, note: 'Önce ilk sonucu alın, sonra onun sonucunu sorun. Bu olasılık zinciri bizim sınıf yorumumuz. Gerçekte neler olduğunu anlamak için hangi haneyle konuşmamız gerekir?' },
-  { title: 'Kulaklığını dişine taktırır mıydın?', time: 2, source: 0, note: 'Bu fotoğraf cihazın çalıştığına inanmaya yeter mi? Maketi ve kurgusal şirketi açıklayın. Ardından kendi projenize geçin. Burada dışarıdan gelen sesi yalnızca ben duyuyorum. Peki sadece benim gördüğüm bir şeyi başkaları da görebilseydi?' },
+  { id: 'alarm', title: 'Spekülatif Tasarım', time: '00:00–01:15', source: 0, note: 'Hocam, “Rüyalarımızı okuyup izleyebilsek nasıl olurdu?” diye sorduğunda ben de çok merak ettim. İki saate bakalım. Solda ertelemeye basın. Sağda rüyayı oynatın. Bu, İstanbul görselleriyle hazırladığım kurgusal bir kayıt. Sizce bu kaydı kimler izleyebilmeli? Burada aynı nesneye iki farklı soruyla yaklaşıyoruz. Bir tasarım ikisini de sorabilir.' },
+  { id: 'definition', title: 'Spekülatif tasarım nedir?', time: '01:15–02:30', source: 2, note: 'Az önce saatten rüyamızı izledik. Peki bu özellik yarın hayatımıza girseydi neler değişirdi? Üç başlığı sırayla açın. Varsayımımızı elle tutulur kılan şey, saatin üstündeki “Rüyayı izle” düğmesi. Düğmeye kimin basabildiğini sorduğumuz an bugünkü mahremiyet tercihlerimizi de konuşmaya başlıyoruz. Şimdi aynı soruyu her gün aldığımız bir bilete taşıyalım.' },
+  { id: 'receipt', title: 'Mahremiyet için ödeme yapar mıydınız?', time: '02:30–04:15', source: 1, note: 'Önce sınıftan el kaldırarak bir tercih yapmasını isteyin. Rota kaydını kapatın. Ayda 60 yolculuk için farkı gösterin. Ücret ve rota kaydı bu dersin varsayımları. Her gün bu yolu kullanan biri için seçim değişir mi?' },
+  { id: 'lenses', title: 'Bir fiş, dört bakış açısı', time: '04:15–06:15', source: 2, note: 'Aynı fişi dört açıdan okuyalım. Fişle bir tartışma başlatmak söylemsel tasarımın amacı. “Ya mahremiyet her yolculukta 10 TL olsaydı?” sorusu spekülatif tasarımın çıkış noktası. Bu dünyadan elimize geçen fiş bir tasarım kurgusu örneği. Peki rota kaydının kendiliğinden açık olmasını neden normal karşılıyoruz? Bu da eleştirel tasarımın sorusu.' },
+  { id: 'city', title: 'İstanbul 2050', time: '06:15–07:45', source: 7, note: 'Koninin geniş alanı mümkün, onun içindeki alan makul, dar alan muhtemel gelecekleri gösteriyor. Kesikli alan bir değer yargısı. Sınıftan bir kıyı seçmesini isteyin. Hangisini bekliyoruz, hangisinde yaşamak istiyoruz? Kıyı yeşillendiğinde orada yaşayanlar mahallede kalabilecek mi? Başlangıçtaki fotoğraf günümüz İstanbul’unu temsil ediyor. Dört gelecek senaryosunun görselleri Gemini ile üretildi. Dunne ve Raby, Speculative Everything, s. 5.' },
+  { id: 'clock', title: 'Bir saatin çalışması için kaç sinek feda ederdin?', time: '07:45–09:30', source: 0, note: 'Önce fotoğrafı gösterin. Bu bir tuzak mı, saat mi? Sinekleri evden uzaklaştırmakla bir saati çalıştırmak için yakalamak arasındaki farkı sorun.' },
+  { id: 'home', title: 'Bu evde ne değişmiş?', time: '09:30–10:15', source: 9, note: 'Önce gördükleri bir ayrıntıyı tarif etmelerini isteyin. Sonra gazete ve mutfak fotoğraflarını gösterin. Superflux’ın kurguladığı Londra dairesi 2050 civarında geçiyor. Yerleştirmedeki yetiştirme düzenekleri gerçekten çalışıyordu.' },
+  { id: 'fan', title: 'Fan bozulursa ne olur?', time: '10:15–11:00', source: 13, note: 'Önce ilk sonucu alın, sonra onun sonucunu sorun. Bu olasılık zinciri bizim sınıf yorumumuz. Gerçekte neler olduğunu anlamak için hangi haneyle konuşmamız gerekir?' },
+  { id: 'tooth', title: 'Kulaklığını dişine taktırır mıydın?', time: '11:00–13:00', source: 0, note: 'Bu fotoğraf cihazın çalıştığına inanmaya yeter mi? Maketi ve kurgusal şirketi açıklayın. Ardından kendi projenize geçin. Burada dışarıdan gelen sesi yalnızca ben duyuyorum. Peki sadece benim gördüğüm bir şeyi başkaları da görebilseydi?' },
+  { id: 'access', title: 'Rüyamı kim izleyebilir?', time: '13:00–15:00', source: 0, note: 'Hocamın sorusuna döndüğümde ilk aklıma gelen şey unutmak istemediğim bir rüyayı saklamak oldu. Sonra, ya rüyamda siz de varsınız ve ben bunu sınıfta gösterirsem diye düşündüm. İki seçeneği de deneyin. İzleme iznini kim vermeli? Bu bir arayüz kurgusu, hiçbir şeyi kaydetmiyor.' },
+  { id: 'workshop', title: 'Bu rüya kimin?', time: '15:00–20:00', source: 0, note: '15. dakikada başlayın. İlk dakika isteyenler gerçek veya hayalî bir kelime göndersin. İki dakika içinde kelimeleri kontrol edip görseli hazırlayın. Zaman daralırsa örneği açın. Son iki dakikada sorun. Hangi kelimeyi tanıdınız? Ortak görüntüyü sınıf dışında kim paylaşabilir? 20. dakikada ayrı sekmede hazır olan Blooket oyununa geçin. Dört dakika sonra sonuçları kaydedip son sayfayı açın.' },
+  { id: 'closing', title: 'Saat yarın satışa çıksa…', time: '24:00–25:00', source: 0, note: '24. dakikada açın. Önce oylayın, sonra bir kişinin gerekçesini dinleyin. İlk sayfadaki saate bir düğme ekledik. O düğmenin kime ait olduğuna karar verirken nasıl bir dünyada yaşamak istediğimizi konuştuk. Benim için spekülatif tasarımın en ilginç yanı bu.' },
 ]
 const index = computed(() => {
   const n = Number(props.step)
   return Number.isInteger(n) && n >= 1 && n <= lesson.length ? n-1 : 0
 })
 const slide = computed(() => lesson[index.value])
+const concept = ref(0)
+const concepts = [
+  ['Varsayım', 'Ya rüyalarımızı kaydedebilseydik?'],
+  ['Nesne', 'Çalar saatte yeni bir düğme var. “Rüyayı izle.”'],
+  ['Sonuç', 'Aynı odada uyuyan biri de o düğmeye basabilir mi?'],
+]
+const shared = ref(false)
+const example = ref(false)
+const choice = ref('')
 const notes = ref<HTMLDialogElement>()
 let presentingFullscreen = false
 const canExpand = document.fullscreenEnabled
@@ -44,15 +57,15 @@ const gallery = [
   ['Mutfak', 'Londra, 2050 civarı. Bu rafta sebze yetişiyor.'],
 ]
 const controls = [
-  { position: clock, labels: ['Tuzak','Saat','Tartışma'] },
-  { position: scene, labels: gallery.map(item => item[0]) },
-  { position: chain, labels: ['Arıza','Bakım','Gelir'] },
-  { position: tooth, labels: ['Ses','Maket','Kurgu'] },
+  { id: 'clock', position: clock, labels: ['Tuzak','Saat','Tartışma'] },
+  { id: 'home', position: scene, labels: gallery.map(item => item[0]) },
+  { id: 'fan', position: chain, labels: ['Arıza','Bakım','Gelir'] },
+  { id: 'tooth', position: tooth, labels: ['Ses','Maket','Kurgu'] },
 ]
-const stages = computed(() => controls[index.value - 4])
+const stages = computed(() => controls.find(item => item.id === slide.value.id))
 const stage = computed({
-  get: () => stages.value.position.value,
-  set: (n: number) => { stages.value.position.value = n },
+  get: () => stages.value?.position.value ?? 0,
+  set: (n: number) => { if (stages.value) stages.value.position.value = n },
 })
 const room = computed(() => rooms[(scene.value+1)%3])
 const effects = [
@@ -144,12 +157,21 @@ onBeforeUnmount(() => {
 <template>
   <section class="seminar" aria-label="Spekülatif tasarım sunumu">
     <article @click="edgeClick" @touchstart.passive="startSwipe" @touchend.passive="endSwipe"
-      :key="index" :data-step="index+1" :class="{ split: [1,4,5,6,7].includes(index) }">
-      <IstanbulFutures v-if="index === 3" />
-      <AlarmComparison v-else-if="index === 0" />
+      :key="index" :data-step="index+1" :data-topic="slide.id" :class="{ split: ['receipt','clock','home','fan','tooth'].includes(slide.id) }">
+      <IstanbulFutures v-if="slide.id === 'city'" />
+      <AlarmComparison v-else-if="slide.id === 'alarm'" />
       <div v-else class="copy">
         <h1 aria-live="polite">{{ slide.title }}</h1>
-        <template v-if="index === 1">
+        <template v-if="slide.id === 'definition'">
+          <p class="statement">Spekülatif tasarım, olası bir dünyayı nesneler ve deneyimlerle somutlaştırır. O dünyada yaşamanın ne anlama geleceğini tartışmaya açar.</p>
+          <div class="sequence concept">
+            <button v-for="([name], i) in concepts" :key="name" :aria-pressed="concept === i"
+              @click="concept = i">{{ name }}</button>
+          </div>
+          <div class="reading" aria-live="polite"><div :key="concept"><strong>{{ concepts[concept][1] }}</strong></div></div>
+          <small>Dunne ve Raby · Speculative Everything (2013) · Bölüm 1</small>
+        </template>
+        <template v-else-if="slide.id === 'receipt'">
           <p>Eve dönüyorsunuz. Rota bilgilerinizin kaydedilmemesi için biletinize 10 TL ekleniyor.</p>
           <label class="switch">
             <input type="checkbox" v-model="privacy" /> Rotamı gizle (+10 TL)
@@ -158,9 +180,8 @@ onBeforeUnmount(() => {
             <input type="range" min="1" max="60" v-model.number="trips" aria-label="Yolculuk sayısı" />
           </label>
         </template>
-        <template v-else-if="index === 2">
-          <p class="statement">Spekülatif tasarım, olası bir dünyayı nesneler ve deneyimler aracılığıyla somutlaştırır. Bu dünyada yaşamanın sonuçlarını tartışmaya açar.</p>
-          <b>Aynı fişe dört açıdan bakalım.</b>
+        <template v-else-if="slide.id === 'lenses'">
+          <p>Mahremiyet için 10 TL isteyen bir vapur fişi bize ne anlatır?</p>
           <div class="sequence">
             <button v-for="([name],i) in lenses" :key="name" :aria-pressed="lens === i"
               @click="lens = i">{{ name }}</button>
@@ -171,7 +192,7 @@ onBeforeUnmount(() => {
           <small>Ders yorumu · Dunne ve Raby (2013), Tharp ve Tharp (2019), Bleecker (2024)</small>
         </template>
         <template v-else-if="stages">
-          <small v-if="index === 6">Yerleştirmeden yola çıkan sınıf senaryosu</small>
+          <small v-if="slide.id === 'fan'">Yerleştirmeden yola çıkan sınıf senaryosu</small>
           <div class="track">
             <input type="range" min="0" :max="stages.labels.length-1" v-model.number="stage"
               :aria-label="slide.title" :aria-valuetext="stages.labels[stage]" />
@@ -181,32 +202,64 @@ onBeforeUnmount(() => {
           </div>
           <div aria-live="polite" class="result">
             <div :key="stage">
-              <p v-if="index === 4">{{ clockStory[clock] }}</p>
-              <template v-else-if="index === 5">
+              <p v-if="slide.id === 'clock'">{{ clockStory[clock] }}</p>
+              <template v-else-if="slide.id === 'home'">
                 <p>{{ gallery[scene][1] }}</p>
                 <b v-if="scene === 2">Her gün bakımı kim yapıyor?</b>
               </template>
-              <template v-else-if="index === 6"><b>{{ effects[chain][0] }}</b><p>{{ effects[chain][1] }}</p></template>
+              <template v-else-if="slide.id === 'fan'"><b>{{ effects[chain][0] }}</b><p>{{ effects[chain][1] }}</p></template>
               <p v-else>{{ toothStory[tooth] }}</p>
             </div>
           </div>
-          <a v-if="index === 7" href="#/ruya">Bu rüya kimin? →</a>
+        </template>
+        <template v-else-if="slide.id === 'access'">
+          <p>Rüyamda sen de varsın. Kaydı sınıfa göstermek istiyorum.</p>
+          <div class="sequence pair">
+            <button :aria-pressed="!shared" @click="shared = false">Yalnızca ben</button>
+            <button :aria-pressed="shared" @click="shared = true">Tüm sınıf</button>
+          </div>
+          <div class="reading" aria-live="polite"><div :key="Number(shared)">
+            <strong>{{ shared ? 'Senin de iznini almam gerekir mi?' : 'Ben silersem senin de görme hakkın kaybolur mu?' }}</strong>
+          </div></div>
+          <small>Rüya kaydı · Kurgusal paylaşım ayarları</small>
+        </template>
+        <template v-else-if="slide.id === 'workshop'">
+          <p class="statement">Bir rüyandan tek bir kelime kalsaydı, hangisi olurdu?</p>
+          <p>İstersen bir kelime uydur. Birlikte tek bir sahne hayal edelim.</p>
+          <div class="activities">
+            <a href="#/ruya" target="_blank" rel="noopener">Sınıfı aç ↗</a>
+            <button :aria-expanded="example" @click="example = !example">{{ example ? 'Örneği kapat' : 'Örneği göster' }}</button>
+          </div>
+          <div class="reading" aria-live="polite">
+            <div v-if="example"><strong>Vapur · Merdiven · Sis · Nar</strong>
+              <p>Vapurdan denize bir merdiven iniyor. Basamaklarda nar taneleri var. Sis yüzünden son basamağı göremiyoruz.</p>
+            </div>
+          </div>
+        </template>
+        <template v-else-if="slide.id === 'closing'">
+          <p class="statement">Rüya kaydı ilk açılışta nasıl ayarlansın?</p>
+          <div class="sequence pair">
+            <button v-for="option in ['Açık','Kapalı']" :key="option" :aria-pressed="choice === option" @click="choice = option">{{ option }}</button>
+          </div>
+          <div class="reading" aria-live="polite">
+            <div :key="choice"><strong>{{ choice === 'Açık' ? 'Hiç ayar değiştirmeyen biri kayıt için izin vermiş sayılır mı?' : choice === 'Kapalı' ? 'İlk rüyanı kaybetmemek için kaydı ne zaman açardın?' : 'İlk kararı kim vermeli?' }}</strong></div>
+          </div>
         </template>
       </div>
-      <figure v-if="index === 5">
+      <figure v-if="slide.id === 'home'">
         <button class="object gallery" aria-label="Sonraki fotoğraf" @click="scene = (scene+1)%3">
           <img v-for="photo in rooms" :key="photo.file" :src="'./images/projects/' + photo.file + '.jpg'"
             :alt="photo.alt" :aria-hidden="room !== photo" :class="{ shown: photo === room }" />
         </button>
         <figcaption><a href="https://superflux.in/work/mitigation-of-shock/" target="_blank" rel="noopener">Superflux · Mitigation of Shock (London), 2017–2019</a></figcaption>
       </figure>
-      <figure v-else-if="index === 4">
+      <figure v-else-if="slide.id === 'clock'">
         <button class="object flytrap" :data-phase="clock" aria-label="Saatin sonraki aşaması" @click="clock = (clock+1)%3">
           <img :src="'./images/projects/clock.png'" alt="Kırmızı gövdeli saat ve yapışkan şerit" />
         </button>
         <figcaption><a href="./sources/speculative-everything.pdf#page=61" target="_blank" rel="noopener">Auger–Loizeau · Flypaper Robotic Clock, 2009 · s. 50</a></figcaption>
       </figure>
-      <figure v-else-if="index === 7">
+      <figure v-else-if="slide.id === 'tooth'">
         <button class="object tooth" :data-phase="tooth" aria-label="İmplantın sonraki aşaması" @click="tooth = (tooth+1)%3">
           <img :src="'./images/projects/tooth.png'" alt="İçinde elektronik devre görünen saydam diş maketi" />
           <span class="wave" :class="{ silent: tooth !== 0 }" aria-hidden="true">
@@ -216,7 +269,7 @@ onBeforeUnmount(() => {
         </button>
         <figcaption><a href="https://s3.amazonaws.com/arena-attachments/747814/f8d21aca3fe4c584e5bf9e75ae53c911.pdf#page=24" target="_blank" rel="noopener">Auger–Loizeau · Audio Tooth Implant, 2001 · Auger (2010), Şekil 6</a></figcaption>
       </figure>
-      <div v-else-if="index === 1" class="slip" aria-live="polite">
+      <div v-else-if="slide.id === 'receipt'" class="slip" aria-live="polite">
         <b>Yolculuk fişi</b><small>Kadıköy vapuru · Ders için kurgulandı</small>
         <svg class="route" viewBox="0 0 320 38" aria-hidden="true">
           <path :class="{ private: privacy }" d="M8 26 C72 26 62 8 110 8 S184 30 218 30 S268 9 312 9" pathLength="1" fill="none" stroke="currentColor" stroke-width="2" />
@@ -230,7 +283,7 @@ onBeforeUnmount(() => {
           <div><dt>Toplam</dt><dd :key="privacy ? 1 : 0">{{ trips * (privacy ? 40 : 30) }} TL</dd></div>
         </dl>
       </div>
-      <button v-else-if="index === 6" class="object" aria-label="Bir sonraki sonucu göster" @click="chain = (chain+1)%3">
+      <button v-else-if="slide.id === 'fan'" class="object" aria-label="Bir sonraki sonucu göster" @click="chain = (chain+1)%3">
         <svg :data-phase="chain" class="instrument" viewBox="-160 -160 320 320" aria-hidden="true">
           <g fill="none" stroke="black" stroke-width="2">
             <rect x="-148" y="-148" width="296" height="296" rx="18"/>
@@ -247,14 +300,14 @@ onBeforeUnmount(() => {
         </svg>
       </button>
     </article>
-    <span class="page-number" :class="{ overlay: index === 3 }">{{ index + 1 }} / {{ lesson.length }}</span>
+    <span class="page-number" :class="{ overlay: slide.id === 'city' }">{{ index + 1 }} / {{ lesson.length }}</span>
     <dialog ref="notes" aria-label="Konuşmacı notları">
       <button @click="notes?.close()">Kapat</button>
       <h2>Konuşmacı notları</h2>
-      <small>{{ slide.time.toLocaleString('tr-TR') }} dk · {{ slide.title }}</small>
+      <small>{{ slide.time }} · {{ slide.title }}</small>
       <p>{{ slide.note }}</p>
-      <p v-if="index === 3">Bugün · <a href="https://unsplash.com/photos/oX244DoPdb4" target="_blank" rel="noopener">Julien Goettelmann, Unsplash, 27 Aralık 2025</a></p>
-      <p v-if="index === lesson.length - 1"><a href="#/ruya">İsteğe bağlı etkinliği aç · Bu rüya kimin?</a></p>
+      <p v-if="slide.id === 'city'">Bugün · <a href="https://unsplash.com/photos/oX244DoPdb4" target="_blank" rel="noopener">Julien Goettelmann, Unsplash, 27 Aralık 2025</a></p>
+      <p v-if="slide.id === 'workshop'">Blooket · 20–24 dk · Ardından kapanışa geçin.</p>
       <div v-if="slide.source" class="sources">
         <template v-for="(item,i) in SLIDES_META[slide.source-1].sourceItems" :key="i">
           <a v-if="item.href" :href="item.href" target="_blank" rel="noopener">{{ item.label }}</a>
@@ -284,29 +337,33 @@ article {
   align-items: center;
   padding: 4vh var(--edge);
 }
-article[data-step="4"] { padding: 0; align-items: stretch; }
+article[data-topic="city"] { padding: 0; align-items: stretch; }
 .split { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 5vw; }
 .copy { display: grid; gap: clamp(1rem,3vh,2.6rem); min-width: 0; }
 h1 { font-size: clamp(2.5rem,min(5.2vw,8.8vh),6rem); line-height: 1.12; margin: 0; }
 .split h1 { font-size: clamp(2rem,min(4.2vw,7.5vh),5rem); }
-[data-step="1"] { padding-inline: 2vw; }
+[data-topic="alarm"] { padding-inline: 2vw; }
 p, dl { margin: 0; }
 b + p, p + b { display: block; margin-top: .6em; }
 .statement { font-size: 1.36em; max-width: 54ch; line-height: 1.42; text-wrap: pretty; }
 small, figcaption, .sources { font-size: clamp(.8rem,1.05vw,1.1rem); line-height: 1.5; color: #333; }
 figure img { max-height: 70vh; object-fit: contain; }
-[data-step="5"] img { max-height: 65vh; }
+[data-topic="clock"] img { max-height: 65vh; }
 figure { text-align: center; }
 figcaption a { text-decoration: none; }
 figcaption a:hover { text-decoration: underline; }
-[data-step="5"] p { font-size: .94em; }
-[data-step="5"] .copy { gap: 1em; }
+[data-topic="clock"] p { font-size: .94em; }
+[data-topic="clock"] .copy { gap: 1em; }
 
 button { font-size: max(.76em, 15px); border-radius: 0; padding: .6em .9em; min-height: 42px; width: fit-content; }
 button:hover:not(:disabled) { background: #eee; color: black; }
 .sequence { display: grid; grid-template-columns: repeat(4,1fr); }
 .sequence button { font: inherit; text-align: left; padding: .65em .25em; width: 100%; border: 0; border-top: 1px solid #8290a3; }
 .sequence button[aria-pressed=true], .sequence button:hover:not(:disabled) { color: white; background: #101826; }
+.sequence.concept { grid-template-columns: repeat(3,1fr); }
+.sequence.pair { grid-template-columns: 1fr 1fr; }
+.activities { display: flex; align-items: center; gap: 1.5em; flex-wrap: wrap; }
+.activities button { border-bottom: 1px solid; }
 .reading { min-height: 5.2em; }
 .reading strong { font-size: 1.4em; text-wrap: balance; }
 .route { width: 100%; margin: .6em 0; }
@@ -333,7 +390,7 @@ label strong { float: right; }
 .stops { display: flex; justify-content: space-between; }
 .stops button { padding: 0; border: none; font-size: clamp(14px,1.36vw,24px); }
 .stops button[aria-pressed=true] { background: white; font-weight: bold; text-decoration: underline; text-underline-offset: .3em; }
-[data-step="8"] .track { margin: 2vh 2.5em; }
+[data-topic="tooth"] .track { margin: 2vh 2.5em; }
 .result { min-height: 6em; }
 .instrument { width: 100%; max-height: 60vh; display: block; }
 button.object, button.object:hover:not(:disabled) {
@@ -362,7 +419,7 @@ button.object, button.object:hover:not(:disabled) {
   dl div:last-child dd { animation: tally .25s ease-out; }
   .sequence { animation: unfold 1s ease-out; }
   .rotor:not(.stopped) { animation: halt 2.8s cubic-bezier(.15,.6,.32,1) both; }
-  article:not([data-step="4"]), .reading > div, .result > div, .stamp { animation: reveal .72s ease-out both; }
+  article:not([data-topic="city"]), .reading > div, .result > div, .stamp { animation: reveal .72s ease-out both; }
   .route path { transition: stroke-dashoffset 1s ease; }
   .object img { transition: opacity 1.1s ease, transform 1.35s ease, filter .9s ease; }
   .wave:not(.silent) i { animation: sound .9s ease-in-out infinite alternate; }
@@ -403,11 +460,11 @@ dialog::backdrop { background: rgb(0 0 0 / 45%); }
   .reading { min-height: 8em; }
   .reading strong { font-size: 1.18em; }
   .instrument { max-height: 34vh; }
-  [data-step="8"] .track { margin-inline: 1.6em; }
+  [data-topic="tooth"] .track { margin-inline: 1.6em; }
   .result { min-height: 0; }
-  [data-step="6"] .result { min-height: 6em; }
-  [data-step="5"] img { max-height: 29vh; }
-  [data-step="5"] .copy { gap: .7em; }
+  [data-topic="home"] .result { min-height: 6em; }
+  [data-topic="clock"] img { max-height: 29vh; }
+  [data-topic="clock"] .copy { gap: .7em; }
   figure img, .tooth img { max-height: 35vh; }
 }
 </style>
