@@ -85,7 +85,7 @@ const activeTab = computed(() => {
 
         <nav class="obs-nav" aria-label="Ana menü">
           <a href="#/" :aria-current="activeTab === 'home' ? 'page' : undefined" @click.prevent="navigate('/')">Ana sayfa</a>
-          <a href="#/slides" :aria-current="activeTab === 'slides' ? 'page' : undefined" @click.prevent="navigate('/slides')">Sunum</a>
+          <a href="#/slides" @click.prevent="navigate('/slides')">Sunum</a>
           <a href="#/ornitopter" :aria-current="activeTab === 'ornitopter' ? 'page' : undefined" @click.prevent="navigate('/ornitopter')">Projem</a>
           <a href="#/belgeler" :aria-current="activeTab === 'docs' ? 'page' : undefined" @click.prevent="navigate('/belgeler')">Belgeler</a>
           <a href="#/?section=rapor" :aria-current="activeTab === 'rapor' ? 'page' : undefined" @click.prevent="navigate('/?section=rapor')">Kaynaklar</a>
@@ -102,7 +102,7 @@ const activeTab = computed(() => {
       <InteractiveDeck v-else-if="activeTab === 'archive'" :query="currentHash.query" @navigate="navigate" />
       <Ornithopter v-else-if="activeTab === 'ornitopter'" />
       <Documentation v-else-if="activeTab === 'docs'" @navigate="navigate" />
-      <LiveQuiz v-else-if="activeTab === 'quiz'" :query="currentHash.query" @navigate="navigate" />
+      <LiveQuiz v-else-if="activeTab === 'quiz'" :key="currentHash.query.toString()" :query="currentHash.query" @navigate="navigate" />
       <LandingHub v-else @navigate="navigate" />
     </main>
   </div>

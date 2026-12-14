@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from 'vue'
 import QRCode from 'qrcode'
+import { readSession, saveSession } from '../lib/roomSession'
 import { isClassroomApiHost } from '../lib/roomSync'
 import { playCue } from '../lib/soundscape'
 
@@ -16,8 +17,8 @@ interface WordToken {
 }
 
 const apiAvailable = isClassroomApiHost()
-const pin = ref(sessionStorage.getItem('presenter') || '')
-const room = ref(props.guest ? (props.query.get('room') || '') : (sessionStorage.getItem('room') || ''))
+const pin = ref(readSession('presenter'))
+const room = ref(props.guest ? (props.query.get('room') || '') : readSession('room'))
 const word = ref('')
 const manualInput = ref('')
 const sent = ref(false)
@@ -35,6 +36,7 @@ const linkCopied = ref(false)
 
 let nextId = 1
 let pollTimer = 0
+let pollVersion = 0
 let linkCopyTimer = 0
 let promptCopyTimer = 0
 let fallbackParticipantId = ''
@@ -54,7 +56,7 @@ function revokeImage() {
 
 onUnmounted(() => {
   active = false
-  clearTimeout(pollTimer)
+  stopPolling()
   clearTimeout(linkCopyTimer)
   clearTimeout(promptCopyTimer)
   revokeImage()
@@ -86,6 +88,7 @@ function getParticipantId(): string {
 }
 
 async function request(action: string, extra?: Record<string, unknown>) {
+  const version = pollVersion
   const participant = getParticipantId()
   const response = await fetch('/api/dream', {
     method: 'POST',
@@ -101,9 +104,9 @@ async function request(action: string, extra?: Record<string, unknown>) {
       ...extra,
     }),
   })
-  if (response.status === 409 && !props.guest) {
+  if (response.status === 409 && !props.guest && (action !== 'read' || version === pollVersion)) {
     room.value = ''
-    sessionStorage.removeItem('room')
+    saveSession('room', '')
     stage.value = 'setup'
   }
   if (!response.ok) {
@@ -155,20 +158,27 @@ function updateGeneration(data: { canGenerate?: boolean; provider?: string }) {
   if (typeof data.provider === 'string') provider.value = data.provider
 }
 
+function stopPolling() {
+  clearTimeout(pollTimer)
+  pollVersion++
+}
+
 async function poll() {
   if (!active || !room.value || stage.value !== 'collect') return
   if (busy.value) {
     pollTimer = window.setTimeout(poll, 1500)
     return
   }
+  const version = pollVersion
   try {
     const res = await request('read')
     const data = await res.json()
-    if (!active || stage.value !== 'collect') return
+    if (!active || busy.value || stage.value !== 'collect' || version !== pollVersion) return
     updateGeneration(data)
     syncLiveWords(Array.isArray(data.words) ? data.words : [], true)
     error.value = ''
   } catch (e) {
+    if (!active || busy.value || version !== pollVersion) return
     error.value = (e as Error).message
   }
   if (active && room.value && stage.value === 'collect') {
@@ -206,7 +216,7 @@ async function submitGuest() {
 async function openPresenterSession() {
   if (busy.value) return
   busy.value = true
-  clearTimeout(pollTimer)
+  stopPolling()
   revokeImage()
   tokens.value = []
   error.value = ''
@@ -215,8 +225,8 @@ async function openPresenterSession() {
     const data = await res.json()
     room.value = data.room
     updateGeneration(data)
-    sessionStorage.setItem('presenter', pin.value.trim())
-    sessionStorage.setItem('room', room.value)
+    saveSession('presenter', pin.value.trim())
+    saveSession('room', room.value)
     await displayRoom()
   } catch (e) {
     error.value = (e as Error).message
@@ -228,12 +238,12 @@ async function openPresenterSession() {
 async function finishCollection() {
   if (busy.value) return
   busy.value = true
-  clearTimeout(pollTimer)
+  stopPolling()
   error.value = ''
   try {
     const res = await request('close')
     const data = await res.json()
-    sessionStorage.removeItem('room')
+    saveSession('room', '')
     room.value = ''
     updateGeneration(data)
     syncLiveWords(Array.isArray(data.words) ? data.words : [], false)
@@ -242,12 +252,13 @@ async function finishCollection() {
     error.value = (e as Error).message
   } finally {
     busy.value = false
+    if (active && stage.value === 'collect' && room.value) pollTimer = window.setTimeout(poll, 2000)
   }
 }
 
 async function finishAndGenerate() {
   if (busy.value || !activeWords.value.length || !canGenerate.value) return
-  clearTimeout(pollTimer)
+  stopPolling()
   busy.value = true
   error.value = ''
   stage.value = 'generating'
@@ -259,10 +270,16 @@ async function finishAndGenerate() {
         const closeData = await closeRes.json()
         updateGeneration(closeData)
         syncLiveWords(Array.isArray(closeData.words) ? closeData.words : [], false)
-        sessionStorage.removeItem('room')
+        saveSession('room', '')
         room.value = ''
-      } catch {
-        // Proceed with already-collected words if the room expired concurrently.
+      } catch (e) {
+        // Only an expired room can safely fall back to the last snapshot.
+        if (room.value) {
+          error.value = (e as Error).message
+          stage.value = 'collect'
+          if (active) pollTimer = window.setTimeout(poll, 2000)
+          return
+        }
       }
     }
     if (!activeWords.value.length) {
@@ -289,7 +306,7 @@ async function activateGeneration() {
   try {
     const res = await request('status')
     const data = await res.json()
-    sessionStorage.setItem('presenter', pin.value.trim())
+    saveSession('presenter', pin.value.trim())
     updateGeneration(data)
   } catch (e) {
     error.value = (e as Error).message
@@ -299,14 +316,14 @@ async function activateGeneration() {
 }
 
 function enterManualMode() {
-  clearTimeout(pollTimer)
+  stopPolling()
   error.value = ''
   stage.value = 'review'
   if (apiAvailable && pin.value.trim()) {
     void request('status')
       .then(r => r.json())
       .then(data => {
-        sessionStorage.setItem('presenter', pin.value.trim())
+        saveSession('presenter', pin.value.trim())
         updateGeneration(data)
       })
       .catch(() => {})
@@ -384,13 +401,13 @@ function onLocalFile(ev: Event) {
 }
 
 function resetAll() {
-  clearTimeout(pollTimer)
+  stopPolling()
   revokeImage()
   tokens.value = []
   link.value = ''
   qr.value = ''
   error.value = ''
-  sessionStorage.removeItem('room')
+  saveSession('room', '')
   room.value = ''
   stage.value = 'setup'
 }

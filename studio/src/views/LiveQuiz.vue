@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import QRCode from 'qrcode'
+import { readSession, saveSession } from '../lib/roomSession'
 import BioMotifs from '../components/BioMotifs.vue'
 import CharacterStage from '../three/CharacterStage.vue'
 import { DEFAULT_AVATAR, decodeAvatarDna, encodeAvatarDna } from '../three/avatarTypes'
@@ -27,25 +28,15 @@ const role = ref<RoleMode>(
 )
 
 const apiHost = isClassroomApiHost()
-const presenterPin = ref(sessionStorage.getItem('presenter') || '')
+const presenterPin = ref(readSession('presenter'))
 const authError = ref('')
 
 // Shared player & room state
-function getClientId(): string {
-  const fallback = `u_${Math.random().toString(36).slice(2, 9)}`
-  try {
-    const existing = sessionStorage.getItem('quiz_client_id')
-    if (existing) return existing
-    sessionStorage.setItem('quiz_client_id', fallback)
-  } catch {
-    // Ignore storage restriction errors in private mobile windows.
-  }
-  return fallback
-}
-const clientId = getClientId()
-const hasQrRoom = computed(() => Boolean(props.query.get('room')?.trim()))
-const hostRoomCode = ref((props.query.get('room') || generateRoomCode()).toUpperCase())
-const joinRoomInput = ref((props.query.get('room') || '').toUpperCase())
+const clientId = readSession('quiz_client_id') || 'u_' + Math.random().toString(36).slice(2, 12)
+saveSession('quiz_client_id', clientId)
+const requestedRoom = props.query.get('room')?.trim().toUpperCase() || ''
+const hostRoomCode = ref(role.value === 'host' && /^[A-Z0-9]{4,8}$/.test(requestedRoom) ? requestedRoom : generateRoomCode())
+const joinRoomInput = ref(requestedRoom)
 const playerName = ref(props.query.get('name') || '')
 const playerDna = ref(props.query.get('avatar') || encodeAvatarDna(DEFAULT_AVATAR))
 const playerConfig = computed(() => decodeAvatarDna(playerDna.value))
@@ -68,16 +59,19 @@ const hostPhase = ref<Phase>('lobby')
 const hostQuestionIdx = ref(0)
 const questionStartedAt = ref(Date.now())
 const qrSvg = ref('')
+const sending = computed(() => channel.value?.sending.value ?? false)
+const secondsLeft = ref(0)
+const revealSeconds = 5
 
 interface PlayerRecord {
   clientId: string
   name: string
   avatarDna: string
   score: number
-  lastAnsweredQuestion: number
 }
-const rosterMap = reactive<Record<string, PlayerRecord>>({})
-const roundAnswers = reactive<Record<string, number>>({})
+const rosterMap = reactive<Record<string, PlayerRecord>>(Object.create(null))
+const roundAnswers = reactive<Record<string, number>>(Object.create(null))
+const answerCount = computed(() => Object.keys(roundAnswers).length)
 const hostRoster = computed(() => Object.values(rosterMap))
 const hostCounts = computed<[number, number, number, number]>(() => {
   const c: [number, number, number, number] = [0, 0, 0, 0]
@@ -124,14 +118,16 @@ const hubJoinUrl = computed(() => {
 })
 
 async function refreshQr() {
+  const url = hubJoinUrl.value
   try {
-    qrSvg.value = await QRCode.toString(hubJoinUrl.value, {
+    const svg = await QRCode.toString(url, {
       type: 'svg',
       margin: 4,
       color: { dark: '#07070A', light: '#ffffff' },
     })
+    if (url === hubJoinUrl.value) qrSvg.value = svg
   } catch {
-    qrSvg.value = ''
+    if (url === hubJoinUrl.value) qrSvg.value = ''
   }
 }
 
@@ -144,7 +140,7 @@ function broadcastState() {
     questionStartedAt: questionStartedAt.value,
     totalPlayers: hostRoster.value.length,
     counts: [...hostCounts.value] as [number, number, number, number],
-    leaderboard: hostLeaderboard.value,
+    leaderboard: hostPhase.value === 'question' ? [] : hostLeaderboard.value,
     roster: hostRoster.value.map(({ clientId: id, name, avatarDna }) => ({ clientId: id, name, avatarDna })),
   })
 }
@@ -158,7 +154,6 @@ function handleMessage(msg: RoomMessage) {
           name: msg.name.slice(0, 24) || 'Katılımcı',
           avatarDna: msg.avatarDna,
           score: 0,
-          lastAnsweredQuestion: -1,
         }
       } else {
         rosterMap[msg.clientId].name = msg.name.slice(0, 24) || 'Katılımcı'
@@ -167,25 +162,25 @@ function handleMessage(msg: RoomMessage) {
       broadcastState()
     } else if (msg.type === 'answer') {
       if (hostPhase.value !== 'question' || msg.questionIdx !== hostQuestionIdx.value) return
+      if (!Number.isInteger(msg.choice) || msg.choice < 0 || msg.choice > 3) return
       if (!rosterMap[msg.clientId]) {
         rosterMap[msg.clientId] = {
           clientId: msg.clientId,
           name: msg.name.slice(0, 24) || 'Katılımcı',
           avatarDna: msg.avatarDna,
           score: 0,
-          lastAnsweredQuestion: -1,
         }
       }
       const p = rosterMap[msg.clientId]
       if (roundAnswers[msg.clientId] === undefined) {
         roundAnswers[msg.clientId] = msg.choice
-        p.lastAnsweredQuestion = msg.questionIdx
         const q = LIVE_QUIZ_QUESTIONS[msg.questionIdx]
         if (q && msg.choice === q.correctIndex) {
           const speedBonus = Math.max(0, 400 - Math.floor(msg.elapsedMs / 60))
           p.score += 600 + speedBonus
         }
-        broadcastState()
+        if (answerCount.value === hostRoster.value.length) hostReveal(true)
+        else broadcastState()
       }
     } else if (msg.type === 'request-sync') {
       broadcastState()
@@ -213,21 +208,25 @@ function connectRoom(code: string) {
   channel.value?.destroy()
   channel.value = createRoomChannel(code, handleMessage, {
     role: role.value === 'host' ? 'host' : 'player',
-    presenterPin: presenterPin.value,
+    presenterPin: role.value === 'host' ? presenterPin.value : undefined,
     onAuthError: (msg) => { authError.value = msg },
     onError: (msg) => { authError.value = msg },
   })
 }
 
+watch(syncStatus, (status) => {
+  if (role.value === 'host' && status === 'api') saveSession('presenter', presenterPin.value.trim())
+})
+
 function unlockHostApi() {
   if (!presenterPin.value.trim()) return
-  sessionStorage.setItem('presenter', presenterPin.value.trim())
   startHostSession()
 }
 
 function startHostSession() {
   Object.keys(rosterMap).forEach(k => delete rosterMap[k])
   Object.keys(roundAnswers).forEach(k => delete roundAnswers[k])
+  secondsLeft.value = 0
   hostPhase.value = 'lobby'
   hostQuestionIdx.value = 0
   refreshQr()
@@ -242,12 +241,26 @@ function hostStartQuiz() {
   broadcastState()
 }
 
-function hostReveal() {
+function hostReveal(automatic = false) {
+  if (hostPhase.value !== 'question') return
+  secondsLeft.value = automatic ? revealSeconds : 0
   hostPhase.value = 'reveal'
   broadcastState()
 }
 
+// Wait for the server to accept the reveal before starting the countdown.
+watch(() => role.value === 'host' && hostPhase.value === 'reveal' && secondsLeft.value > 0 && !sending.value,
+  (running, _, onCleanup) => {
+    if (!running) return
+    const timer = window.setInterval(() => {
+      if (--secondsLeft.value === 0) hostNextQuestion()
+    }, 1000)
+    onCleanup(() => clearInterval(timer))
+  })
+
 function hostNextQuestion() {
+  if (hostPhase.value !== 'reveal') return
+  secondsLeft.value = 0
   Object.keys(roundAnswers).forEach(k => delete roundAnswers[k])
   if (hostQuestionIdx.value + 1 < LIVE_QUIZ_QUESTIONS.length) {
     hostQuestionIdx.value++
@@ -261,7 +274,11 @@ function hostNextQuestion() {
 
 function joinAsPlayer() {
   const cleanRoom = joinRoomInput.value.trim().toUpperCase()
-  if (!cleanRoom) return
+  if (!/^[A-Z0-9]{4,8}$/.test(cleanRoom)) {
+    authError.value = 'Oda kodu 4–8 harf veya rakamdan oluşmalı.'
+    return
+  }
+  joinRoomInput.value = cleanRoom
   joined.value = true
   connectRoom(cleanRoom)
   const sendJoin = () => {
@@ -275,7 +292,6 @@ function joinAsPlayer() {
   }
   sendJoin()
   if (!apiHost) {
-    setTimeout(sendJoin, 650)
     heartbeatTimer = window.setInterval(() => {
       if (playerPhase.value === 'lobby') sendJoin()
     }, 2500)
@@ -316,28 +332,19 @@ function resetSolo() {
 }
 
 watch(role, (r) => {
-  if (r === 'host') startHostSession()
-  else if (r === 'solo') {
-    channel.value?.destroy()
-    channel.value = null
-  }
-})
-
-watch(() => props.query.toString(), () => {
-  const rm = props.query.get('room')
-  const av = props.query.get('avatar')
-  const nm = props.query.get('name')
-  if (av) playerDna.value = av
-  if (nm) playerName.value = nm
-  if (rm) {
-    const upper = rm.toUpperCase()
-    if (joined.value && upper !== joinRoomInput.value) {
-      joined.value = false
-      playerPhase.value = 'lobby'
-      playerChoice.value = null
-    }
-    joinRoomInput.value = upper
-    if (props.query.get('role') === 'player') role.value = 'player'
+  secondsLeft.value = 0
+  if (heartbeatTimer !== null) clearInterval(heartbeatTimer)
+  channel.value?.destroy()
+  channel.value = null
+  joined.value = false
+  playerPhase.value = 'lobby'
+  playerChoice.value = null
+  remoteLeaderboard.value = []
+  remoteRosterCount.value = 0
+  authError.value = ''
+  if (r === 'host') {
+    hostRoomCode.value = generateRoomCode()
+    startHostSession()
   }
 })
 
@@ -391,10 +398,21 @@ const myLeaderboardEntry = computed(() =>
           <span class="mono-index-tag" data-sync-status>
             BAĞLANTI: {{ syncStatusLabel.toUpperCase() }} · ODA: {{ hostRoomCode }}
           </span>
-          <div class="pill-strip">
+          <div v-if="hostPhase === 'lobby' || hostPhase === 'results'" class="pill-strip">
             <button type="button" @click="hostRoomCode = generateRoomCode(); startHostSession()">Yeni Oda Kodu</button>
-            <button v-if="hostPhase === 'lobby'" type="button" class="obs-btn-primary quiz-cta" @click="hostStartQuiz">
+            <button v-if="hostPhase === 'lobby'" type="button" class="obs-btn-primary quiz-cta" :disabled="apiHost && syncStatus !== 'api'" @click="hostStartQuiz">
               Quizi Başlat ({{ hostRoster.length }} Katılımcı)
+            </button>
+          </div>
+          <div v-else class="quiz-actions">
+            <button v-if="hostPhase === 'question'" type="button" class="obs-btn-primary" @click="hostReveal()">
+              Cevabı Göster ({{ answerCount }} / {{ hostRoster.length }} yanıt)
+            </button>
+            <button v-else type="button" class="obs-btn-primary" @click="hostNextQuestion">
+              {{ hostQuestionIdx + 1 < LIVE_QUIZ_QUESTIONS.length ? 'Sonraki Soru →' : 'Sonuçları Göster' }}
+            </button>
+            <button v-if="secondsLeft" type="button" class="obs-btn-ghost" @click="secondsLeft = 0">
+              Otomatik geçişi durdur ({{ secondsLeft }} sn)
             </button>
           </div>
         </div>
@@ -461,7 +479,7 @@ const myLeaderboardEntry = computed(() =>
               </div>
 
               <div v-if="hostPhase === 'reveal'" style="margin-top: .85rem;">
-                <span class="mono-index-tag">YANIT DAĞILIMI ({{ Object.keys(roundAnswers).length }} yanıt)</span>
+                <span class="mono-index-tag">YANIT DAĞILIMI ({{ answerCount }} yanıt)</span>
                 <div
                   v-for="(cnt, oi) in hostCounts"
                   :key="oi"
@@ -472,21 +490,14 @@ const myLeaderboardEntry = computed(() =>
                   <div class="vote-bar-track">
                     <div
                       class="vote-bar-fill"
-                      :style="{ width: `${Object.keys(roundAnswers).length ? (cnt / Object.keys(roundAnswers).length) * 100 : 0}%` }"
+                      :style="{ width: `${answerCount ? (cnt / answerCount) * 100 : 0}%` }"
                     ></div>
                   </div>
                   <span>{{ cnt }} oy</span>
                 </div>
               </div>
 
-              <div class="quiz-actions">
-                <button v-if="hostPhase === 'question'" type="button" class="obs-btn-primary" @click="hostReveal">
-                  Cevabı Göster ({{ Object.keys(roundAnswers).length }} / {{ hostRoster.length }} yanıt)
-                </button>
-                <button v-else type="button" class="obs-btn-primary" @click="hostNextQuestion">
-                  {{ hostQuestionIdx + 1 < LIVE_QUIZ_QUESTIONS.length ? 'Sonraki Soru →' : 'Sonuçları Göster' }}
-                </button>
-              </div>
+              <p v-if="hostPhase === 'question'" class="quiz-sync-hint">Herkes yanıtladığında doğru cevap {{ revealSeconds }} saniye gösterilir. Ardından quiz otomatik ilerler.</p>
             </div>
           </div>
         </div>
@@ -517,7 +528,7 @@ const myLeaderboardEntry = computed(() =>
             </div>
           </div>
           <form style="display:flex; flex-direction:column; gap:.75rem;" @submit.prevent="joinAsPlayer">
-            <div v-if="hasQrRoom" class="locked-room-box">
+            <div v-if="requestedRoom" class="locked-room-box">
               <span class="mono-index-tag">ODA KODU (KAREKODLA KİLİTLENDİ)</span>
               <strong class="locked-room-code" data-locked-room>{{ joinRoomInput }}</strong>
             </div>
@@ -529,6 +540,7 @@ const myLeaderboardEntry = computed(() =>
               <label for="player-nick" class="mono-index-tag">Takma adın</label>
               <input id="player-nick" v-model="playerName" class="mono-input" required maxlength="24" placeholder="Ekranda görünecek ad" />
             </div>
+            <p v-if="authError" role="alert" class="quiz-sync-warn">{{ authError }}</p>
             <button type="submit" class="obs-btn-primary" style="width:100%;">Odaya katıl</button>
           </form>
         </div>
@@ -569,7 +581,7 @@ const myLeaderboardEntry = computed(() =>
               </button>
             </div>
             <p v-if="playerChoice !== null" class="mono-box inverted" role="status">
-              Cevabın ({{ ['A', 'B', 'C', 'D'][playerChoice] }}) gönderildi, sonucu bekliyoruz.
+              Cevabın ({{ ['A', 'B', 'C', 'D'][playerChoice] }}) {{ sending ? 'gönderiliyor…' : 'gönderildi. Sonucu bekliyoruz.' }}
             </p>
           </div>
 
@@ -706,7 +718,7 @@ const myLeaderboardEntry = computed(() =>
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
-  margin-top: 1rem;
+  max-width: 100%;
 }
 
 .quiz-question-title {

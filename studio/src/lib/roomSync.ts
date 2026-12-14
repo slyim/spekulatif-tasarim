@@ -45,6 +45,7 @@ export interface RoomChannelOptions {
 
 export interface RoomChannelHandle {
   status: Ref<SyncStatus>
+  sending: Ref<boolean>
   brokerLabel: Ref<string>
   error: Ref<string>
   publish: (msg: RoomMessage) => void
@@ -92,10 +93,15 @@ export function createRoomChannel(
   let openingPromise: Promise<boolean> | null = null
   let pendingJoin: Extract<RoomMessage, { type: 'join' }> | null = null
   let joinedOnApi = false
+  const sending = ref(false)
+  let pendingState: Extract<RoomMessage, { type: 'state' }> | null = null
+  let pendingAnswer: Extract<RoomMessage, { type: 'answer' }> | null = null
+  let writing = false
+  let lastPhase = 'lobby'
   const seenPlayers = new Set<string>()
   const seenAnswers = new Set<string>()
 
-  if (typeof BroadcastChannel !== 'undefined') {
+  if (!useApi && typeof BroadcastChannel !== 'undefined') {
     bc = new BroadcastChannel(`ytu-spek-${cleanCode}`)
     bc.onmessage = (ev) => {
       if (!disposed && ev.data && typeof ev.data === 'object') {
@@ -121,16 +127,19 @@ export function createRoomChannel(
 
   async function postQuizApi(action: string, payload?: unknown) {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' }
-    if (options.presenterPin?.trim()) {
+    if (options.role === 'host' && options.presenterPin?.trim()) {
       headers.Authorization = 'Bearer ' + options.presenterPin.trim()
     }
     const res = await fetch('/api/quiz', {
       method: 'POST',
       headers,
       body: JSON.stringify({ action, room: cleanCode, payload }),
+      signal: AbortSignal.timeout(12000),
     })
+    if (disposed) throw new Error('Room closed')
     if (!res.ok) {
       const errBody = await res.json().catch(() => null)
+      if (disposed) throw new Error('Room closed')
       const code = typeof errBody?.code === 'string' ? errBody.code : ''
       const message = mapQuizApiError(res.status, code, options.role)
       error.value = message
@@ -143,9 +152,12 @@ export function createRoomChannel(
       err.code = code
       throw err
     }
+    const data = await res.json()
+    if (disposed) throw new Error('Room closed')
+    if (data?.ok === false) throw new Error('Room unavailable')
     error.value = ''
     options.onError?.('')
-    return res.json()
+    return data
   }
 
   async function ensureHostOpened(): Promise<boolean> {
@@ -168,6 +180,26 @@ export function createRoomChannel(
     return openingPromise
   }
 
+  // Keep just the newest snapshot while a write is in flight. A failed write
+  // stays queued for the next poll, never ahead of a more recent phase.
+  async function flushWrites() {
+    if (disposed || writing || (!pendingState && !pendingAnswer)) return
+    writing = true
+    try {
+      while (!disposed && (pendingState || pendingAnswer)) {
+        const msg: RoomMessage = (pendingState || pendingAnswer)!
+        await postQuizApi(msg.type === 'state' ? 'host_update' : 'answer', msg)
+        if (pendingState === msg) pendingState = null
+        if (pendingAnswer === msg) pendingAnswer = null
+      }
+    } catch {
+      if (!disposed) options.onError?.('Gönderim tamamlanamadı. Tekrar deneniyor…')
+    } finally {
+      writing = false
+      sending.value = !!(pendingState || pendingAnswer)
+    }
+  }
+
   async function pollApi() {
     if (disposed) return
     try {
@@ -175,6 +207,7 @@ export function createRoomChannel(
         const ready = await ensureHostOpened()
         if (ready && !disposed) {
           const data = await postQuizApi('host_read')
+          if (disposed) return
           if (data?.players && typeof data.players === 'object') {
             for (const p of Object.values(data.players) as Array<{ clientId: string; name: string; avatarDna: string; ts?: number }>) {
               const key = `${p.clientId}:${p.name}:${p.avatarDna}`
@@ -213,17 +246,26 @@ export function createRoomChannel(
         if (!disposed && data?.ok) {
           joinedOnApi = true
           status.value = 'api'
+          lastPhase = data.state?.phase || 'lobby'
           emitRemoteState(data)
         }
       } else {
         const data = await postQuizApi('state')
         if (data?.state && !disposed) {
           status.value = 'api'
+          if (data.state.phase === 'lobby' && lastPhase !== 'lobby') joinedOnApi = false
+          lastPhase = data.state.phase
+          if (pendingAnswer && (lastPhase !== 'question' || pendingAnswer.questionIdx !== data.state.questionIdx)) {
+            pendingAnswer = null
+            sending.value = false
+          }
           emitRemoteState(data)
         }
       }
+      void flushWrites()
     } catch (err) {
       const statusCode = (err as { status?: number })?.status
+      if (!disposed && !statusCode) options.onError?.('Bağlantı kesildi. Tekrar deneniyor…')
       if (!disposed && status.value !== 'api') {
         status.value = statusCode === 409 ? 'connecting' : 'offline'
       }
@@ -290,46 +332,24 @@ export function createRoomChannel(
 
   function publish(msg: RoomMessage) {
     if (disposed) return
-    const serialized = JSON.stringify(msg)
-    if (bc) {
-      try { bc.postMessage(JSON.parse(serialized)) } catch { /* ignore */ }
-    }
     if (useApi) {
       if (msg.type === 'state' && options.role === 'host' && options.presenterPin?.trim()) {
-        ensureHostOpened().then((ready) => {
-          if (!ready || disposed) return
-          const pushState = (retry: boolean) => {
-            postQuizApi('host_update', msg).catch(() => {
-              if (retry && !disposed) window.setTimeout(() => pushState(false), 600)
-            })
-          }
-          pushState(true)
-        })
+        pendingState = msg
+        sending.value = true
+        if (apiOpened) void flushWrites()
       } else if (msg.type === 'join') {
         pendingJoin = msg
         joinedOnApi = false
-        postQuizApi('join', msg)
-          .then((data) => {
-            if (!disposed && data?.ok) {
-              joinedOnApi = true
-              status.value = 'api'
-              emitRemoteState(data)
-            }
-          })
-          .catch(() => {
-            if (!disposed && status.value !== 'api') status.value = 'connecting'
-          })
       } else if (msg.type === 'answer') {
-        const pushAnswer = (retry: boolean) => {
-          postQuizApi('answer', msg)
-            .then(() => { if (!disposed) status.value = 'api' })
-            .catch(() => {
-              if (retry && !disposed) window.setTimeout(() => pushAnswer(false), 600)
-            })
-        }
-        pushAnswer(true)
+        pendingAnswer = msg
+        sending.value = true
+        void flushWrites()
       }
       return
+    }
+    const serialized = JSON.stringify(msg)
+    if (bc) {
+      try { bc.postMessage(JSON.parse(serialized)) } catch { /* ignore */ }
     }
     if (client && client.connected) {
       client.publish(topic, serialized, { qos: 1 })
@@ -349,7 +369,7 @@ export function createRoomChannel(
     }
   }
 
-  return { status, brokerLabel, error, publish, destroy }
+  return { status, sending, brokerLabel, error, publish, destroy }
 }
 
 export function generateRoomCode(): string {
