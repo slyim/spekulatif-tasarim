@@ -15,8 +15,22 @@ try {
     await check('tercih')
     assert.equal(await page.locator('nav').count(), 0)
     const labels = page.locator('.city text')
+    await page.emulateMedia({ reducedMotion: mobile ? 'reduce' : 'no-preference' })
     await labels.first().hover()
     await check('mumkun')
+    if (mobile) {
+      assert.equal(await page.locator('.city img.visible').evaluate(el => getComputedStyle(el).opacity), '1')
+    } else {
+      const opacity = await page.locator('.city img').evaluateAll(images => {
+        for (const image of images) {
+          for (const motion of image.getAnimations()) {
+            if (motion.transitionProperty === 'opacity') motion.currentTime = 800
+          }
+        }
+        return images.map(image => Number(getComputedStyle(image).opacity))
+      })
+      assert.ok(opacity[0] > .4 && opacity[0] < .6 && opacity[3] > .4 && opacity[3] < .6)
+    }
     await page.mouse.move(10,10)
     await check('tercih')
     if (mobile) {
@@ -36,6 +50,8 @@ try {
       await check('muhtemel')
       await page.keyboard.press('Enter')
       assert.equal(await buttons.nth(2).getAttribute('aria-pressed'), 'true')
+      await page.getByRole('heading', { name: 'Ya kıyılar otoyola dönüşseydi?' }).waitFor({ timeout: 3000 })
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('.city img.visible')).opacity === '1', null, { timeout: 3000 })
     }
     await page.keyboard.press('ArrowRight')
     await page.locator('[data-step="5"]').waitFor()

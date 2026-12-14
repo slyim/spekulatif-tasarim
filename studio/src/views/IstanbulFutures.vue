@@ -35,9 +35,15 @@ function choose(i: number) {
 
 <template>
   <div class="city" @click="edgeClick" @touchstart.passive="startX = $event.touches[0].clientX" @touchend.passive="endSwipe">
-    <img v-for="(scene,i) in futures" :key="scene.file" :src="'./images/istanbul/' + scene.file + '.webp'"
-      :alt="scene.alt" :aria-hidden="current !== i" :class="{ visible: current === i }" />
-    <h1 aria-live="polite">{{ futures[current].question }}</h1>
+    <div class="landscapes">
+      <img v-for="(scene,i) in futures" :key="scene.file" :src="'./images/istanbul/' + scene.file + '.webp'"
+        :alt="scene.alt" :aria-hidden="current !== i" :class="{ visible: current === i }" />
+    </div>
+    <h1 aria-live="polite">
+      <Transition name="question" mode="out-in">
+        <span :key="current">{{ futures[current].question }}</span>
+      </Transition>
+    </h1>
     <svg viewBox="0 0 580 304" role="group" aria-label="İstanbul 2050 · Gelecekler konisi" @click.stop>
       <g v-for="(scene,i) in futures" :key="scene.file" role="button" tabindex="0"
         :aria-label="scene.name" :aria-pressed="selected === i"
@@ -59,10 +65,15 @@ function choose(i: number) {
 .city {
   position: fixed; inset: 0; z-index: 1; isolation: isolate; background: #101418; color: white;
 }
-.city img, .city::after {
+.landscapes, .city::after {
   position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none;
 }
-.city img { object-fit: cover; opacity: 0; }
+.landscapes { isolation: isolate; overflow: hidden; }
+/* Blend the photographs together without darkening the midpoint of the dissolve. */
+.city img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; mix-blend-mode: plus-lighter;
+}
 .city img.visible { opacity: 1; }
 .city::after {
   content: ''; z-index: -1;
@@ -81,7 +92,14 @@ text { font: 600 22px var(--font-mono); fill: white; }
 .active text { fill: #081117; }
 g:focus-visible text { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) {
-  .city img { transition: opacity .28s ease-out; }
+  .city img {
+    transition: opacity 1.6s cubic-bezier(.37,0,.63,1), transform 6s ease-out;
+  }
+  .city img.visible { transform: scale(1.035); }
+  .question-leave-active { transition: opacity .35s ease-in; }
+  .question-enter-active { transition: opacity .75s ease-out .18s; }
+  .question-enter-from, .question-leave-to { opacity: 0; }
+  path, ellipse, text { transition: fill .35s ease; }
 }
 @media (orientation: portrait) {
   svg { width: 96vw; right: 2vw; bottom: 5vh; }
