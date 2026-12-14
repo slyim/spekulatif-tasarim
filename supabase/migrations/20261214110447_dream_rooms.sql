@@ -9,7 +9,7 @@ alter table classroom.rooms enable row level security;
 -- Substitute the SHA-256 hex digest of the server's room credential before applying.
 -- Never store the presenter key or room credential in a migration.
 create or replace function public.dream_room(secret text, action text, room uuid, participant uuid, word text)
-returns jsonb language plpgsql security definer set search_path = '' as $
+returns jsonb language plpgsql security definer set search_path = '' as $$
 declare result jsonb;
 begin
  if encode(sha256(convert_to(secret,'UTF8')), 'hex') is distinct from 'e946dca8dd1239ec1dde90ac7c758a5aa298ff0f72eadf4e6cdbd73a6e30409f' then
@@ -31,7 +31,7 @@ begin
    return result;
  end if;
  raise exception 'Invalid request';
-end $;
+end $$;
 revoke all on function public.dream_room(text,text,uuid,uuid,text) from public,authenticated;
 grant execute on function public.dream_room(text,text,uuid,uuid,text) to anon;
 create extension if not exists pg_cron;
