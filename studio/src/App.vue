@@ -33,12 +33,13 @@ function navigate(path: string) {
   const clean = path.startsWith('/') ? path : `/${path}`
   window.location.hash = `#${clean}`
   currentHash.value = parseHash()
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (clean.includes('section=rapor')) {
     nextTick(() => {
-      document.getElementById('rapor')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      document.getElementById('rapor')?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' })
     })
-  } else {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+  } else if (!clean.startsWith('/slides')) {
+    window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' })
   }
 }
 

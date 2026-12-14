@@ -7,7 +7,7 @@ try {
   for (const width of [1366, 390]) {
     const mobile = width === 390
     const page = await browser.newPage({ viewport: { width, height: mobile ? 844 : 768 }, hasTouch: mobile })
-    await page.goto(new URL('#/slides?step=15', process.argv[2] || 'http://localhost:5173/').href)
+    await page.goto(new URL('#/slides?step=12', process.argv[2] || 'http://localhost:5173/').href)
     const buttons = page.locator('.city g[role=button]')
     await buttons.first().waitFor()
     await page.evaluate(() => Promise.all([...document.images].map(image => image.decode())))
@@ -59,7 +59,7 @@ try {
       await page.waitForFunction(() => getComputedStyle(document.querySelector('.city img.visible')).opacity === '1', null, { timeout: 3000 })
     }
     await page.keyboard.press('ArrowRight')
-    await page.locator('[data-step="16"]').waitFor()
+    await page.locator('[data-step="13"]').waitFor()
     assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth && document.body.scrollHeight <= innerHeight))
   }
 } finally {

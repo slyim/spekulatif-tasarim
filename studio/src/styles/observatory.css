@@ -119,10 +119,6 @@ button, select {
   background: var(--surface);
   border-radius: 10px;
   padding: 0.48rem 0.85rem;
-  transition: background-color 180ms var(--ease-out-expo),
-              color 180ms var(--ease-out-expo),
-              border-color 180ms var(--ease-out-expo),
-              transform 160ms var(--ease-out-expo);
 }
 
 button { cursor: pointer; }
@@ -134,8 +130,16 @@ button[aria-pressed="true"] {
   border-color: var(--accent);
 }
 
-button:active:not(:disabled) {
-  transform: scale(0.985);
+@media (prefers-reduced-motion: no-preference) {
+  button, select {
+    transition: background-color 180ms var(--ease-out-expo),
+                color 180ms var(--ease-out-expo),
+                border-color 180ms var(--ease-out-expo),
+                transform 160ms var(--ease-out-expo);
+  }
+  button:active:not(:disabled) {
+    transform: scale(0.985);
+  }
 }
 
 button:disabled {

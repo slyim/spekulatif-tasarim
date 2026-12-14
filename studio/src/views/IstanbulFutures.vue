@@ -9,7 +9,7 @@ const scenes = [
   { name: 'Muhtemel', file: 'muhtemel', color: '#ff9588', alt: 'Gün batımında iki kıyıyı da kaplayan otoyollar ve yoğun trafik.',
     question: 'Ya kıyılar otoyola dönüşseydi?' },
   { name: 'Tercih edilen', file: 'tercih', color: '#80efbe', alt: 'Ağaçların arasından geçen tramvay, sahil bahçeleri ve halka açık plajlar.',
-    question: 'Ya İstanbul hayalimizdeki şehir olsaydı?' },
+    question: 'Ya İstanbul kimin hayalindeki şehir olsaydı?' },
   { name: 'Bugün', file: 'bugun', color: '#fff', alt: 'İstanbul Boğazı, Üsküdar kıyısı ve Kız Kulesi’nin havadan görünümü.',
     question: 'Bugünkü İstanbul’dan neyi korurdun?' },
 ]
@@ -90,6 +90,7 @@ text { font: 600 22px var(--font-mono); fill: white; }
 .active text { fill: #081117; }
 text.origin { fill: white; stroke: #101418; stroke-width: 4px; paint-order: stroke; }
 g:focus-visible text { text-decoration: underline; }
+g:focus-visible path, g:focus-visible ellipse, g:focus-visible circle { stroke: #fff; stroke-width: 3.2; }
 @media (prefers-reduced-motion: no-preference) {
   .city img {
     transition: opacity 1.6s cubic-bezier(.37,0,.63,1), transform 6s ease-out;

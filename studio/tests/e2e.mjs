@@ -162,28 +162,31 @@ try {
       assert.equal(await seminar.locator('.dream button').getAttribute('aria-pressed'), 'true')
     } else if (step === 3) {
       assert.match(await seminar.locator('h1').textContent(), /Spekülatif tasarım nedir/)
-      await click('Sonuç')
+      await seminar.getByRole('button', { name: /Sonuç/ }).click()
       assert.match(await seminar.locator('.reading').textContent(), /Aynı odada/)
     } else if (step === 4) {
       await click('A · Olumlayıcı tasarım')
       assert.match(await seminar.locator('.ab-list').textContent(), /Sorun çözmek/)
-      await click('B · Eleştirel / spekülatif')
+      await click('B · Eleştirel (22 çiftten 4’ü)')
     } else if (step === 5) {
       assert.match(await seminar.locator('h1').textContent(), /Spekülatif tasarım nerede/)
-      assert.equal(await seminar.locator('ul li').count(), 15)
+      assert.equal(await seminar.locator('ul li button').count(), 15)
       assert.equal(await seminar.getByRole('button', { name: 'Speculative Design', exact: true }).getAttribute('aria-pressed'), 'true')
       await click('Critical Design')
       assert.match(await seminar.locator('.example').textContent(), /kaydetmek/)
       await click('Design Fiction')
       assert.match(await seminar.locator('.example').textContent(), /30 gün/)
-      await click('Adversarial Design')
-      assert.match(await seminar.locator('.example').textContent(), /şifreleyen/)
+      await click('Un-Design')
+      assert.match(await seminar.locator('.example').textContent(), /ekranı ve ölçümü/)
       await click('Speculative Design')
       assert.match(await seminar.locator('figcaption').textContent(), /Tharp.*2019.*s\. 84/)
     } else if (step === 6) {
       await click('Kamusal sanat')
       assert.match(await seminar.locator('.reading').textContent(), /Wodiczko/)
     } else if (step === 7) {
+      await seminar.getByRole('slider').press('ArrowRight')
+      assert.match(await seminar.locator('.reading').textContent(), /eleştiriye/)
+    } else if (step === 8) {
       const toggle = seminar.getByRole('checkbox')
       assert.equal(await toggle.isChecked(), false)
       assert.match(await seminar.locator('dl').textContent(), /30 TL$/)
@@ -191,64 +194,89 @@ try {
       assert.match(await seminar.locator('dl').textContent(), /40 TL$/)
       await seminar.getByRole('slider').press('ArrowRight')
       assert.match(await seminar.locator('dl').textContent(), /80 TL$/)
-    } else if (step === 8) {
+    } else if (step === 9) {
       await click('Eleştirel tasarım')
       assert.match(await seminar.locator('.reading').textContent(), /Rota kaydı/)
       assert.match(await seminar.locator('h1').textContent(), /Bir fiş/)
       await page.keyboard.press('n')
       assert.ok(await seminar.locator('dialog').isVisible())
-      await click('Kapat')
-    } else if (step === 9) {
-      await seminar.getByRole('slider').press('ArrowRight')
-      assert.match(await seminar.locator('.reading').textContent(), /eleştiriye/)
+      await page.keyboard.press('Escape')
+      assert.equal(await seminar.locator('dialog').isVisible(), false)
+      assert.ok(await seminar.locator('[data-step="9"]').isVisible())
     } else if (step === 10) {
-      await assertAllVisibleImagesLoaded(page, 'UMK intro', ['digicars.png', 'biocar.png', 'bike.png', 'train.png'])
-    } else if (step >= 11 && step <= 14) {
-      await click('Soru')
-      assert.match(await seminar.locator('.reading').textContent(), /\?/)
-    } else if (step === 15) {
+      await seminar.locator('.branch-tree [role="button"]').nth(1).click()
+      assert.match(await seminar.locator('.caption-bar').textContent(), /Biyolojik ve liberal/)
+      await seminar.locator('.branch-tree [role="button"]').nth(3).click()
+      assert.match(await seminar.locator('.caption-bar').textContent(), /Nükleer enerji temelli/)
+      await seminar.locator('.branch-tree img, .umk-stage img.visible').first().waitFor()
+    } else if (step === 11) {
+      await seminar.locator('.cone-svg [aria-label="Muhtemel"] text').click()
+      assert.match(await seminar.locator('.reading').textContent(), /dar alan/)
+    } else if (step === 12) {
       await click('Tercih edilen')
       await seminar.locator('img.visible').waitFor()
       assert.match(await seminar.locator('img.visible').getAttribute('src'), /tercih.webp/)
-    } else if (step === 16) {
+    } else if (step === 13) {
+      await click('Canlı döngü')
+      assert.match(await seminar.locator('.reading').textContent(), /Microbial Home/)
+    } else if (step === 14) {
+      await click('Deney')
+      assert.match(await seminar.locator('.reading').textContent(), /Time/)
+    } else if (step === 15) {
       await click('Tartışma')
+      assert.equal(await seminar.locator('canvas').count(), 1)
+      await click('Fotoğraf')
       assert.match(await seminar.locator('img').getAttribute('src'), /clock.png/)
-    } else if (step === 17) {
+      await click('3B Model')
+    } else if (step === 16) {
       await click('Gazete')
       await click('Mutfak')
       assert.match(await seminar.locator('article').textContent(), /2050/)
-    } else if (step === 18) {
+    } else if (step === 17) {
       await seminar.getByRole('slider').press('End')
       assert.ok(await seminar.locator('.rotor.stopped').count())
       assert.match(await seminar.locator('article').textContent(), /ücreti/)
-    } else if (step === 19) {
+    } else if (step === 18) {
       await click('Kurgu')
+      assert.equal(await seminar.locator('canvas').count(), 1)
       assert.match(await seminar.locator('article').textContent(), /MIBEC/)
+      await click('Fotoğraf')
+      assert.match(await seminar.locator('img').getAttribute('src'), /tooth.png/)
+      await click('3B Model')
+    } else if (step === 19) {
+      await seminar.getByRole('button', { name: /Aldatmaca/ }).click()
+      assert.match(await seminar.locator('article').textContent(), /hiledir/)
     } else if (step === 20) {
-      await click('Aldatmaca (Hoax)')
-      assert.match(await seminar.locator('.reading').textContent(), /hiledir/)
+      await seminar.getByRole('button', { name: /Kurumsal vizyon/ }).click()
+      assert.match(await seminar.locator('article').textContent(), /Selfish Ledger/)
     } else if (step === 21) {
       await click('İtiraz')
       assert.match(await seminar.locator('.reading').textContent(), /Prado/)
     } else if (step === 22) {
-      await click('Zaman')
-      assert.match(await seminar.locator('.reading').textContent(), /Time Zone Protocols/)
+      assert.equal(await seminar.locator('.trip-col').count(), 3)
+      await seminar.locator('.trip-col').nth(2).click()
+      assert.match(await seminar.locator('article').textContent(), /Time Zone Protocols/)
     } else if (step === 23) {
       await click('Tüm sınıf')
-      assert.match(await seminar.locator('.reading').textContent(), /iznini/)
+      assert.match(await seminar.locator('.reading').textContent(), /izninizi/)
     } else if (step === 24) {
       await click('Örneği göster')
       assert.match(await seminar.locator('.reading').textContent(), /Vapur/)
+      assert.match(await seminar.locator('.consent-note').textContent(), /Rıza notu/)
     } else if (step === 25) {
       await click('Açık')
       assert.match(await seminar.locator('.reading').textContent(), /izin/)
     }
     assert.equal(await seminar.locator('.page-number').innerText(), step + ' / 25')
-    await page.evaluate(() => document.fonts.ready)
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      await Promise.all([...document.images].filter(i => i.complete && i.naturalWidth).map(i => i.decode().catch(() => {})))
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))
+    })
     await assertNoOverflow(page, 'Seminar ' + step)
     assert.ok(await page.evaluate(() => document.body.scrollHeight <= innerHeight + 1), 'Projector height on ' + step)
     await page.screenshot({ path: shot('seminar-' + step + '.png') })
-    if (step < 25) await page.keyboard.press([7,9,18].includes(step) ? 'PageDown' : 'ArrowRight')
+    if (step < 25) await page.keyboard.press([7,8,17].includes(step) ? 'PageDown' : 'ArrowRight')
   }
   await page.keyboard.press('Escape')
   await page.locator('.cover').waitFor()
@@ -384,8 +412,10 @@ try {
     ['/#/ornitopter', 'mobile-ornitopter.png'],
     ['/#/slides?slide=1', 'mobile-slide-01.png'],
     ['/#/slides?step=5', 'mobile-umbrella.png'],
+    ['/#/slides?step=7', 'mobile-bridge.png'],
     ['/#/slides?step=10', 'mobile-umk.png'],
-    ['/#/slides?step=16', 'mobile-seminar.png'],
+    ['/#/slides?step=15', 'mobile-clock.png'],
+    ['/#/slides?step=22', 'mobile-plural.png'],
     ['/#/quiz', 'mobile-quiz.png'],
   ]) {
     await mobilePage.goto(`${base}${route}`, { waitUntil: 'networkidle' })

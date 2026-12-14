@@ -1,43 +1,122 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const approaches = [
-  'Adversarial Design', 'Anti-Design', 'Contestational Design', 'Critical Design',
-  'Critical Jugaad', 'Design Fiction', 'Dissident Design', 'Guerrilla Futures',
-  'Interrogative Design', 'Radical Design', 'Reflective Design', 'Speculative Design',
-  'Speculative Re-design', 'Tactical Media', 'Un-Design',
-]
-const examples: Record<string, string> = {
-  'Adversarial Design': 'Veri toplayan saatin karşısına rüyayı şifreleyen bir karşı-araç koyuyoruz.',
-  'Critical Design': 'Neden her anımızı kaydetmek istiyoruz?',
-  'Design Fiction': 'Saatin kutusunda bir uyarı var. “Rüyalarınız 30 gün sonra silinir.”',
-  'Interrogative Design': 'Gece vardiyasında çalışanların uyku hakkını kamusal alana taşıyan bir araç kuruyoruz.',
-  'Speculative Design': 'Ya her sabah rüyamızı tekrar izleyebilseydik?',
+interface Approach {
+  name: string
+  tr: string
+  clock: string
+  core?: boolean
 }
-const selected = ref('Speculative Design')
+
+const approaches: Approach[] = [
+  {
+    name: 'Adversarial Design',
+    tr: 'Muhalif tasarım · Güç ilişkilerini ve çatışmayı görünür kılar (DiSalvo).',
+    clock: 'Veri toplayan saatin karşısına rüyayı şifreleyen bir karşı-araç koyuyoruz.',
+    core: true,
+  },
+  {
+    name: 'Anti-Design',
+    tr: 'Karşı-tasarım · Tüketim estetiğine ve işlevselci kurallara bilinçli itiraz.',
+    clock: 'Pürüzsüz ekran yerine uykuyu bölen, bilerek rahatsız bir saat üretiyoruz.',
+  },
+  {
+    name: 'Contestational Design',
+    tr: 'Çekişmeci tasarım · Kamusal alanda doğrudan itiraz ve karşı-eylem başlatır.',
+    clock: 'Zorunlu uyku takibi politikasına karşı sınıfta ortak kapatma düğmesi kuruyoruz.',
+  },
+  {
+    name: 'Critical Design',
+    tr: 'Eleştirel tasarım · Gündelik nesnelerle bugünün kabullerini sorgular (Dunne).',
+    clock: 'Neden her anımızı kaydetmek istiyoruz?',
+    core: true,
+  },
+  {
+    name: 'Critical Jugaad',
+    tr: 'Eleştirel jugaad · Kıt kaynaklı yerel doğaçlamayla yerleşik sistemleri sorgular (Butoliya).',
+    clock: 'Eski bir radyodan yapılan ev yapımı rüya kaydedici, pahalı bulut aboneliğini boşa çıkarır.',
+  },
+  {
+    name: 'Design Fiction',
+    tr: 'Tasarım kurgusu · Kurgusal dünyayı sıradan bir nesneyle okunur kılar (Bleecker).',
+    clock: 'Saatin kutusunda bir uyarı var. “Rüyalarınız 30 gün sonra silinir.”',
+    core: true,
+  },
+  {
+    name: 'Dissident Design',
+    tr: 'Aykırı tasarım · Egemen tasarım kültürüne ve piyasa beklentilerine mesafe alır.',
+    clock: 'Kullanıcıyı verimli uyandırmak yerine uykuyu ölçmeyi reddeden bir saat önerir.',
+  },
+  {
+    name: 'Guerrilla Futures',
+    tr: 'Gerilla gelecekler · Kurgusal gelecek parçalarını sokakta, beklenmedik yerlere bırakır (Candy).',
+    clock: 'Vapur iskelesine asılan kurgusal “Rüya Yedekleme Noktası” tabelası yolcuları durdurur.',
+  },
+  {
+    name: 'Interrogative Design',
+    tr: 'Sorgulayıcı tasarım · Dışlanan deneyimlere işlevsel kamusal araçlar üretir (Wodiczko).',
+    clock: 'Gece vardiyasında çalışanların uyku hakkını kamusal alana taşıyan bir araç kuruyoruz.',
+    core: true,
+  },
+  {
+    name: 'Radical Design',
+    tr: 'Radikal tasarım · 1960–70’lerde endüstriyel normları kavramsal önermelerle sarsar.',
+    clock: 'Yatak odasını fabrika mesaisinden ayıran yeni bir zaman ve dinlenme düzeni hayal eder.',
+  },
+  {
+    name: 'Reflective Design',
+    tr: 'Düşünümsel tasarım · Kullanıcının kendi bilinçdışı teknoloji alışkanlıklarını fark etmesini sağlar.',
+    clock: 'Saat, her sabah dün gece ne kadar verinin paylaşıldığını sessizce ekrana yansıtır.',
+  },
+  {
+    name: 'Speculative Design',
+    tr: 'Spekülatif tasarım · “Ya … olsaydı?” sorusuyla olası dünyaları somutlaştırır (Dunne & Raby).',
+    clock: 'Ya her sabah rüyamızı tekrar izleyebilseydik?',
+    core: true,
+  },
+  {
+    name: 'Speculative Re-design',
+    tr: 'Spekülatif yeniden tasarım · Mevcut tanıdık bir ürünü tek bir kuralı değiştirerek yeniden kurar.',
+    clock: 'Sıradan başucu saatine tek bir yeni düğme ekliyoruz: “Rüyayı izle.”',
+  },
+  {
+    name: 'Tactical Media',
+    tr: 'Taktik medya · Kısa süreli medya ve arayüz müdahaleleriyle kamusal tartışma açar.',
+    clock: 'Sahte bir “Ulusal Rüya Arşivi” bildirim ekranı bir günlüğüne kampüste dolaşıma girer.',
+  },
+  {
+    name: 'Un-Design',
+    tr: 'Tasarımsızlık · Yeni bir ürün eklemek yerine mevcut bir sistemi bilinçli olarak geri çeker.',
+    clock: 'Rüya kaydını iyileştirmek yerine, yatak odasından ekranı ve ölçümü tamamen çıkarır.',
+  },
+]
+
+const selected = ref<Approach>(approaches[11])
 </script>
 
 <template>
   <figure class="map">
     <div class="intro">
       <h1>Spekülatif tasarım nerede?</h1>
-      <p>Tharp ve Tharp, nesnelerle tartışma başlatan yaklaşımları ortak bir başlıkta topluyor.</p>
+      <p>Tharp ve Tharp, nesnelerle tartışma başlatan yaklaşımları ortak bir başlıkta topluyor. 15 yaklaşımın tamamına tıklayarak çalar saat örneğimizi karşılaştırın.</p>
     </div>
     <div class="root"><strong lang="en">Discursive Design</strong><span>Söylemsel tasarım</span></div>
     <div class="example" aria-live="polite">
-      <small>Çalar saat örneğimiz · <span lang="en">{{ selected }}</span></small>
-      <p :key="selected">{{ examples[selected] }}</p>
+      <small><span lang="en">{{ selected.name }}</span> · 15 yaklaşım</small>
+      <p class="desc" :key="'d-' + selected.name">{{ selected.tr }}</p>
+      <p class="clock" :key="'c-' + selected.name">{{ selected.clock }}</p>
     </div>
-    <ul lang="en">
-      <li v-for="(name, i) in approaches" :key="name" :style="{ '--row': i }">
-        <button v-if="examples[name]" :aria-pressed="selected === name" @click="selected = name">{{ name }}</button>
-        <span v-else>{{ name }}</span>
+    <ul lang="en" aria-label="Söylemsel tasarım şemsiyesindeki 15 yaklaşım">
+      <li v-for="(item, i) in approaches" :key="item.name" :style="{ '--row': i }">
+        <button type="button" :class="{ core: item.core }" :aria-pressed="selected.name === item.name" @click="selected = item">
+          <span class="dot" aria-hidden="true" />{{ item.name }}
+        </button>
       </li>
     </ul>
     <figcaption>
       Bruce M. Tharp &amp; Stephanie M. Tharp (2019).
       <a href="https://mitpress.mit.edu/9780262038980/discursive-design/" target="_blank" rel="noopener" lang="en">Discursive Design: Critical, Speculative, and Alternative Things</a>.
-      MIT Press, s. 84’ten uyarlanmıştır.
+      MIT Press, s. 84’ten uyarlanmıştır. Çalar saat örnekleri ders yorumudur.
     </figcaption>
   </figure>
 </template>
@@ -46,58 +125,84 @@ const selected = ref('Speculative Design')
 .map {
   display: grid;
   grid-template-columns: 54% 46%;
-  grid-template-rows: 1fr auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto;
   align-items: center;
   height: 84svh;
   text-align: left;
+  gap: 1.5vh 0;
 }
-.intro, .example { padding-right: 5vw; }
+.intro, .example { padding-right: 4.5vw; }
 .intro { align-self: start; }
-h1 { font-size: min(4.1vw,7vh); margin-bottom: .4em; }
+h1 { font-size: clamp(2rem, min(4.2vw, 7.2vh), 4.6rem); margin-bottom: .32em; }
 p { margin: 0; text-wrap: pretty; }
-.root { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 1em; }
-.root strong { font-size: 1.58em; }
-.root::after { content: ''; height: 2px; background: currentColor; grid-area: 1/2/3/3; }
-.root span { grid-row: 2; }
-.example { align-self: start; margin-top: 5vh; }
-.example small { color: #375580; font-size: .8em; }
-.example p { margin-top: .5em; font-weight: 600; }
+.intro p { font-size: .88em; color: #243244; }
+.root { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 1em; position: relative; }
+.root strong { font-size: 1.48em; }
+.root::after { content: ''; height: 2px; background: #101826; grid-area: 1/2/3/3; }
+.root span { grid-row: 2; color: #375580; font-size: .88em; }
+.example {
+  align-self: start;
+  margin-top: 2vh;
+  border-left: 3px solid #101826;
+  padding: .25em 0 .25em .95em;
+}
+.example small { display: block; color: #375580; font-size: .78em; font-family: var(--font-mono); }
+.example .desc { margin-top: .35em; font-size: .82em; color: #2d3c4e; line-height: 1.4; }
+.example .clock { margin-top: .5em; font-weight: 700; color: #101826; line-height: 1.35; }
 ul {
-  grid-area: 1/2/4/3; align-self: stretch; margin: 0; padding: 1vh 0 1vh 2vw;
-  display: grid; grid-template-rows: repeat(15,1fr); position: relative;
-  border-left: 2px solid; list-style: none; font-size: min(1.86vw,3.32vh,36px);
+  grid-area: 1/2/4/3; align-self: stretch; margin: 0; padding: .4vh 0 .4vh 1.6vw;
+  display: grid; grid-template-rows: repeat(15, 1fr); position: relative;
+  border-left: 2px solid #101826; list-style: none; font-size: min(1.52vw, 2.75vh, 28px);
 }
 ul::before, ul::after {
-  content: ''; position: absolute; left: -1px; width: .6em; height: .6em;
-  border: solid; border-width: 2px 2px 0 0;
+  content: ''; position: absolute; left: -2px; width: .55em; height: 2px; background: #101826;
 }
-ul::before { top: 0; transform: translateX(-50%) rotate(-45deg); }
-ul::after { bottom: 0; transform: translateX(-50%) rotate(135deg); }
-li { display: flex; align-items: center; color: #526073; }
-li span, button { padding: 0 .55em; }
-button {
-  font: inherit; font-weight: 700; border: none; border-radius: 0; height: 100%;
-  text-decoration: underline; text-underline-offset: .17em; text-decoration-thickness: 1px;
+ul::before { top: 0; }
+ul::after { bottom: 0; }
+li { display: flex; align-items: center; }
+ul button {
+  display: inline-flex; align-items: center; gap: .48em;
+  font: inherit; font-weight: 500; color: #415166;
+  border: none; border-radius: 0; background: transparent;
+  padding: .12em .55em; min-height: 0; width: auto; text-align: left;
+  transition: none;
 }
-button[aria-pressed=true], button:hover:not(:disabled) {
-  background: #162d50; color: white; text-decoration: none;
+ul button.core { font-weight: 700; color: #101826; }
+.dot {
+  width: .34em; height: .34em; border-radius: 50%; flex-shrink: 0;
+  border: 1.5px solid #6b7c93; background: transparent;
 }
-figcaption { grid-column: 1/-1; margin-top: 2.8vh; color: #39475b; font-size: clamp(12px,1.02vw,18px); text-wrap: pretty; }
-@media (prefers-reduced-motion:no-preference) {
-  li { animation: enter .6s ease-out calc(var(--row) * 40ms) both; }
-  .example p { animation: enter .55s ease-out; }
+ul button.core .dot { background: #375580; border-color: #375580; }
+ul button:hover:not([aria-pressed="true"]) {
+  background: #edf2f8; color: #101826;
 }
-@keyframes enter { from { opacity: 0; transform: translateX(.6em); } }
-@media (max-width:800px) {
-  .map { height: auto; grid-template-columns: 1fr; grid-template-rows: auto; gap: 1.6svh; font-size: 15px; }
-  h1 { font-size: clamp(22px,6vw,32px); }
-  .intro, .example { padding: 0; }
+ul button[aria-pressed="true"] {
+  background: #101826; color: #fff; font-weight: 700;
+}
+ul button[aria-pressed="true"] .dot { background: #fff; border-color: #fff; }
+figcaption {
+  grid-column: 1/-1; margin-top: 1.2vh; color: #39475b;
+  font-size: clamp(12px, 1vw, 17px); text-wrap: pretty; text-align: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  li { animation: enter .5s ease-out calc(var(--row) * 28ms) both; }
+  .example .clock { animation: enter .35s ease-out; }
+}
+@keyframes enter { from { opacity: 0; transform: translateX(.45em); } }
+@media (max-width: 800px) {
+  .map { height: auto; grid-template-columns: 1fr; grid-template-rows: auto; gap: 1.4svh; font-size: 15px; }
+  h1 { font-size: clamp(22px, 6.2vw, 32px); }
+  .intro, .example { padding-right: 0; }
   .root { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .75em; }
-  .root strong { font-size: 1.1em; }
+  .root strong { font-size: 1.15em; }
   .root::after { display: none; }
-  ul { grid-area: 3/1; font-size: clamp(14px,3.8vw,20px); margin-left: .5em; padding: .5em 0 .5em 1em; grid-template-rows: repeat(15, max(25px,3.3svh)); }
-  .example { margin: 0; min-height: 6em; }
-  .example small { font-size: .86em; }
+  .example { margin: 0; min-height: 7.2em; }
+  ul {
+    grid-area: auto; font-size: clamp(14px, 3.8vw, 18px);
+    margin-left: .25em; padding: .4em 0 .4em .8em;
+    grid-template-rows: repeat(15, minmax(36px, auto)); gap: 2px;
+  }
+  ul button { min-height: 36px; padding: .25em .55em; }
   figcaption { margin: 0; }
 }
 </style>

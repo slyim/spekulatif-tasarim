@@ -75,7 +75,7 @@ i + i { opacity: 0; }
   [aria-pressed=true] i + i { animation: memory 12s infinite; }
   [aria-pressed=true] i:last-child { animation-delay: 4s; }
 }
-@media (hover:hover) and (min-width:801px) {
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (min-width:801px) {
   section:hover { flex-grow: 1.22; }
 }
 @keyframes blink { 50% { opacity: .25; } }
