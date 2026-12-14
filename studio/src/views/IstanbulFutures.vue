@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-const futures = [
+const scenes = [
   { name: 'Mümkün', file: 'mumkun', color: '#81e1fa', alt: 'Kız Kulesi çevresinde köprülerle birbirine bağlanan yüzen mahalleler.',
     question: 'Ya İstanbul denize yayılsaydı?' },
   { name: 'Makul', file: 'makul', color: '#ffc177', alt: 'Gece vapurları ve ışıklarla aydınlanan kıyı pazarı.',
@@ -10,9 +10,12 @@ const futures = [
     question: 'Ya kıyılar otoyola dönüşseydi?' },
   { name: 'Tercih edilen', file: 'tercih', color: '#80efbe', alt: 'Ağaçların arasından geçen tramvay, sahil bahçeleri ve halka açık plajlar.',
     question: 'Ya İstanbul hayalimizdeki şehir olsaydı?' },
+  { name: 'Bugün', file: 'bugun', color: '#fff', alt: 'İstanbul Boğazı, Üsküdar kıyısı ve Kız Kulesi’nin havadan görünümü.',
+    question: 'Bugünkü İstanbul’dan neyi korurdun?' },
 ]
 const emit = defineEmits<{ move: [direction: number] }>()
-const selected = ref(3)
+const today = scenes.length - 1
+const selected = ref(today)
 let startX = 0
 function endSwipe(event: TouchEvent) {
   const delta = event.changedTouches[0].clientX - startX
@@ -36,16 +39,17 @@ function choose(i: number) {
 <template>
   <div class="city" @click="edgeClick" @touchstart.passive="startX = $event.touches[0].clientX" @touchend.passive="endSwipe">
     <div class="landscapes">
-      <img v-for="(scene,i) in futures" :key="scene.file" :src="'./images/istanbul/' + scene.file + '.webp'"
-        :alt="scene.alt" :aria-hidden="current !== i" :class="{ visible: current === i }" />
+      <img v-for="(scene,i) in scenes" :key="scene.file" :src="'./images/istanbul/' + scene.file + '.webp'"
+        :fetchpriority="i === today ? 'high' : 'auto'" :alt="scene.alt" :aria-hidden="current !== i"
+        :class="{ visible: current === i, today: i === today }" />
     </div>
     <h1 aria-live="polite">
       <Transition name="question" mode="out-in">
-        <span :key="current">{{ futures[current].question }}</span>
+        <span :key="current">{{ scenes[current].question }}</span>
       </Transition>
     </h1>
-    <svg viewBox="0 0 580 304" role="group" aria-label="İstanbul 2050 · Gelecekler konisi" @click.stop>
-      <g v-for="(scene,i) in futures" :key="scene.file" role="button" tabindex="0"
+    <svg viewBox="-26 0 606 304" role="group" aria-label="Bugünden 2050’ye İstanbul · Gelecekler konisi" @click.stop>
+      <g v-for="(scene,i) in scenes" :key="scene.file" role="button" tabindex="0"
         :aria-label="scene.name" :aria-pressed="selected === i"
         :class="{ active: current === i }" :style="{ '--tone': scene.color }"
         @pointerenter="hover($event,i)" @pointerleave="preview = null"
@@ -53,10 +57,14 @@ function choose(i: number) {
         @blur="preview = null" @click="choose(i)"
         @keydown.enter.prevent.stop="choose(i)" @keydown.space.prevent.stop="choose(i)">
         <path v-if="i < 3" :d="`M14 152 L566 ${8 + i*48} V${296 - i*48} Z`" />
-        <ellipse v-else cx="251" cy="134" rx="110" ry="43" stroke-dasharray="6 4"/>
-        <text :x="i === 3 ? 251 : 496" :y="i === 3 ? 141 : [57, 97, 159][i]" text-anchor="middle">{{ scene.name }}</text>
+        <ellipse v-else-if="i === 3" cx="251" cy="134" rx="110" ry="43" stroke-dasharray="6 4"/>
+        <template v-if="i === today">
+          <rect x="-25" y="115" width="90" height="100" fill="transparent"/>
+          <circle cx="14" cy="152" r="10" stroke="white" stroke-width="3" :fill="current === today ? 'white' : '#101418'"/>
+          <text x="14" y="198" text-anchor="middle" class="origin">{{ scene.name }}</text>
+        </template>
+        <text v-else :x="i === 3 ? 251 : 496" :y="i === 3 ? 141 : [57, 97, 159][i]" text-anchor="middle">{{ scene.name }}</text>
       </g>
-      <circle cx="14" cy="152" r="5" fill="white" />
     </svg>
   </div>
 </template>
@@ -84,12 +92,13 @@ h1 {
   font: 500 clamp(1.55rem,3.1vw,4.5rem)/1.18 var(--font-mono);
   max-width: 40ch; margin: 0 auto; padding: 5vh 4vw 0;
 }
-svg { position: absolute; bottom: 3vh; right: 3vw; width: min(42vw,74vh,760px); }
+svg { position: absolute; bottom: 1.5vh; right: 2vw; width: min(36vw,64vh,760px); }
 g { cursor: pointer; outline: none; }
 path, ellipse { stroke: white; stroke-width: 1.5; fill: #111920e8; }
 text { font: 600 22px var(--font-mono); fill: white; }
 .active path, .active ellipse { fill: var(--tone); }
 .active text { fill: #081117; }
+text.origin { fill: white; stroke: #101418; stroke-width: 4px; paint-order: stroke; }
 g:focus-visible text { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) {
   .city img {
@@ -102,6 +111,7 @@ g:focus-visible text { text-decoration: underline; }
   path, ellipse, text { transition: fill .35s ease; }
 }
 @media (orientation: portrait) {
+  .city img.today { object-position: 82% center; }
   svg { width: 96vw; right: 2vw; bottom: 5vh; }
   .city::after { background: linear-gradient(#000d, #0008 19%, transparent 38%); }
 }

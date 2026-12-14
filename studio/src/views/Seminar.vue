@@ -9,7 +9,7 @@ const lesson = [
   { title: 'Spekülatif Tasarım', time: 1.25, source: 9, note: 'Bu mutfakta hangi ayrıntı size alışılmadık geliyor? Birkaç gözlem alın. Tasarımın bir gelecek tahmininden çok, farklı bir hayatı hayal edip tartışmaya yarayabileceğini söyleyin. Bu mutfağa birazdan döneceğiz.' },
   { title: 'Mahremiyet için ödeme yapar mıydınız?', time: 1.75, source: 1, note: 'Önce sınıftan el kaldırarak bir tercih yapmasını isteyin. Rota kaydını kapatın. Ayda 60 yolculuk için farkı gösterin. Ücret ve rota kaydı bu dersin varsayımları. Her gün bu yolu kullanan biri için seçim değişir mi?' },
   { title: 'Spekülatif tasarım nedir?', time: 3.25, source: 2, note: 'Aynı fişi dört açıdan okuyalım. Fişle bir tartışma başlatmak söylemsel tasarımın amacı. “Ya mahremiyet her yolculukta 10 TL olsaydı?” sorusu spekülatif tasarımın çıkış noktası. Bu dünyadan elimize geçen fiş bir tasarım kurgusu örneği. Peki rota kaydının kendiliğinden açık olmasını neden normal karşılıyoruz? Bu da eleştirel tasarımın sorusu.' },
-  { title: 'İstanbul 2050', time: 1.5, source: 7, note: 'Koninin geniş alanı mümkün, onun içindeki alan makul, dar alan muhtemel gelecekleri gösteriyor. Kesikli alan bir değer yargısı. Sınıftan bir kıyı seçmesini isteyin. Hangisini bekliyoruz, hangisinde yaşamak istiyoruz? Kıyı yeşillendiğinde orada yaşayanlar mahallede kalabilecek mi? Görseller Gemini ile üretilmiş kurgu senaryolardır. Dunne ve Raby, Speculative Everything, s. 5.' },
+  { title: 'İstanbul 2050', time: 1.5, source: 7, note: 'Koninin geniş alanı mümkün, onun içindeki alan makul, dar alan muhtemel gelecekleri gösteriyor. Kesikli alan bir değer yargısı. Sınıftan bir kıyı seçmesini isteyin. Hangisini bekliyoruz, hangisinde yaşamak istiyoruz? Kıyı yeşillendiğinde orada yaşayanlar mahallede kalabilecek mi? Başlangıçtaki fotoğraf günümüz İstanbul’unu temsil ediyor. Dört gelecek senaryosunun görselleri Gemini ile üretildi. Dunne ve Raby, Speculative Everything, s. 5.' },
   { title: 'Bir saatin çalışması için kaç sinek feda ederdin?', time: 1.75, source: 0, note: 'Önce fotoğrafı gösterin. Bu bir tuzak mı, saat mi? Sinekleri evden uzaklaştırmakla bir saati çalıştırmak için yakalamak arasındaki farkı sorun.' },
   { title: 'Bu evde ne değişmiş?', time: 0.75, source: 9, note: 'Önce gördükleri bir ayrıntıyı tarif etmelerini isteyin. Sonra gazete ve mutfak fotoğraflarını gösterin. Superflux’ın kurguladığı Londra dairesi 2050 civarında geçiyor. Yerleştirmedeki yetiştirme düzenekleri gerçekten çalışıyordu.' },
   { title: 'Fan bozulursa ne olur?', time: 0.75, source: 13, note: 'Önce ilk sonucu alın, sonra onun sonucunu sorun. Bu olasılık zinciri bizim sınıf yorumumuz. Gerçekte neler olduğunu anlamak için hangi haneyle konuşmamız gerekir?' },
@@ -199,6 +199,7 @@ onBeforeUnmount(() => {
       <h2>Konuşmacı notları</h2>
       <small>{{ slide.time.toLocaleString('tr-TR') }} dk · {{ slide.title }}</small>
       <p>{{ slide.note }}</p>
+      <p v-if="index === 3">Bugün · <a href="https://unsplash.com/photos/oX244DoPdb4" target="_blank" rel="noopener">Julien Goettelmann, Unsplash, 27 Aralık 2025</a></p>
       <p v-if="index === lesson.length - 1"><a href="#/ruya">İsteğe bağlı etkinliği aç · Bu rüya kimin?</a></p>
       <div v-if="slide.source" class="sources">
         <template v-for="(item,i) in SLIDES_META[slide.source-1].sourceItems" :key="i">

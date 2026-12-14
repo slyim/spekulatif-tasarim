@@ -12,7 +12,7 @@ try {
     await buttons.first().waitFor()
     await page.evaluate(() => Promise.all([...document.images].map(image => image.decode())))
     const check = async name => assert.equal(await page.locator('.city img.visible').getAttribute('src'), './images/istanbul/' + name + '.webp')
-    await check('tercih')
+    await check('bugun')
     assert.equal(await page.locator('nav').count(), 0)
     const labels = page.locator('.city text')
     await page.emulateMedia({ reducedMotion: mobile ? 'reduce' : 'no-preference' })
@@ -29,15 +29,17 @@ try {
         }
         return images.map(image => Number(getComputedStyle(image).opacity))
       })
-      assert.ok(opacity[0] > .4 && opacity[0] < .6 && opacity[3] > .4 && opacity[3] < .6)
+      assert.ok(opacity[0] > .4 && opacity[0] < .6 && opacity[4] > .4 && opacity[4] < .6)
     }
     await page.mouse.move(10,10)
-    await check('tercih')
+    await check('bugun')
     if (mobile) {
       await labels.nth(1).tap()
       await check('makul')
-      await labels.last().tap()
+      await labels.nth(3).tap()
       await check('tercih')
+      await labels.last().tap()
+      await check('bugun')
     } else {
       await labels.nth(1).click()
       await labels.nth(2).hover()
@@ -51,6 +53,9 @@ try {
       await page.keyboard.press('Enter')
       assert.equal(await buttons.nth(2).getAttribute('aria-pressed'), 'true')
       await page.getByRole('heading', { name: 'Ya kıyılar otoyola dönüşseydi?' }).waitFor({ timeout: 3000 })
+      await labels.last().click()
+      await page.mouse.move(5, 5)
+      await check('bugun')
       await page.waitForFunction(() => getComputedStyle(document.querySelector('.city img.visible')).opacity === '1', null, { timeout: 3000 })
     }
     await page.keyboard.press('ArrowRight')
