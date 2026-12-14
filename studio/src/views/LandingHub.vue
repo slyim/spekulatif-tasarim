@@ -2,33 +2,289 @@
 import { COURSE_META } from '../data/slidesData'
 
 const emit = defineEmits<{ navigate: [path: string] }>()
+
+const pillars = [
+  {
+    title: '“Ya … olsaydı?” sorusu',
+    cite: 'Dunne & Raby (2013), s. 2–3, 11',
+    body: 'Spekülatif tasarım, ticari ürün üretmek ya da geleceği tahmin etmek yerine olası bir dünyayı gündelik nesnelerle somutlaştırır. Amaç hazır haritalar çizmek değil, tartışma açan pusulalar (compasses rather than maps, s. 44) üretmektir.',
+  },
+  {
+    title: 'Uygulamalardan sonuçlara',
+    cite: 'Speculative Everything, s. vi–vii, 49',
+    body: 'Olumlayıcı (A) tasarım mevcut düzen içinde sorun çözerken, spekülatif (B) tasarım sorun bulur ve sonuçları tasarlar. B sütunu A’nın yerini almaz; yanında ikinci bir mercek açarak tüketiciden yurttaşa geçer.',
+  },
+  {
+    title: 'Algısal köprü ve eşik',
+    cite: 'Dunne & Raby s. 43 · Auger (2012)',
+    body: 'Bir önerme fazla tuhafsa sanat diye güvenli bir mesafeye itilir; fazla normalse sistem tarafından kolayca yutulur. James Auger’ın “algısal köprü” kavramı, tanıdık bir gündelik nesneye tek bir kontrollü sapma ekler.',
+  },
+]
+
+const traditions = [
+  ['Söylemsel Tasarım (Discursive Design)', 'Tharp & Tharp (2019), MIT Press, s. 84 · Eleştirel, spekülatif ve alternatif yaklaşımları tartışma başlatan nesneler çatısında toplar.'],
+  ['Beş Tarihsel Damar', 'Radikal tasarım (Superstudio, Archizoom, Colani), gelecek çalışmaları, bilimkurgu prototipleri, sorgulayıcı kamusal sanat (Wodiczko) ve kıt kaynaklı gündelik gelecek pratikleri (Beyond Speculative Design, 2021).'],
+  ['Gelecekler Konisi (PPPP)', 'Muhtemel, Makul ve Mümkün alanlar mevcut bilgiye dayalı beklentiyi gösterir; Fantezi koninin dışındadır. Tercih edilen alan bir değer yargısıdır: “Kimin için ve kim karar verir?” (s. 3–5).'],
+  ['Eleştirel Karşı-Okumalar', 'Luiza Prado & Pedro Oliveira (2015), Indigenous Protocol and AI (Lewis vd., 2020), Remote Access (Critical Design Lab) ve Time Zone Protocols (Black Quantum Futurism) tek bir Batı merkezli gelecek fikrini sorgular.'],
+]
 </script>
 
 <template>
-  <div class="overview">
-    <section class="cover">
-      <div>
-        <h1>Spekülatif<br />Tasarım</h1>
-        <p>Bir gün kendi yiyeceğimizi evde yetiştirmek zorunda kalsak mutfağımız nasıl değişirdi?</p>
-        <a class="obs-btn-primary" href="#/slides" @click.prevent="emit('navigate', '/slides')">Sunumu başlat</a>
+  <div class="home-shell">
+    <!-- Atmospheric Full-Bleed Hero -->
+    <section class="cover home-hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img :src="'./images/slides/bg-cover.webp'" alt="" />
       </div>
-      <figure>
-        <img :src="'./images/projects/kitchen.jpg'"  alt="Yemek masasının yanında bitki yetiştirme rafları bulunan Londra dairesi" />
-        <figcaption>Superflux, <a href="https://superflux.in/work/mitigation-of-shock/">Mitigation of Shock (London)</a>, 2017–2019</figcaption>
-      </figure>
+      <div class="home-wrap hero-inner">
+        <div class="hero-copy">
+          <h1>Spekülatif<br />Tasarım</h1>
+          <p class="hero-thesis">Her şey tek bir soruyla başlar: <strong>Ya … olsaydı?</strong></p>
+          <p class="hero-body">Gündelik nesneler, olası gelecekler ve canlı biyo-tasarım sistemleri aracılığıyla bugünün görünmez kurallarını tartışmaya açan 25 dakikalık etkileşimli seminer ve araştırma arşivi.</p>
+          <div class="hero-actions">
+            <a class="obs-btn-primary hero-primary" href="#/slides" @click.prevent="emit('navigate', '/slides')">Sunumu başlat (25 sayfa)</a>
+            <a class="hero-ghost" href="#/belgeler" @click.prevent="emit('navigate', '/belgeler')">Belgeler ve Prompt Kaydı</a>
+          </div>
+        </div>
+        <figure class="hero-plate">
+          <img :src="'./images/projects/kitchen.jpg'" alt="Yemek masasının yanında bitki yetiştirme rafları bulunan Londra dairesi" />
+          <figcaption>Superflux, <a href="https://superflux.in/work/mitigation-of-shock/" target="_blank" rel="noopener">Mitigation of Shock (London)</a>, 2017–2019 · Özgün yerleştirme fotoğrafı</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section id="rapor">
-      <h2>Kaynaklar</h2>
-      <div class="links">
-        <a href="#/ruya">Bu rüya kimin? (Canlı sınıf etkinliği)</a>
-        <a href="./sources/ortak-ruya.html">Rüya atölyesi (elle giriş)</a>
-        <a href="./downloads/Spekulatif_Tasarim_Arastirma_Raporu_TR.pdf">Araştırma raporu (PDF)</a>
-        <a href="./sources/arastirma-raporu-tr.md">Rapor metni (Markdown)</a>
-        <a href="#/slides?research=1" @click.prevent="emit('navigate', '/slides?research=1')">Araştırma arşivi (18 slayt)</a>
-        <a href="./downloads/Spekulatif_Tasarim_Blooket_TR.csv" download>Blooket soruları (CSV)</a>
+    <!-- Chapter 1: Factual Foundations -->
+    <section class="home-band">
+      <div class="home-wrap">
+        <h2>Spekülatif tasarım nedir?</h2>
+        <div class="pillars">
+          <article v-for="p in pillars" :key="p.title" class="pillar">
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.body }}</p>
+            <small>{{ p.cite }}</small>
+          </article>
+        </div>
       </div>
     </section>
-    <footer>{{ COURSE_META.course }} · {{ COURSE_META.term }} · {{ COURSE_META.instructor }} · {{ COURSE_META.studentNo }}</footer>
+
+    <!-- Chapter 2: Speculative Design x Biodesign -->
+    <section class="home-band bio-band">
+      <div class="home-wrap bio-grid">
+        <div class="bio-copy">
+          <h2>Spekülatif tasarım ve biyo-tasarım kesişimi</h2>
+          <p>Bu çalışmanın odak eksenlerinden biri, spekülatif tasarımın canlı organizmalar ve biyolojik döngülerle kesiştiği alandır. Luigi Colani’nin 1970–80’lerdeki biyodinamik eğrileri cansız endüstriyel biçimde kalırken; <em>Philips Microbial Home</em> (2011), <em>Growth Assembly</em> (Ginsberg &amp; Pohflepp, 2009), <em>Flypaper Robotic Clock</em> (Auger–Loizeau, 2009) ve <em>Biocars</em> (Dunne &amp; Raby, 2013) nesneyi büyüyen, beslenen ve günlük bakım emeği gerektiren canlı bir sisteme dönüştürür.</p>
+          <p class="bio-question">Bir nesne yalnızca üretilmeyip yetiştirildiğinde, onun bakımını, erişimini ve reddetme hakkını kim üstlenir?</p>
+          <a class="inline-jump" href="#/slides?step=13" @click.prevent="emit('navigate', '/slides?step=13')">Seminerde biyo-tasarım bölümüne git (Slayt 13) →</a>
+        </div>
+        <div class="bio-plates">
+          <figure>
+            <img :src="'./images/projects/biocar.png'" alt="Biocar için hazırlanan biyolojik malzemeler" loading="lazy" />
+            <figcaption>Dunne &amp; Raby · Biocars (2013), s. 180–182</figcaption>
+          </figure>
+          <figure>
+            <img :src="'./images/projects/clock.png'" alt="Kırmızı gövdeli Flypaper Robotic Clock" loading="lazy" />
+            <figcaption>Auger–Loizeau · Flypaper Robotic Clock (2009), s. 50</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Theoretical Map -->
+    <section class="home-band">
+      <div class="home-wrap">
+        <h2>Kuramsal çerçeve ve karşı-okumalar</h2>
+        <div class="trad-grid">
+          <div v-for="[head, desc] in traditions" :key="head" class="trad-row">
+            <h3>{{ head }}</h3>
+            <p>{{ desc }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Separate Pages & Course Resources -->
+    <section id="rapor" class="home-band">
+      <div class="home-wrap">
+        <h2>Ayrı sayfalar ve ders kaynakları</h2>
+        <p class="band-note">Dune (Tasarım Kurgusu projesi), Canlı Rüya Atölyesi ve Sınıf Quizi ana seminerin dışında kendi özel sayfalarında yer alır.</p>
+        <div class="portal-grid">
+          <a class="portal-card" href="#/slides" @click.prevent="emit('navigate', '/slides')">
+            <strong>25 Sayfalık Etkileşimli Seminer</strong>
+            <span>Tam ekran görseller, 15 yaklaşımlı Söylemsel Tasarım haritası, dallanan UMK, İstanbul 2050 ve 3B modeller.</span>
+          </a>
+          <a class="portal-card" href="#/ornitopter" @click.prevent="emit('navigate', '/ornitopter')">
+            <strong>Tasarım Kurgusu: Dune / Ornitopter</strong>
+            <span>Seminerden ayrı öğrenci tasarım kurgusu projesi — 3B ornitopter modeli ve erişim kuralları alıştırması.</span>
+          </a>
+          <a class="portal-card" href="#/ruya" @click.prevent="emit('navigate', '/ruya')">
+            <strong>Bu rüya kimin? (Canlı Atölye)</strong>
+            <span>Sınıfın ortak kelimelerinden tek bir rüya sahnesi üreten ayrı etkinlik sayfası.</span>
+          </a>
+          <a class="portal-card" href="#/quiz" @click.prevent="emit('navigate', '/quiz')">
+            <strong>Canlı Sınıf Quizi</strong>
+            <span>QR kodlu çok oyunculu veya tek kişilik ders quizi sayfası.</span>
+          </a>
+          <a class="portal-card" href="#/belgeler" @click.prevent="emit('navigate', '/belgeler')">
+            <strong>Belgeler ve Prompt Kaydı</strong>
+            <span>Tüm yapay zekâ görsel istemleri, özgün fotoğraf şeffaflığı ve 25 slaytlık kaynak haritası.</span>
+          </a>
+          <a class="portal-card" href="#/slides?research=1" @click.prevent="emit('navigate', '/slides?research=1')">
+            <strong>Araştırma Arşivi (18 Slayt)</strong>
+            <span>Uzun kuramsal izlek, gerilim kartı stüdyosu ve 12 örnek dizini.</span>
+          </a>
+        </div>
+
+        <div class="links home-downloads">
+          <a href="./downloads/Spekulatif_Tasarim_Arastirma_Raporu_TR.pdf">Araştırma raporu (APA 7 · PDF)</a>
+          <a href="./sources/arastirma-raporu-tr.md">Rapor metni (Markdown)</a>
+          <a href="./sources/research-report.md">English Report (Markdown)</a>
+          <a href="./sources/ortak-ruya.html">Rüya atölyesi (elle giriş)</a>
+          <a href="./downloads/Spekulatif_Tasarim_Blooket_TR.csv" download>Blooket soruları (20 soru · CSV)</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="home-foot">
+      <div class="home-wrap">
+        {{ COURSE_META.institution }} · {{ COURSE_META.course }} · {{ COURSE_META.term }} · {{ COURSE_META.instructor }} · {{ COURSE_META.studentNo }}
+      </div>
+    </footer>
   </div>
 </template>
+
+<style scoped>
+.home-shell {
+  background: #0b0f16;
+  color: #e6f0fa;
+}
+.home-wrap {
+  width: min(100%, 1376px);
+  margin-inline: auto;
+  padding-inline: var(--wrap-gutter);
+}
+
+/* Override app.css light .cover cleanly with full-bleed atmospheric layout */
+.home-hero.cover {
+  position: relative;
+  display: block;
+  min-height: calc(100svh - 62px);
+  padding-block: clamp(3rem, 7vh, 5.5rem);
+  overflow: hidden;
+  border-bottom: 1px solid rgb(255 255 255 / 14%);
+  isolation: isolate;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+.hero-bg img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(100deg, rgb(7 10 15 / 92%) 0%, rgb(7 10 15 / 78%) 52%, rgb(7 10 15 / 58%) 100%),
+    linear-gradient(180deg, rgb(7 10 15 / 35%) 0%, transparent 30%, rgb(7 10 15 / 88%) 100%);
+}
+.hero-inner {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+  min-height: calc(100svh - 62px - clamp(6rem, 14vh, 11rem));
+}
+.hero-copy h1 {
+  color: #fff;
+  font-size: clamp(2.8rem, 5.8vw, 5.4rem);
+  line-height: 1.04;
+  margin: 0 0 1.4rem;
+}
+.hero-thesis {
+  font-size: clamp(1.18rem, 1.8vw, 1.65rem);
+  color: #fff; margin: 0 0 1rem; max-width: 38ch;
+}
+.hero-thesis strong { color: #80efbe; }
+.hero-body {
+  font-size: clamp(.98rem, 1.2vw, 1.12rem);
+  color: #cddbea; margin: 0 0 2rem; max-width: 48ch; line-height: 1.6;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: .85rem; }
+.hero-primary.obs-btn-primary {
+  background: #80efbe; color: #081117; border-color: #80efbe; font-weight: 700;
+}
+.hero-primary.obs-btn-primary:hover { background: #a8f7d3; text-decoration: none; }
+.hero-ghost {
+  display: inline-flex; align-items: center; min-height: 44px; padding: .75rem 1.3rem;
+  border: 1px solid rgb(255 255 255 / 34%); color: #fff; text-decoration: none; font-weight: 500;
+}
+.hero-ghost:hover { background: rgb(255 255 255 / 12%); }
+
+.hero-plate { margin: 0; }
+.hero-plate img {
+  width: 100%; display: block; border: 1px solid rgb(255 255 255 / 18%);
+  box-shadow: 0 26px 64px rgb(0 0 0 / 55%);
+}
+.hero-plate figcaption {
+  margin-top: .7rem; color: #b8c9dc; font: 400 .82rem/1.4 var(--font-mono);
+}
+.hero-plate figcaption a { color: #fff; }
+
+.home-band {
+  padding-block: clamp(3rem, 6.5vh, 5rem);
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+}
+.home-band h2 {
+  color: #fff; font-size: clamp(1.6rem, 2.7vw, 2.45rem); margin: 0 0 1.8rem;
+}
+.band-note { color: #b8c9dc; margin: -1rem 0 1.8rem; max-width: 66ch; }
+
+.pillars {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem;
+}
+.pillar { border-top: 1px solid rgb(255 255 255 / 22%); padding-top: 1.15rem; display: grid; gap: .65rem; align-content: start; }
+.pillar h3 { color: #81e1fa; font-size: 1.15rem; margin: 0; font-weight: 600; }
+.pillar p { margin: 0; color: #d5e2f0; font-size: .96rem; line-height: 1.6; }
+.pillar small { color: #8fa3b8; font: 400 .78rem var(--font-mono); }
+
+.bio-band { background: linear-gradient(180deg, #0e141f 0%, #0b0f16 100%); }
+.bio-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 4.5vw, 4rem); align-items: start; }
+.bio-copy p { color: #d5e2f0; margin: 0 0 1.15rem; line-height: 1.65; }
+.bio-question { color: #fff; font-weight: 600; border-left: 3px solid #80efbe; padding-left: 1rem; }
+.inline-jump { display: inline-flex; align-items: center; min-height: 44px; color: #80efbe; font: 600 .92rem var(--font-mono); text-decoration: none; }
+.inline-jump:hover { text-decoration: underline; }
+.bio-plates { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.bio-plates figure { margin: 0; }
+.bio-plates img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 1px solid rgb(255 255 255 / 16%); }
+.bio-plates figcaption { margin-top: .5rem; color: #9ab0c7; font: 400 .76rem var(--font-mono); }
+
+.trad-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2.6rem; }
+.trad-row { border-top: 1px solid rgb(255 255 255 / 18%); padding-top: 1rem; }
+.trad-row h3 { color: #fff; font-size: 1.05rem; margin: 0 0 .45rem; font-weight: 600; }
+.trad-row p { margin: 0; color: #cddbea; font-size: .94rem; line-height: 1.58; }
+
+.portal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.portal-card {
+  display: grid; gap: .45rem; align-content: start; padding: 1.15rem;
+  border: 1px solid rgb(255 255 255 / 18%); background: rgb(255 255 255 / 3%);
+  text-decoration: none; color: #fff;
+}
+.portal-card strong { color: #80efbe; font-size: 1rem; }
+.portal-card span { color: #c8d6e6; font-size: .88rem; line-height: 1.48; }
+.portal-card:hover { border-color: #80efbe; background: rgb(128 239 190 / 8%); }
+
+.home-downloads { padding-top: 1.4rem; border-top: 1px solid rgb(255 255 255 / 14%); }
+.home-downloads a { color: #81e1fa; font: 500 .9rem var(--font-mono); min-height: 40px; display: inline-flex; align-items: center; }
+.home-downloads a:hover { color: #fff; }
+
+.home-foot { padding-block: 2rem; font: 400 .82rem var(--font-mono); color: #8fa3b8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-bg img { animation: hero-drift 26s ease-in-out alternate infinite; }
+}
+@keyframes hero-drift { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+@media (max-width: 900px) {
+  .hero-inner, .pillars, .bio-grid, .trad-grid, .portal-grid { grid-template-columns: 1fr; }
+  .home-hero.cover { min-height: auto; padding-block: 2.5rem; }
+  .hero-inner { min-height: auto; }
+  .bio-plates { grid-template-columns: 1fr 1fr; }
+}
+</style>

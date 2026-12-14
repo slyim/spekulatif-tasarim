@@ -138,7 +138,7 @@ try {
 
   await assertAllVisibleImagesLoaded(page, 'LandingHub', ['ytu-logo.svg', 'kitchen.jpg'])
   assert.equal(await page.locator('canvas').count(), 0)
-  assert.equal(await page.locator('.cover img').evaluate(img => getComputedStyle(img).filter), 'none')
+  assert.equal(await page.locator('.cover .hero-plate img').evaluate(img => getComputedStyle(img).filter), 'none')
   await page.locator('.cover a.obs-btn-primary').click()
   await page.setViewportSize({ width: 1280, height: 720 })
   const seminar = page.locator('.seminar')
@@ -155,6 +155,7 @@ try {
     assert.doesNotMatch(await seminar.textContent(), /Dune|ornitopter|stillsuit/i)
     if (step === 1) {
       assert.match(await seminar.locator('h1').textContent(), /Spekülatif Tasarım/)
+      assert.equal(await seminar.locator('canvas').count(), 1)
     } else if (step === 2) {
       await click('9 dakika ertele')
       assert.equal(await seminar.locator('.digits').first().textContent(), '07:09')
@@ -163,11 +164,12 @@ try {
     } else if (step === 3) {
       assert.match(await seminar.locator('h1').textContent(), /Spekülatif tasarım nedir/)
       await seminar.getByRole('button', { name: /Sonuç/ }).click()
+      assert.match(await seminar.locator('.statement').textContent(), /toplumsal ve etik/)
       assert.match(await seminar.locator('.reading').textContent(), /Aynı odada/)
     } else if (step === 4) {
       await click('A · Olumlayıcı tasarım')
       assert.match(await seminar.locator('.ab-list').textContent(), /Sorun çözmek/)
-      await click('B · Eleştirel (22 çiftten 4’ü)')
+      await click('B · Spekülatif tasarım')
     } else if (step === 5) {
       assert.match(await seminar.locator('h1').textContent(), /Spekülatif tasarım nerede/)
       assert.equal(await seminar.locator('ul li button').count(), 15)
@@ -208,8 +210,9 @@ try {
       assert.match(await seminar.locator('.caption-bar').textContent(), /Biyolojik ve liberal/)
       await seminar.locator('.branch-tree [role="button"]').nth(3).click()
       assert.match(await seminar.locator('.caption-bar').textContent(), /Nükleer enerji temelli/)
-      await seminar.locator('.branch-tree img, .umk-stage img.visible').first().waitFor()
+      await seminar.locator('.umk-stage img.visible').first().waitFor()
     } else if (step === 11) {
+      assert.match(await seminar.locator('h1').textContent(), /Gelecekler Konisi nedir/)
       await seminar.locator('.cone-svg [aria-label="Muhtemel"] text').click()
       assert.match(await seminar.locator('.reading').textContent(), /dar alan/)
     } else if (step === 12) {
@@ -226,12 +229,12 @@ try {
       await click('Tartışma')
       assert.equal(await seminar.locator('canvas').count(), 1)
       await click('Fotoğraf')
-      assert.match(await seminar.locator('img').getAttribute('src'), /clock.png/)
-      await click('3B Model')
+      assert.match(await seminar.locator('.photo-stage img').getAttribute('src'), /clock.png/)
+      await click('3B')
     } else if (step === 16) {
       await click('Gazete')
       await click('Mutfak')
-      assert.match(await seminar.locator('article').textContent(), /2050/)
+      assert.match(await seminar.locator('.room-copy').textContent(), /2050/)
     } else if (step === 17) {
       await seminar.getByRole('slider').press('End')
       assert.ok(await seminar.locator('.rotor.stopped').count())
@@ -241,14 +244,14 @@ try {
       assert.equal(await seminar.locator('canvas').count(), 1)
       assert.match(await seminar.locator('article').textContent(), /MIBEC/)
       await click('Fotoğraf')
-      assert.match(await seminar.locator('img').getAttribute('src'), /tooth.png/)
-      await click('3B Model')
+      assert.match(await seminar.locator('.photo-stage img').getAttribute('src'), /tooth.png/)
+      await click('3B')
     } else if (step === 19) {
       await seminar.getByRole('button', { name: /Aldatmaca/ }).click()
       assert.match(await seminar.locator('article').textContent(), /hiledir/)
     } else if (step === 20) {
-      await seminar.getByRole('button', { name: /Kurumsal vizyon/ }).click()
-      assert.match(await seminar.locator('article').textContent(), /Selfish Ledger/)
+      await seminar.getByRole('button', { name: /Yetki/ }).click()
+      assert.match(await seminar.locator('.reading').textContent(), /tohumun patentini/)
     } else if (step === 21) {
       await click('İtiraz')
       assert.match(await seminar.locator('.reading').textContent(), /Prado/)
@@ -406,9 +409,17 @@ try {
   await page.getByRole('button', { name: /Sonraki Soru/ }).click()
   assert.match((await page.locator('.quiz-question-meta').textContent()) || '', /2\/12/)
 
+  // 4b. Documentation & AI Prompt Log (#/belgeler)
+  await page.goto(`${base}/#/belgeler`, { waitUntil: 'networkidle' })
+  await page.locator('.docs-page h1').waitFor()
+  assert.equal(await page.locator('.prompt-row').count(), 10)
+  await assertNoOverflow(page, 'Documentation desktop')
+  await page.screenshot({ path: shot('belgeler.png') })
+
   // 5. Mobile 390x844 responsive overflow & render verification
   for (const [route, file] of [
     ['/#/', 'mobile-landing.png'],
+    ['/#/belgeler', 'mobile-belgeler.png'],
     ['/#/ornitopter', 'mobile-ornitopter.png'],
     ['/#/slides?slide=1', 'mobile-slide-01.png'],
     ['/#/slides?step=5', 'mobile-umbrella.png'],

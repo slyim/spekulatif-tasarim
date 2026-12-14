@@ -5,6 +5,7 @@ import DiscursiveMap from './DiscursiveMap.vue'
 import IstanbulFutures from './IstanbulFutures.vue'
 import UmkBranches from './UmkBranches.vue'
 import Specimen3D from '../three/Specimen3D.vue'
+import Helix3D from '../three/Helix3D.vue'
 import { COURSE_META, rooms, type SourceItem } from '../data/slidesData'
 
 const props = defineProps<{ step: string | null }>()
@@ -17,6 +18,7 @@ interface LessonSlide {
   id: string
   title: string
   time: string
+  bg?: string
   note: string
   sources?: SourceItem[]
 }
@@ -26,18 +28,21 @@ const lesson: LessonSlide[] = [
     id: 'cover',
     title: 'Spekülatif Tasarım',
     time: '00:00–00:30',
-    note: 'Bu 25 dakikalık seminerde, gündelik bir nesnedeki tek bir kural değişiminin nasıl başka bir dünyayı görünür kıldığını birlikte tartışacağız. [Sunucu kısayolları: N konuşmacı notları ve hızlı slayt geçişi · F tam ekran · Esc çıkış.]',
+    bg: './images/slides/bg-cover.webp',
+    note: 'Benim için spekülatif tasarım, en basit haliyle “Ya … olsaydı?” sorusunu ciddiye almakla başlıyor; özellikle de canlı sistemlerle ve biyo-tasarımla kesiştiği yerde. Bu 25 dakikalık seminerde tek bir kural değişiminin gündelik nesneler üzerinden nasıl başka dünyalar açtığına bakacağız. [Sunucu kısayolları: N konuşmacı notları ve hızlı slayt geçişi · F tam ekran · Esc çıkış.]',
   },
   {
     id: 'alarm',
     title: 'İki çalar saat',
     time: '00:30–01:30',
-    note: 'Hocam, “Rüyalarımızı okuyup izleyebilsek nasıl olurdu?” diye sorduğunda ben de çok merak ettim. İki saate bakalım. Solda ertelemeye basın. Sağda rüyayı oynatın. Bu, Gemini ile üretilmiş İstanbul görselleriyle hazırladığım kurgusal bir kayıt. Burada aynı nesneye iki farklı soruyla yaklaşıyoruz: biri sorunu çözüyor, diğeri başka bir dünya öneriyor.',
+    bg: './images/slides/bg-alarm.webp',
+    note: 'Kapaktaki 3B sarmaldan gündelik hayata geçelim: uyku ve rüya en mahrem biyolojik deneyimimiz. Hocam “Rüyalarımızı okuyup izleyebilsek nasıl olurdu?” diye sorduğunda ben de çok merak ettim. İki saate bakalım: solda ertelemeye basın, sağda rüyayı oynatın (görüntüler Gemini ile üretildi). Aynı nesneye iki farklı soruyla yaklaşıyoruz: biri sorunu çözüyor, diğeri “Ya başka türlü olsaydı?” diye soruyor.',
   },
   {
     id: 'definition',
     title: 'Spekülatif tasarım nedir?',
     time: '01:30–02:30',
+    bg: './images/slides/bg-definition.webp',
     note: 'Az önce saatten rüyamızı izledik. Peki bu özellik yarın hayatımıza girseydi neler değişirdi? Üç adımı sırayla açın. Varsayımımızı elle tutulur kılan şey, saatin üstündeki “Rüyayı izle” düğmesi. Düğmeye kimin basabildiğini sorduğumuz an bugünkü mahremiyet tercihlerimizi konuşmaya başlıyoruz.',
     sources: [
       { label: 'Dunne & Raby, Speculative Everything (2013), “Ya … olsaydı?” sorusu ve bugünü tartışmak, s. 2–3', href: SE(13), textAfter: '.' },
@@ -47,7 +52,8 @@ const lesson: LessonSlide[] = [
     id: 'ab-shift',
     title: 'Sorun çözmekten soru sormaya',
     time: '02:30–03:30',
-    note: '2. slayttaki geleneksel çalar saat A sütunudur. Dunne ve Raby’nin 22 çiftlik A/B listesi ticari tasarımı reddetmez; B, A’nın yerini almaz, yanında ikinci bir mercek açar. A ve B sütunlarını karşılaştırarak tüketici ile yurttaş, uygulama ile sonuç farkını gösterin.',
+    bg: './images/slides/bg-ab.webp',
+    note: '2. slayttaki geleneksel çalar saat A sütunudur. Ana odağımız spekülatif tasarım; Dunne ve Raby’nin A/B şeması ticari tasarımı reddetmez, B sütunu A’nın yerini almaz, yanında ikinci bir mercek açar. A ve B sütunlarını karşılaştırarak tüketici ile yurttaş, uygulama ile sonuç farkını gösterin.',
     sources: [
       { label: 'Dunne & Raby, Speculative Everything (2013), A/B listesi, s. vi–vii', href: SE(7), textAfter: ' · ' },
       { label: 's. 44', href: SE(55), textAfter: '.' },
@@ -57,6 +63,7 @@ const lesson: LessonSlide[] = [
     id: 'umbrella',
     title: 'Spekülatif tasarım nerede?',
     time: '03:30–04:30',
+    bg: './images/slides/bg-umbrella.webp',
     note: 'Bruce ve Stephanie Tharp’ın söylemsel tasarım haritasından uyarladığımız bu 15 yaklaşımlık şemsiyede, her öğe çalar saat örneğimizle karşılaştırılabilir. Önce Eleştirel Tasarım, Tasarım Kurgusu ve Spekülatif Tasarım’a basın; sınıftan merak edilen diğer başlıklara da tıklayabilirsiniz.',
     sources: [
       { label: 'Tharp & Tharp (2019), Discursive Design: Critical, Speculative, and Alternative Things, MIT Press, s. 84', href: 'https://mitpress.mit.edu/9780262038980/discursive-design/', textAfter: '. Çalar saat örnekleri ders yorumudur.' },
@@ -66,6 +73,7 @@ const lesson: LessonSlide[] = [
     id: 'histories',
     title: 'Tek bir köken değil, beş damar',
     time: '04:30–05:15',
+    bg: './images/slides/bg-histories.webp',
     note: 'Spekülatif tasarım 1990’larda Londra’da sıfırdan doğmadı. Soldaki beş damara tıklayarak 1960–80’lerin radikal tasarımı ile Colani’nin, gelecek çalışmalarının, bilimkurgu prototiplerinin, kamusal sanatın ve kıt kaynaklı gündelik yaratıcılığın nasıl kesiştiğini gösterin.',
     sources: [
       { label: 'Mitrović vd., Beyond Speculative Design (2021), s. 24–84', href: BEYOND, textAfter: ' · ' },
@@ -76,6 +84,7 @@ const lesson: LessonSlide[] = [
     id: 'bridge',
     title: 'Ne fazla normal, ne fazla tuhaf',
     time: '05:15–06:15',
+    bg: './images/istanbul/makul.webp',
     note: 'Çalar saat örneğimizde denge kritik: Dunne ve Raby’ye (2013, s. 43) göre bir önerme fazla tuhafsa “sanat” diye elenir, fazla normalse sistem tarafından kolayca yutulur. James Auger’ın “algısal köprü” kavramı ile ders için kurduğumuz Z1–Z2 üretken bandını eğri üzerinde gösterin.',
     sources: [
       { label: 'Dunne & Raby (2013), s. 43', href: SE(54), textAfter: ' · ' },
@@ -86,6 +95,7 @@ const lesson: LessonSlide[] = [
     id: 'receipt',
     title: 'Mahremiyet için ödeme yapar mıydınız?',
     time: '06:15–07:15',
+    bg: './images/istanbul/bugun.webp',
     note: 'Canlı sınıf sorusu: Önce el kaldırarak tercih alın. Rota kaydını kapatın ve 60 yolculuk için farkı gösterin. Fişteki “mahremiyet +10 TL” satırı, az sonra göreceğimiz Digicars’ın P5 tarifesindeki mahremiyet fiyatlandırmasından esinlenen bir ders kurgusudur.',
     sources: [
       { label: 'Dunne & Raby (2013), Digicar ve P5 tarifesi, s. 175–176', href: SE(186), textAfter: '. Rota verileri ve vapur fişi ders kurgusudur.' },
@@ -95,6 +105,7 @@ const lesson: LessonSlide[] = [
     id: 'lenses',
     title: 'Bir fiş, dört bakış açısı',
     time: '07:15–08:15',
+    bg: './images/istanbul/bugun.webp',
     note: 'Aynı fişi sırayla dört mercekten okuyun ve sağdaki fişte hangi satırın aydınlandığını gösterin: (1) Spekülatif tasarım “Ya mahremiyet +10 TL olsaydı?” diye sorar. (2) Tasarım kurgusu o dünyanın sıradan belgesini sunar. (3) Söylemsel tasarım toplam bedel üzerinden tartışma başlatır. (4) Eleştirel tasarım rota kaydının neden baştan açık olduğunu sorgular.',
     sources: [
       { label: 'Dunne & Raby (2013), s. 33–35', href: SE(44), textAfter: ' · ' },
@@ -105,16 +116,17 @@ const lesson: LessonSlide[] = [
     id: 'umk',
     title: 'United Micro Kingdoms',
     time: '08:15–09:45',
-    note: 'Fişteki mahremiyet satırı buradaki Digicars’tan esinlenmişti. Sağ alttaki dallanma şemasından dört mikro krallığı sırayla açın (retorik sorular; uzun yanıt beklemeyin). Her krallığın tanımını ve kitabın verdiği araç ayrıntısını kısaca okuyup tek bir kritik soru bırakın.',
+    note: 'Fişteki mahremiyet satırı buradaki Digicars’tan esinlenmişti. Sağ alttaki dallanma şemasından dört mikro krallığı sırayla açın (retorik sorular; uzun yanıt beklemeyin). Özellikle Bioliberals’ta biyolojik ve liberal dönüşümün ulaşıma nasıl yansıdığını vurgulayın.',
     sources: [
       { label: 'Dunne & Raby, Speculative Everything (2013), United Micro Kingdoms, s. 173–187', href: SE(184), textAfter: '. Eleştirel sorular ders yorumudur.' },
     ],
   },
   {
     id: 'futures-cone',
-    title: 'Beklenti ile tercih ayrı sorulardır',
+    title: 'Gelecekler Konisi nedir?',
     time: '09:45–10:30',
-    note: 'Şimdi İstanbul’a geçmeden önce Gelecekler Konisi’nin mantığını netleştirelim. Muhtemel, makul ve mümkün alanlar beklentiyi tarif eder; kesikli elips olan “Tercih edilen” ise bir değer yargısıdır. Dunne ve Raby’nin (s. 4) sorusunu hatırlatın: “Tercih edilen ne demektir, kimin için ve buna kim karar verir?”',
+    bg: './images/istanbul/mumkun.webp',
+    note: 'İstanbul 2050’ye geçmeden önce Gelecekler Konisi’nin ne olduğunu netleştirelim. Bugünden geleceğe bakarken zaman tek bir çizgi değil, genişleyen bir olasılık konisi gibi açılır. Muhtemel, makul ve mümkün alanlar mevcut bilgiye dayalı beklentiyi gösterir; bilimsel dayanağı olmayan fantezi koninin dışında kalır. Kesikli elips olan “Tercih edilen” ise bir değer yargısıdır: “Kimin için arzu edilir ve buna kim karar verir?” (Dunne & Raby, s. 3–5).',
     sources: [
       { label: 'Dunne & Raby (2013), PPPP şeması, s. 3–5', href: SE(14), textAfter: ' · ' },
       { label: 'Voros atfı, s. 190, not 3', href: SE(201), textAfter: '.' },
@@ -132,19 +144,21 @@ const lesson: LessonSlide[] = [
   },
   {
     id: 'colani',
-    title: 'Biçimden canlı döngüye',
+    title: 'Spekülatif tasarım ve biyo-tasarım',
     time: '11:45–12:30',
-    note: 'Dunne ve Raby (s. 28–29), Luigi Colani’yi spekülatif endüstriyel tasarımın öncüsü olarak anar. Ancak Colani’nin biyodinamik kıvrımları cansız endüstriyel malzemede kalır; Philips Microbial Home’da ise nesne canlı bir ev içi döngüye dönüşür. Bir sonraki vakalarda bu canlı sistemleri göreceğiz.',
+    bg: './images/projects/biocar.png',
+    note: 'Benim bu alanda en çok ilgimi çeken kesişim biyo-tasarım. Dunne ve Raby (s. 28–29), Luigi Colani’yi spekülatif endüstriyel tasarımın öncüsü olarak anar; ama Colani cansız malzemede kalır. Philips Microbial Home ve canlı biyo-tasarımda nesne büyüyen, beslenen ve bakım isteyen bir organizmaya dönüşür.',
     sources: [
       { label: 'Dunne & Raby (2013), s. 28–29', href: SE(39), textAfter: ' · ' },
-      { label: 'Canon Camera Museum, T90', href: 'https://global.canon/en/c-museum/product/film118.html', textAfter: '.' },
+      { label: 'Canon Camera Museum, T90', href: 'https://global.canon/en/c-museum/product/film118.html', textAfter: ' · Myers, Biodesign.' },
     ],
   },
   {
     id: 'auger-loizeau',
     title: 'James Auger ve Jimmy Loizeau',
     time: '12:30–13:15',
-    note: 'Sırada ikisinin de tasarımcısı olan iki isim var: James Auger ve Jimmy Loizeau (Royal College of Art, Londra). 2001’de Audio Tooth Implant’ı, 2009’da Flypaper Robotic Clock’u tasarladılar. Kemik iletimi hissini göstermek için ziyaretçilere küçük bir çubuğu ısırtıyorlardı; Time dergisi işi 2002’nin en iyi icatları arasında andı. James Auger ayrıca “algısal köprü” kavramını kuramsallaştırdı.',
+    bg: './images/slides/bg-definition.webp',
+    note: 'Sırada ikisinin de tasarımcısı olan iki isim var: James Auger ve Jimmy Loizeau (Royal College of Art, Londra). 2001’de Audio Tooth Implant’ı, 2009’da biyo-enerjili Flypaper Robotic Clock’u tasarladılar. Kemik iletimi hissini göstermek için ziyaretçilere küçük bir çubuğu ısırtıyorlardı; Time dergisi işi 2002’nin en iyi icatları arasında andı.',
     sources: [
       { label: 'Auger (2012), Why Robot? (RCA PhD)', href: 'https://researchonline.rca.ac.uk/1660/', textAfter: ' · ' },
       { label: 'Auger (2013), Digital Creativity', href: 'https://doi.org/10.1080/14626268.2013.767276', textAfter: '.' },
@@ -154,7 +168,7 @@ const lesson: LessonSlide[] = [
     id: 'clock',
     title: 'Bir saatin çalışması için kaç sinek feda ederdiniz?',
     time: '13:15–14:15',
-    note: 'İlk saatimiz rüyayı kaydediyordu; bu saat sinekle besleniyor. Sağdaki 3B modeli döndürüp yapışkan şeridi, akrilik yakıt hücresini ve alttaki yeşil 05:45 ekranını gösterin; isterseniz Fotoğraf düğmesiyle özgün kareye geçin. Retorik soru: Sinekleri evden uzaklaştırmakla enerji için yakalamak arasındaki fark nedir?',
+    note: 'İlk saatimiz rüyayı kaydediyordu; bu biyo-mekanik saat sinekle besleniyor. Sağ alttan Tuzak, Saat ve Tartışma düğmelerine bastıkça 3B kamera nesnenin etrafında gezip şeridi, yakıt hücresini ve yeşil 05:45 ekranını gösterir; Fotoğraf ile özgün kareye geçebilirsiniz. Retorik soru: Sinekleri uzaklaştırmakla enerji için yakalamak arasındaki fark nedir?',
     sources: [
       { label: 'Auger–Loizeau, Flypaper Robotic Clock (2009), Dunne & Raby (2013), s. 50', href: SE(61), textAfter: '.' },
     ],
@@ -163,7 +177,7 @@ const lesson: LessonSlide[] = [
     id: 'home',
     title: 'Bu evde ne değişmiş?',
     time: '14:15–15:00',
-    note: 'Önce gördükleri bir ayrıntıyı tarif etmelerini isteyin. Sonra gazete ve mutfak fotoğraflarını gösterin. Superflux’ın kurguladığı Londra dairesi 2050 civarında geçiyor. Yerleştirmedeki yetiştirme düzenekleri gerçekten çalışıyordu.',
+    note: 'Önce salondaki bir ayrıntıyı tarif etmelerini isteyin. Sağ alttan Gazete ve Mutfak karelerine geçin. Superflux’ın kurguladığı Londra dairesi 2050 civarında geçiyor; yerleştirmedeki bitki yetiştirme düzenekleri gerçekten çalışıyordu — spekülatif tasarım ile biyo-tasarımın gündelik hayattaki somut kesişimi.',
     sources: [
       { label: 'Superflux, Mitigation of Shock (London), 2017–2019', href: 'https://superflux.in/work/mitigation-of-shock/', textAfter: '.' },
     ],
@@ -172,7 +186,8 @@ const lesson: LessonSlide[] = [
     id: 'fan',
     title: 'Fan bozulursa ne olur?',
     time: '15:00–15:45',
-    note: 'Önce ilk sonucu alın, sonra onun sonucunu sorun. Bu olasılık zinciri bizim sınıf yorumumuz. Gerçekte neler olduğunu anlamak için hangi haneyle konuşmamız gerekir?',
+    bg: './images/projects/kitchen.jpg',
+    note: 'Önce ilk sonucu alın, sonra onun sonucunu sorun. Canlı bir sistem evde bozulduğunda bakım emeği hemen geçim sorusuna bağlanır. Bu olasılık zinciri bizim sınıf yorumumuz.',
     sources: [
       { label: 'Superflux, Mitigation of Shock', href: 'https://superflux.in/work/mitigation-of-shock/', textAfter: ' · ' },
       { label: 'Jerome C. Glenn, The Futures Wheel', href: 'https://millennium-project.org/publications-2/futures-research-methodology-version-3-0/', textAfter: '. Vardiya senaryosu ders yorumudur.' },
@@ -182,7 +197,7 @@ const lesson: LessonSlide[] = [
     id: 'tooth',
     title: 'Kulaklığınızı dişinize taktırır mıydınız?',
     time: '15:45–16:45',
-    note: 'Sağdaki saydam 3B diş modelini çevirerek içindeki çipi ve çene kemiğine yayılan ses dalgalarını gösterin; isterseniz Fotoğraf düğmesiyle 2001 maketine geçin. Tanıtım materyali ve MIBEC şirketi de kurgunun parçasıydı. Şimdi bu olayın açtığı etik sınıra bakalım.',
+    note: 'Sağ alttan Ses, Maket ve Kurgu düğmelerine basarak 3B kameranın saydam dişin köklerinden çipine doğru yakınlaşmasını izleyin; Fotoğraf ile 2001 maketine geçebilirsiniz. Tanıtım materyali ve MIBEC şirketi de kurgunun parçasıydı.',
     sources: [
       { label: 'Auger–Loizeau, Audio Tooth Implant (2001–2002)', href: 'https://doi.org/10.1080/14626268.2013.767276', textAfter: '. Türkçe araştırma raporu §5.1 etik kenar notu.' },
     ],
@@ -191,24 +206,28 @@ const lesson: LessonSlide[] = [
     id: 'hoax',
     title: 'İnandırmak mı, kandırmak mı?',
     time: '16:45–17:15',
+    bg: './images/slides/bg-ab.webp',
     note: 'Audio Tooth Implant basında gerçek sanıldığında kurgu sinyalinin kaybolduğu görüldü. Dunne ve Raby (s. 94) izleyiciyi gerçekliğe kandırmanın hile olduğunu savunur; bu iki örneği yan yana koymak bizim ders yorumumuzdur (kitap Audio Tooth’u doğrudan anmaz).',
     sources: [
       { label: 'Dunne & Raby (2013), make-believe ve aldatmaca sınırı, s. 90–96', href: SE(101), textAfter: ' · Coulton vd. (2016). Eşleştirme ders yorumudur.' },
     ],
   },
   {
-    id: 'corporate',
-    title: 'Kimin geleceği satılıyor?',
+    id: 'growth',
+    title: 'Ya ürünler bitkilerin içinde yetişseydi?',
     time: '17:15–18:00',
-    note: 'Her gelecek videosu spekülatif tasarım değildir. Apple’ın 1987 Knowledge Navigator’ı sürtünmesiz bir ürün yol haritası sunar; Google X’in 2016 The Selfish Ledger’ı ise kurum içi stratejiye kapalıdır. Bir kurguyu eleştirel kılan şey yalnızca biçimi değil, yurttaşa açık bir tartışma başlatıp başlatmadığıdır.',
+    bg: './images/projects/biocar.png',
+    note: 'Spekülatif tasarım ile biyo-tasarımın en güçlü örneklerinden biri: Alexandra Daisy Ginsberg ve Sascha Pohflepp’in Growth Assembly (2009) işi (çizimler: Sion Ap Tomos). Sentetik biyolojiyle endüstriyel parçaların fabrikada değil bitkilerin içinde yetiştiği bir dünya kurgulanır. Üretim tarıma dönüştüğünde tohumun, patentin ve karar yetkisinin kime ait olacağını sorun.',
     sources: [
-      { label: 'Dunne & Raby (2013), kurumsal gelecek filmleri, s. 28', href: SE(39), textAfter: ' · Türkçe araştırma raporu §2.3.' },
+      { label: 'Ginsberg & Pohflepp, Growth Assembly (2009), Dunne & Raby (2013), s. 112–113', href: SE(123), textAfter: ' · ' },
+      { label: 'Art Institute of Chicago arşivi', href: 'https://archive.artic.edu/hyperlinks/pohflepp-ginsberg/', textAfter: '.' },
     ],
   },
   {
     id: 'critique',
     title: 'Kimin bugünü, kimin gelecek şoku?',
     time: '18:00–18:45',
+    bg: './images/projects/newspaper.jpg',
     note: 'Kısa içerik notu: Bu iş kıtlık ve gıda güvencesizliği üzerine; tartışmaya katılım isteğe bağlıdır. Burton ve Nitta’nın Republic of Salivation (2010–2011) işi ile Luiza Prado ve Pedro Oliveira’nın (2015) itirazını zaman ekseni üzerinde karşılaştırın. Eleştiriyi gizli bir doğru yanıt değil, konumlanmış bir argüman olarak sunun.',
     sources: [
       { label: 'Burton & Nitta, Republic of Salivation (2010–2011)', href: 'https://we-make-money-not-art.com/after_agri/', textAfter: ' · ' },
@@ -219,6 +238,7 @@ const lesson: LessonSlide[] = [
     id: 'plural',
     title: 'Başka gelenekler, başka sorular',
     time: '18:45–19:30',
+    bg: './images/slides/bg-umbrella.webp',
     note: 'Bu üç çalışma Birleşik Krallık spekülatif tasarımının devamı değil, kendi kavramlarından yola çıkan ayrı düşünce gelenekleridir. Her birini derste gördüğümüz bir nesneye bağlayın: rüya verisi (IP//AI), çok kişilik bisiklet (Remote Access) ve çalar saatin zaman standardı (Time Zone Protocols).',
     sources: [
       { label: 'Indigenous Protocol and AI (2020)', href: 'https://www.indigenous-ai.net/position-paper/', textAfter: ' · ' },
@@ -230,19 +250,22 @@ const lesson: LessonSlide[] = [
     id: 'access',
     title: 'Rüyamı kim izleyebilir?',
     time: '19:30–20:15',
+    bg: './images/slides/bg-alarm.webp',
     note: 'Canlı sınıf sorusu: Hocamın sorusuna döndüğümde ilk aklıma gelen şey unutmak istemediğim bir rüyayı saklamak oldu. Sonra, ya rüyamda siz de varsınız ve ben bunu sınıfta gösterirsem diye düşündüm. İki seçeneği de deneyip sağdaki paylaşım kartını gösterin. Bu bir arayüz kurgusu, hiçbir şeyi kaydetmiyor.',
   },
   {
     id: 'workshop',
     title: 'Bu rüya kimin?',
     time: '20:15–24:00',
-    note: 'Önce ekrandaki rıza notunu okuyun: kelimeler sınıfta görünecek ve yapay zekâ görsel aracına gidecek, kimse kişisel bilgi yazmasın. İlk dakika kelimeleri toplayın, görseli oluşturun (zaman daralırsa örneği açın) ve ortak görüntüyü sınıf dışında kimin paylaşabileceğini sorun. Blooket isteğe bağlıdır; ders sonrası bağlantıyı paylaşın. 24. dakikada kapanışa geçin.',
+    bg: './images/istanbul/tercih.webp',
+    note: 'Önce ekrandaki rıza notunu okuyun: kelimeler sınıfta görünecek ve yapay zekâ görsel aracına gidecek, kimse kişisel bilgi yazmasın. Sınıfı aç düğmesi atölyeyi ayrı sayfada açar. Zaman daralırsa örneği açın. Quiz ve Blooket ayrı sayfalardadır; ders sonrası paylaşılabilir.',
   },
   {
     id: 'closing',
     title: 'Saat yarın satışa çıksa…',
     time: '24:00–25:00',
-    note: '24. dakikada açın. Canlı oylama: Önce el kaldırarak oylayın, sonra bir kişinin gerekçesini dinleyin. Başlangıçtaki çalar saate bir düğme ekledik. O düğmenin fabrika ayarına karar verirken aslında nasıl bir dünyada yaşamak istediğimizi konuştuk. Benim için spekülatif tasarımın en ilginç yanı bu.',
+    bg: './images/slides/bg-cover.webp',
+    note: '24. dakikada açın. Canlı oylama: Önce el kaldırarak oylayın, sonra bir kişinin gerekçesini dinleyin. Başlangıçtaki çalar saate tek bir “Ya … olsaydı?” düğmesi ekledik. Biyo-tasarımdan rüya kaydına kadar o küçük soruyu sorduğumuz her an, aslında nasıl bir dünyada yaşamak istediğimizi konuşuyoruz.',
   },
 ]
 
@@ -258,9 +281,9 @@ function titleParts(text: string): string[] {
 
 const concept = ref(0)
 const concepts = [
-  ['01', 'Varsayım', 'Ya rüyalarımızı kaydedebilseydik?'],
-  ['02', 'Nesne', 'Çalar saatte yeni bir düğme var. “Rüyayı izle.”'],
-  ['03', 'Sonuç', 'Aynı odada uyuyan biri de o düğmeye basabilir mi?'],
+  ['01', 'Varsayım', 'Spekülatif tasarım önce bugünün olağan bir kuralını değiştirir ve “Ya … olsaydı?” diye sorar.', 'Ya rüyalarımızı kaydedebilseydik?'],
+  ['02', 'Nesne', 'Bu soyut soruyu elle tutulur bir gündelik nesneye ve deneyime çevirir.', 'Çalar saatte yeni bir düğme var: “Rüyayı izle.”'],
+  ['03', 'Sonuç', 'Nesneye dokunduğumuz an, o dünyada yaşamanın toplumsal ve etik sonuçlarını tartışmaya açar.', 'Aynı odada uyuyan biri de o düğmeye basabilir mi?'],
 ]
 const abMode = ref<'a' | 'b'>('b')
 const abPairs: Array<[string, string]> = [
@@ -291,20 +314,25 @@ const coneLayers = [
   ['Muhtemel', 'Beklenti · Mevcut gidişat sürerse gerçekleşmesi beklenen dar alan.'],
   ['Tercih edilen', 'Değer yargısı · Kimin için arzu edilir, buna kim karar verir? (Dunne & Raby, s. 4)'],
 ]
-const colaniIdx = ref(1)
+const colaniIdx = ref(2)
 const colaniStages = [
   ['Kutu', 'Ortogonal endüstriyel muhafaza', 'Düz yüzeyler ve dik açılar, nesneyi kapalı mekanik bir araç olarak kodlar.'],
-  ['Eğri', 'Luigi Colani · Passenger Aircraft (1977) · Canon T90 (1986)', 'Biyodinamik kıvrımlar endüstriyel biçimi insan bedenine açar; ancak cansız malzemede kalır.'],
-  ['Canlı döngü', 'Philips Microbial Home (2011)', 'Bir ev işinin çıktısı diğerinin girdisine dönüşür: artık yalnızca biçim değil, canlı bakım emeği tasarlanır.'],
+  ['Eğri', 'Luigi Colani · Passenger Aircraft (1977) · Canon T90 (1986)', 'Biyodinamik kıvrımlar endüstriyel biçimi doğaya yaklaştırır; ancak cansız malzemede kalır.'],
+  ['Canlı döngü', 'Biyo-tasarım kesişimi · Philips Microbial Home (2011)', 'Bir sürecin atığı diğerinin girdisine dönüşür: tasarım artık canlı organizmalarla ortak bakım kurar.'],
 ]
 const augerIdx = ref(0)
 const augerItems = [
-  ['İkili', 'James Auger & Jimmy Loizeau · Royal College of Art, Londra', 'Audio Tooth Implant (2001) ve Flypaper Robotic Clock (2009) işlerinin ortak tasarımcıları.'],
+  ['İkili', 'James Auger & Jimmy Loizeau · Royal College of Art, Londra', 'Audio Tooth Implant (2001) ve biyo-enerjili Flypaper Robotic Clock (2009) işlerinin ortak tasarımcıları.'],
   ['Deney', 'Kemik iletimi ve Time (2002)', 'Sergide ziyaretçilere bir çubuğu ısırtarak sesi çeneden duymalarını sağladılar; Time işi 2002’nin en iyi icatları arasında andı.'],
   ['Kavram', 'James Auger · Algısal köprü (2012/2013)', 'Uzak bilimkurgu yerine “alternatif şimdiler” kurarak izleyicinin bugünle kurgu arasında köprü kurmasını savundu.'],
 ]
 const hoaxMode = ref(1)
-const corporateMode = ref(1)
+const growthIdx = ref(0)
+const growthStages = [
+  ['Tohum', 'Alexandra Daisy Ginsberg & Sascha Pohflepp · Growth Assembly (2009)', 'Sentetik biyolojiyle gündelik ürün parçalarının fabrikada değil bitkilerin içinde yetiştiği bir üretim düzeni hayal edilir.'],
+  ['Büyüme', 'Fabrika yerine botanik montaj', 'Her bitki bir parçayı büyütür; kullanıcı parçaları hasat edip birleştirir. Doğa ile endüstriyel üretim arasındaki sınır silinir.'],
+  ['Yetki', 'Biyo-tasarımın politik sorusu', 'Ürünler tohumdan yetiştiğinde tohumun patentini, bakımını ve reddetme hakkını kim elinde tutar?'],
+]
 const critiqueIdx = ref(0)
 const critiqueTabs = [
   ['Önerme', 'Burton ve Nitta · Republic of Salivation (2010–2011)', 'Devletin gıdayı yapılan emeğe göre karneyle dağıttığı bir kıtlık düzeni kurgular.'],
@@ -359,19 +387,8 @@ const trips = ref(1)
 const gallery = [
   ['Salon', 'Bu odada size tanıdık gelen ilk nesne hangisi?'],
   ['Gazete', 'Başlıktaki gıda krizinin bu evle nasıl bir ilişkisi olabilir?'],
-  ['Mutfak', 'Londra, 2050 civarı. Bu rafta sebze yetişiyor.'],
+  ['Mutfak', 'Londra, 2050 civarı. Bu rafta sebze yetişiyor — her gün bakımı kim yapıyor?'],
 ]
-const controls = [
-  { id: 'clock', position: clock, labels: ['Tuzak', 'Saat', 'Tartışma'] },
-  { id: 'home', position: scene, labels: gallery.map(item => item[0]) },
-  { id: 'fan', position: chain, labels: ['Arıza', 'Bakım', 'Gelir'] },
-  { id: 'tooth', position: tooth, labels: ['Ses', 'Maket', 'Kurgu'] },
-]
-const stages = computed(() => controls.find(item => item.id === slide.value.id))
-const stage = computed({
-  get: () => stages.value?.position.value ?? 0,
-  set: (n: number) => { if (stages.value) stages.value.position.value = n },
-})
 const room = computed(() => rooms[(scene.value + 1) % 3])
 const effects = [
   ['Bir teknik arıza', 'Gıdayı evde yetiştiriyoruz. Bir sabah düzeneğin fanı durdu.'],
@@ -380,16 +397,16 @@ const effects = [
 ]
 const clockStory = [
   'Bu bir saat mi, yoksa bir sinek tuzağı mı?',
-  'Şeride yakalanan sineklerden elde edilen enerji motoru ve saati çalıştırıyor.',
+  'Şeride yakalanan sineklerden elde edilen biyo-enerji motoru ve saati çalıştırıyor.',
   'Sinekleri evden uzaklaştırmakla enerji elde etmek için yakalamak arasında fark var mı?',
 ]
 const toothStory = [
   'Bu tasarımda sesi çene kemiğindeki titreşimler yoluyla yalnızca siz duyuyorsunuz.',
-  'Fotoğrafta ve modelde bir maket görüyorsunuz. Bir ürünün çalıştığına inanmak için bir fotoğraf yeterli mi?',
+  'İçinde minik bir alıcı çip taşıyan saydam maket. Bir ürünün çalıştığına inanmak için bir fotoğraf yeterli mi?',
   'Tanıtım materyali ve MIBEC şirketi de kurgunun parçasıydı. Dişinizdeki sesi kim kapatabilir?',
 ]
 
-const isFullscreenSlide = computed(() => slide.value.id === 'city' || slide.value.id === 'umk')
+const isCustomFullscreen = computed(() => ['city', 'umk', 'clock', 'tooth', 'home'].includes(slide.value.id))
 
 const to = (n: number) => {
   if (n >= 1 && n <= lesson.length) emit('navigate', '/slides?step=' + n)
@@ -430,8 +447,8 @@ function endSwipe(event: TouchEvent) {
 }
 function resetStates() {
   concept.value = 0; abMode.value = 'b'; historyIdx.value = 0; bridge.value = 1
-  coneIdx.value = 3; colaniIdx.value = 1; augerIdx.value = 0; hoaxMode.value = 1
-  corporateMode.value = 1; critiqueIdx.value = 0; pluralIdx.value = null
+  coneIdx.value = 3; colaniIdx.value = 2; augerIdx.value = 0; hoaxMode.value = 1
+  growthIdx.value = 0; critiqueIdx.value = 0; pluralIdx.value = null
   shared.value = false; example.value = false; choice.value = ''
   privacy.value = false; trips.value = 1; lens.value = 0
   clock.value = 0; scene.value = 0; chain.value = 0; tooth.value = 0
@@ -477,15 +494,56 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="seminar" aria-label="Spekülatif tasarım sunumu">
+  <section class="seminar dark-stage" aria-label="Spekülatif tasarım sunumu">
     <p class="sr-only" aria-live="polite">Slayt {{ index + 1 }} / {{ lesson.length }}: {{ slide.title }}</p>
+
+    <div v-if="slide.bg && !isCustomFullscreen" class="slide-backdrop" aria-hidden="true">
+      <img :key="slide.bg" :src="slide.bg" alt="" />
+    </div>
+
     <article @click="edgeClick" @touchstart.passive="startSwipe" @touchend.passive="endSwipe"
       :key="index" :data-step="index+1" :data-topic="slide.id"
-      :class="{ split: ['cover','receipt','lenses','clock','home','fan','tooth','access','closing'].includes(slide.id) }">
+      :class="{
+        split: ['cover','receipt','lenses','fan','access','closing'].includes(slide.id),
+        fullbleed: isCustomFullscreen
+      }">
       <IstanbulFutures v-if="slide.id === 'city'" />
       <UmkBranches v-else-if="slide.id === 'umk'" />
+      <Specimen3D v-else-if="slide.id === 'clock'"
+        kind="clock" :title="slide.title" v-model:phase="clock"
+        :labels="['Tuzak','Saat','Tartışma']" :stories="clockStory"
+        photo-src="./images/projects/clock.png"
+        photo-alt="Kırmızı gövdeli saat ve yapışkan şerit"
+        credit-href="./sources/speculative-everything.pdf#page=61"
+        credit-label="Auger–Loizeau · Flypaper Robotic Clock, 2009 · s. 50" />
+      <Specimen3D v-else-if="slide.id === 'tooth'"
+        kind="tooth" :title="slide.title" v-model:phase="tooth"
+        :labels="['Ses','Maket','Kurgu']" :stories="toothStory"
+        photo-src="./images/projects/tooth.png"
+        photo-alt="İçinde elektronik devre görünen saydam diş maketi"
+        credit-href="https://doi.org/10.1080/14626268.2013.767276"
+        credit-label="James Auger & Jimmy Loizeau · Audio Tooth Implant, 2001" />
+
+      <!-- Slide 16: Fullscreen cross-dissolving real Superflux rooms -->
+      <div v-else-if="slide.id === 'home'" class="room-stage">
+        <div class="room-photos">
+          <img v-for="photo in rooms" :key="photo.file" :src="'./images/projects/' + photo.file + '.jpg'"
+            :alt="photo.alt" :aria-hidden="room !== photo" :class="{ visible: photo === room }" />
+        </div>
+        <header class="room-copy">
+          <h1>{{ slide.title }}</h1>
+          <p :key="scene" aria-live="polite">{{ gallery[scene][1] }}</p>
+          <small><a href="https://superflux.in/work/mitigation-of-shock/" target="_blank" rel="noopener">Superflux · <span lang="en">Mitigation of Shock (London)</span>, 2017–2019</a></small>
+        </header>
+        <div class="room-dock" role="group" aria-label="Daire bölümleri" @click.stop>
+          <button v-for="([name], i) in gallery" :key="name" type="button"
+            :aria-pressed="scene === i" @click="scene = i">{{ name }}</button>
+        </div>
+      </div>
+
       <AlarmComparison v-else-if="slide.id === 'alarm'" />
       <DiscursiveMap v-else-if="slide.id === 'umbrella'" />
+
       <div v-else class="copy">
         <h1>
           <template v-for="(part, i) in titleParts(slide.title)" :key="i">
@@ -494,14 +552,15 @@ onBeforeUnmount(() => {
         </h1>
 
         <template v-if="slide.id === 'cover'">
-          <p class="statement">Olası dünyaları gündelik nesnelerle düşünmek.</p>
+          <p class="statement">Her şey tek bir soruyla başlar: <strong>Ya … olsaydı?</strong></p>
+          <p class="poetic-sub">Gündelik nesnelerin, olası geleceklerin ve biyo-tasarımın kesişiminde olası dünyaları düşünmek.</p>
           <hr class="cover-rule" />
           <small class="meta-line">{{ COURSE_META.institution }} · {{ COURSE_META.course }} · {{ COURSE_META.term }} · {{ COURSE_META.week }} · {{ COURSE_META.studentNo }}</small>
           <small>→ Başla · N Konuşmacı notları · F Tam ekran</small>
         </template>
 
         <template v-else-if="slide.id === 'definition'">
-          <p class="statement">Spekülatif tasarım, olası bir dünyayı nesneler ve deneyimlerle somutlaştırır. O dünyada yaşamanın ne anlama geleceğini tartışmaya açar.</p>
+          <p class="statement" :key="'st-' + concept" aria-live="polite">{{ concepts[concept][2] }}</p>
           <div class="flow-steps">
             <template v-for="([num, name], i) in concepts" :key="name">
               <button type="button" :aria-pressed="concept === i" @click="concept = i">
@@ -510,14 +569,14 @@ onBeforeUnmount(() => {
               <span v-if="i < concepts.length - 1" class="flow-arrow" aria-hidden="true">→</span>
             </template>
           </div>
-          <div class="reading quote-bar" aria-live="polite"><div :key="concept"><strong>{{ concepts[concept][2] }}</strong></div></div>
+          <div class="reading quote-bar" aria-live="polite"><div :key="concept"><strong>{{ concepts[concept][3] }}</strong></div></div>
           <small>Dunne ve Raby · <span lang="en">Speculative Everything</span> (2013) · Bölüm 1</small>
         </template>
 
         <template v-else-if="slide.id === 'ab-shift'">
           <div class="sequence pair no-top">
             <button type="button" :aria-pressed="abMode === 'a'" @click="abMode = 'a'">A · Olumlayıcı tasarım</button>
-            <button type="button" :aria-pressed="abMode === 'b'" @click="abMode = 'b'">B · Eleştirel (22 çiftten 4’ü)</button>
+            <button type="button" :aria-pressed="abMode === 'b'" @click="abMode = 'b'">B · Spekülatif tasarım</button>
           </div>
           <dl class="ab-list" :data-mode="abMode">
             <div v-for="[a, b] in abPairs" :key="a">
@@ -525,7 +584,7 @@ onBeforeUnmount(() => {
               <dd :class="{ active: abMode === 'b' }">{{ b }}</dd>
             </div>
           </dl>
-          <small>B, A’nın yerini almaz; yanında ikinci bir mercek açar. · Dunne ve Raby (2013), s. vi–vii, 44</small>
+          <small>B, A’nın yerini almaz; yanında ikinci bir mercek açar. · Dunne ve Raby (2013), s. vi–vii’deki A/B şemasından uyarlandı</small>
         </template>
 
         <template v-else-if="slide.id === 'histories'">
@@ -538,7 +597,7 @@ onBeforeUnmount(() => {
               <path v-for="(_, i) in histories" :key="i"
                 :d="`M 4 ${22 + i * 44} C 200 ${22 + i * 44}, 250 110, 415 110`"
                 fill="none" :class="{ active: historyIdx === i }" />
-              <circle cx="415" cy="110" r="6" fill="#101826" />
+              <circle cx="415" cy="110" r="6" fill="#80efbe" />
               <text x="430" y="105">Spekülatif</text>
               <text x="430" y="125">Tasarım</text>
             </svg>
@@ -552,11 +611,11 @@ onBeforeUnmount(() => {
         <template v-else-if="slide.id === 'bridge'">
           <p>Fazla tuhafsa sanat diye elenir; fazla normalse sistem tarafından kolayca yutulur.</p>
           <svg class="bridge-svg" viewBox="0 0 960 156" role="group" aria-label="Anlamsal gradyan eğrisi">
-            <rect x="295" y="14" width="370" height="122" fill="#edf2f8" />
-            <line x1="295" y1="14" x2="295" y2="136" stroke="#375580" stroke-dasharray="4 4" stroke-width="1.5" />
-            <line x1="665" y1="14" x2="665" y2="136" stroke="#375580" stroke-dasharray="4 4" stroke-width="1.5" />
+            <rect x="295" y="14" width="370" height="122" fill="rgb(129 225 250 / 14%)" />
+            <line x1="295" y1="14" x2="295" y2="136" stroke="#81e1fa" stroke-dasharray="4 4" stroke-width="1.5" />
+            <line x1="665" y1="14" x2="665" y2="136" stroke="#81e1fa" stroke-dasharray="4 4" stroke-width="1.5" />
             <text x="480" y="31" text-anchor="middle" class="band-label">ÜRETKEN BANT · Z1–Z2</text>
-            <path d="M 60 124 C 220 124, 270 46, 480 46 C 690 46, 740 124, 900 124" fill="none" stroke="#101826" stroke-width="2.2" />
+            <path d="M 60 124 C 220 124, 270 46, 480 46 C 690 46, 740 124, 900 124" fill="none" stroke="#fff" stroke-width="2.2" />
             <text x="68" y="146" class="edge-note">← Kolayca yutulur</text>
             <text x="892" y="146" text-anchor="end" class="edge-note">Sanat diye elenir →</text>
             <g v-for="(s, i) in bridgeStops" :key="s.code" role="button" tabindex="0"
@@ -603,35 +662,36 @@ onBeforeUnmount(() => {
         </template>
 
         <template v-else-if="slide.id === 'futures-cone'">
-          <p>Gelecekler Konisi (PPPP) yüzdelik tahmin değil, beklenti ile değer yargısını ayırmanın aracıdır.</p>
-          <svg class="cone-svg" viewBox="0 0 760 220" role="group" aria-label="Gelecekler Konisi şeması">
+          <p>Bugünden ileriye bakarken zaman tek bir çizgi değil, genişleyen bir olasılık konisidir. İç içe alanlar beklentiyi, kesikli elips ise değer yargısını gösterir; koninin dışı fantezidir.</p>
+          <svg class="cone-svg" viewBox="0 0 760 228" role="group" aria-label="Gelecekler Konisi şeması">
+            <text x="645" y="16" text-anchor="middle" class="fantasy-lbl">Fantezi (koni dışı)</text>
             <g role="button" tabindex="0" aria-label="Mümkün" :aria-pressed="coneIdx === 0" :class="{ active: coneIdx === 0 }" @click="coneIdx = 0" @keydown.enter.prevent="coneIdx = 0">
-              <path d="M 30 110 L 720 12 V 208 Z" />
-              <text x="645" y="42" text-anchor="middle">Mümkün</text>
+              <path d="M 30 118 L 720 26 V 210 Z" />
+              <text x="645" y="54" text-anchor="middle">Mümkün</text>
             </g>
             <g role="button" tabindex="0" aria-label="Makul" :aria-pressed="coneIdx === 1" :class="{ active: coneIdx === 1 }" @click="coneIdx = 1" @keydown.enter.prevent="coneIdx = 1">
-              <path d="M 30 110 L 720 48 V 172 Z" />
-              <text x="645" y="74" text-anchor="middle">Makul</text>
+              <path d="M 30 118 L 720 60 V 176 Z" />
+              <text x="645" y="84" text-anchor="middle">Makul</text>
             </g>
             <g role="button" tabindex="0" aria-label="Muhtemel" :aria-pressed="coneIdx === 2" :class="{ active: coneIdx === 2 }" @click="coneIdx = 2" @keydown.enter.prevent="coneIdx = 2">
-              <path d="M 30 110 L 720 82 V 138 Z" />
-              <text x="645" y="116" text-anchor="middle">Muhtemel</text>
+              <path d="M 30 118 L 720 92 V 144 Z" />
+              <text x="645" y="124" text-anchor="middle">Muhtemel</text>
             </g>
             <g role="button" tabindex="0" aria-label="Tercih edilen" :aria-pressed="coneIdx === 3" :class="{ active: coneIdx === 3 }" @click="coneIdx = 3" @keydown.enter.prevent="coneIdx = 3">
-              <ellipse cx="315" cy="92" rx="118" ry="39" stroke-dasharray="6 4" />
-              <text x="315" y="98" text-anchor="middle">Tercih edilen</text>
+              <ellipse cx="315" cy="100" rx="118" ry="38" stroke-dasharray="6 4" />
+              <text x="315" y="106" text-anchor="middle">Tercih edilen</text>
             </g>
-            <circle cx="30" cy="110" r="6" fill="#101826" />
-            <text x="30" y="138" text-anchor="middle" class="origin-lbl">Bugün</text>
+            <circle cx="30" cy="118" r="6" fill="#80efbe" />
+            <text x="30" y="146" text-anchor="middle" class="origin-lbl">Bugün</text>
           </svg>
           <div class="reading quote-bar" aria-live="polite">
             <div :key="coneIdx"><strong>{{ coneLayers[coneIdx][0] }}</strong><p>{{ coneLayers[coneIdx][1] }}</p></div>
           </div>
-          <small>Dunne ve Raby · <span lang="en">Speculative Everything</span> (2013), s. 3–5 · Voros (2001/2017) uyarlaması</small>
+          <small>Joseph Voros (2001/2017) &amp; Stuart Candy’den uyarlayan Dunne ve Raby · <span lang="en">Speculative Everything</span> (2013), s. 3–5</small>
         </template>
 
         <template v-else-if="slide.id === 'colani'">
-          <p>Spekülatif tasarım neden biyolojiye yönelir? Biçimsel kıvrımdan canlı ev içi döngüye geçiş.</p>
+          <p>“Ya … olsaydı?” sorusu canlı malzemeyle buluştuğunda tasarım biçimden metabolik döngüye geçer.</p>
           <div class="morph-row">
             <button v-for="([name], i) in colaniStages" :key="name" type="button" class="morph-btn"
               :aria-pressed="colaniIdx === i" @click="colaniIdx = i">
@@ -650,11 +710,11 @@ onBeforeUnmount(() => {
           <div class="reading quote-bar" aria-live="polite">
             <div :key="colaniIdx"><strong>{{ colaniStages[colaniIdx][1] }}</strong><p>{{ colaniStages[colaniIdx][2] }}</p></div>
           </div>
-          <small>Dunne ve Raby (2013), s. 28–29 · Canon T90 (1986) · Philips Microbial Home (2011)</small>
+          <small>Dunne ve Raby (2013), s. 28–29 · Canon T90 (1986) · Philips Microbial Home (2011) · Biyo-tasarım kesişimi</small>
         </template>
 
         <template v-else-if="slide.id === 'auger-loizeau'">
-          <p>Az sonra inceleyeceğimiz iki nesnenin tasarımcıları: <strong>James Auger</strong> ve <strong>Jimmy Loizeau</strong>.</p>
+          <p>Sırada inceleyeceğimiz iki nesnenin tasarımcıları: <strong>James Auger</strong> ve <strong>Jimmy Loizeau</strong>.</p>
           <div class="flow-steps">
             <button v-for="([name], i) in augerItems" :key="name" type="button"
               :aria-pressed="augerIdx === i" @click="augerIdx = i">{{ name }}</button>
@@ -665,27 +725,19 @@ onBeforeUnmount(() => {
           <small>Royal College of Art, Londra · <span lang="en">Audio Tooth Implant</span> (2001) · <span lang="en">Flypaper Robotic Clock</span> (2009) · Auger (2012/2013)</small>
         </template>
 
-        <template v-else-if="stages">
-          <small v-if="slide.id === 'fan'">Yerleştirmeden yola çıkan sınıf senaryosu</small>
+        <template v-else-if="slide.id === 'fan'">
+          <small>Yerleştirmeden yola çıkan sınıf senaryosu</small>
           <div class="track">
-            <input type="range" min="0" :max="stages.labels.length-1" v-model.number="stage"
-              :aria-label="slide.title" :aria-valuetext="stages.labels[stage]" />
+            <input type="range" min="0" max="2" v-model.number="chain"
+              :aria-label="slide.title" :aria-valuetext="['Arıza','Bakım','Gelir'][chain]" />
             <div class="stops">
-              <button v-for="(name,i) in stages.labels" :key="name" type="button"
-                :style="{ '--i': i, '--n': stages.labels.length - 1 }"
-                :aria-pressed="stage === i" @click="stage = i">{{ name }}</button>
+              <button v-for="(name, i) in ['Arıza','Bakım','Gelir']" :key="name" type="button"
+                :style="{ '--i': i, '--n': 2 }"
+                :aria-pressed="chain === i" @click="chain = i">{{ name }}</button>
             </div>
           </div>
           <div aria-live="polite" class="result">
-            <div :key="stage">
-              <p v-if="slide.id === 'clock'">{{ clockStory[clock] }}</p>
-              <template v-else-if="slide.id === 'home'">
-                <p>{{ gallery[scene][1] }}</p>
-                <b v-if="scene === 2">Her gün bakımı kim yapıyor?</b>
-              </template>
-              <template v-else-if="slide.id === 'fan'"><b>{{ effects[chain][0] }}</b><p>{{ effects[chain][1] }}</p></template>
-              <p v-else>{{ toothStory[tooth] }}</p>
-            </div>
+            <div :key="chain"><b>{{ effects[chain][0] }}</b><p>{{ effects[chain][1] }}</p></div>
           </div>
         </template>
 
@@ -718,28 +770,29 @@ onBeforeUnmount(() => {
           <small>Dunne ve Raby (2013), s. 90–96 · Kendall Walton · Eşleştirme ders yorumudur</small>
         </template>
 
-        <template v-else-if="slide.id === 'corporate'">
-          <p>Bir gelecek kurgusunu eleştirel kılan şey yalnızca biçimi değil, kime hitap ettiğidir.</p>
-          <div class="dual-cols">
-            <button type="button" class="col-card" :aria-pressed="corporateMode === 0" @click="corporateMode = 0">
-              <strong>Kurumsal vizyon</strong>
-              <p><span lang="en">Apple Knowledge Navigator</span> (1987) ve <span lang="en">Google X The Selfish Ledger</span> (2016): sürtünmesiz ürün yol haritası veya kapalı şirket stratejisi.</p>
-            </button>
-            <button type="button" class="col-card" :aria-pressed="corporateMode === 1" @click="corporateMode = 1">
-              <strong>Kamusal spekülasyon</strong>
-              <p>Tüketiciye ürün satmak yerine yurttaşa açık bir soru bırakır: “Bu teknoloji kimin çıkarına çalışıyor ve reddetme hakkı kimde?”</p>
-            </button>
+        <template v-else-if="slide.id === 'growth'">
+          <p>Sentetik biyoloji ve spekülatif tasarım kesiştiğinde üretim hattı bir seraya dönüşür.</p>
+          <div class="flow-steps">
+            <template v-for="([name], i) in growthStages" :key="name">
+              <button type="button" :aria-pressed="growthIdx === i" @click="growthIdx = i">
+                <span class="step-num">0{{ i + 1 }}</span> {{ name }}
+              </button>
+              <span v-if="i < growthStages.length - 1" class="flow-arrow" aria-hidden="true">→</span>
+            </template>
           </div>
-          <small>Dunne ve Raby · <span lang="en">Speculative Everything</span> (2013), s. 28 · Araştırma raporu §2.3</small>
+          <div class="reading quote-bar" aria-live="polite">
+            <div :key="growthIdx"><strong>{{ growthStages[growthIdx][1] }}</strong><p>{{ growthStages[growthIdx][2] }}</p></div>
+          </div>
+          <small>Alexandra Daisy Ginsberg &amp; Sascha Pohflepp (çizim: Sion Ap Tomos) · <span lang="en">Growth Assembly</span> (2009) · s. 112–113</small>
         </template>
 
         <template v-else-if="slide.id === 'critique'">
           <small class="advisory">İçerik notu: Kıtlık ve gıda güvencesizliği tartışması · Katılım isteğe bağlıdır.</small>
           <svg class="critique-svg" viewBox="0 0 920 142" aria-hidden="true">
-            <line x1="60" y1="72" x2="860" y2="72" stroke="#8290a3" stroke-width="1.5" />
+            <line x1="60" y1="72" x2="860" y2="72" stroke="rgb(255 255 255 / 42%)" stroke-width="1.5" />
             <text x="60" y="96" class="edge-note">BUGÜN</text>
             <text x="860" y="96" text-anchor="end" class="edge-note">GELECEK ŞOKU</text>
-            <line x1="150" y1="116" x2="770" y2="32" stroke="#375580" stroke-dasharray="5 4" :stroke-width="critiqueIdx === 2 ? 3 : 1.5" />
+            <line x1="150" y1="116" x2="770" y2="32" stroke="#81e1fa" stroke-dasharray="5 4" :stroke-width="critiqueIdx === 2 ? 3 : 1.5" />
             <g :class="{ hi: critiqueIdx === 0 }">
               <circle cx="770" cy="32" r="9" />
               <text x="752" y="27" text-anchor="end">Burton &amp; Nitta (2010–2011) · Kıtlık karnesi</text>
@@ -802,7 +855,7 @@ onBeforeUnmount(() => {
           <p>İsterseniz bir kelime uydurun. Birlikte tek bir sahne hayal edelim.</p>
           <small class="consent-note">Rıza notu: Kelimeler sınıfta gösterilecek ve bir yapay zekâ görsel aracına gönderilecek. İsim ya da kişisel bilgi yazmayın.</small>
           <div class="activities">
-            <a href="#/ruya" target="_blank" rel="noopener">Sınıfı aç ↗</a>
+            <a class="launch-link" href="#/ruya" target="_blank" rel="noopener">Sınıfı aç ↗</a>
             <button type="button" :aria-expanded="example" @click="example = !example">{{ example ? 'Örneği kapat' : 'Örneği göster' }}</button>
           </div>
           <div class="reading" aria-live="polite">
@@ -819,41 +872,13 @@ onBeforeUnmount(() => {
               :aria-pressed="choice === option" @click="choice = option">{{ option }}</button>
           </div>
           <div class="reading quote-bar" aria-live="polite">
-            <div :key="choice"><strong>{{ choice === 'Açık' ? 'Hiç ayar değiştirmeyen biri kayıt için izin vermiş sayılır mı?' : choice === 'Kapalı' ? 'İlk rüyanızı kaybetmemek için kaydı ne zaman açardınız?' : 'İlk kararı kim vermeli?' }}</strong></div>
+            <div :key="choice"><strong>{{ choice === 'Açık' ? 'Hiç ayar değiştirmeyen biri kayıt için izin vermiş sayılır mı?' : choice === 'Kapalı' ? 'İlk rüyanızı kaybetmemek için kaydı ne zaman açardınız?' : 'Tek bir “Ya … olsaydı?” sorusuyla ilk kararı kim vermeli?' }}</strong></div>
           </div>
         </template>
       </div>
 
-      <!-- Right-hand visual panels for split slides -->
-      <svg v-if="slide.id === 'cover'" class="cover-motif" viewBox="0 0 420 320" aria-hidden="true">
-        <rect x="34" y="96" width="160" height="86" rx="18" fill="none" stroke="#101826" stroke-width="2" />
-        <rect x="48" y="110" width="132" height="58" rx="10" fill="none" stroke="#8290a3" stroke-width="1.5" />
-        <text x="114" y="147" text-anchor="middle" class="motif-time">07:00</text>
-        <path d="M 194 139 L 392 34 M 194 139 L 392 139 M 194 139 L 392 244" stroke="#8290a3" stroke-width="1.4" stroke-dasharray="5 5" />
-        <ellipse cx="305" cy="122" rx="52" ry="24" fill="none" stroke="#101826" stroke-width="1.6" stroke-dasharray="4 4" />
-        <circle cx="194" cy="139" r="5" fill="#101826" />
-      </svg>
-
-      <figure v-else-if="slide.id === 'home'">
-        <button type="button" class="object gallery" aria-label="Sonraki oda fotoğrafı" @click="scene = (scene+1)%3">
-          <img v-for="photo in rooms" :key="photo.file" :src="'./images/projects/' + photo.file + '.jpg'"
-            :alt="photo.alt" :aria-hidden="room !== photo" :class="{ shown: photo === room }" />
-        </button>
-        <figcaption><a href="https://superflux.in/work/mitigation-of-shock/" target="_blank" rel="noopener">Superflux · <span lang="en">Mitigation of Shock (London)</span>, 2017–2019</a></figcaption>
-      </figure>
-
-      <figure v-else-if="slide.id === 'clock'">
-        <Specimen3D kind="clock" :phase="clock" photo-src="./images/projects/clock.png"
-          photo-alt="Kırmızı gövdeli saat ve yapışkan şerit" @advance="clock = (clock+1)%3" />
-        <figcaption><a href="./sources/speculative-everything.pdf#page=61" target="_blank" rel="noopener">Auger–Loizeau · <span lang="en">Flypaper Robotic Clock</span>, 2009 · s. 50</a></figcaption>
-      </figure>
-
-      <figure v-else-if="slide.id === 'tooth'">
-        <Specimen3D kind="tooth" :phase="tooth" photo-src="./images/projects/tooth.png"
-          photo-alt="İçinde elektronik devre görünen saydam diş maketi" @advance="tooth = (tooth+1)%3" />
-        <figcaption><a href="https://doi.org/10.1080/14626268.2013.767276" target="_blank" rel="noopener">James Auger &amp; Jimmy Loizeau · <span lang="en">Audio Tooth Implant</span>, 2001</a></figcaption>
-      </figure>
-
+      <!-- Right-hand luminous artifacts for split slides -->
+      <Helix3D v-if="slide.id === 'cover'" />
       <div v-else-if="slide.id === 'receipt'" class="slip">
         <b>Yolculuk fişi</b><small>Kadıköy vapuru · Ders için kurgulandı</small>
         <svg class="route" viewBox="0 0 320 38" aria-hidden="true">
@@ -883,17 +908,17 @@ onBeforeUnmount(() => {
 
       <button v-else-if="slide.id === 'fan'" type="button" class="object" aria-label="Bir sonraki sonucu göster" @click="chain = (chain+1)%3">
         <svg :data-phase="chain" class="instrument" viewBox="-160 -160 320 320" aria-hidden="true">
-          <g fill="none" stroke="black" stroke-width="2">
+          <g fill="none" stroke="#e6f1ff" stroke-width="2">
             <rect x="-148" y="-148" width="296" height="296" rx="18"/>
             <circle r="136"/><circle v-for="i in 4" :key="i" cx="130" cy="130" r="5" :transform="'rotate('+i*90+')'"/>
           </g>
           <g class="rotor" :key="chain" :class="{ stopped: chain > 0 }">
             <path v-for="i in 7" :key="i" :transform="'rotate('+i*360/7+')'" d="M-8 -16 Q-56 -95 1 -126 Q44 -128 72 -103 Q6 -101 12 -16Z"/>
-            <circle r="25"/><circle r="7" fill="white"/>
+            <circle r="25"/><circle r="7" fill="#0d1218"/>
           </g>
-          <circle v-for="i in 4" :key="i" :r="i*24+24" fill="none" stroke="black" stroke-width=".8"/>
-          <g v-if="chain === 2" stroke="currentColor" stroke-width="4" class="hands">
-            <path d="M0 -89V0L56 35" fill="none"/><circle r="6"/>
+          <circle v-for="i in 4" :key="i" :r="i*24+24" fill="none" stroke="rgb(255 255 255 / 35%)" stroke-width=".9"/>
+          <g v-if="chain === 2" stroke="#ffc177" stroke-width="4" class="hands">
+            <path d="M0 -89V0L56 35" fill="none"/><circle r="6" fill="#ffc177"/>
           </g>
         </svg>
       </button>
@@ -931,7 +956,7 @@ onBeforeUnmount(() => {
       </div>
     </article>
 
-    <span class="page-number" :class="{ overlay: isFullscreenSlide }">{{ index + 1 }} / {{ lesson.length }}</span>
+    <span class="page-number overlay">{{ index + 1 }} / {{ lesson.length }}</span>
 
     <dialog ref="notes" aria-labelledby="notes-heading">
       <div class="dialog-top">
@@ -943,7 +968,7 @@ onBeforeUnmount(() => {
       </div>
       <small>{{ slide.time }} · {{ slide.title }}</small>
       <p>{{ slide.note }}</p>
-      <p v-if="slide.id === 'workshop'">Blooket · ders sonrası (isteğe bağlı).</p>
+      <p v-if="slide.id === 'workshop'">Quiz (#/quiz) ve Blooket ayrı sayfalardadır; ders sonrası paylaşılabilir.</p>
       <div v-if="slide.sources?.length" class="sources">
         <template v-for="(item, i) in slide.sources" :key="i">
           <a v-if="item.href" :href="item.href" target="_blank" rel="noopener">{{ item.label }}</a>
@@ -963,209 +988,279 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.seminar {
-  --edge: clamp(24px, 5vw, 110px);
+
+/* Unified atmospheric fullscreen world across all 25 slides */
+.seminar.dark-stage {
+  --edge: clamp(24px, 5vw, 108px);
+  position: relative;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  max-width: 1920px;
-  margin: auto;
-  font-size: clamp(18px, min(1.7vw, 3.05vh), 33px);
+  width: 100%;
+  background: #0b0f16;
+  color: #fff;
+  font-size: clamp(18px, min(1.68vw, 3vh), 32px);
   line-height: 1.44;
+  isolation: isolate;
+}
+.slide-backdrop {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  background: #0b0f16;
+}
+.slide-backdrop img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: brightness(.46) contrast(1.06);
+}
+.slide-backdrop::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(105deg, rgb(7 10 15 / 93%) 0%, rgb(7 10 15 / 80%) 52%, rgb(7 10 15 / 52%) 100%),
+    linear-gradient(180deg, rgb(7 10 15 / 55%) 0%, transparent 22%, transparent 72%, rgb(7 10 15 / 84%) 100%);
 }
 article {
+  position: relative; z-index: 2;
   flex: 1;
   display: grid;
   align-items: center;
-  padding: 3.6vh var(--edge);
+  width: min(100%, 1680px);
+  margin-inline: auto;
+  padding: 3.6vh var(--edge) 6vh;
 }
-article[data-topic="city"], article[data-topic="umk"] { padding: 0; align-items: stretch; }
-.split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4.5vw; }
-.copy { display: grid; gap: clamp(.85rem, 2.4vh, 2.2rem); min-width: 0; }
-h1 { font-size: clamp(2.2rem, min(4.8vw, 8.2vh), 5.4rem); line-height: 1.1; margin: 0; }
-.split h1 { font-size: clamp(1.9rem, min(4vw, 7vh), 4.6rem); }
+article.fullbleed { padding: 0; width: 100%; max-width: none; align-items: stretch; }
+.split { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 4.5vw; }
+.copy { display: grid; gap: clamp(.85rem, 2.3vh, 2.1rem); min-width: 0; }
+h1 { font-size: clamp(2.15rem, min(4.6vw, 7.8vh), 5.2rem); line-height: 1.08; margin: 0; color: #fff; }
+.split h1 { font-size: clamp(1.9rem, min(3.9vw, 6.8vh), 4.4rem); }
 .comma { margin-left: -.28em; }
-[data-topic="cover"] h1 { font-size: clamp(2.8rem, min(7.2vw, 12.5vh), 7rem); line-height: 1.02; max-width: 11ch; }
-.cover-rule { width: 4.5rem; border: 0; border-top: 2px solid #101826; margin: 0; }
-.cover-motif { width: 100%; max-height: 58vh; display: block; }
-.motif-time { font: 600 32px var(--font-mono); fill: #101826; }
-[data-topic="alarm"] { padding-inline: 2vw; }
-p, dl { margin: 0; }
+[data-topic="cover"] .copy { max-width: min(48ch, 62vw); }
+[data-topic="cover"] h1 { font-size: clamp(2.9rem, min(7vw, 12vh), 6.8rem); line-height: 1.02; max-width: 11ch; }
+.poetic-sub { font-size: 1.05em; color: #d5e3f2; max-width: 48ch; }
+.cover-rule { width: 4.5rem; border: 0; border-top: 2px solid #80efbe; margin: 0; }
+[data-topic="alarm"] { padding-inline: 2vw; max-width: 1920px; }
+p, dl { margin: 0; color: #e6f0fa; }
 b + p, p + b { display: block; margin-top: .55em; }
-.statement { font-size: 1.32em; max-width: 52ch; line-height: 1.4; text-wrap: pretty; }
-small, figcaption, .sources { font-size: clamp(.78rem, 1vw, 1.05rem); line-height: 1.45; color: #39475b; }
-figure { text-align: left; }
-figure img { max-height: 66vh; object-fit: contain; }
-figcaption { margin-top: .55em; }
-figcaption a { text-decoration: none; }
-figcaption a:hover { text-decoration: underline; }
+.statement { font-size: 1.3em; max-width: 52ch; line-height: 1.4; text-wrap: pretty; color: #fff; }
+.statement strong { color: #80efbe; }
+small, figcaption, .sources { font-size: clamp(.78rem, .98vw, 1.02rem); line-height: 1.45; color: #b8c9dc; }
+small a, figcaption a { color: #fff; }
 
+/* Slide 16: Fullscreen Superflux apartment showcase */
+.room-stage { position: fixed; inset: 0; z-index: 1; background: #0d1218; color: #fff; }
+.room-photos, .room-stage::after { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.room-photos { z-index: 0; overflow: hidden; }
+.room-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.room-photos img.visible { opacity: 1; }
+.room-stage::after {
+  content: ''; z-index: 1;
+  background: linear-gradient(180deg, rgb(8 12 18 / 84%) 0%, rgb(8 12 18 / 48%) 28%, transparent 56%, rgb(8 12 18 / 76%) 100%);
+}
+.room-copy {
+  position: relative; z-index: 2; max-width: min(56ch, 90vw);
+  padding: clamp(22px, 5vh, 52px) clamp(22px, 4.5vw, 72px) 0;
+  display: grid; gap: .75rem;
+}
+.room-copy p { font-size: clamp(1.05rem, min(1.8vw, 2.9vh), 1.65rem); color: #fff; font-weight: 600; }
+.room-dock {
+  position: absolute; right: clamp(16px, 2.4vw, 36px); bottom: clamp(16px, 2.6vh, 32px);
+  z-index: 3; display: flex; border: 1px solid rgb(255 255 255 / 32%);
+  background: rgb(10 15 22 / 82%); backdrop-filter: blur(8px);
+}
+.room-dock button {
+  font: 600 clamp(12px, .95vw, 15px)/1 var(--font-mono);
+  color: #dbe6f2; background: transparent; border: 0; border-radius: 0;
+  padding: .65rem 1rem; min-height: 42px; transition: none;
+}
+.room-dock button + button { border-left: 1px solid rgb(255 255 255 / 18%); }
+.room-dock button:hover:not([aria-pressed="true"]) { background: rgb(255 255 255 / 14%); color: #fff; }
+.room-dock button[aria-pressed="true"] { background: #80efbe; color: #081117; }
+
+/* Dark-surface interactive controls */
 button { font-size: max(.76em, 15px); border-radius: 0; padding: .55em .85em; min-height: 44px; width: fit-content; }
 .sequence { display: grid; grid-template-columns: repeat(4, 1fr); }
-.sequence button { font: inherit; text-align: left; padding: .6em .45em; width: 100%; border: 0; border-top: 1px solid #8290a3; background: #fff; color: #101826; }
+.sequence button {
+  font: inherit; text-align: left; padding: .6em .55em; width: 100%;
+  border: 0; border-top: 1px solid rgb(255 255 255 / 28%);
+  background: rgb(10 15 22 / 55%); color: #d8e4f0;
+}
 .sequence.no-top button { border-top: 0; }
-.sequence button:hover:not([aria-pressed="true"]) { background: #edf2f8; color: #101826; }
-.sequence button[aria-pressed="true"] { color: #fff; background: #101826; }
-.sequence button:focus-visible { outline: 2px solid #101826; outline-offset: -4px; box-shadow: inset 0 0 0 3px #fff; }
+.sequence button:hover:not([aria-pressed="true"]) { background: rgb(255 255 255 / 14%); color: #fff; }
+.sequence button[aria-pressed="true"] { color: #081117; background: #81e1fa; font-weight: 700; }
+.sequence button:focus-visible { outline: 2px solid #80efbe; outline-offset: -3px; }
 .sequence.concept { grid-template-columns: repeat(3, 1fr); }
 .sequence.pair { grid-template-columns: 1fr 1fr; }
-.sequence.two-by-two { grid-template-columns: 1fr 1fr; gap: 0 .6em; }
+.sequence.two-by-two { grid-template-columns: 1fr 1fr; gap: .4em; }
 
-/* Slide 3 & 14 connected flow steps */
 .flow-steps { display: flex; align-items: center; gap: .6em; flex-wrap: wrap; }
 .flow-steps button {
-  border: 1px solid #8290a3; background: #fff; color: #101826;
-  padding: .55em 1em; font: 600 .92em var(--font-mono);
+  border: 1px solid rgb(255 255 255 / 32%); background: rgb(10 15 22 / 64%); color: #e2edf8;
+  padding: .55em 1em; font: 600 .9em var(--font-mono);
 }
-.flow-steps button:hover:not([aria-pressed="true"]) { background: #edf2f8; }
-.flow-steps button[aria-pressed="true"] { background: #101826; color: #fff; border-color: #101826; }
-.step-num { opacity: .65; margin-right: .25em; }
-.flow-arrow { color: #375580; font-family: var(--font-mono); }
+.flow-steps button:hover:not([aria-pressed="true"]) { background: rgb(255 255 255 / 14%); color: #fff; }
+.flow-steps button[aria-pressed="true"] { background: #80efbe; color: #081117; border-color: #80efbe; }
+.step-num { opacity: .68; margin-right: .25em; }
+.flow-arrow { color: #81e1fa; font-family: var(--font-mono); }
 
-.quote-bar { border-left: 3px solid #101826; padding-left: 1em; }
-.meta-line { font-family: var(--font-mono); color: #375580; }
-.advisory, .consent-note { font-family: var(--font-mono); color: #375580; border-left: 2px solid #375580; padding-left: .7em; }
+.quote-bar { border-left: 3px solid #80efbe; padding-left: 1em; }
+.meta-line { font-family: var(--font-mono); color: #81e1fa; }
+.advisory, .consent-note { font-family: var(--font-mono); color: #ffc177; border-left: 2px solid #ffc177; padding-left: .75em; }
 
 /* Slide 4 A/B table */
-.ab-list { display: grid; }
-.ab-list div { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; padding: .52em 0; border-top: 1px solid #bfccda; }
-.ab-list div:last-child { border-bottom: 1px solid #bfccda; }
-.ab-list dt, .ab-list dd { margin: 0; text-align: left; color: #526073; }
-.ab-list .active { color: #101826; font-weight: 700; }
+.ab-list { display: grid; background: rgb(10 15 22 / 48%); }
+.ab-list div { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; padding: .52em .7em; border-top: 1px solid rgb(255 255 255 / 18%); }
+.ab-list div:last-child { border-bottom: 1px solid rgb(255 255 255 / 18%); }
+.ab-list dt, .ab-list dd { margin: 0; text-align: left; color: #8fa3b8; }
+.ab-list .active { color: #fff; font-weight: 700; }
 
 /* Slide 6 Five tributaries SVG */
 .tributaries { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.5vw; }
 .trib-buttons { display: grid; gap: .32em; }
 .trib-buttons button {
-  width: 100%; text-align: left; padding: .35em .75em; min-height: 40px;
-  border: 1px solid #bfccda; background: #fff; color: #101826; font-size: .82em;
+  width: 100%; text-align: left; padding: .35em .78em; min-height: 40px;
+  border: 1px solid rgb(255 255 255 / 26%); background: rgb(10 15 22 / 64%); color: #d8e4f0; font-size: .82em;
 }
-.trib-buttons button:hover:not([aria-pressed="true"]) { background: #edf2f8; }
-.trib-buttons button[aria-pressed="true"] { background: #101826; color: #fff; border-color: #101826; }
+.trib-buttons button:hover:not([aria-pressed="true"]) { background: rgb(255 255 255 / 14%); color: #fff; }
+.trib-buttons button[aria-pressed="true"] { background: #80efbe; color: #081117; border-color: #80efbe; font-weight: 700; }
 .trib-svg { width: 100%; max-height: 28vh; display: block; }
-.trib-svg path { stroke: #bfccda; stroke-width: 1.6; }
-.trib-svg path.active { stroke: #101826; stroke-width: 3.2; }
-.trib-svg text { font: 700 17px var(--font-mono); fill: #101826; }
+.trib-svg path { stroke: rgb(255 255 255 / 32%); stroke-width: 1.6; }
+.trib-svg path.active { stroke: #80efbe; stroke-width: 3.2; }
+.trib-svg text { font: 700 17px var(--font-mono); fill: #fff; }
 
 /* Slide 7 Perceptual bridge SVG */
 .bridge-svg { width: 100%; max-height: 22vh; display: block; }
-.band-label { font: 700 13px var(--font-mono); fill: #375580; letter-spacing: .08em; }
-.edge-note { font: 500 13px var(--font-mono); fill: #526073; }
+.band-label { font: 700 13px var(--font-mono); fill: #81e1fa; letter-spacing: .08em; }
+.edge-note { font: 500 13px var(--font-mono); fill: #b8c9dc; }
 .bridge-node { cursor: pointer; outline: none; }
-.bridge-node circle { fill: #fff; stroke: #101826; stroke-width: 2.5; }
-.bridge-node circle.active { fill: #101826; }
-.bridge-node:focus-visible circle { stroke: #375580; stroke-width: 4; }
+.bridge-node circle { fill: #0d1218; stroke: #fff; stroke-width: 2.5; }
+.bridge-node circle.active { fill: #80efbe; stroke: #80efbe; }
+.bridge-node:focus-visible circle { stroke: #81e1fa; stroke-width: 4; }
 
 /* Slide 11 Futures cone SVG */
 .cone-svg { width: 100%; max-height: 27vh; display: block; }
 .cone-svg g { cursor: pointer; outline: none; }
-.cone-svg path, .cone-svg ellipse { fill: #f4f7fb; stroke: #101826; stroke-width: 1.4; }
-.cone-svg g:hover path, .cone-svg g:hover ellipse { fill: #e3ecf6; }
-.cone-svg g.active path, .cone-svg g.active ellipse { fill: #101826; }
-.cone-svg text { font: 600 16px var(--font-mono); fill: #101826; }
-.cone-svg g.active text { fill: #fff; }
-.origin-lbl { font: 600 14px var(--font-mono); fill: #375580; }
+.cone-svg path, .cone-svg ellipse { fill: rgb(12 18 26 / 74%); stroke: rgb(255 255 255 / 72%); stroke-width: 1.4; }
+.cone-svg g:hover path, .cone-svg g:hover ellipse { fill: rgb(255 255 255 / 16%); }
+.cone-svg g.active path, .cone-svg g.active ellipse { fill: #80efbe; stroke: #fff; }
+.cone-svg text { font: 600 16px var(--font-mono); fill: #fff; }
+.cone-svg g.active text { fill: #081117; }
+.origin-lbl { font: 600 14px var(--font-mono); fill: #80efbe; }
+.fantasy-lbl { font: 500 13px var(--font-mono); fill: #ffc177; letter-spacing: .04em; }
 
-/* Slide 13 Colani morph */
+/* Slide 13 Colani / Biodesign morph */
 .morph-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4vw; }
 .morph-btn {
   display: grid; justify-items: center; gap: .45em; width: 100%;
-  padding: .7em .5em; border: 1px solid #bfccda; background: #fff; color: #101826;
+  padding: .7em .5em; border: 1px solid rgb(255 255 255 / 28%);
+  background: rgb(10 15 22 / 64%); color: #e2edf8;
 }
 .morph-btn svg { width: 100%; max-width: 130px; height: 64px; }
-.morph-btn:hover:not([aria-pressed="true"]) { background: #edf2f8; }
-.morph-btn[aria-pressed="true"] { background: #101826; color: #fff; border-color: #101826; }
+.morph-btn:hover:not([aria-pressed="true"]) { background: rgb(255 255 255 / 14%); color: #fff; }
+.morph-btn[aria-pressed="true"] { background: #80efbe; color: #081117; border-color: #80efbe; font-weight: 700; }
 
 /* Slides 19 & 20 side-by-side cards */
 .dual-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; }
 .col-card {
   display: grid; align-content: start; gap: .55em; width: 100%; text-align: left;
-  padding: 1em 1.1em; border: 1px solid #bfccda; border-top: 3px solid #bfccda;
-  background: #fff; color: #415166;
+  padding: 1em 1.1em; border: 1px solid rgb(255 255 255 / 22%); border-top: 3px solid rgb(255 255 255 / 35%);
+  background: rgb(10 15 22 / 68%); color: #c8d6e6;
 }
-.col-card svg { width: 100%; max-width: 240px; height: 48px; }
-.col-card strong { font-size: 1.08em; color: #101826; }
-.col-card p { font-size: .86em; line-height: 1.42; }
-.col-card:hover:not([aria-pressed="true"]) { background: #f5f8fc; }
-.col-card[aria-pressed="true"] { border-color: #101826; border-top-color: #101826; background: #f5f8fc; color: #101826; }
+.col-card svg { width: 100%; max-width: 240px; height: 48px; color: #81e1fa; }
+.col-card strong { font-size: 1.08em; color: #fff; }
+.col-card p { font-size: .86em; line-height: 1.42; color: #d5e2f0; }
+.col-card:hover:not([aria-pressed="true"]) { background: rgb(18 26 38 / 82%); }
+.col-card[aria-pressed="true"] { border-color: #80efbe; border-top-color: #80efbe; background: rgb(16 26 36 / 90%); color: #fff; }
 
 /* Slide 21 critique dual-track SVG */
 .critique-svg { width: 100%; max-height: 20vh; display: block; }
-.critique-svg circle { fill: #fff; stroke: #101826; stroke-width: 2.5; }
-.critique-svg text { font: 600 15px var(--font-mono); fill: #39475b; }
-.critique-svg .hi circle { fill: #101826; }
-.critique-svg .hi text { fill: #101826; font-weight: 700; }
+.critique-svg circle { fill: #0d1218; stroke: #fff; stroke-width: 2.5; }
+.critique-svg text { font: 600 15px var(--font-mono); fill: #cbd8e6; }
+.critique-svg .hi circle { fill: #ffc177; stroke: #ffc177; }
+.critique-svg .hi text { fill: #fff; font-weight: 700; }
 
 /* Slide 22 plural triptych */
 .triptych { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8vw; }
 .trip-col {
   display: grid; align-content: start; gap: .4em; width: 100%; text-align: left;
-  padding: .9em; border: 0; border-top: 2px solid #bfccda; background: #fff; color: #101826;
+  padding: .95em; border: 0; border-top: 2px solid rgb(255 255 255 / 32%);
+  background: rgb(10 15 22 / 64%); color: #fff;
 }
-.trip-col svg { width: 34px; height: 34px; color: #375580; }
-.trip-k { font: 700 .78em var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: #375580; }
-.trip-col strong { font-size: .96em; }
-.trip-col p { font-size: .82em; color: #243244; line-height: 1.42; }
-.trip-col.dim { opacity: .48; }
-.trip-col:hover:not([aria-pressed="true"]) { background: #f5f8fc; }
-.trip-col[aria-pressed="true"] { border-top-color: #101826; background: #f5f8fc; }
+.trip-col svg { width: 34px; height: 34px; color: #81e1fa; }
+.trip-k { font: 700 .78em var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: #80efbe; }
+.trip-col strong { font-size: .96em; color: #fff; }
+.trip-col p { font-size: .82em; color: #d5e2f0; line-height: 1.42; }
+.trip-col.dim { opacity: .45; }
+.trip-col:hover:not([aria-pressed="true"]) { background: rgb(255 255 255 / 12%); }
+.trip-col[aria-pressed="true"] { border-top-color: #80efbe; background: rgb(16 26 36 / 90%); }
 
-/* Slide 23 & 25 right artifacts */
+/* Floating diegetic paper slips pop dramatically over dark backgrounds */
+.slip {
+  margin: auto; width: min(100%, 21em);
+  background: #f5f7fa; color: #0b0f16;
+  border-top: 4px solid #81e1fa; padding: 1.2em;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 55%);
+}
+.slip b { font-size: 1.4em; color: #0b0f16; }
+.slip small { display: block; margin-bottom: .3em; color: #39475b; }
+.slip dl, .slip dt, .slip dd { color: #0b0f16; }
+.slip dl div { display: flex; justify-content: space-between; gap: .5em; padding: .52em 0; border-top: 1px dashed #687a8f; }
+.slip dd { margin: 0; text-align: right; }
+.slip dl div:last-child { border-top: 1px solid #0b0f16; font-weight: 700; }
+
+.mini-slip { width: min(100%, 19em); }
+.mini-slip .slip-head, .mini-slip dl div { opacity: .42; padding-inline: .45em; }
+.mini-slip .lit { opacity: 1; background: #dcebfa; border-left: 3px solid #101826; }
+
 .share-card { width: min(100%, 21em); }
 .share-svg { width: 100%; height: 84px; margin: .4em 0; display: block; }
+
 .clock-switch { display: grid; place-items: center; width: 100%; }
 .bezel {
-  width: min(100%, 22em); padding: 1.5em; background: #101826; color: #fff;
+  width: min(100%, 22em); padding: 1.6em;
+  background: rgb(12 18 26 / 88%); border: 1px solid rgb(255 255 255 / 26%); color: #fff;
   display: grid; gap: .9em; justify-items: center; text-align: center;
-  box-shadow: 0 18px 42px #10182628;
+  box-shadow: 0 24px 54px rgb(0 0 0 / 55%);
 }
-.bezel-label { font: 500 .72em var(--font-mono); letter-spacing: .12em; color: #a7bacf; }
-.bezel-state { font: 700 1.25em var(--font-mono); letter-spacing: .04em; }
+.bezel-label { font: 500 .72em var(--font-mono); letter-spacing: .12em; color: #9ab0c7; }
+.bezel-state { font: 700 1.25em var(--font-mono); letter-spacing: .04em; color: #fff; }
 .toggle-track {
   width: 4.8em; height: 2.3em; border-radius: 999px; border: 2px solid #fff;
   display: flex; align-items: center; padding: .22em;
 }
 .toggle-track i { width: 1.65em; height: 1.65em; border-radius: 50%; background: #fff; display: block; }
 .clock-switch[data-state="Açık"] .toggle-track { background: #80efbe; border-color: #80efbe; justify-content: flex-end; }
-.clock-switch[data-state="Açık"] .toggle-track i { background: #101826; }
+.clock-switch[data-state="Açık"] .toggle-track i { background: #081117; }
 .clock-switch[data-state="Kapalı"] .toggle-track { justify-content: flex-start; opacity: .75; }
 .clock-switch[data-state="unset"] .toggle-track { justify-content: center; opacity: .5; }
 
-.activities { display: flex; align-items: center; gap: 1.5em; flex-wrap: wrap; }
-.activities a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .25em; }
-.activities button { border: 0; border-bottom: 1px solid #101826; background: transparent; padding-inline: .25em; }
+.activities { display: flex; align-items: center; gap: 1.2em; flex-wrap: wrap; }
+.launch-link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: .55em 1.15em;
+  background: #80efbe; color: #081117; font-weight: 700; text-decoration: none;
+}
+.launch-link:hover { background: #a8f7d3; }
+.activities button { border: 1px solid rgb(255 255 255 / 40%); background: rgb(10 15 22 / 64%); color: #fff; padding: .55em 1em; }
+.activities button:hover { background: rgb(255 255 255 / 16%); }
 .reading { min-height: 4.4em; }
-.reading strong { font-size: 1.28em; text-wrap: balance; }
-.route { width: 100%; margin: .55em 0; }
+.reading strong { font-size: 1.28em; text-wrap: balance; color: #fff; }
+.route { width: 100%; margin: .55em 0; color: #101826; }
 .route path { stroke-dasharray: 1; }
 .route .private { stroke-dashoffset: 1; }
-.slip { margin: auto; width: min(100%, 21em); border-top: 3px solid #101826; padding: 1.2em; box-shadow: 0 16px 42px #14285020, 0 2px 5px #14285012; }
-.slip b { font-size: 1.4em; }
-.slip small { display: block; margin-bottom: .3em; }
-.slip dl div { display: flex; justify-content: space-between; gap: .5em; padding: .52em 0; border-top: 1px dashed; }
-.slip dd { margin: 0; text-align: right; }
-.slip dl div:last-child { border-top: 1px solid; font-weight: 700; }
-
-/* Slide 9 annotated mini-receipt */
-.mini-slip { width: min(100%, 19em); }
-.mini-slip .slip-head, .mini-slip dl div { opacity: .4; padding-inline: .45em; }
-.mini-slip .lit { opacity: 1; background: #edf2f8; border-left: 3px solid #101826; }
 
 input[type="range"] {
   display: block; width: 100%; height: 44px; margin: 0; padding: 0; border: none;
-  appearance: none; background: linear-gradient(black, black) center / 100% 2px no-repeat; cursor: ew-resize;
+  appearance: none; background: linear-gradient(rgb(255 255 255 / 65%), rgb(255 255 255 / 65%)) center / 100% 2px no-repeat; cursor: ew-resize;
 }
 input[type="range"]:focus-visible { outline: none; }
-input[type="range"]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #101826; }
-input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: none; border-radius: 50%; background: #101826; }
-input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px #fff, 0 0 0 6px #101826; }
-input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px #fff, 0 0 0 6px #101826; }
-label strong { float: right; }
-.switch { display: flex; align-items: center; gap: .6em; cursor: pointer; min-height: 44px; }
-.switch input { appearance: none; width: 2.3em; height: 1.25em; border-radius: 1em; border: 2px solid black; padding: 0; margin: 0; cursor: pointer; }
-.switch input::before { content: ""; display: block; width: .85em; height: .85em; background: black; border-radius: 50%; margin: calc(.2em - 2px); }
-.switch input:checked { background: black; }
-.switch input:checked::before { transform: translateX(1.05em); background: white; }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #80efbe; }
+input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: none; border-radius: 50%; background: #80efbe; }
+input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px #0b0f16, 0 0 0 6px #80efbe; }
+input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px #0b0f16, 0 0 0 6px #80efbe; }
+label { color: #e6f0fa; }
+label strong { float: right; color: #80efbe; }
+.switch { display: flex; align-items: center; gap: .6em; cursor: pointer; min-height: 44px; color: #fff; }
+.switch input { appearance: none; width: 2.3em; height: 1.25em; border-radius: 1em; border: 2px solid #fff; padding: 0; margin: 0; cursor: pointer; background: transparent; }
+.switch input::before { content: ""; display: block; width: .85em; height: .85em; background: #fff; border-radius: 50%; margin: calc(.2em - 2px); }
+.switch input:checked { background: #80efbe; border-color: #80efbe; }
+.switch input:checked::before { transform: translateX(1.05em); background: #081117; }
 
 .stops { position: relative; min-height: 2.1em; }
 .stops button {
@@ -1173,66 +1268,69 @@ label strong { float: right; }
   left: calc(11px + (100% - 22px) * var(--i) / var(--n));
   transform: translateX(-50%);
   padding: .2em .35em; border: none; background: transparent; min-height: 44px; min-width: 44px;
-  font-size: clamp(14px, 1.2vw, 21px); white-space: nowrap;
+  font-size: clamp(14px, 1.18vw, 20px); white-space: nowrap; color: #b8c9dc;
 }
 .stops button:first-child { left: 0; transform: none; }
 .stops button:last-child { left: auto; right: 0; transform: none; }
-.stops button[aria-pressed="true"] { background: transparent; font-weight: 700; text-decoration: underline; text-underline-offset: .3em; color: #101826; }
+.stops button[aria-pressed="true"] { background: transparent; font-weight: 700; text-decoration: underline; text-underline-offset: .3em; color: #80efbe; }
 .result { min-height: 5.2em; }
-.instrument { width: 100%; max-height: 58vh; display: block; }
+.result b { color: #81e1fa; }
+.instrument { width: 100%; max-height: 56vh; display: block; }
 button.object, button.object:hover:not(:disabled) {
   display: grid; place-items: center; width: 100%; padding: 0; border: none;
-  position: relative; background: white; overflow: hidden; cursor: pointer; transform: none;
+  position: relative; background: transparent; overflow: hidden; cursor: pointer; transform: none;
 }
-.gallery img { grid-area: 1/1; opacity: 0; }
-.gallery img.shown { opacity: 1; }
-.instrument[data-phase="1"] .rotor { fill: #687d99; }
-.instrument[data-phase="2"] .rotor { fill: #e1e7ef; }
+.instrument .rotor { fill: #e6f1ff; }
+.instrument[data-phase="1"] .rotor { fill: #81e1fa; }
+.instrument[data-phase="2"] .rotor { fill: rgb(255 255 255 / 38%); }
 
-@keyframes reveal { from { opacity: 0; } }
+@keyframes reveal { from { opacity: 0; transform: translateY(10px); } }
+@keyframes drift-bg { from { transform: scale(1.0); } to { transform: scale(1.065); } }
 @keyframes elapsed { from { transform: rotate(-270deg); } }
 @media (prefers-reduced-motion: no-preference) {
+  .slide-backdrop img { animation: drift-bg 22s ease-in-out alternate infinite; }
   .switch input::before { transition: transform .18s ease-out; }
   .ab-list dt, .ab-list dd { transition: color .2s ease; }
   .slip { animation: print-slip .65s ease-out; }
   .slip dl div:last-child dd { animation: tally .25s ease-out; }
-  .sequence { animation: unfold .85s ease-out; }
   .rotor:not(.stopped) { animation: halt 2.8s cubic-bezier(.15,.6,.32,1) both; }
-  article:not([data-topic="city"]):not([data-topic="umk"]), .reading > div, .result > div { animation: reveal .55s ease-out both; }
+  article:not(.fullbleed) h1 { animation: reveal .5s ease-out both; }
+  article:not(.fullbleed) .copy > *:nth-child(2) { animation: reveal .55s ease-out .07s both; }
+  article:not(.fullbleed) .copy > *:nth-child(3) { animation: reveal .55s ease-out .14s both; }
+  article:not(.fullbleed) .copy > *:nth-child(4) { animation: reveal .55s ease-out .21s both; }
+  article:not(.fullbleed) .copy > *:nth-child(5) { animation: reveal .55s ease-out .28s both; }
+  .reading > div, .result > div { animation: reveal .4s ease-out both; }
   .route path { transition: stroke-dashoffset 1s ease; }
-  .object img { transition: opacity 1.1s ease; }
+  .room-photos img { transition: opacity 1s ease, transform 6s ease-out; }
+  .room-photos img.visible { transform: scale(1.04); }
   .hands { animation: elapsed 1.7s ease-out; }
   .rotor.stopped { animation: reveal .65s ease-out; }
 }
 @keyframes halt { from { transform: rotate(-540deg); } to { transform: rotate(0); } }
-@keyframes unfold { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes print-slip { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 @keyframes tally { from { transform: translateY(-.4em); opacity: 0; } }
 
-.page-number {
-  align-self: flex-end;
-  margin: 0 var(--edge) .9rem;
-  font: 500 clamp(14px, 1.1vw, 19px) var(--font-mono);
-  color: #444;
-  pointer-events: none;
-}
 .page-number.overlay {
   position: fixed;
-  bottom: .6rem;
-  left: .8rem;
+  bottom: .7rem;
+  left: .9rem;
   margin: 0;
-  z-index: 3;
+  z-index: 4;
+  font: 500 clamp(13px, 1.05vw, 17px) var(--font-mono);
   color: #fff;
-  background: rgb(8 12 18 / 72%);
+  background: rgb(8 12 18 / 74%);
   padding: .18em .55em;
+  pointer-events: none;
 }
 
-dialog { width: min(94%, 46rem); padding: 1.8rem; border: 1px solid #101826; font-size: 1.02rem; }
+dialog { width: min(94%, 46rem); padding: 1.8rem; border: 1px solid #101826; font-size: 1.02rem; background: #fff; color: #101826; }
+dialog p, dialog small, dialog .sources { color: #243244; }
+dialog a { color: #162d50; }
 .dialog-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .5rem; }
-.dialog-top h2 { margin: 0; font-size: 1.35rem; }
+.dialog-top h2 { margin: 0; font-size: 1.35rem; color: #101826; }
 .dialog-actions { display: flex; gap: .5rem; }
 dialog p, .sources { margin: 1.1rem 0; }
-dialog::backdrop { background: rgb(0 0 0 / 48%); }
+dialog::backdrop { background: rgb(0 0 0 / 62%); }
 .jump-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
   gap: .35rem; margin: 1.1rem 0;
@@ -1244,27 +1342,28 @@ dialog::backdrop { background: rgb(0 0 0 / 48%); }
 .jump-grid button[aria-current="step"] { background: #101826; color: #fff; border-color: #101826; }
 
 @media (max-width: 800px) {
-  .seminar { --edge: 1.1rem; }
-  article { padding-block: 2vh; }
-  .copy { gap: .95rem; }
+  .seminar.dark-stage { --edge: 1.1rem; }
+  article { padding-block: 2.2vh 7vh; }
+  .copy { gap: .9rem; }
+  [data-topic="cover"] .copy { max-width: 100%; }
   .sequence { grid-template-columns: 1fr 1fr; font-size: .87em; }
   .split, .dual-cols, .triptych, .tributaries { grid-template-columns: 1fr; gap: 1rem; }
-  .trib-svg, .cover-motif { display: none; }
-  h1, .split h1, [data-topic="cover"] h1 { font-size: clamp(1.8rem, 7.4vw, 2.8rem); overflow-wrap: anywhere; }
-  .statement { font-size: 1.06em; }
-  .reading { min-height: 5em; }
-  .reading strong { font-size: 1.14em; }
+  .trib-svg { display: none; }
+  h1, .split h1, [data-topic="cover"] h1 { font-size: clamp(1.75rem, 7.2vw, 2.75rem); overflow-wrap: anywhere; }
+  .statement { font-size: 1.05em; }
+  .reading { min-height: 4.8em; }
+  .reading strong { font-size: 1.12em; }
   .stops { position: static; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem; }
   .stops button, .stops button:first-child, .stops button:last-child {
     position: static; transform: none; white-space: normal; font-size: 13px;
   }
   .instrument { max-height: 34vh; }
   .result { min-height: 0; }
-  [data-topic="home"] .result { min-height: 5.5em; }
-  figure img { max-height: 32vh; }
   .ab-list div { gap: .8rem; font-size: .9em; }
   .morph-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
   .morph-btn { padding: .45em .25em; font-size: .78em; }
   .morph-btn svg { height: 42px; }
+  .room-dock { left: 16px; right: 16px; bottom: 52px; justify-content: stretch; }
+  .room-dock button { flex: 1; }
 }
 </style>

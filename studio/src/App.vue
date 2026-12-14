@@ -7,6 +7,7 @@ import InteractiveDeck from './views/InteractiveDeck.vue'
 import Ornithopter from './views/Ornithopter.vue'
 import LiveQuiz from './views/LiveQuiz.vue'
 import TurntableCapture from './views/TurntableCapture.vue'
+import Documentation from './views/Documentation.vue'
 
 interface ParsedHash {
   route: string
@@ -58,6 +59,7 @@ const activeTab = computed(() => {
     return q.has('slide') || q.has('research') || isExportOrGif.value ? 'archive' : 'slides'
   }
   if (r === '/ornitopter' || r.startsWith('/spaceborne') || r.startsWith('/hub')) return 'ornitopter'
+  if (r.startsWith('/belgeler')) return 'docs'
   if (r.startsWith('/quiz')) return 'quiz'
   if (currentHash.value.query.get('section') === 'rapor') return 'rapor'
   return 'home'
@@ -66,7 +68,8 @@ const activeTab = computed(() => {
 
 <template>
   <div class="obs-app">
-    <header v-if="!isExportOrGif && activeTab !== 'slides' && activeTab !== 'dream'" class="obs-topbar">
+    <header v-if="!isExportOrGif && activeTab !== 'slides' && activeTab !== 'dream'"
+      class="obs-topbar" :class="{ 'obs-topbar--dark': activeTab === 'home' || activeTab === 'rapor' || activeTab === 'docs' }">
       <div class="obs-topbar-inner">
         <a href="#/" class="obs-brand" @click.prevent="navigate('/')">
           <img
@@ -83,6 +86,7 @@ const activeTab = computed(() => {
           <a href="#/" :aria-current="activeTab === 'home' ? 'page' : undefined" @click.prevent="navigate('/')">Ana sayfa</a>
           <a href="#/slides" :aria-current="activeTab === 'slides' ? 'page' : undefined" @click.prevent="navigate('/slides')">Sunum</a>
           <a href="#/ornitopter" :aria-current="activeTab === 'ornitopter' ? 'page' : undefined" @click.prevent="navigate('/ornitopter')">Projem</a>
+          <a href="#/belgeler" :aria-current="activeTab === 'docs' ? 'page' : undefined" @click.prevent="navigate('/belgeler')">Belgeler</a>
           <a href="#/?section=rapor" :aria-current="activeTab === 'rapor' ? 'page' : undefined" @click.prevent="navigate('/?section=rapor')">Kaynaklar</a>
           <a href="#/quiz" :aria-current="activeTab === 'quiz' ? 'page' : undefined" @click.prevent="navigate('/quiz')">Quiz</a>
         </nav>
@@ -96,6 +100,7 @@ const activeTab = computed(() => {
       <Seminar v-else-if="activeTab === 'slides'" :step="currentHash.query.get('step')" @navigate="navigate" />
       <InteractiveDeck v-else-if="activeTab === 'archive'" :query="currentHash.query" @navigate="navigate" />
       <Ornithopter v-else-if="activeTab === 'ornitopter'" />
+      <Documentation v-else-if="activeTab === 'docs'" @navigate="navigate" />
       <LiveQuiz v-else-if="activeTab === 'quiz'" :query="currentHash.query" @navigate="navigate" />
       <LandingHub v-else @navigate="navigate" />
     </main>
