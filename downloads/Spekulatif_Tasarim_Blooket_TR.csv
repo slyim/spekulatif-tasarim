@@ -1,21 +1,26 @@
-Question #,Question Text,Answer 1,Answer 2,Answer 3 (Optional),Answer 4 (Optional),Time Limit (sec) (Max: 300 seconds),Correct Answer(s) (Only include Answer #)
-1,Bu sunum hangi dersin hangi haftası için hazırlandı?,"ILT_3811 Tasarım Teorisi, 12. hafta (2026 Güz)","ILT_3811 Tasarım Teorisi, 7. hafta","Tasarım Tarihi, 13. hafta","Görsel İletişim, 12. hafta",20,1
-2,Speculative Everything’in açılışındaki “Dreams are powerful…” alıntısı kime aittir?,Anthony Dunne,Fiona Raby,"Stephen Duncombe (2007, s. 182)",Joseph Voros (2017),25,3
-3,Dunne & Raby’nin A/B karşılaştırmasında B tarafının tasarım görevi nedir?,Bir sorunu çözmek,Neyin sorun sayıldığını sormak,Ürünü daha hızlı satmak,Kural içinde çalışmak,25,2
-4,Hangi kronoloji doğrudur?,Passenger Aircraft 1986 · Canon T90 1977 · Microbial Home 2011,Passenger Aircraft 1977 · Canon T90 2011 · Microbial Home 1986,Passenger Aircraft 2011 · Canon T90 1986 · Microbial Home 1977,Passenger Aircraft 1977 · Canon T90 1986 · Microbial Home 2011,30,4
-5,Philips’in Microbial Home (2011) önerisinin temel mantığı nedir?,Bir ev işinin çıktısı diğerinin girdisidir,Colani’nin kamerasını yeniden tasarlar,Evi tamamen otomatik ve bakımsız kılar,Biyolojik performansı ölçülmüş bir üründür,25,1
-6,Anlamsal Biyo-Tasarım Gradyanı’nın beş durağının doğru sırası hangisidir?,Eğri → Kutu → Döngü → Yetki → Büyüme,Kutu → Döngü → Eğri → Büyüme → Yetki,Kutu → Eğri → Döngü → Büyüme → Yetki,Kutu → Eğri → Büyüme → Döngü → Yetki,30,3
-7,Anlamsal Biyo-Tasarım Gradyanı’nın akademik statüsü nedir?,Dunne & Raby’nin 2013’te yayımladığı terim,Krippendorff’un tanımladığı beş aşamalı kuram,Ölçülmüş bir biyolojik ölçek,"Krippendorff, Myers, D&R, Ginsberg/Pohflepp’ten beslenen özgün ders sentezi",30,4
-8,Growth Assembly (2009) kimlerin çalışmasıdır?,Alexandra Daisy Ginsberg ve Sascha Pohflepp,Dunne & Raby,Superflux,Philips Design Probes,20,1
-9,United Micro Kingdoms’ta Digitarians hangi aracı kullanır?,Biocars,Digicars,Very Large Bikes,3 km’lik toryumla çalışan tren,20,2
-10,United Micro Kingdoms’ta Bioliberals hangi aracı kullanır?,Digicars,3 km’lik toryumla çalışan tren,Biocars,Very Large Bikes,20,3
-11,United Micro Kingdoms’ta Anarcho-Evolutionists hangi aracı kullanır?,Very Large Bikes,Digicars,Biocars,3 km’lik toryumla çalışan tren,20,1
-12,United Micro Kingdoms’ta Communo-Nuclearists hangi aracı kullanır?,Biocars,Very Large Bikes,Digicars,3 km’lik toryumla çalışan tren,20,4
-13,PPPP’de “Tercih edilen (Preferable)” neyi sorar?,Mevcut koşullarda en olası olanı,"Kimin için, kim tarafından arzu edilir bulunduğunu",Bilimsel olarak mümkün olanı,Gelecek konisinin yüzdelik payını,25,2
-14,“Projected” ve “Preposterous” kategorilerinin doğru kaynağı hangisidir?,Dunne & Raby 2013 PPPP’nin ek kategorileri,Stuart Candy’nin özgün koni kategorileri,Joseph Voros’un (2017) genişletilmiş terimleri,Phil Balagtas’ın backcasting adımları,30,3
-15,Seçilen bir gelecekten bugünün adımlarına dönen yöntem hangisidir?,Backcasting (geriye doğru düşünme; Balagtas’ın anlatımı),Algısal köprü (Auger 2013),PPPP’nin Mümkün kategorisi,Gelecek konisinin Muhtemel alanı,25,1
-16,Algısal köprü (Perceptual Bridge) kavramı kime aittir?,Phil Balagtas,Stuart Candy,Joseph Voros,James Auger (2013),20,4
-17,"Indigenous Protocol and AI (IP//AI, 2020) belgesi için doğru künye hangisidir?",Tek yazarlı bir Dunne & Raby metni,"Jason Edward Lewis ve katkı sunanlar, 2020",Critical Design Lab manifestosu,Birleşik Krallık spekülatif tasarımının son aşaması,25,2
-18,Remote Access hangi düşünce geleneğinde yer alır?,Engelli öncülüğünde crip teknobilim (Critical Design Lab),Siyah kronopolitika,Spekülatif endüstriyel tasarım,Tasarım kurgusu (Near Future Laboratory),25,1
-19,Time Zone Protocols hangi kolektifin çalışmasıdır?,Critical Design Lab,Superflux,Black Quantum Futurism,Near Future Laboratory,20,3
-20,Black Trans Archive / WE ARE HERE BECAUSE OF THOSE THAT ARE NOT için doğru ifade hangisidir?,Herkese açık genel bir arşivdir; erişim kapısı aşılabilir,Dunne & Raby’nin UmK projesinin parçasıdır,Bir gelecek konisi kategorisidir,Danielle Brathwaite-Shirley’nin eseri; rıza ve ret karşılaşmayı biçimlendirir,30,4
+﻿,,,,,,,
+Question #,Question Text,Answer 1,Answer 2,"Answer 3
+(Optional)","Answer 4
+(Optional)","Time Limit (sec)
+(Max: 300 Seconds)","Correct Answer(s)
+(Only Include Answer #)"
+1,Spekülatif tasarımda “Ya şöyle olsaydı?” sorusunun amacı nedir?,En olası tarihi hesaplamak,Bir olasılığın sonuçlarını tartışmak,Pazar payını ölçmek,Ürünün maliyetini düşürmek,20,2
+2,Kurgusal fişteki 10 TL hangi seçeneğin bedeliydi?,Daha hızlı gitmek,Tek başına gitmek,Öncelikli binmek,Rota kaydını kapatmak,20,4
+3,60 yolculukta rota kaydını her seferinde kapatmanın ek maliyeti ne olur?,600 TL,60 TL,1.800 TL,2.400 TL,20,1
+4,Fişi söylemsel tasarım açısından incelerken hangi soru öne çıkar?,Fiş hangi yazıcıdan çıktı?,Kâğıdın maliyeti nedir?,Fiş hangi tartışmayı başlatıyor?,Barkod ne kadar hızlı okunuyor?,20,3
+5,Kurgusal bir ulaşım sistemini içeriden tanıtan tasarım kurgusu örneği hangisi?,O sistemde kesilmiş bir bilet,Bugünkü yolcu sayısı grafiği,Tasarımcının özgeçmişi,Mevcut tarifeye dair anket,20,1
+6,Rota kaydının neden varsayılan olarak açık olduğunu sormak neyi sorgular?,Otobüsün hızını,Olağan saydığımız bir kararı,Kayıt dosyasının boyutunu,Kart okuyucunun bakımını,20,2
+7,Aynı fiş hem spekülatif hem söylemsel olabilir mi?,"Hayır, her nesne tek kategoriye girer",Sadece satışa çıkarsa,Sadece çalışır bir prototipse,"Evet, olası bir dünyayı tartışmaya açabilir",20,4
+8,“Bugünkü eğilimler sürerse ne bekleriz?” hangi geleceği sorar?,Tercih edilen,İmkânsız,Muhtemel,Geçmiş,20,3
+9,“Hangi gelecekte yaşamak isteriz?” hangi kavrama karşılık gelir?,Muhtemel gelecek,Tercih edilen gelecek,Ölçülmüş sonuç,Geçmiş eğilim,20,2
+10,Bir geleceğin muhtemel olması neyi garanti etmez?,İstenmesini,Bir ihtimal olarak görülmesini,Beklentilerde yer almasını,Tartışılabilir olmasını,20,1
+11,Flypaper Robotic Clock ve Audio Tooth Implant kimin projeleri?,Dunne ve Raby,Superflux,James Auger ve Jimmy Loizeau,Tharp ve Tharp,20,3
+12,Flypaper Robotic Clock hangi enerji kaynağını gündeme getirir?,Güneş ışığı,Yolcuların adımları,Rüzgâr,Yakalanan sinekler,20,4
+13,Sinekli saat örneğinde hangi etik soru öne çıkıyor?,Saat ne kadar doğru çalışıyor?,Canlıları enerji kaynağı olarak görmek neyi değiştirir?,Duvara nasıl asılıyor?,Ekran hangi renk olmalı?,20,2
+14,Superflux’ın Londra dairesinde gıda sorununa hangi ayrıntı işaret ediyor?,Yolculuk fişi,Bisiklet pedalları,Evdeki bitki yetiştirme rafları,Durak tarifesi,20,3
+15,Fan arızasından vardiya kaybına geçmek neyi gösteriyor?,Teknik bir değişimin sosyal sonucunu,Fanın kesin ömrünü,Üreticinin gelirini,Elektrik tarifesini,20,1
+16,Audio Tooth Implant fotoğrafında gördüğümüz nesne nedir?,Satıştaki bir kulaklık,Gerçek bir hasta kaydı,Çalışır bir cihazın klinik testi,Bir konsepti anlatan maket,20,4
+17,Audio Tooth Implant tanıtımında MIBEC’in rolü neydi?,Ürünü onaylayan kurum,Dişi test eden hastane,Konsepti inandırıcı kılan kurgusal şirket,Fotoğrafı yayımlayan gazete,20,3
+18,Toplumsal düş kurma bu derste ne anlama geliyor?,Uykunun süresini ölçmek,Rüyaları teşhis etmek,Tek bir gelecek tahmin etmek,Birlikte farklı yaşam biçimleri hayal etmek,20,4
+19,Bir kampüs duyurusu hangi durumda tasarım kurgusu örneği olur?,Bugünkü ders saatini düzelttiğinde,Hayali bir kampüsün kuralını içeriden gösterdiğinde,Gerçek bir etkinliği hatırlattığında,Mevcut yönetmeliği kopyaladığında,20,2
+20,Bir yayın kuralının etkisini karşılaştırmak için ne yapabiliriz?,Aynı görseli iki farklı kuralla göstermek,Her seferinde tüm koşulları değiştirmek,Görseli büyütüp kuralı saklamak,Yalnızca beğeni sayısını sormak,20,1

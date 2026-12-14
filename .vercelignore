@@ -1,0 +1,9 @@
+Sunum/
+Sunum-25dk.zip
+studio/tmp/
+studio/dist/
+studio/node_modules/
+.impeccable/
+reports_work/
+assets/index-*
+.env*

@@ -27,17 +27,17 @@
   <small>Spekülatif Tasarım / İsteğe bağlı sınıf etkinliği · Yaklaşık 6 dakika + görsel üretimi</small>
   <h1>Bu rüya kimin?</h1>
   <h2>Bir rüyandan tek bir kelime kalsaydı, hangisi olurdu?</h2>
-  <p>Genially’ye bir kelime yaz. İstersen uydurabilir ya da sadece izleyebilirsin. İsim veya özel bilgi yazma. Kelimeleri sınıfta göreceğiz ve bir yapay zekâ aracına verip hep birlikte tek bir görsel oluşturacağız.</p>
+  <p>Rüyandan bir kelime seç. İstersen uydurabilir ya da sadece izleyebilirsin. İsim veya özel bilgi yazma. Kelimeleri sınıfta göreceğiz ve bir yapay zekâ aracına verip hep birlikte tek bir görsel oluşturacağız.</p>
   <details>
     <summary>Sunucu için hazırlık ve süreler</summary>
-    <p><b>Ders öncesi</b> · Genially’de <a href="https://help.genially.com/en_us/how-to-add-interactive-open-ended-questions-in-genially-ry9CGSqB2">açık uçlu soru</a> oluştur. Yukarıdaki soruyu ve açıklamayı ekle. Katılım bağlantısını hazırla. Planında <a href="https://help.genially.com/en_us/how-to-get-live-results-in-genially-BJU2kNtbA">yanıtları görme</a> imkânını ikinci cihazla dene. Yanıtlara ulaşamıyorsan isimsiz kâğıtlar kullan.</p>
+    <p><b>Ders öncesi</b> · <a href="../#/ruya">Canlı oturumu aç</a> ve QR kodunu ikinci bir cihazla dene. Bağlantı yoksa isimsiz kâğıtlar kullan.</p>
     <p><b>1 dakika</b> · Kelimeleri topla. İsimleri ve kişisel bilgileri ayıkla. Tekrarları koru. Sayfa yanıtları kendiliğinden hiçbir yere göndermez.</p>
     <p><b>2 dakika</b> · Görseli üretirken sınıftan hangi kelimenin öne çıkacağını tahmin etmesini iste. Görsel gecikirse tahtaya birlikte bir sahne çiz. Duyuruyu açmadan önce kelimelerle sahneyi karşılaştır.</p>
     <p><b>3 dakika</b> · Aynı sahneyi iki yayın kuralıyla göster. İlk dersi saat 10.00’da olan biri itiraz edebilir mi? Bir kişi yanıt vermezse ne olur? Sınıftan kendi kuralını tek cümleyle yazmasını iste.</p>
     <p>Dunne ve Raby’nin <a href="speculative-everything.pdf#page=200">toplumsal düş kurma</a> fikrine dön. Birlikte nasıl yaşamak istediğimizi hayal ediyoruz. “Kolektif bilinç” burada bir benzetme. Görsel, modelin kelimelerimize getirdiği yorumlardan biri.</p>
   </details>
   <section>
-    <label for="words"><b>Genially’den gelen kelimeler</b> · Virgülle veya ayrı satırlarda</label>
+    <label for="words"><b>Sınıftan gelen kelimeler</b> · Virgülle veya ayrı satırlarda</label>
     <textarea id="words" rows="3" placeholder="Örnek: vapur, merdiven, sis, nar, sis" autocomplete="off"></textarea>
     <button id="copy">Görsel istemini kopyala</button>
     <p id="status" role="status"></p>
@@ -60,6 +60,11 @@
 </main>
 <script>
   const get = id => document.getElementById(id)
+  const submitted = sessionStorage.getItem('dreamWords')
+  if (submitted !== null) {
+    get('words').value = submitted
+    sessionStorage.removeItem('dreamWords')
+  }
   const promptText = get('prompt')
   get('words').oninput = () => {
     promptText.hidden = true

@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import LandingHub from './views/LandingHub.vue'
 import Seminar from './views/Seminar.vue'
+import DreamRoom from './views/DreamRoom.vue'
 import InteractiveDeck from './views/InteractiveDeck.vue'
 import Ornithopter from './views/Ornithopter.vue'
 import LiveQuiz from './views/LiveQuiz.vue'
@@ -50,6 +51,7 @@ const isExportOrGif = computed(
 
 const activeTab = computed(() => {
   const r = currentHash.value.route
+  if (r === '/ruya' || r === '/katil') return 'dream'
   if (r.startsWith('/slides')) {
     const q = currentHash.value.query
     return q.has('slide') || q.has('research') || isExportOrGif.value ? 'archive' : 'slides'
@@ -63,7 +65,7 @@ const activeTab = computed(() => {
 
 <template>
   <div class="obs-app">
-    <header v-if="!isExportOrGif && activeTab !== 'slides'" class="obs-topbar">
+    <header v-if="!isExportOrGif && activeTab !== 'slides' && activeTab !== 'dream'" class="obs-topbar">
       <div class="obs-topbar-inner">
         <a href="#/" class="obs-brand" @click.prevent="navigate('/')">
           <img
@@ -89,6 +91,7 @@ const activeTab = computed(() => {
 
     <main>
       <TurntableCapture v-if="currentHash.route === '/gif' || currentHash.query.get('gif') === '1'" :query="currentHash.query" />
+      <DreamRoom v-else-if="activeTab === 'dream'" :key="currentHash.route" :guest="currentHash.route === '/katil'" :query="currentHash.query" />
       <Seminar v-else-if="activeTab === 'slides'" :step="currentHash.query.get('step')" @navigate="navigate" />
       <InteractiveDeck v-else-if="activeTab === 'archive'" :query="currentHash.query" @navigate="navigate" />
       <Ornithopter v-else-if="activeTab === 'ornitopter'" />

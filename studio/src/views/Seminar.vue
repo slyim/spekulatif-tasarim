@@ -1,21 +1,18 @@
 <script setup lang="ts">
 import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
-import { SLIDES_META, UMK_WORLDS, photos, rooms } from '../data/slidesData'
+import { SLIDES_META, rooms } from '../data/slidesData'
 
 const props = defineProps<{ step: string | null }>()
 const emit = defineEmits<{ navigate: [path: string] }>()
 const lesson = [
-  { title: 'Spekülatif Tasarım', time: 1, source: 9, note: 'Bu mutfakta hangi ayrıntı size alışılmadık geliyor? Birkaç gözlem alın. Tasarımın bir gelecek tahmininden çok, farklı bir hayatı hayal edip tartışmaya yarayabileceğini söyleyin. Bu mutfağa birazdan döneceğiz.' },
-  { title: 'Mahremiyet için ödeme yapar mıydınız?', time: 2, source: 1, note: 'Önce sınıftan el kaldırarak bir tercih yapmasını isteyin. Rota kaydını kapatın. Ayda 60 yolculuk için farkı gösterin. Ücret ve rota kaydı bu dersin varsayımları. Her gün bu yolu kullanan biri için seçim değişir mi?' },
-  { title: 'Spekülatif tasarım nedir?', time: 2, source: 2, note: 'Aynı fişi dört açıdan okuyalım. Fişle bir tartışma başlatmak söylemsel tasarımın amacı. “Ya mahremiyet her yolculukta 10 TL olsaydı?” sorusu spekülatif tasarımın çıkış noktası. Bu dünyadan elimize geçen fiş bir tasarım kurgusu örneği. Peki rota kaydının kendiliğinden açık olmasını neden normal karşılıyoruz? Bu da eleştirel tasarımın sorusu.' },
-  { title: 'Hangi gelecek?', time: 3, source: 7, note: 'Koni bugünden sağa doğru genişliyor. Aynı yolculuğu dört farklı soruyla okuyun. Tercih edilen bölgeyi kimin çizdiğini sorun. Bir kişinin beklediği gelecek, istediği gelecekten farklı olabilir.' },
-  { title: 'Dört toplum, dört araç', time: 3, source: 6, note: 'Dunne ve Raby’nin 2013 tarihli United Micro Kingdoms projesinde ulaşım, dört farklı toplumsal düzeni görünür kılar. İki aracı karşılaştırın. Hangi araçta kiminle yolculuk edeceğinize siz karar verebiliyorsunuz?' },
-  { title: 'Bu evde ne değişmiş?', time: 3, source: 9, note: 'Önce gördükleri bir ayrıntıyı tarif etmelerini isteyin. Sonra gazete ve mutfak fotoğraflarını gösterin. Superflux’ın kurguladığı Londra dairesi 2050 civarında geçiyor. Yerleştirmedeki yetiştirme düzenekleri gerçekten çalışıyordu.' },
-  { title: 'Fan bozulursa ne olur?', time: 2, source: 13, note: 'Önce ilk sonucu alın, sonra onun sonucunu sorun. Bu olasılık zinciri bizim sınıf yorumumuz. Gerçekte neler olduğunu anlamak için hangi haneyle konuşmamız gerekir?' },
-  { title: 'Bir dünya nasıl kurulur?', time: 2, source: 2, note: 'Sınıftan gündelik bir alışkanlık seçmesini isteyin. Örnekte gece otobüsünü kullanıyoruz. Her adımda yalnızca bir ayrıntı ekleyin. Nesnenin hangi kurala işaret ettiğini birlikte bulun.' },
-  { title: 'Son otobüsü kim belirler?', time: 2, source: 14, note: 'Kurgusal bir mahallede son sefer saatini oyluyoruz. Selin iş başındayken oy kullanamıyor. Süreyi önce beş, sonra altı saate çıkarın. Telefonu olmayan komşuları düşünün. Başka kimlerin hâlâ dışarıda kaldığını sorun.' },
-  { title: 'Daha fazla sorun yaratmak için tasarım yapar mıydınız?', time: 4, source: 2, note: 'Soruyu okuyup bir süre sessiz kalın. Farklı görüşlere yer verin. Gerekirse fişteki mahremiyet ücretini hatırlatın. Bir sorunu ortaya çıkarmakla yeni bir sorun yaratmak arasındaki farkı sınıfın tartışmasına bırakın.' },
-  { title: 'Bugüne dönelim', time: 1, source: 16, note: 'Açılıştaki fişi hatırlatın. Sınıftan bugünkü bir ulaşım uygulamasında değiştireceği tek bir varsayımı ve bunu nasıl görünür kılacağını söylemesini isteyin.' },
+  { title: 'Spekülatif Tasarım', time: 1.25, source: 9, note: 'Bu mutfakta hangi ayrıntı size alışılmadık geliyor? Birkaç gözlem alın. Tasarımın bir gelecek tahmininden çok, farklı bir hayatı hayal edip tartışmaya yarayabileceğini söyleyin. Bu mutfağa birazdan döneceğiz.' },
+  { title: 'Mahremiyet için ödeme yapar mıydınız?', time: 1.75, source: 1, note: 'Önce sınıftan el kaldırarak bir tercih yapmasını isteyin. Rota kaydını kapatın. Ayda 60 yolculuk için farkı gösterin. Ücret ve rota kaydı bu dersin varsayımları. Her gün bu yolu kullanan biri için seçim değişir mi?' },
+  { title: 'Spekülatif tasarım nedir?', time: 3.25, source: 2, note: 'Aynı fişi dört açıdan okuyalım. Fişle bir tartışma başlatmak söylemsel tasarımın amacı. “Ya mahremiyet her yolculukta 10 TL olsaydı?” sorusu spekülatif tasarımın çıkış noktası. Bu dünyadan elimize geçen fiş bir tasarım kurgusu örneği. Peki rota kaydının kendiliğinden açık olmasını neden normal karşılıyoruz? Bu da eleştirel tasarımın sorusu.' },
+  { title: 'Hangi gelecek?', time: 1.5, source: 7, note: 'Koni bugünden sağa doğru genişliyor. Aynı yolculuğu dört farklı soruyla okuyun. Tercih edilen bölgeyi kimin çizdiğini sorun. Bir kişinin beklediği gelecek, istediği gelecekten farklı olabilir.' },
+  { title: 'Bir saatin çalışması için kaç sinek feda ederdin?', time: 1.75, source: 0, note: 'Önce fotoğrafı gösterin. Bu bir tuzak mı, saat mi? Sinekleri evden uzaklaştırmakla bir saati çalıştırmak için yakalamak arasındaki farkı sorun.' },
+  { title: 'Bu evde ne değişmiş?', time: 0.75, source: 9, note: 'Önce gördükleri bir ayrıntıyı tarif etmelerini isteyin. Sonra gazete ve mutfak fotoğraflarını gösterin. Superflux’ın kurguladığı Londra dairesi 2050 civarında geçiyor. Yerleştirmedeki yetiştirme düzenekleri gerçekten çalışıyordu.' },
+  { title: 'Fan bozulursa ne olur?', time: 0.75, source: 13, note: 'Önce ilk sonucu alın, sonra onun sonucunu sorun. Bu olasılık zinciri bizim sınıf yorumumuz. Gerçekte neler olduğunu anlamak için hangi haneyle konuşmamız gerekir?' },
+  { title: 'Kulaklığını dişine taktırır mıydın?', time: 2, source: 0, note: 'Bu fotoğraf cihazın çalıştığına inanmaya yeter mi? Maketi ve kurgusal şirketi açıklayın. Ardından kendi projenize geçin. Burada dışarıdan gelen sesi yalnızca ben duyuyorum. Peki sadece benim gördüğüm bir şeyi başkaları da görebilseydi?' },
 ]
 const index = computed(() => {
   const n = Number(props.step)
@@ -26,20 +23,18 @@ const notes = ref<HTMLDialogElement>()
 const full = ref(false)
 const canExpand = document.fullscreenEnabled
 const privacy = ref(false)
-const chosePrivacy = ref(false)
+
 const future = ref(0)
-const world = ref(0)
+const clock = ref(0)
 const scene = ref(0)
 const chain = ref(0)
-const method = ref(0)
+const tooth = ref(0)
 const trips = ref(1)
-const hours = ref(1)
-const deadline = computed(() => String((19 + hours.value) % 24).padStart(2,'0') + '.00')
 const lenses = [
-  ['Muhtemel', 'Bugünkü eğilimler sürerse ne bekleriz?', 'Uygulamalar daha fazla yolculuk verisi toplayabilir.'],
+  ['Muhtemel', 'Bugünkü eğilimler sürerse ne bekleriz?', 'Her geçiş, telefonumuzdaki yolculuk geçmişine eklenebilir.'],
   ['Makul', 'Hangi değişim bunu inandırıcı kılar?', 'İşletmeler veri paylaşanlara indirim sunarsa iki ayrı tarife oluşabilir.'],
-  ['Mümkün', 'Bildiğimiz kadarıyla ne yapılabilir?', 'Bir bilet sistemi kişisel rota geçmişi tutmadan da çalışabilir.'],
-  ['Tercih edilen', 'Kimin için hangi gelecek daha iyi?', 'Bir yolcu anonim kalmak, bir işletme ise talebi izlemek isteyebilir.'],
+  ['Mümkün', 'Ya yolcular rotayı belirleseydi?', 'Vapur her sabah yolcuların seçtiği iskelelere göre yeni bir rota çizebilir.'],
+  ['Tercih edilen', 'Kimin için hangi gelecek daha iyi?', 'Rotamı gizlediğimde de aynı ücreti ödemek isterdim. Peki ya sen?'],
 ]
 const gallery = [
   ['Salon', 'Bu odada size tanıdık gelen ilk nesne hangisi?'],
@@ -47,10 +42,10 @@ const gallery = [
   ['Mutfak', 'Londra, 2050 civarı. Bu rafta sebze yetişiyor.'],
 ]
 const controls = [
-  { position: world, labels: ['Digicar','Biocar','Bisiklet','Tren'] },
+  { position: clock, labels: ['Tuzak','Saat','Tartışma'] },
   { position: scene, labels: gallery.map(item => item[0]) },
   { position: chain, labels: ['Arıza','Bakım','Gelir'] },
-  { position: method, labels: ['Varsayım','Nesne','Sonuç'] },
+  { position: tooth, labels: ['Ses','Maket','Kurgu'] },
 ]
 const stages = computed(() => controls[index.value - 4])
 const stage = computed({
@@ -63,10 +58,15 @@ const effects = [
   ['Bir bakım işi', 'Evden biri tamirciyi beklemek için vardiyasını kaçırdı.'],
   ['Bir geçim sorusu', 'Kaybedilen bir günlük ücreti kim karşılayacak?'],
 ]
-const steps = [
-  ['Bir varsayımı değiştirin.', 'Ya son otobüsün saatine mahalle sakinleri karar verseydi?'],
-  ['Bir nesne tasarlayın.', 'Duraktaki tarifeye bir oylama saati ve itiraz tarihi ekleyin.'],
-  ['Sonucu tartışın.', 'Oylama sırasında çalışan birinin eve dönüş saatini kim belirliyor?'],
+const clockStory = [
+  'Bu bir saat mi, yoksa bir sinek tuzağı mı?',
+  'Şeride yakalanan sineklerden elde edilen enerji motoru ve saati çalıştırıyor.',
+  'Sinekleri evden uzaklaştırmakla enerji elde etmek için yakalamak arasında fark var mı?',
+]
+const toothStory = [
+  'Bu tasarımda sesi çene kemiğindeki titreşimler yoluyla yalnızca sen duyuyorsun.',
+  'Fotoğrafta bir maket görüyorsun. Bir ürünün çalıştığına inanmak için fotoğrafı yeterli mi?',
+  'Tanıtımı yapan MIBEC şirketi de kurgu. Dişindeki sesi kim kapatabilir?',
 ]
 const to = (n: number) => {
   if (n >= 1 && n <= lesson.length) emit('navigate', '/slides?step=' + n)
@@ -107,7 +107,7 @@ onBeforeUnmount(() => {
 
 <template>
   <section class="seminar" aria-label="Spekülatif tasarım sunumu">
-    <article :key="index" :data-step="index+1" :class="{ split: [0,1,4,5,6,8].includes(index) }">
+    <article :key="index" :data-step="index+1" :class="{ split: [0,1,4,5,6,7].includes(index) }">
       <div class="copy">
         <h1 aria-live="polite">{{ slide.title }}</h1>
         <template v-if="index === 0">
@@ -117,7 +117,7 @@ onBeforeUnmount(() => {
         <template v-else-if="index === 1">
           <p>Eve dönüyorsunuz. Rota bilgilerinizin kaydedilmemesi için biletinize 10 TL ekleniyor.</p>
           <label class="switch">
-            <input type="checkbox" v-model="privacy" @change="chosePrivacy = true" /> Rotamı gizle (+10 TL)
+            <input type="checkbox" v-model="privacy" /> Rotamı gizle (+10 TL)
           </label>
           <label>Yolculuk sayısı <strong>{{ trips }}</strong>
             <input type="range" min="1" max="60" v-model.number="trips" aria-label="Yolculuk sayısı" />
@@ -156,16 +156,8 @@ onBeforeUnmount(() => {
           <small>Dunne ve Raby, Speculative Everything, s. 5 · Stuart Candy’den uyarlama</small>
         </template>
         <template v-else-if="stages">
-          <p v-if="index === 4">Dunne ve Raby’nin hayal ettiği dört toplumda yolculuğun kuralları nasıl değişiyor?</p>
           <small v-if="index === 6">Yerleştirmeden yola çıkan sınıf senaryosu</small>
           <div class="track">
-            <div v-if="index === 7" class="route">
-              <svg viewBox="0 0 110 52" :style="{ left: stage * 50 + '%' }" aria-hidden="true">
-                <path d="M2 39V8Q2 2 9 2H94Q102 2 103 10L108 30V39Z"/>
-                <path fill="white" d="M7 8h20v15H7zm24 0h20v15H31zm24 0h20v15H55zm24 0h19l4 15H79z"/>
-                <g stroke="white" stroke-width="3"><circle cx="22" cy="40" r="10"/><circle cx="87" cy="40" r="10"/></g>
-              </svg>
-            </div>
             <input type="range" min="0" :max="stages.labels.length-1" v-model.number="stage"
               :aria-label="slide.title" :aria-valuetext="stages.labels[stage]" />
             <div class="stops">
@@ -173,29 +165,15 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <div aria-live="polite" class="result">
-            <template v-if="index === 4">
-              <p><strong>{{ UMK_WORLDS[world].name }}</strong> · {{ UMK_WORLDS[world].rule }}</p>
-              <b>{{ UMK_WORLDS[world].question }}</b>
-            </template>
+            <p v-if="index === 4">{{ clockStory[clock] }}</p>
             <template v-else-if="index === 5">
               <p>{{ gallery[scene][1] }}</p>
               <b v-if="scene === 2">Her gün bakımı kim yapıyor?</b>
             </template>
             <template v-else-if="index === 6"><b>{{ effects[chain][0] }}</b><p>{{ effects[chain][1] }}</p></template>
-            <template v-else><b>{{ steps[method][0] }}</b><p class="statement">{{ steps[method][1] }}</p></template>
+            <p v-else>{{ toothStory[tooth] }}</p>
           </div>
-        </template>
-        <template v-else-if="index === 8">
-          <p>Son sefer 00.30’a alınsın mı? Çevrim içi oylama 19.00’da açılıyor. Selin ancak gece yarısı vardiyası bitince oy verebilir.</p>
-          <label>Oylama süresi <strong>{{ hours }} saat</strong>
-            <input type="range" min="1" max="24" v-model.number="hours" aria-label="Oylama süresi" :aria-valuetext="hours + ' saat'" />
-          </label>
-          <b aria-live="polite">{{ hours > 5 ? 'Selin oy verebilir. Telefonu olmayan komşular nasıl katılacak?' : 'Selin işten çıktığında oylama bitmiş olacak.' }}</b>
-        </template>
-        <template v-else-if="index === 10">
-          <p class="statement">{{ !chosePrivacy ? 'Bir biletin fiyatına mahremiyeti eklediğimizde, sıradan bir yolculuk bir tercihe dönüştü.' : privacy ? 'Rotanızı gizlemek için ' + (10 * trips) + ' TL ödediniz. Peki bu seçimin bir bedeli olmasına kim karar verdi?' : 'Rotanızın kaydedilmesini kabul ettiniz. Gizlilik ücretsiz olsaydı tercihiniz değişir miydi?' }}</p>
-          <b>Bugün kullandığınız bir uygulamada hangi kuralı değiştirirdiniz?</b>
-          <div class="choices"><button @click="emit('navigate','/quiz')">Sınıf quizi</button><button @click="emit('navigate','/slides?research=1')">Araştırma arşivi</button></div>
+          <a v-if="index === 7" href="#/ruya">Bu rüya kimin? →</a>
         </template>
       </div>
       <figure v-if="index === 0 || index === 5">
@@ -203,11 +181,15 @@ onBeforeUnmount(() => {
         <figcaption><a href="https://superflux.in/work/mitigation-of-shock/" target="_blank" rel="noopener">Superflux · Mitigation of Shock (London), 2017–2019</a></figcaption>
       </figure>
       <figure v-else-if="index === 4">
-        <img :key="world" :src="'./images/projects/' + photos[world].file + '.png'" :alt="photos[world].alt" />
-        <figcaption><a :href="'./sources/speculative-everything.pdf#page=' + photos[world].page" target="_blank" rel="noopener">Dunne &amp; Raby · United Micro Kingdoms, 2013 · Jason Evans</a></figcaption>
+        <img :src="'./images/projects/clock.png'" alt="Kırmızı gövdeli saat ve yapışkan şerit" />
+        <figcaption><a href="./sources/speculative-everything.pdf#page=61" target="_blank" rel="noopener">Auger–Loizeau · Flypaper Robotic Clock, 2009 · s. 50</a></figcaption>
+      </figure>
+      <figure v-else-if="index === 7">
+        <img :src="'./images/projects/tooth.png'" alt="İçinde elektronik devre görünen saydam diş maketi" />
+        <figcaption><a href="https://s3.amazonaws.com/arena-attachments/747814/f8d21aca3fe4c584e5bf9e75ae53c911.pdf#page=24" target="_blank" rel="noopener">Auger–Loizeau · Audio Tooth Implant, 2001 · Auger (2010), Şekil 6</a></figcaption>
       </figure>
       <div v-else-if="index === 1" class="slip" aria-live="polite">
-        <b>Yolculuk fişi</b><small>Digiland · Ders için kurgulandı</small>
+        <b>Yolculuk fişi</b><small>Kadıköy vapuru · Ders için kurgulandı</small>
         <dl>
           <div><dt>Yolculuk</dt><dd>{{ trips }} × 30 TL</dd></div>
           <div><dt>Bilet</dt><dd>{{ trips * 30 }} TL</dd></div>
@@ -227,23 +209,6 @@ onBeforeUnmount(() => {
         </g>
         <circle v-for="i in 4" :key="i" :r="i*24+24" fill="none" stroke="black" stroke-width=".8"/>
       </svg>
-      <figure v-else-if="index === 8">
-        <svg class="instrument" viewBox="-160 -160 320 320" aria-hidden="true">
-          <circle r="120" fill="none" stroke="#eee" stroke-width="15"/>
-          <circle class="arc" r="120" transform="rotate(195)" fill="none" stroke="black" stroke-width="15"
-            pathLength="24" :stroke-dasharray="hours + ' 24'"/>
-          <path v-for="i in 24" :key="i" :transform="'rotate('+i*15+')'" stroke="black" d="M0 -104V-97"/>
-          <g text-anchor="middle" font-size="13">
-            <text y="-136">00</text><text x="143" y="5">06</text><text y="150">12</text><text x="-143" y="5">18</text>
-            <text y="-36">Son oy</text><text y="13" font-size="43">{{ deadline }}</text>
-            <text y="44">{{ hours >= 5 ? 'Yarın' : 'Bugün' }}</text>
-          </g>
-          <g class="hand" :style="{ transform: 'rotate(' + (19 + hours) * 15 + 'deg)' }">
-            <circle cy="-120" r="10" fill="white" stroke="black" stroke-width="4"/>
-          </g>
-        </svg>
-        <figcaption>19.00 → {{ deadline }} · {{ hours }} saat</figcaption>
-      </figure>
     </article>
     <nav aria-label="Sunum denetimleri">
       <button @click="emit('navigate','/')">Çıkış</button>
@@ -258,10 +223,10 @@ onBeforeUnmount(() => {
     <dialog ref="notes" aria-label="Konuşmacı notları">
       <button @click="notes?.close()">Kapat</button>
       <h2>Konuşmacı notları</h2>
-      <small>{{ slide.time }} dk · {{ slide.title }}</small>
+      <small>{{ slide.time.toLocaleString('tr-TR') }} dk · {{ slide.title }}</small>
       <p>{{ slide.note }}</p>
-      <p v-if="index === lesson.length - 1"><a href="./sources/ortak-ruya.html" target="_blank" rel="noopener">İsteğe bağlı etkinliği aç · Bu rüya kimin?</a></p>
-      <div class="sources">
+      <p v-if="index === lesson.length - 1"><a href="#/ruya">İsteğe bağlı etkinliği aç · Bu rüya kimin?</a></p>
+      <div v-if="slide.source" class="sources">
         <template v-for="(item,i) in SLIDES_META[slide.source-1].sourceItems" :key="i">
           <a v-if="item.href" :href="item.href" target="_blank" rel="noopener">{{ item.label }}</a>
           <span v-else>{{ item.label }}</span>{{ item.textAfter }}
@@ -322,14 +287,6 @@ button:hover:not(:disabled) { background: #eee; color: black; }
 dl div { display: flex; justify-content: space-between; gap: .5em; padding: .55em 0; border-top: 1px dashed; }
 dd { margin: 0; text-align: right; }
 dl div:last-child { border-top: 1px solid; font-weight: 700; }
-[data-step="10"] h1 {
-  max-width: 22ch;
-  margin-inline: auto;
-  text-align: center;
-  font-size: clamp(1.8rem, 6.5vw, 7rem);
-  line-height: 1.2;
-  text-wrap: balance;
-}
 input[type="range"] {
   display: block; width: 100%; height: 44px; margin: 0; padding: 0; border: none;
   appearance: none; background: linear-gradient(black,black) center / 100% 2px no-repeat; cursor: ew-resize;
@@ -345,11 +302,8 @@ label strong { float: right; }
 .stops { display: flex; justify-content: space-between; }
 .stops button { padding: 0; border: none; font-size: clamp(14px,1.36vw,24px); }
 .stops button[aria-pressed=true] { background: white; font-weight: bold; text-decoration: underline; text-underline-offset: .3em; }
-.route { position: relative; margin: 0 11px; height: 2.5em; }
-.route svg { width: 5em; position: absolute; bottom: 0; transform: translateX(-50%); }
 [data-step="8"] .track { margin: 2vh 2.5em; }
 .result { min-height: 6em; }
-[data-step="9"] b { min-height: 3em; }
 .instrument { width: 100%; max-height: 60vh; display: block; }
 .diagram [role=button] { cursor: pointer; }
 .diagram text { pointer-events: none; }
@@ -361,7 +315,6 @@ label strong { float: right; }
   .diagram svg, .sequence { animation: unfold .8s ease-out; }
   .diagram path, .diagram ellipse, .diagram text { transition: fill .2s; }
   .rotor:not(.stopped) { animation: halt 2.8s cubic-bezier(.15,.6,.32,1) both; }
-  .route svg { transition: left .55s cubic-bezier(.25,.7,.3,1); }
   .arc { transition: stroke-dasharray .16s ease-out; }
   .hand { transition: transform .16s ease-out; }
   [data-step="5"] img, [data-step="6"] img { animation: unfold .28s ease-out; }
@@ -389,10 +342,8 @@ dialog::backdrop { background: rgb(0 0 0 / 45%); }
   .statement { font-size: 1.12em; }
   .instrument { max-height: 34vh; }
   [data-step="8"] .track { margin-inline: 1.6em; }
-  .route svg { width: 3.6em; }
   .result { min-height: 0; }
   [data-step="6"] .result { min-height: 6em; }
-  [data-step="9"] b { min-height: 4.35em; }
   [data-step="5"] img { max-height: 29vh; }
   [data-step="5"] .copy { gap: .7em; }
   figure img { max-height: 40vh; }
