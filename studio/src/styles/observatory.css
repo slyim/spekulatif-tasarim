@@ -1,24 +1,25 @@
 :root {
-  color-scheme: light;
-  --bg: #fff;
-  --surface: #fff;
-  --surface-2: #eee;
-  --surface-elevated: #fff;
-  --ink: #000;
-  --ink-muted: #333;
-  --ink-dim: #555;
-  --ink-dark: #000;
-  --ink-dark-muted: #333;
-  --paper: #fff;
-  --approach: #000;
-  --approach-bright: #000;
-  --recession: #000;
-  --recession-soft: #333;
-  --accent: #000;
-  --accent-dim: #eee;
-  --line: #ccc;
-  --line-soft: #ddd;
-  --line-strong: #000;
+  color-scheme: dark;
+  --bg: #0b0f16;
+  --surface: #111824;
+  --surface-2: #162030;
+  --surface-elevated: #1c283b;
+  --ink: #e6f0fa;
+  --ink-muted: #9ab0c7;
+  --ink-dim: #7f95ad;
+  --ink-dark: #0b0f16;
+  --ink-dark-muted: #39475b;
+  --paper: #f5f7fa;
+  --approach: #4ea8c9;
+  --approach-bright: #81e1fa;
+  --recession: #ffc177;
+  --recession-soft: #9ab0c7;
+  --amber: #ffc177;
+  --accent: #80efbe;
+  --accent-dim: #112a27;
+  --line: rgb(255 255 255 / 16%);
+  --line-soft: rgb(255 255 255 / 10%);
+  --line-strong: rgb(255 255 255 / 32%);
 
   /* Typography */
   --font-display: 'Book Display', 'Chivo Mono', monospace;
@@ -39,7 +40,7 @@
 /* Themed browser surfaces */
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: #081117;
 }
 
 html {
@@ -78,7 +79,7 @@ h1, h2, h3 {
   line-height: 1.08;
   letter-spacing: normal;
   text-wrap: balance;
-  color: var(--ink);
+  color: #fff;
   margin-block: 0 0.45em;
 }
 
@@ -123,6 +124,11 @@ button, select {
 
 button { cursor: pointer; }
 
+option {
+  background: var(--surface);
+  color: var(--ink);
+}
+
 button:hover:not(:disabled),
 button[aria-pressed="true"] {
   background: var(--surface-2);
@@ -163,8 +169,29 @@ button:disabled {
   border: 1px solid;
   border-radius: 0;
 }
-.obs-btn-primary { color: white; background: black; }
-.obs-btn-primary:hover, .obs-btn-ghost:hover { text-decoration: underline; text-underline-offset: .25em; }
+.obs-btn-primary {
+  background: #80efbe;
+  color: #081117;
+  border-color: #80efbe;
+  font-weight: 700;
+}
+.obs-btn-primary:hover {
+  background: #a8f7d3;
+  border-color: #a8f7d3;
+  color: #081117;
+  text-decoration: none;
+}
+.obs-btn-ghost {
+  background: transparent;
+  color: #fff;
+  border-color: var(--line-strong);
+}
+.obs-btn-ghost:hover {
+  border-color: var(--accent);
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
 
 /* Shared container for deck/quiz/below-fold views */
 .mono-stage {
@@ -300,11 +327,15 @@ button:disabled {
     --surface-2: #f8fafc;
     --ink: #07070A;
     --ink-muted: #475569;
+    --ink-dim: #555555;
     --line: #cbd5e1;
     --line-strong: #07070A;
+    --approach: #07070A;
+    --approach-bright: #07070A;
     --accent: #07070A;
   }
   body, .slide-frame, .quiz-shell { color: #07070A; background: #ffffff; }
+  h1, h2, h3 { color: #07070A; }
   .obs-topbar, .specimen-controls, .bio-motif { display: none; }
   .mono-stage { padding: 0; }
   .slide-frame { break-after: page; break-inside: avoid; border: 0; border-radius: 0; }

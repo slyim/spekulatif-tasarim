@@ -15,70 +15,91 @@ const aiPrompts: AiPromptRecord[] = [
   {
     file: 'bg-cover.webp',
     src: './images/slides/bg-cover.webp',
-    where: 'Ana sayfa kahraman sahnesi · Slayt 1 (Kapak) · Slayt 25 (Kapanış)',
+    where: 'Ana sayfa kahraman sahnesi · Slayt 1 (Kapak) · Slayt 26 (Kapanış)',
     model: 'Nano Banana (Gemini Image)',
     prompt: 'Minimalist dark concrete bedside table at quiet pre-dawn blue hour overlooking misty Istanbul Bosphorus water in the soft distance. On the right third rests a sleek matte brushed-aluminum digital bedside alarm clock silhouette emitting a subtle warm amber glow. Deep slate-blue and obsidian shadows on the left two-thirds so white display typography will read crisply over it. Shot on 35mm documentary film, natural low-key lighting, calm museum-exhibition aesthetic. Strictly NO text, NO numbers, NO letters, NO purple or violet hues.',
   },
   {
     file: 'bg-alarm.webp',
     src: './images/slides/bg-alarm.webp',
-    where: 'Slayt 2 (İki çalar saat) · Slayt 23 (Rüyamı kim izleyebilir?)',
+    where: 'Slayt 2 (İki çalar saat) · Slayt 24 (Rüyamı kim izleyebilir?)',
     model: 'Nano Banana (Gemini Image)',
     prompt: 'Quiet minimalist bedroom interior at first dawn light looking through a tall window over hazy dark teal-slate Istanbul rooftops and distant water. Soft pale-gold morning mist meets deep charcoal architectural walls and dark linen bedding. Calm, restrained low-key contrast designed as a fullscreen presentation backdrop. Shot on medium-format film. Strictly NO text, NO clocks with legible numbers, NO purple or violet hues.',
   },
   {
     file: 'bg-definition.webp',
     src: './images/slides/bg-definition.webp',
-    where: 'Slayt 3 (Spekülatif tasarım nedir?) · Slayt 14 (James Auger & Jimmy Loizeau)',
+    where: 'Slayt 3 (Spekülatif tasarım nedir?) · Slayt 15 (James Auger ve Jimmy Loizeau)',
     model: 'Nano Banana (Gemini Image)',
     prompt: 'Overhead angled photograph of an industrial designer’s dark charcoal slate workbench illuminated by soft warm tungsten studio light from the right. Everyday speculative prototype objects rest on the right half: a frosted glass prism, a matte ceramic cylinder, brushed brass calipers, and translucent acrylic sheets. Deep calm dark negative space on the left for text overlay. Documentary museum photography style. Strictly NO text, NO labels, NO purple or violet hues.',
   },
   {
     file: 'bg-ab.webp',
     src: './images/slides/bg-ab.webp',
-    where: 'Slayt 4 (A’dan B’ye) · Slayt 19 (İnandırmak mı, kandırmak mı?)',
+    where: 'Slayt 4 (Sorun çözmekten soru sormaya) · Slayt 5 (Tasarım sistemleri) · Slayt 20 (İnandırmak mı, kandırmak mı?)',
     model: 'Nano Banana (Gemini Image)',
     prompt: 'Minimalist contemporary art museum corridor seen symmetrically, dividing cool overcast ice-blue architectural daylight on the left side from warm amber-gold directional sunlight on the right side across dark matte concrete and blackened steel walls. Clean architectural geometry, deep dark shadows for high-contrast white text legibility. Strictly NO text, NO people, NO purple or violet hues.',
   },
   {
     file: 'bg-umbrella.webp',
     src: './images/slides/bg-umbrella.webp',
-    where: 'Slayt 5 (Söylemsel Tasarım Şemsiyesi) · Slayt 22 (Başka gelenekler)',
+    where: 'Slayt 6 (Spekülatif tasarım nerede?) · Slayt 23 (Başka gelenekler, başka sorular)',
     model: 'Nano Banana (Gemini Image)',
     prompt: 'Moody quiet dark exhibition gallery hall photographed from a slightly elevated wide angle, with soft architectural shafts of warm white museum spotlight falling gently onto matte charcoal concrete walls and dark oak archival tables in the shadows. Very subtle, restrained texture and generous dark atmospheric space so a white typographic diagram overlaid on top stays effortlessly legible. Strictly NO text, NO signage, NO purple or violet hues.',
   },
   {
     file: 'bg-histories.webp',
     src: './images/slides/bg-histories.webp',
-    where: 'Slayt 6 (Beş kesişen damar)',
+    where: 'Slayt 7 (Tek bir köken değil, beş damar)',
     model: 'Nano Banana (Gemini Image)',
     prompt: 'Minimalist brutalist architectural courtyard at dusk with five thin reflecting water channels etched into dark basalt stone, gently catching cool twilight cyan-blue sky reflections and converging in subtle perspective toward a warm amber architectural doorway in the distance. Timeless 1970s Italian radical architecture mood. Strictly NO text, NO purple or violet hues.',
   },
   {
+    file: 'istanbul/gecmis-muhtemel.webp',
+    src: './images/istanbul/gecmis-muhtemel.webp',
+    where: 'Slayt 13 (İstanbul çift yönlü koni — Geçmiş · Muhtemel)',
+    model: 'Nano Banana 3 (Gemini Image · Alternatif Geçmiş)',
+    prompt: 'Aerial view over Istanbul Bosphorus matching bugun.webp camera altitude and Maiden’s Tower placement in a late-1960s counterfactual past with NO Bosphorus bridges, NO skyscrapers, low-rise timber and masonry Uskudar waterfront, and vintage smoke-stack steam ferries crossing calm water. Natural 35mm documentary color, strictly NO text.',
+  },
+  {
+    file: 'istanbul/gecmis-makul.webp',
+    src: './images/istanbul/gecmis-makul.webp',
+    where: 'Slayt 13 (İstanbul çift yönlü koni — Geçmiş · Makul)',
+    model: 'Nano Banana 3 (Gemini Image · Alternatif Geçmiş)',
+    prompt: 'Same high-angle Istanbul Bosphorus framing as bugun.webp reimagined as a 1970s ecological waterfront: productive coastal market gardens (bostanlar), crimson heritage shoreline tram, and timber sea-bathing pavilions (deniz hamamları) replacing coastal highways. Warm natural afternoon light, strictly NO text.',
+  },
+  {
+    file: 'istanbul/gecmis-mumkun.webp',
+    src: './images/istanbul/gecmis-mumkun.webp',
+    where: 'Slayt 13 (İstanbul çift yönlü koni — Geçmiş · Mümkün)',
+    model: 'Nano Banana 3 (Gemini Image · Alternatif Geçmiş)',
+    prompt: 'Same exact aerial Bosphorus viewpoint as bugun.webp in a 1940s–1950s wind-and-tide counterfactual past: graceful wind-sail passenger ferries, timber tide-mill piers, and floating coastal greenhouse gardens anchored beside Maiden’s Tower. Soft golden overcast light, 35mm film grain, strictly NO text.',
+  },
+  {
     file: 'istanbul/mumkun.webp',
     src: './images/istanbul/mumkun.webp',
-    where: 'Slayt 11 (Gelecekler Konisi) · Slayt 12 (İstanbul 2050 — Mümkün) · Slayt 2 (Rüya ekranı)',
+    where: 'Slayt 12 (Gelecekler Konisi) · Slayt 13 (İstanbul 2050 — Mümkün) · Slayt 2 (Rüya ekranı)',
     model: 'Gemini Image (İstanbul 2050 serisi)',
     prompt: 'Kız Kulesi ve Üsküdar kıyısı çevresinde köprülerle birbirine bağlanan yüzen mahalleler — İstanbul 2050 “Mümkün (Possible)” senaryosu (gerçek İstanbul fotoğrafı olan bugun.webp referansından türetilen kurgusal gelecek sahnesi).',
   },
   {
     file: 'istanbul/makul.webp',
     src: './images/istanbul/makul.webp',
-    where: 'Slayt 7 (Algısal köprü) · Slayt 12 (İstanbul 2050 — Makul) · Slayt 2 (Rüya ekranı)',
+    where: 'Slayt 8 (Ne fazla normal, ne fazla tuhaf) · Slayt 13 (İstanbul 2050 — Makul) · Slayt 2 (Rüya ekranı)',
     model: 'Gemini Image (İstanbul 2050 serisi)',
     prompt: 'İklim krizi nedeniyle günlük yaşamın geceye taşındığı, gece vapurları ve sıcak kıyı pazarlarıyla aydınlanan 2050 İstanbul Boğazı — “Makul (Plausible)” senaryosu.',
   },
   {
     file: 'istanbul/muhtemel.webp',
     src: './images/istanbul/muhtemel.webp',
-    where: 'Slayt 12 (İstanbul 2050 — Muhtemel) · Slayt 20 (Kurumsal vizyon)',
+    where: 'Slayt 13 (İstanbul 2050 — Muhtemel)',
     model: 'Gemini Image (İstanbul 2050 serisi)',
     prompt: 'Gün batımında iki kıyıyı da kaplayan çok katlı otoyollar ve yoğun trafik altında İstanbul Boğazı — “Muhtemel (Probable)” senaryosu.',
   },
   {
     file: 'istanbul/tercih.webp',
     src: './images/istanbul/tercih.webp',
-    where: 'Slayt 12 (İstanbul 2050 — Tercih edilen) · Slayt 24 (Rüya atölyesi) · Slayt 2 (Rüya ekranı)',
+    where: 'Slayt 13 (İstanbul 2050 — Tercih edilen) · Slayt 25 (Bu rüya kimin?) · Slayt 2 (Rüya ekranı)',
     model: 'Gemini Image (İstanbul 2050 serisi)',
     prompt: 'Ağaçların arasından geçen kıyı tramvayı, halka açık sahil bahçeleri ve yürüyüş yollarıyla yeşil İstanbul kıyısı — “Tercih edilen (Preferable)” senaryosu.',
   },
@@ -86,37 +107,38 @@ const aiPrompts: AiPromptRecord[] = [
 
 const provenanceRows = [
   ['Özgün belge fotoğrafları (değiştirilmeden)', 'United Micro Kingdoms (digicars.png, biocar.png, bike.png, train.png) · Superflux Mitigation of Shock (kitchen.jpg, lounge.jpg, newspaper.jpg) · Auger–Loizeau (clock.png, tooth.png) · Luigi Colani Ferrari Testa d’Oro (colani-car.webp — Fotoğraf: Ian Leech, 2014, Wikimedia Commons, CC BY-SA 2.0) · İstanbul Bugün (Julien Goettelmann, Unsplash, 27 Aralık 2025) · Dune referans görseli (yalnızca #/ornitopter)'],
-  ['Etkileşimli 3B yeniden kurulumlar ve ana sayfa videosu', 'Flypaper Robotic Clock (Slayt 15) ve Audio Tooth Implant (Slayt 18) özgün fotoğraflardan esinlenen etkileşimli 3B inceleme modelleridir; her ikisinde de özgün fotoğrafa tek tıkla dönülebilir. Ana sayfadaki 15 saniyelik döngülü arka plan videosu (images/hero-reel.mp4) mevcut atmosferik karelerden FFmpeg ile derlenmiştir; duraklatılabilir ve hareket azaltma tercihinde durağan kapak görseline döner.'],
-  ['Ders içi kurgu nesneleri ve analiz sentezleri', 'Kadıköy vapuru yolculuk fişi (Digicar P5 tarifesinden esinlenen ders kurgusu), nörobilim fMRI çözümleme çalışmalarıyla (Horikawa vd., 2013; Takagi & Nishimoto, 2023) “Mümkün” alanına yerleştirilen rüya kaydeden çalar saat arayüzü, Z0–Z3 Anlamsal Gradyan modeli ve 15 yaklaşımlı çalar saat örnekleri özgün eğitim materyalleridir.'],
-  ['Canlı sınıf etkinliği ve veri/rıza sınırı', 'Ortak Rüya Atölyesi (#/ruya) ve Canlı Quiz (#/quiz) seminerden ayrı sayfalarda çalışır. Öğrencilere kelimelerin ekranda gösterileceği ve görsel üretim aracına iletileceği önceden bildirilir; kişisel veri toplanmaz.'],
+  ['Etkileşimli 3B yeniden kurulumlar ve ana sayfa videosu', 'Flypaper Robotic Clock (Slayt 16) ve Audio Tooth Implant (Slayt 19) özgün fotoğraflardan esinlenen etkileşimli 3B inceleme modelleridir; her ikisinde de özgün fotoğrafa tek tıkla dönülebilir. Ana sayfadaki 15 saniyelik döngülü arka plan videosu (images/hero-reel.mp4) mevcut atmosferik karelerden FFmpeg ile derlenmiştir; duraklatılabilir ve hareket azaltma tercihinde durağan kapak görseline döner.'],
+  ['Ders içi kurgu nesneleri ve analiz sentezleri', 'Kadıköy vapuru yolculuk fişi (Digicar P5 tarifesinden esinlenen ders kurgusu), fMRI görsel çözümleme çalışmalarıyla (Horikawa vd., 2013; Takagi & Nishimoto, 2023) “Mümkün” alanına yerleştirilen rüya kaydeden çalar saat arayüzü, Tasarım Sistemleri matrisi, Z0–Z3 “ne fazla normal, ne fazla tuhaf” bandı ve 15 yaklaşımlı çalar saat örnekleri benim eğitim kurgularımdır.'],
+  ['Canlı sınıf etkinliği ve veri/rıza sınırı', 'Ortak Rüya Atölyesi (#/ruya) ve Canlı Quiz (#/quiz) seminerden ayrı sayfalarda çalışır. Katılımcılara kelimelerin sınıfta gösterileceği ve görsel üretim aracına gönderileceği önceden bildirilir; kişisel veri toplanmaz.'],
 ]
 
 const slideMap = [
   ['01', '00:00–00:30', 'Spekülatif Tasarım (Kapak)', 'Nano Banana arka plan + dönen 3B çift sarmal · “Ya … olsaydı?” × Biyo-tasarım'],
-  ['02', '00:30–01:30', 'İki çalar saat', 'Etkileşimli saat karşılaştırması · bg-alarm.webp'],
-  ['03', '01:30–02:30', 'Spekülatif tasarım nedir?', 'Varsayım → Nesne → Sonuç · Dunne & Raby (2013), s. 2–3'],
-  ['04', '02:30–03:30', 'Sorun çözmekten soru sormaya', 'A/B listesi · Dunne & Raby (2013), s. vi–vii, 44'],
-  ['05', '03:30–04:30', 'Spekülatif tasarım nerede?', 'Tharp & Tharp (2019), s. 84 · 15 etkileşimli yaklaşım'],
-  ['06', '04:30–05:15', 'Tek bir köken değil, beş damar', '5 kesişen damar SVG · Beyond Speculative Design (2021)'],
-  ['07', '05:15–06:15', 'Ne fazla normal, ne fazla tuhaf', 'Algısal köprü eğrisi (Z0–Z3) · Dunne & Raby s. 43 · Auger 2012'],
-  ['08', '06:15–07:15', 'Mahremiyet için ödeme yapar mıydınız?', 'Kadıköy vapur fişi etkileşimi · P5 tarife uyarlaması'],
-  ['09', '07:15–08:15', 'Bir fiş, dört bakış açısı', 'Canlı vurgulanan fiş + 4 mercek · D&R, Tharp, Bleecker'],
-  ['10', '08:15–09:45', 'United Micro Kingdoms', 'Tam ekran dallanma şeması + 4 özgün fotoğraf · s. 173–187'],
-  ['11', '09:45–10:30', 'Gelecekler Konisi nedir?', 'PPPP Gelecekler Konisi + fMRI rüya çözümleme sınırı (Horikawa vd. 2013; Takagi & Nishimoto 2023)'],
-  ['12', '10:30–11:45', 'İstanbul 2050', 'Tam ekran 5 İstanbul senaryosu · Unsplash + Gemini'],
-  ['13', '11:45–12:30', 'Spekülatif tasarım ve biyo-tasarım', 'Luigi Colani Ferrari Testa d’Oro (CC BY-SA 2.0) · Satan biyomorfizm (Dunne 1997 s. 30) vs. Canlı döngü'],
-  ['14', '12:30–13:15', 'James Auger ve Jimmy Loizeau', 'RCA Londra · Kemik iletimi · Time (2002) · Algısal köprü'],
-  ['15', '13:15–14:15', 'Flypaper Robotic Clock', 'Tam ekran 3B kamera turu + özgün fotoğraf · s. 50'],
-  ['16', '14:15–15:00', 'Bu evde ne değişmiş?', 'Tam ekran Superflux (Salon / Gazete / Mutfak)'],
-  ['17', '15:00–15:45', 'Fan bozulursa ne olur?', 'Sonuç zinciri SVG · Arıza → Bakım → Gelir'],
-  ['18', '15:45–16:45', 'Audio Tooth Implant', 'Tam ekran 3B kamera turu + özgün fotoğraf + MIBEC kurgusu'],
-  ['19', '16:45–17:15', 'İnandırmak mı, kandırmak mı?', 'Aldatmaca vs. Gönüllü kurgu + üretim hattı maket karşı sorusu · D&R s. 90–96 · Blythe vd. 2016'],
-  ['20', '17:15–18:00', 'Ya ürünler bitkilerin içinde yetişseydi?', 'Growth Assembly (Ginsberg & Pohflepp, 2009) · Biyo-tasarım · s. 112–113'],
-  ['21', '18:00–18:45', 'Kimin bugünü, kimin gelecek şoku?', 'Republic of Salivation vs. Prado & Oliveira (2015)'],
-  ['22', '18:45–19:30', 'Başka gelenekler, başka sorular', 'IP//AI · Remote Access · Time Zone Protocols (üçlü panel)'],
-  ['23', '19:30–20:15', 'Rüyamı kim izleyebilir?', 'Kurgusal paylaşım kartı + rıza sorusu'],
-  ['24', '20:15–24:00', 'Bu rüya kimin?', 'Rıza notu + ayrı sayfa (#/ruya) ortak rüya atölyesi'],
-  ['25', '24:00–25:00', 'Saat yarın satışa çıksa…', 'Kapanış oylaması + “Ya … olsaydı?” dönüşü'],
+  ['02', '00:30–01:25', 'İki çalar saat', 'Etkileşimli saat karşılaştırması · bg-alarm.webp'],
+  ['03', '01:25–02:20', 'Spekülatif tasarım nedir?', 'Varsayım → Nesne → Sonuç · Dunne & Raby (2013), s. 2–3'],
+  ['04', '02:20–03:15', 'Sorun çözmekten soru sormaya', 'A/B listesi · Dunne & Raby (2013), s. vi–vii, 44'],
+  ['05', '03:15–04:00', 'Tasarım sistemleri', 'Reklam / Ürün / Spekülatif tasarım matrisi · ürün ve hedef kitleden topluma ve amaca'],
+  ['06', '04:00–05:00', 'Spekülatif tasarım nerede?', 'Tharp & Tharp (2019), s. 84 · 15 etkileşimli yaklaşım'],
+  ['07', '05:00–05:45', 'Tek bir köken değil, beş damar', '5 kesişen damar SVG · Beyond Speculative Design (2021)'],
+  ['08', '05:45–06:35', 'Ne fazla normal, ne fazla tuhaf', 'Algısal köprü eğrisi (Z0–Z3) · Dunne & Raby s. 43 · Auger 2012'],
+  ['09', '06:35–07:30', 'Mahremiyet için ödeme yapar mıydınız?', 'Kadıköy vapur fişi etkileşimi · P5 tarife uyarlaması'],
+  ['10', '07:30–08:25', 'Bir fiş, dört bakış açısı', 'Canlı vurgulanan fiş + 4 mercek · D&R, Tharp, Bleecker'],
+  ['11', '08:25–09:50', 'United Micro Kingdoms', 'Tam ekran dallanma şeması + 4 özgün fotoğraf · s. 173–187'],
+  ['12', '09:50–10:45', 'Gelecekler Konisi: geçmiş ve gelecek', 'Çift yönlü PPPP konisi + fMRI rüya çözümleme sınırı (Horikawa vd. 2013; Takagi & Nishimoto 2023)'],
+  ['13', '10:45–12:00', 'İstanbul 2050', 'Tam ekran 8 İstanbul sahnesi (3 alternatif geçmiş + Bugün + 4 gelecek) · Unsplash + Gemini'],
+  ['14', '12:00–12:45', 'Spekülatif tasarım ve biyo-tasarım', 'Luigi Colani Ferrari Testa d’Oro (CC BY-SA 2.0) · Satan biyomorfizm (Dunne 1997 s. 30) karşısında canlı döngü'],
+  ['15', '12:45–13:30', 'James Auger ve Jimmy Loizeau', 'RCA Londra · Kemik iletimi · Time (2002) · Algısal köprü'],
+  ['16', '13:30–14:30', 'Bir saatin çalışması için kaç sinek feda ederdiniz?', 'Flypaper Robotic Clock · Tam ekran 3B kamera turu + özgün fotoğraf · s. 50'],
+  ['17', '14:30–15:15', 'Bu evde ne değişmiş?', 'Tam ekran Superflux (Salon / Gazete / Mutfak)'],
+  ['18', '15:15–16:00', 'Fan bozulursa ne olur?', 'Sonuç zinciri SVG · Arıza → Bakım → Gelir'],
+  ['19', '16:00–17:00', 'Kulaklığınızı dişinize taktırır mıydınız?', 'Audio Tooth Implant · Tam ekran 3B kamera turu + özgün fotoğraf + MIBEC kurgusu'],
+  ['20', '17:00–17:35', 'İnandırmak mı, kandırmak mı?', 'Aldatmaca mı, gönüllü kurgu mu? Üretim hattı maketi karşı sorusu · D&R s. 90–96 · Blythe vd. 2016'],
+  ['21', '17:35–18:15', 'Ya ürünler bitkilerin içinde yetişseydi?', 'Growth Assembly (Ginsberg & Pohflepp, 2009) · Biyo-tasarım · s. 112–113'],
+  ['22', '18:15–19:00', 'Kimin bugünü, kimin gelecek şoku?', 'Republic of Salivation ve Prado & Oliveira’nın (2015) itirazı'],
+  ['23', '19:00–19:45', 'Başka gelenekler, başka sorular', 'IP//AI · Remote Access · Time Zone Protocols (üçlü panel)'],
+  ['24', '19:45–20:30', 'Rüyamı kim izleyebilir?', 'Kurgusal paylaşım kartı + rıza sorusu'],
+  ['25', '20:30–24:00', 'Bu rüya kimin?', 'Rıza notu + ayrı sayfa (#/ruya) ortak rüya atölyesi'],
+  ['26', '24:00–25:00', 'Saat yarın satışa çıksa…', 'Kapanış oylaması + “Ya … olsaydı?” dönüşü'],
 ]
 </script>
 
@@ -124,19 +146,19 @@ const slideMap = [
   <main class="docs-page">
     <header class="docs-hero">
       <div class="docs-wrap">
-        <h1>Belgeler ve Üretim Kaydı</h1>
-        <p class="lead">Bu sayfa projedeki tüm yapay zekâ görsel istemlerini (prompt), özgün proje fotoğrafları ile kurgusal eğitim materyalleri arasındaki epistemik sınırı, 25 sayfalık seminer planını ve ders kaynaklarını şeffaf biçimde belgeler.</p>
+        <h1>Belgeler ve üretim kaydı</h1>
+        <p class="lead">Bu sayfada neyi kendim kurguladığımı, neyin özgün fotoğraf olduğunu ve hangi görseli yapay zekâya ürettirdiğimi açıkça yazıyorum: bütün görsel istemleri, 26 sayfalık seminer planı ve kaynaklar burada.</p>
         <div class="docs-actions">
-          <a class="cta-mint" href="#/slides" @click.prevent="emit('navigate', '/slides')">25 Sayfalık Sunumu Aç →</a>
-          <a class="cta-ghost" href="./downloads/Spekulatif_Tasarim_Arastirma_Raporu_TR.pdf">APA 7 Araştırma Raporu (PDF)</a>
-          <a class="cta-ghost" href="./sources/arastirma-raporu-tr.md">Rapor Metni (Markdown)</a>
+          <a class="cta-mint" href="#/slides" @click.prevent="emit('navigate', '/slides')">26 sayfalık sunumu aç →</a>
+          <a class="cta-ghost" href="./downloads/Spekulatif_Tasarim_Arastirma_Raporu_TR.pdf">APA 7 araştırma raporu (PDF)</a>
+          <a class="cta-ghost" href="./sources/arastirma-raporu-tr.md">Rapor metni (Markdown)</a>
         </div>
       </div>
     </header>
 
     <section class="docs-section">
       <div class="docs-wrap">
-        <h2>Epistemik Şeffaflık ve Kapsam Sınırları</h2>
+        <h2>Ne gerçek, ne kurgu?</h2>
         <div class="prov-grid">
           <div v-for="[head, body] in provenanceRows" :key="head" class="prov-item">
             <h3>{{ head }}</h3>
@@ -148,8 +170,8 @@ const slideMap = [
 
     <section class="docs-section">
       <div class="docs-wrap">
-        <h2>Yapay Zekâ Görsel Üretimi ve İstem (Prompt) Kaydı</h2>
-        <p class="sub">Özgün sanat/tasarım eserlerinin fotoğrafları hiçbir zaman yapay zekâyla değiştirilmemiştir. Aşağıdaki 10 görsel yalnızca kurgusal gelecek sahneleri ve atmosferik sunum arka planları için üretilmiştir.</p>
+        <h2>Yapay zekâyla ürettiğim görseller ve istemleri</h2>
+        <p class="sub">Gerçek işlerin fotoğraflarına yapay zekâyla hiç dokunmadım. Aşağıdaki 13 görsel yalnızca kurgusal geçmiş/gelecek İstanbul sahneleri ve sunum arka planları için üretildi.</p>
         <div class="prompt-list">
           <article v-for="item in aiPrompts" :key="item.file" class="prompt-row">
             <figure>
@@ -167,7 +189,7 @@ const slideMap = [
 
     <section class="docs-section">
       <div class="docs-wrap">
-        <h2>25 Sayfalık Seminer Haritası (25 Dakika)</h2>
+        <h2>26 sayfalık seminer haritası (25 dakika)</h2>
         <p class="sub">Yerel <code>speculative-everything.pdf</code> kopyasında sayfa eşleşmesi: <code>PDF sayfa = basılı sayfa + 11</code>.</p>
         <div class="table-wrap">
           <table>
@@ -189,15 +211,15 @@ const slideMap = [
 
     <section class="docs-section">
       <div class="docs-wrap">
-        <h2>Ayrı Sayfalar ve İndirilebilir Dosyalar</h2>
+        <h2>Ayrı sayfalar ve indirilebilir dosyalar</h2>
         <div class="file-links">
-          <a href="#/ornitopter" @click.prevent="emit('navigate', '/ornitopter')">Tasarım Kurgusu: Dune / Ornitopter (Ayrı proje)</a>
-          <a href="#/ruya" @click.prevent="emit('navigate', '/ruya')">Canlı Rüya Atölyesi (Ayrı sınıf etkinliği sayfası)</a>
-          <a href="#/quiz" @click.prevent="emit('navigate', '/quiz')">Canlı Sınıf Quizi (Ayrı oyun sayfası)</a>
-          <a href="#/slides?research=1" @click.prevent="emit('navigate', '/slides?research=1')">Araştırma Arşivi (18 slayt)</a>
-          <a href="./downloads/Spekulatif_Tasarim_Blooket_TR.csv" download>Blooket Soru Seti (20 soru · CSV)</a>
-          <a href="./sources/speculative-everything.pdf">Dunne &amp; Raby — Speculative Everything (Yerel PDF)</a>
-          <a href="./sources/research-report.md">English Research Report (Markdown)</a>
+          <a href="#/ornitopter" @click.prevent="emit('navigate', '/ornitopter')">Projem: Dune / Ornitopter</a>
+          <a href="#/ruya" @click.prevent="emit('navigate', '/ruya')">Canlı rüya atölyesi (ayrı sınıf sayfası)</a>
+          <a href="#/quiz" @click.prevent="emit('navigate', '/quiz')">Canlı sınıf quizi (ayrı oyun sayfası)</a>
+          <a href="#/slides?research=1" @click.prevent="emit('navigate', '/slides?research=1')">Araştırma arşivi (18 slayt)</a>
+          <a href="./downloads/Spekulatif_Tasarim_Blooket_TR.csv" download>Blooket soru seti (20 soru · CSV)</a>
+          <a href="./sources/speculative-everything.pdf">Dunne &amp; Raby — Speculative Everything (yerel PDF)</a>
+          <a href="./sources/research-report.md">İngilizce rapor (Markdown)</a>
         </div>
       </div>
     </section>

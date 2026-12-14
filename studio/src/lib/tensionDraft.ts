@@ -18,7 +18,7 @@ export const TENSION_FIELDS: ReadonlyArray<[keyof typeof tensionDraft, string, s
   ['rule', 'Kuraldaki en küçük değişiklik', '2040 yılında, bu semtte…'],
   ['public', 'Belirli bir topluluk ve dışarıda kalanlar', 'Hangi topluluk? Bedeli kim öder, bakımı kim yapar, kim dışarıda kalır?'],
   ['artifact', 'Gündelik bir nesne veya belge', 'Bir makbuz, onarım çizelgesi, kira maddesi, hizmet duyurusu…'],
-  ['question', 'Yanıtı açık bırakılan stüdyo sorusu', 'Kurala kim itiraz edebilir, ardından ne olur?'],
+  ['question', 'Açık bırakılan soru', 'Kurala kim itiraz edebilir, ardından ne olur?'],
 ]
 
 export function formatCardText(): string {

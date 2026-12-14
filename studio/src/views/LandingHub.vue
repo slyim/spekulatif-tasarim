@@ -22,25 +22,25 @@ const pillars = [
   {
     title: '“Ya … olsaydı?” sorusu',
     cite: 'Dunne & Raby (2013), s. 2–3, 11',
-    body: 'Spekülatif tasarım, ticari ürün üretmek ya da geleceği tahmin etmek yerine olası bir dünyayı gündelik nesnelerle somutlaştırır. Amaç hazır haritalar çizmek değil, tartışma açan pusulalar (compasses rather than maps, s. 44) üretmektir.',
+    body: 'Spekülatif tasarım ürün satmaya ya da geleceği tahmin etmeye çalışmaz. Olası bir dünyayı gündelik bir nesneye sığdırır ve “burada yaşamak ister miydik?” diye sordurur. Dunne ve Raby’nin deyişiyle harita değil, pusula üretir (compasses rather than maps, s. 44).',
   },
   {
     title: 'Uygulamalardan sonuçlara',
     cite: 'Speculative Everything, s. vi–vii, 49',
-    body: 'Olumlayıcı (A) tasarım mevcut düzen içinde sorun çözerken, spekülatif (B) tasarım sorun bulur ve sonuçları tasarlar. B sütunu A’nın yerini almaz; yanında ikinci bir mercek açarak tüketiciden yurttaşa geçer.',
+    body: 'A sorun çözer, B sorun bulur. B, A’nın yerine geçmiyor; yanına ikinci bir mercek koyuyor ve bize tüketici olarak değil, yurttaş olarak bakıyor.',
   },
   {
     title: 'Algısal köprü ve eşik',
     cite: 'Dunne & Raby s. 43 · Auger (2012)',
-    body: 'Bir önerme fazla tuhafsa sanat diye güvenli bir mesafeye itilir; fazla normalse sistem tarafından kolayca yutulur. James Auger’ın “algısal köprü” kavramı, tanıdık bir gündelik nesneye tek bir kontrollü sapma ekler.',
+    body: 'Bir önerme fazla tuhafsa sanat diye güvenli bir mesafeye itilir; fazla normalse sistem tarafından kolayca yutulur. Auger’ın “algısal köprü”sü tanıdık bir nesneye tek bir tuhaflık ekler: önce tanırsınız, sonra durup düşünürsünüz.',
   },
 ]
 
 const traditions = [
   ['Söylemsel Tasarım (Discursive Design)', 'Tharp & Tharp (2019), MIT Press, s. 84 · Eleştirel, spekülatif ve alternatif yaklaşımları tartışma başlatan nesneler çatısında toplar.'],
   ['Beş Tarihsel Damar', 'Radikal tasarım (Superstudio, Archizoom, Colani), gelecek çalışmaları, bilimkurgu prototipleri, sorgulayıcı kamusal sanat (Wodiczko) ve kıt kaynaklı gündelik gelecek pratikleri (Beyond Speculative Design, 2021).'],
-  ['Gelecekler Konisi (PPPP)', 'Muhtemel, Makul ve Mümkün alanlar mevcut bilgiye dayalı beklentiyi gösterir; Fantezi koninin dışındadır. Tercih edilen alan bir değer yargısıdır: “Kimin için ve kim karar verir?” (s. 3–5).'],
-  ['Eleştirel Karşı-Okumalar', 'Luiza Prado & Pedro Oliveira (2015), Indigenous Protocol and AI (Lewis vd., 2020), Remote Access (Critical Design Lab) ve Time Zone Protocols (Black Quantum Futurism) tek bir Batı merkezli gelecek fikrini sorgular.'],
+  ['Gelecekler Konisi (PPPP)', 'Muhtemel, Makul ve Mümkün alanlar mevcut bilgiye dayalı beklentiyi gösterir; Fantezi koninin dışındadır. Çift yönlü koni bugünün yanı sıra alternatif geçmişlere de bakar. Tercih edilen alan bir değer yargısıdır: “Kimin için ve kim karar verir?” (s. 3–5).'],
+  ['Başka yerlerden bakınca', 'Luiza Prado & Pedro Oliveira (2015), Indigenous Protocol and AI (Lewis vd., 2020), Remote Access (Critical Design Lab) ve Time Zone Protocols (Black Quantum Futurism) tek bir Batı merkezli gelecek fikrini sorgular.'],
 ]
 </script>
 
@@ -67,10 +67,10 @@ const traditions = [
         <div class="hero-copy">
           <h1>Spekülatif<br />Tasarım</h1>
           <p class="hero-thesis">Her şey tek bir soruyla başlar: <strong>Ya … olsaydı?</strong></p>
-          <p class="hero-body">Gündelik nesneler, olası gelecekler ve canlı biyo-tasarım sistemleri aracılığıyla bugünün görünmez kurallarını tartışmaya açan 25 dakikalık etkileşimli seminer ve araştırma arşivi.</p>
+          <p class="hero-body">Bir çalar saate tek bir düğme ekleyince neler değişir? Gündelik nesnelerden, canlı malzemelerden ve İstanbul’un olası geleceklerinden yola çıkan 25 dakikalık bir seminer ve arkasındaki araştırma.</p>
           <div class="hero-actions">
-            <a class="obs-btn-primary hero-primary" href="#/slides" @click.prevent="emit('navigate', '/slides')">Sunumu başlat (25 sayfa)</a>
-            <a class="hero-ghost" href="#/belgeler" @click.prevent="emit('navigate', '/belgeler')">Belgeler ve Prompt Kaydı</a>
+            <a class="obs-btn-primary hero-primary" href="#/slides" @click.prevent="emit('navigate', '/slides')">Sunumu başlat</a>
+            <a class="hero-ghost" href="#/belgeler" @click.prevent="emit('navigate', '/belgeler')">Belgeler ve istem kaydı</a>
           </div>
         </div>
         <figure class="hero-plate">
@@ -107,9 +107,9 @@ const traditions = [
       <div class="home-wrap bio-grid">
         <div class="bio-copy">
           <h2>Spekülatif tasarım ve biyo-tasarım kesişimi</h2>
-          <p>Bu çalışmanın odak eksenlerinden biri, spekülatif tasarımın canlı organizmalar ve biyolojik döngülerle kesiştiği alandır. Luigi Colani’nin 1970–80’lerdeki biyodinamik eğrileri cansız endüstriyel biçimde kalırken; <em>Philips Microbial Home</em> (2011), <em>Growth Assembly</em> (Ginsberg &amp; Pohflepp, 2009), <em>Flypaper Robotic Clock</em> (Auger–Loizeau, 2009) ve <em>Biocars</em> (Dunne &amp; Raby, 2013) nesneyi büyüyen, beslenen ve günlük bakım emeği gerektiren canlı bir sisteme dönüştürür.</p>
+          <p>Bu çalışmada beni en çok ilgilendiren yer, spekülatif tasarımın canlı organizmalarla buluştuğu nokta. Luigi Colani’nin 1970–80’lerdeki biyodinamik eğrileri güzel ama cansız kabuklar; satmak için çizilmişler. <em>Philips Microbial Home</em> (2011), <em>Growth Assembly</em> (Ginsberg &amp; Pohflepp, 2009), <em>Flypaper Robotic Clock</em> (Auger–Loizeau, 2009) ve <em>Biocars</em> (Dunne &amp; Raby, 2013) ise nesneyi büyüyen, beslenen, her gün bakım isteyen canlı bir sisteme çeviriyor.</p>
           <p class="bio-question">Bir nesne yalnızca üretilmeyip yetiştirildiğinde, onun bakımını, erişimini ve reddetme hakkını kim üstlenir?</p>
-          <a class="inline-jump" href="#/slides?step=13" @click.prevent="emit('navigate', '/slides?step=13')">Seminerde biyo-tasarım bölümüne git (Slayt 13) →</a>
+          <a class="inline-jump" href="#/slides?step=14" @click.prevent="emit('navigate', '/slides?step=14')">Seminerde biyo-tasarım bölümüne git (Slayt 14) →</a>
         </div>
         <div class="bio-plates">
           <figure>
@@ -127,7 +127,7 @@ const traditions = [
     <!-- Chapter 3: Theoretical Map -->
     <section class="home-band">
       <div class="home-wrap">
-        <h2>Kuramsal çerçeve ve karşı-okumalar</h2>
+        <h2>Kuramsal çerçeve ve itirazlar</h2>
         <div class="trad-grid">
           <div v-for="[head, desc] in traditions" :key="head" class="trad-row">
             <h3>{{ head }}</h3>
@@ -141,38 +141,38 @@ const traditions = [
     <section id="rapor" class="home-band">
       <div class="home-wrap">
         <h2>Ayrı sayfalar ve ders kaynakları</h2>
-        <p class="band-note">Dune (Tasarım Kurgusu projesi), Canlı Rüya Atölyesi ve Sınıf Quizi ana seminerin dışında kendi özel sayfalarında yer alır.</p>
+        <p class="band-note">Dune projem, canlı rüya atölyesi ve sınıf quizi seminerin içinde değil; her birinin kendi sayfası var.</p>
         <div class="portal-grid">
           <a class="portal-card" href="#/slides" @click.prevent="emit('navigate', '/slides')">
-            <strong>25 Sayfalık Etkileşimli Seminer</strong>
-            <span>Tam ekran görseller, 15 yaklaşımlı Söylemsel Tasarım haritası, dallanan UMK, İstanbul 2050 ve 3B modeller.</span>
+            <strong>26 sayfalık etkileşimli seminer</strong>
+            <span>Tam ekran görseller, Tasarım Sistemleri matrisi, 15 yaklaşımlı Söylemsel Tasarım haritası, çift yönlü geçmiş/gelecek konisi ve 3B modeller.</span>
           </a>
           <a class="portal-card" href="#/ornitopter" @click.prevent="emit('navigate', '/ornitopter')">
-            <strong>Tasarım Kurgusu: Dune / Ornitopter</strong>
-            <span>Seminerden ayrı öğrenci tasarım kurgusu projesi — 3B ornitopter modeli ve erişim kuralları alıştırması.</span>
+            <strong>Projem: Dune / Ornitopter</strong>
+            <span>Seminerden ayrı tasarım projem — 3B ornitopter modeli ve erişim kuralları alıştırması.</span>
           </a>
           <a class="portal-card" href="#/ruya" @click.prevent="emit('navigate', '/ruya')">
-            <strong>Bu rüya kimin? (Canlı Atölye)</strong>
+            <strong>Bu rüya kimin? (Canlı atölye)</strong>
             <span>Sınıfın ortak kelimelerinden tek bir rüya sahnesi üreten ayrı etkinlik sayfası.</span>
           </a>
           <a class="portal-card" href="#/quiz" @click.prevent="emit('navigate', '/quiz')">
-            <strong>Canlı Sınıf Quizi</strong>
+            <strong>Canlı sınıf quizi</strong>
             <span>QR kodlu çok oyunculu veya tek kişilik ders quizi sayfası.</span>
           </a>
           <a class="portal-card" href="#/belgeler" @click.prevent="emit('navigate', '/belgeler')">
-            <strong>Belgeler ve Prompt Kaydı</strong>
-            <span>Tüm yapay zekâ görsel istemleri, özgün fotoğraf şeffaflığı ve 25 slaytlık kaynak haritası.</span>
+            <strong>Belgeler ve istem kaydı</strong>
+            <span>Tüm yapay zekâ görsel istemleri, özgün fotoğraf şeffaflığı ve 26 slaytlık kaynak haritası.</span>
           </a>
           <a class="portal-card" href="#/slides?research=1" @click.prevent="emit('navigate', '/slides?research=1')">
-            <strong>Araştırma Arşivi (18 Slayt)</strong>
-            <span>Uzun kuramsal izlek, gerilim kartı stüdyosu ve 12 örnek dizini.</span>
+            <strong>Araştırma arşivi (18 slayt)</strong>
+            <span>Seminere sığmayan her şey: uzun kuramsal okuma, gerilim kartı atölyesi ve 12 örnek.</span>
           </a>
         </div>
 
         <div class="links home-downloads">
           <a href="./downloads/Spekulatif_Tasarim_Arastirma_Raporu_TR.pdf">Araştırma raporu (APA 7 · PDF)</a>
           <a href="./sources/arastirma-raporu-tr.md">Rapor metni (Markdown)</a>
-          <a href="./sources/research-report.md">English Report (Markdown)</a>
+          <a href="./sources/research-report.md">İngilizce rapor (Markdown)</a>
           <a href="./sources/ortak-ruya.html">Rüya atölyesi (elle giriş)</a>
           <a href="./downloads/Spekulatif_Tasarim_Blooket_TR.csv" download>Blooket soruları (20 soru · CSV)</a>
         </div>

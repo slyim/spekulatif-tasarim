@@ -33,7 +33,7 @@ const kingdoms: Kingdom[] = [
     file: 'biocar',
     alt: 'Biocar için hazırlanan biyolojik malzemeler',
     definition: 'Biyolojik ve liberal dönüşümün öncüleri.',
-    book: 'Organik olarak yetiştirilen, anaerobik çürütücü gazıyla çalışan yavaş araçlar; herkes kendi enerjisini üretir.',
+    book: 'Organik olarak yetiştirilen, çürüyen atıktan çıkan biyogazla çalışan yavaş araçlar; herkes kendi enerjisini üretir.',
     question: 'Hızdan vazgeçtiğimizde canlı bir aracın bakımını kim üstlenir?',
     pages: 's. 180–182',
     pdfPage: 191,

@@ -4,27 +4,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bu rüya kimin? · Spekülatif Tasarım</title>
 <style>
-  @font-face { font-family: Manrope; src: url(../fonts/Manrope.ttf) }
-  body { margin: auto; padding: 4vw 6vw; max-width: 72rem; font: clamp(1rem,1.45vw,1.3rem)/1.5 Manrope,Arial,sans-serif }
-  h1,h2 { line-height: 1.09; text-wrap: balance; letter-spacing: -.035em }
-  h1 { font-size: clamp(3rem,7vw,6rem); margin: .35em 0 }
-  h2 { font-size: clamp(1.65rem,3.5vw,3rem); margin: .6em 0 }
-  p { max-width: 66ch }
-  section,details { border-top: 1px solid; margin-top: 2rem; padding-top: 1rem }
-  summary,button { font-weight: bold; cursor: pointer }
-  a { color: inherit; text-underline-offset: .2em }
-  textarea,button,input { font: inherit; max-width: 100%; box-sizing: border-box }
-  textarea:not([hidden]) { display: block; width: 100%; padding: .65em; margin: .6em 0; border: 1px solid; resize: vertical }
-  button { background: black; color: white; padding: .55em 1em; border: 1px solid black }
-  button:hover { background: white; color: black }
-  :focus-visible { outline: 3px solid #184bb4; outline-offset: 3px }
-  img { width: 100%; max-height: 54vh; object-fit: contain }
-  #screen { scroll-margin-top: 1em; min-height: 90svh }
-  #rule { font-size: 1.35em; font-weight: bold; margin: .5em 0 }
-  #status { overflow-wrap: anywhere }
+  @font-face { font-family: 'Book Display'; src: url(../fonts/OlasiDisplay.ttf); font-weight: 300 700; }
+  @font-face { font-family: 'Chivo Mono'; src: url(../fonts/ChivoMono.ttf); font-weight: 400 700; }
+  :root {
+    color-scheme: dark;
+    --bg: #0b0f16;
+    --surface: #111824;
+    --surface-2: #162030;
+    --ink: #e6f0fa;
+    --ink-muted: #9ab0c7;
+    --accent: #80efbe;
+    --cyan: #81e1fa;
+    --amber: #ffc177;
+    --line: rgb(255 255 255 / 16%);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: auto; padding: 4vw 6vw; max-width: 72rem; background: var(--bg); color: var(--ink); font: clamp(1rem,1.4vw,1.2rem)/1.55 'Chivo Mono', system-ui, sans-serif; }
+  ::selection { background: var(--accent); color: #081117; }
+  h1,h2 { font-family: 'Book Display', 'Chivo Mono', monospace; font-weight: 300; text-transform: uppercase; line-height: 1.06; text-wrap: balance; color: #fff; }
+  h1 { font-size: clamp(2.8rem,6.5vw,5.4rem); margin: .35em 0; }
+  h2 { font-size: clamp(1.5rem,3vw,2.6rem); margin: .6em 0; }
+  small { color: var(--ink-muted); font-size: .88rem; }
+  p { max-width: 66ch; }
+  section,details { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.25rem; }
+  summary,button { font-weight: 600; cursor: pointer; }
+  a { color: var(--cyan); text-underline-offset: .2em; }
+  textarea,button,input { font: inherit; max-width: 100%; box-sizing: border-box; }
+  textarea:not([hidden]) { display: block; width: 100%; padding: .75em .9em; margin: .6em 0; background: var(--surface); color: var(--ink); border: 1px solid rgb(255 255 255 / 24%); resize: vertical; }
+  button { background: var(--accent); color: #081117; padding: .6em 1.15em; border: 1px solid var(--accent); font-weight: 700; }
+  button:hover { background: #a8f7d3; border-color: #a8f7d3; color: #081117; }
+  input[type="file"] { color: var(--ink-muted); }
+  input[type="file"]::file-selector-button { background: var(--surface-2); color: var(--ink); border: 1px solid rgb(255 255 255 / 28%); padding: .45em .85em; margin-right: .75rem; font: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  img { width: 100%; max-height: 54vh; object-fit: contain; border: 1px solid var(--line); }
+  #screen { scroll-margin-top: 1em; min-height: 90svh; }
+  #rule { font-size: 1.35em; font-weight: 700; margin: .5em 0; color: var(--accent); }
+  #status { overflow-wrap: anywhere; color: var(--amber); min-height: 1.4em; }
+  @media print {
+    :root { color-scheme: light; }
+    body { background: #fff; color: #07070A; }
+    h1, h2, #rule { color: #07070A; }
+    small { color: #475569; }
+    a { color: #07070A; }
+    section, details { border-top-color: #cbd5e1; }
+    button { display: none; }
+  }
 </style>
 <main>
-  <small>Spekülatif Tasarım / İsteğe bağlı sınıf etkinliği · Yaklaşık 6 dakika + görsel üretimi</small>
+  <small>Spekülatif Tasarım · İsteğe bağlı sınıf etkinliği · Yaklaşık 4 dakika + görsel üretimi</small>
   <h1>Bu rüya kimin?</h1>
   <h2>Bir rüyandan tek bir kelime kalsaydı, hangisi olurdu?</h2>
   <p>Rüyandan bir kelime seç. İstersen uydurabilir ya da sadece izleyebilirsin. İsim veya özel bilgi yazma. Kelimeleri sınıfta göreceğiz ve bir yapay zekâ aracına verip hep birlikte tek bir görsel oluşturacağız.</p>

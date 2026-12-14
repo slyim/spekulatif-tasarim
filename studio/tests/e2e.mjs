@@ -151,7 +151,7 @@ try {
   await page.waitForFunction(() => !!document.fullscreenElement)
   await page.keyboard.press('f')
   await page.waitForFunction(() => !document.fullscreenElement)
-  for (let step = 1; step <= 25; step++) {
+  for (let step = 1; step <= 26; step++) {
     await seminar.locator(`[data-step="${step}"]`).waitFor()
     assert.equal(await page.locator('.obs-topbar').count(), 0)
     assert.doesNotMatch(await seminar.textContent(), /Dune|ornitopter|stillsuit/i)
@@ -173,6 +173,12 @@ try {
       assert.match(await seminar.locator('.ab-list').textContent(), /Sorun çözmek/)
       await click('B · Spekülatif tasarım')
     } else if (step === 5) {
+      assert.match(await seminar.locator('h1').textContent(), /Tasarım sistemleri/)
+      await seminar.getByRole('button', { name: /Ürün tasarımı/ }).click()
+      assert.match(await seminar.locator('.reading').textContent(), /Tasarım odaklı düşünme/)
+      await seminar.getByRole('button', { name: /Spekülatif tasarım/ }).click()
+      assert.match(await seminar.locator('.reading').textContent(), /toplumu ve amacı/)
+    } else if (step === 6) {
       assert.match(await seminar.locator('h1').textContent(), /Spekülatif tasarım nerede/)
       assert.equal(await seminar.locator('ul li button').count(), 15)
       assert.equal(await seminar.getByRole('button', { name: 'Speculative Design', exact: true }).getAttribute('aria-pressed'), 'true')
@@ -184,13 +190,13 @@ try {
       assert.match(await seminar.locator('.example').textContent(), /ekranı ve ölçümü/)
       await click('Speculative Design')
       assert.match(await seminar.locator('figcaption').textContent(), /Tharp.*2019.*s\. 84/)
-    } else if (step === 6) {
+    } else if (step === 7) {
       await click('Kamusal sanat')
       assert.match(await seminar.locator('.reading').textContent(), /Wodiczko/)
-    } else if (step === 7) {
+    } else if (step === 8) {
       await seminar.getByRole('slider').press('ArrowRight')
       assert.match(await seminar.locator('.reading').textContent(), /eleştiriye/)
-    } else if (step === 8) {
+    } else if (step === 9) {
       const toggle = seminar.getByRole('checkbox')
       assert.equal(await toggle.isChecked(), false)
       assert.match(await seminar.locator('dl').textContent(), /30 TL$/)
@@ -198,7 +204,7 @@ try {
       assert.match(await seminar.locator('dl').textContent(), /40 TL$/)
       await seminar.getByRole('slider').press('ArrowRight')
       assert.match(await seminar.locator('dl').textContent(), /80 TL$/)
-    } else if (step === 9) {
+    } else if (step === 10) {
       await click('Eleştirel tasarım')
       assert.match(await seminar.locator('.reading').textContent(), /Rota kaydı/)
       assert.match(await seminar.locator('h1').textContent(), /Bir fiş/)
@@ -206,79 +212,84 @@ try {
       assert.ok(await seminar.locator('dialog').isVisible())
       await page.keyboard.press('Escape')
       assert.equal(await seminar.locator('dialog').isVisible(), false)
-      assert.ok(await seminar.locator('[data-step="9"]').isVisible())
-    } else if (step === 10) {
+      assert.ok(await seminar.locator('[data-step="10"]').isVisible())
+    } else if (step === 11) {
       await seminar.locator('.branch-tree [role="button"]').nth(1).click()
       assert.match(await seminar.locator('.caption-bar').textContent(), /Biyolojik ve liberal/)
       await seminar.locator('.branch-tree [role="button"]').nth(3).click()
       assert.match(await seminar.locator('.caption-bar').textContent(), /Nükleer enerji temelli/)
       await seminar.locator('.umk-stage img.visible').first().waitFor()
-    } else if (step === 11) {
-      assert.match(await seminar.locator('h1').textContent(), /Gelecekler Konisi nedir/)
+    } else if (step === 12) {
+      assert.match(await seminar.locator('h1').textContent(), /Gelecekler Konisi/)
+      await seminar.locator('.cone-svg [aria-label="Alternatif geçmiş"] text').first().click()
+      assert.match(await seminar.locator('.reading').textContent(), /Karşı-olgusal tarih/)
       await seminar.locator('.cone-svg [aria-label="Mümkün"] text').click()
       assert.match(await seminar.locator('.reading').textContent(), /Horikawa/)
       await seminar.locator('.cone-svg [aria-label="Muhtemel"] text').click()
       assert.match(await seminar.locator('.reading').textContent(), /dar alan/)
-    } else if (step === 12) {
-      await click('Tercih edilen')
-      await seminar.locator('img.visible').waitFor()
-      assert.match(await seminar.locator('img.visible').getAttribute('src'), /tercih.webp/)
     } else if (step === 13) {
+      await seminar.locator('.city g[aria-label="Geçmiş · Makul"] text').click()
+      await seminar.locator('img.visible').waitFor()
+      assert.match(await seminar.locator('img.visible').getAttribute('src'), /gecmis-makul\.webp/)
+      await seminar.locator('.city g[aria-label="Tercih edilen"] text').first().click()
+      await seminar.locator('img.visible').waitFor()
+      assert.match(await seminar.locator('img.visible').getAttribute('src'), /tercih\.webp/)
+    } else if (step === 14) {
       assert.match(await seminar.locator('.colani-plate img').getAttribute('src'), /colani-car\.webp/)
       await click('Canlı döngü')
       assert.match(await seminar.locator('.reading').textContent(), /Microbial Home/)
       await click('Colani eğrisi')
       assert.match(await seminar.locator('.reading').textContent(), /biyo-biçim klişesi/)
-    } else if (step === 14) {
+    } else if (step === 15) {
       await click('Deney')
       assert.match(await seminar.locator('.reading').textContent(), /Time/)
-    } else if (step === 15) {
+    } else if (step === 16) {
       await click('Tartışma')
       assert.equal(await seminar.locator('canvas').count(), 1)
       await click('Fotoğraf')
       assert.match(await seminar.locator('.photo-stage img').getAttribute('src'), /clock.png/)
       await click('3B')
-    } else if (step === 16) {
+    } else if (step === 17) {
       await click('Gazete')
       await click('Mutfak')
       assert.match(await seminar.locator('.room-copy').textContent(), /2050/)
-    } else if (step === 17) {
+    } else if (step === 18) {
       await seminar.getByRole('slider').press('End')
       assert.ok(await seminar.locator('.rotor.stopped').count())
       assert.match(await seminar.locator('article').textContent(), /ücreti/)
-    } else if (step === 18) {
+    } else if (step === 19) {
       await click('Kurgu')
       assert.equal(await seminar.locator('canvas').count(), 1)
       assert.match(await seminar.locator('article').textContent(), /MIBEC/)
       await click('Fotoğraf')
       assert.match(await seminar.locator('.photo-stage img').getAttribute('src'), /tooth.png/)
       await click('3B')
-    } else if (step === 19) {
+    } else if (step === 20) {
       await seminar.getByRole('button', { name: /Aldatmaca/ }).click()
       assert.match(await seminar.locator('article').textContent(), /hiledir/)
       assert.match(await seminar.locator('.counter-q').textContent(), /Üretim hattına giremeyecek/)
-    } else if (step === 20) {
+    } else if (step === 21) {
       await seminar.getByRole('button', { name: /Yetki/ }).click()
       assert.match(await seminar.locator('.reading').textContent(), /tohumun patentini/)
-    } else if (step === 21) {
+    } else if (step === 22) {
       await click('İtiraz')
       assert.match(await seminar.locator('.reading').textContent(), /Prado/)
-    } else if (step === 22) {
+    } else if (step === 23) {
       assert.equal(await seminar.locator('.trip-col').count(), 3)
       await seminar.locator('.trip-col').nth(2).click()
       assert.match(await seminar.locator('article').textContent(), /Time Zone Protocols/)
-    } else if (step === 23) {
+    } else if (step === 24) {
       await click('Tüm sınıf')
       assert.match(await seminar.locator('.reading').textContent(), /izninizi/)
-    } else if (step === 24) {
+    } else if (step === 25) {
       await click('Örneği göster')
       assert.match(await seminar.locator('.reading').textContent(), /Vapur/)
       assert.match(await seminar.locator('.consent-note').textContent(), /Rıza notu/)
-    } else if (step === 25) {
+    } else if (step === 26) {
       await click('Açık')
       assert.match(await seminar.locator('.reading').textContent(), /izin/)
     }
-    assert.equal(await seminar.locator('.page-number').innerText(), step + ' / 25')
+    assert.equal(await seminar.locator('.page-number').innerText(), step + ' / 26')
     await page.evaluate(async () => {
       await document.fonts.ready
       await Promise.all([...document.images].filter(i => i.complete && i.naturalWidth).map(i => i.decode().catch(() => {})))
@@ -287,7 +298,7 @@ try {
     await assertNoOverflow(page, 'Seminar ' + step)
     assert.ok(await page.evaluate(() => document.body.scrollHeight <= innerHeight + 1), 'Projector height on ' + step)
     await page.screenshot({ path: shot('seminar-' + step + '.png') })
-    if (step < 25) await page.keyboard.press([7,8,17].includes(step) ? 'PageDown' : 'ArrowRight')
+    if (step < 26) await page.keyboard.press([8,9,18].includes(step) ? 'PageDown' : 'ArrowRight')
   }
   await page.keyboard.press('Escape')
   await page.locator('.cover').waitFor()
@@ -310,8 +321,12 @@ try {
     }
   }
 
-  // Slide-specific interactive checks
+  // Slide-specific interactive & dark-theme checks
   await page.goto(`${base}/#/slides?slide=1`, { waitUntil: 'networkidle' })
+  assert.equal(await page.locator('.obs-topbar').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(11, 15, 22)')
+  assert.ok(await page.locator('.slide-frame').evaluate(e => getComputedStyle(e).backgroundColor.match(/\d+/g).slice(0, 3).every(n => Number(n) < 45)))
+  assert.ok(await page.locator('.receipt-paper').evaluate(e => getComputedStyle(e).backgroundColor.match(/\d+/g).slice(0, 3).every(n => Number(n) > 230)))
+  assert.ok(await page.locator('.project-photo figcaption').evaluate(e => getComputedStyle(e).color.match(/\d+/g).slice(0, 3).every(n => Number(n) > 120)))
   await page.locator('.receipt-row', { hasText: 'Mahremiyet' }).click()
   assert.match((await page.locator('.literal-note').textContent()) || '', /Faturaya eklendi/)
 
@@ -359,16 +374,25 @@ try {
     '/downloads/Spekulatif_Tasarim_Blooket_TR.csv',
     '/images/hero-reel.mp4',
     '/images/projects/colani-car.webp',
+    '/images/istanbul/gecmis-muhtemel.webp',
+    '/images/istanbul/gecmis-makul.webp',
+    '/images/istanbul/gecmis-mumkun.webp',
   ]) {
     const r = await page.request.get(`${base}${rel}`)
     assert.equal(r.status(), 200, `${rel} HTTP status`)
     const txt = (await r.body()).toString('utf8', 0, 8000)
     assert.equal(txt.includes('<!doctype html'), false, `${rel} served HTML fallback!`)
   }
+  const fallbackHtml = await page.request.get(`${base}/sources/ortak-ruya.html`)
+  assert.equal(fallbackHtml.status(), 200)
 
   // 3. The student's project is separate from both decks.
   await page.getByRole('link', { name: 'Projem' }).click()
   await page.waitForURL('**/#/ornitopter')
+  assert.equal(await page.locator('.obs-topbar').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(11, 15, 22)')
+  assert.equal(await page.locator('.obs-app').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(11, 15, 22)')
+  assert.ok(await page.locator('.flight figcaption').first().evaluate(e => getComputedStyle(e).color.match(/\d+/g).slice(0, 3).every(n => Number(n) > 120)))
+  assert.equal(await page.locator('#sefer button[aria-pressed="true"]').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(128, 239, 190)')
   await assertNoOverflow(page, 'Ornithopter desktop')
   await assertAllVisibleImagesLoaded(page, 'Project', ['dune-stillsuit.jpg'])
   assert.match(await page.locator('.flight h1').textContent(), /Dune/)
@@ -398,9 +422,14 @@ try {
     await page.locator('.flight canvas').waitFor()
   }
 
-  // 4. Live Quiz (#/quiz) — Host room creation & Solo flow
+  // 4. Live Quiz (#/quiz) — Host room creation, dark surface & Solo flow
   await page.goto(`${base}/#/quiz`, { waitUntil: 'networkidle' })
   await page.locator('[data-host-room-code]').waitFor()
+  assert.equal(await page.locator('.obs-topbar').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(11, 15, 22)')
+  assert.ok(await page.locator('.quiz-shell').evaluate(e => getComputedStyle(e).backgroundColor.match(/\d+/g).slice(0, 3).every(n => Number(n) < 45)))
+  assert.equal(await page.locator('.qr-frame').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(255, 255, 255)')
+  assert.equal(await page.locator('.room-code-big').evaluate(e => getComputedStyle(e).color), 'rgb(7, 7, 10)')
+  assert.equal(await page.locator('.pill-strip button[aria-pressed="true"]').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(128, 239, 190)')
   const roomCode = (await page.locator('[data-host-room-code]').textContent()).trim()
   assert.equal(roomCode.length, 4)
   assert.equal(await page.locator('.qr-frame svg').count(), 1)
@@ -424,9 +453,20 @@ try {
   await page.locator('.docs-page h1').waitFor()
   await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))
   assert.equal(await page.locator('.obs-topbar').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(11, 15, 22)')
-  assert.equal(await page.locator('.prompt-row').count(), 10)
+  assert.equal(await page.locator('.prompt-row').count(), 13)
   await assertNoOverflow(page, 'Documentation desktop')
   await page.screenshot({ path: shot('belgeler.png') })
+
+  // 4c. DreamRoom (#/ruya) & Offline Fallback HTML dark theme check
+  await page.goto(`${base}/#/ruya`, { waitUntil: 'networkidle' })
+  await page.locator('.dream h1').waitFor()
+  assert.equal(await page.locator('.dream').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(11, 15, 22)')
+  assert.match(await page.locator('.dream h1').evaluate(e => getComputedStyle(e).fontFamily), /Book Display/)
+  await assertNoOverflow(page, 'DreamRoom desktop')
+  await page.goto(`${base}/sources/ortak-ruya.html`, { waitUntil: 'networkidle' })
+  assert.equal(await page.locator('body').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(11, 15, 22)')
+  assert.match(await page.locator('h1').evaluate(e => getComputedStyle(e).fontFamily), /Book Display/)
+  await assertNoOverflow(page, 'Ortak Ruya fallback desktop')
 
   // 5. Mobile 390x844 responsive overflow & render verification
   for (const [route, file] of [
@@ -434,12 +474,13 @@ try {
     ['/#/belgeler', 'mobile-belgeler.png'],
     ['/#/ornitopter', 'mobile-ornitopter.png'],
     ['/#/slides?slide=1', 'mobile-slide-01.png'],
-    ['/#/slides?step=5', 'mobile-umbrella.png'],
-    ['/#/slides?step=7', 'mobile-bridge.png'],
-    ['/#/slides?step=10', 'mobile-umk.png'],
-    ['/#/slides?step=15', 'mobile-clock.png'],
-    ['/#/slides?step=22', 'mobile-plural.png'],
+    ['/#/slides?step=6', 'mobile-umbrella.png'],
+    ['/#/slides?step=8', 'mobile-bridge.png'],
+    ['/#/slides?step=11', 'mobile-umk.png'],
+    ['/#/slides?step=16', 'mobile-clock.png'],
+    ['/#/slides?step=23', 'mobile-plural.png'],
     ['/#/quiz', 'mobile-quiz.png'],
+    ['/#/ruya', 'mobile-ruya.png'],
   ]) {
     await mobilePage.goto(`${base}${route}`, { waitUntil: 'networkidle' })
     await mobilePage.waitForTimeout(200)
@@ -448,10 +489,10 @@ try {
     await mobilePage.screenshot({ path: shot(file) })
   }
 
-  // 6. Verify Blooket CSV via Python csv.DictReader
+  // 6. Verify Blooket CSV via Python csv.DictReader + anti-bias balance
   const csvCheck = execFileSync('python', ['-'], {
     input: `
-import csv
+import csv, re
 with open(r'${path.join(rootDir, 'downloads', 'Spekulatif_Tasarim_Blooket_TR.csv')}', 'r', encoding='utf-8-sig', newline='') as f:
     rows = list(csv.reader(f))
     if rows and not any(c.strip() for c in rows[0]):
@@ -461,11 +502,21 @@ with open(r'${path.join(rootDir, 'downloads', 'Spekulatif_Tasarim_Blooket_TR.csv
     assert headers == expected, f'Bad headers: {headers}'
     data = [dict(zip(headers, r)) for r in rows[1:]]
     assert len(data) == 20, f'Expected 20 rows, got {len(data)}'
+    slots = {1: 0, 2: 0, 3: 0, 4: 0}
+    longest = 0
     for row in data:
         assert row['question text'].strip()
-        assert row['answer 1'].strip() and row['answer 2'].strip()
-        assert row['correct answer(s) (only include answer #)'] in {'1', '2', '3', '4'}
-print('BLOOKET CSV OK: 20 rows valid')
+        ans = [row['answer 1'].strip(), row['answer 2'].strip(), row['answer 3 (optional)'].strip(), row['answer 4 (optional)'].strip()]
+        assert all(ans) and max(len(a) for a in ans) <= 75
+        assert not re.search(r'dune|ornitopter|stillsuit|arrakis', row['question text'] + ' ' + ' '.join(ans), re.I)
+        c = int(row['correct answer(s) (only include answer #)'])
+        slots[c] += 1
+        lens = [len(a) for a in ans]
+        if lens[c - 1] == max(lens):
+            longest += 1
+    assert slots == {1: 5, 2: 5, 3: 5, 4: 5}, f'Unbalanced slots: {slots}'
+    assert longest <= 4, f'Longest answer bias: {longest}/20'
+print(f'BLOOKET CSV OK: 20 rows valid, slots=5/5/5/5, longest={longest}/20')
 `,
     env: { ...process.env, PYTHONUTF8: '1' },
     encoding: 'utf8',
@@ -477,19 +528,19 @@ print('BLOOKET CSV OK: 20 rows valid')
     status: 'pass',
     checkedAt: new Date().toISOString(),
     servedRoot: rootDir,
-    seminar: 25, archive: 18,
+    seminar: 26, archive: 18,
     roomCode,
     errors,
     checks: [
-      'Root deployment server + static assets + Blooket 20-row CSV',
+      'Root deployment server + static assets + Blooket 20-row CSV (5/5/5/5 slots, <=4/20 longest)',
       'LandingHub book typography, YTU logo, Superflux image and focused presentation route',
-      '25 seminar slides and 18 separate archive slides, photographs and interactive exercises',
-      'Ornithopter views, wing positions, legacy links and seating rules',
+      '26 seminar slides (incl. Design Systems & mirrored cone) and 18 archive slides',
+      'Global dark editorial system across #/ornitopter, #/quiz, #/slides, #/ruya, and /sources/ortak-ruya.html',
       'LiveQuiz host room creation (#/quiz?role=player&room= QR), solo flow',
-      'Mobile 390x844 zero horizontal overflow (<=392px) across #/, #/ornitopter, #/slides?slide=1, #/slides?step=5/10/16, #/quiz',
+      'Mobile 390x844 zero horizontal overflow (<=392px) across all routes including #/ruya',
     ],
   }, null, 2))
-  console.log('E2E PASS: 25 seminar slides, 18 archive slides, separate Dune project, quiz and mobile verified')
+  console.log('E2E PASS: 26 seminar slides, 18 archive slides, dark system, Dune project, quiz and mobile verified')
 } finally {
   await hostCtx.close()
   await mobileCtx.close()

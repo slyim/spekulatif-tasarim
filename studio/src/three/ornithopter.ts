@@ -7,9 +7,9 @@ export function ornithopter() {
   const body = new THREE.Group()
   const metal = (color: number, roughness = .55, metalness = .62) =>
     new THREE.MeshStandardMaterial({ color, roughness, metalness, side: THREE.DoubleSide, flatShading: true })
-  const hull = metal(0x807b69), plate = metal(0xada38b), edge = metal(0x474941)
-  const glass = metal(0x183842, .16, .48), dark = metal(0x232421), brass = metal(0xb08a51)
-  const blade = metal(0x686c64, .38), stripe = metal(0xd4bb80)
+  const hull = metal(0x807b69), plate = metal(0xada38b), edge = metal(0x595e57)
+  const glass = metal(0x285666, .14, .55), dark = metal(0x34383a), brass = metal(0xb08a51)
+  const blade = metal(0x7c8279, .38), stripe = metal(0xd4bb80)
   const box = new THREE.BoxGeometry()
   const cylinder = new THREE.CylinderGeometry(1, 1, 1, 10)
   const up = new THREE.Vector3(0, 1, 0)

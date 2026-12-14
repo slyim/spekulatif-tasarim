@@ -8,7 +8,7 @@ export interface SkinToneOption {
 export const SKIN_TONES: SkinToneOption[] = [
   ...['#3B2314', '#5C3824', '#7D4E32', '#A67252', '#C68E68', '#DDA984', '#EDC4A5', '#F5DCC8']
     .map((hex, i) => ({ id: 'human-' + (i + 1), label: 'Ten ' + (i + 1), hex, category: 'human' as const })),
-  { id: 'obsidian', label: 'Obsidyen', hex: '#141414', category: 'archival' },
+  { id: 'obsidian', label: 'Obsidyen', hex: '#2b323d', category: 'archival' },
   { id: 'plaster', label: 'Alçı / Kil', hex: '#EAEAEA', category: 'archival' },
   { id: 'chrome', label: 'Fırçalanmış Krom', hex: '#B8B8B8', category: 'archival' },
 ]

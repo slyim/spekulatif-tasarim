@@ -45,7 +45,7 @@ const approaches: Approach[] = [
   {
     name: 'Dissident Design',
     tr: 'Aykırı tasarım · Egemen tasarım kültürüne ve piyasa beklentilerine mesafe alır.',
-    clock: 'Kullanıcıyı verimli uyandırmak yerine uykuyu ölçmeyi reddeden bir saat önerir.',
+    clock: 'Kullanıcıyı verimli uyandırmak yerine uykuyu ölçmeyi reddeden bir saat öneriyoruz.',
   },
   {
     name: 'Guerrilla Futures',
@@ -61,7 +61,7 @@ const approaches: Approach[] = [
   {
     name: 'Radical Design',
     tr: 'Radikal tasarım · 1960–70’lerde endüstriyel normları kavramsal önermelerle sarsar.',
-    clock: 'Yatak odasını fabrika mesaisinden ayıran yeni bir zaman ve dinlenme düzeni hayal eder.',
+    clock: 'Yatak odasını fabrika mesaisinden ayıran yeni bir zaman ve dinlenme düzeni hayal ediyoruz.',
   },
   {
     name: 'Reflective Design',
@@ -70,7 +70,7 @@ const approaches: Approach[] = [
   },
   {
     name: 'Speculative Design',
-    tr: 'Spekülatif tasarım · “Ya … olsaydı?” sorusuyla olası dünyaları somutlaştırır (Dunne & Raby).',
+    tr: 'Spekülatif tasarım · “Ya … olsaydı?” diye sorar ve cevabı elle tutulur bir nesneye çevirir (Dunne & Raby).',
     clock: 'Ya her sabah rüyamızı tekrar izleyebilseydik?',
     core: true,
   },
@@ -87,7 +87,7 @@ const approaches: Approach[] = [
   {
     name: 'Un-Design',
     tr: 'Tasarımsızlık · Yeni bir ürün eklemek yerine mevcut bir sistemi bilinçli olarak geri çeker.',
-    clock: 'Rüya kaydını iyileştirmek yerine, yatak odasından ekranı ve ölçümü tamamen çıkarır.',
+    clock: 'Rüya kaydını iyileştirmek yerine, yatak odasından ekranı ve ölçümü tamamen çıkarıyoruz.',
   },
 ]
 
@@ -98,7 +98,7 @@ const selected = ref<Approach>(approaches[11])
   <figure class="map">
     <div class="intro">
       <h1>Spekülatif tasarım nerede?</h1>
-      <p>Tharp ve Tharp, nesnelerle tartışma başlatan yaklaşımları ortak bir başlıkta topluyor. 15 yaklaşımın tamamına tıklayarak çalar saat örneğimizi karşılaştırın.</p>
+      <p>Tharp ve Tharp, nesneyle tartışma açan bütün yaklaşımları tek bir şemsiyenin altına alıyor; spekülatif tasarım bunlardan sadece biri. Birine tıklayın, aynı çalar saatin nasıl değiştiğini görün.</p>
     </div>
     <div class="root"><strong lang="en">Discursive Design</strong><span>Söylemsel tasarım</span></div>
     <div class="example" aria-live="polite">

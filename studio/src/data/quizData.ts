@@ -20,16 +20,16 @@ export const LIVE_QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 1,
     topic: 'Provokasyon · Kurgusal fiş',
-    question: 'Açılıştaki Digiland yolculuk makbuzu neyin örneğidir?',
+    question: 'Seminerdeki Kadıköy vapuru fişi neyin örneğidir?',
     options: [
       'Dunne & Raby’nin UmK için ürettiği özgün nesne',
-      'UmK’den esinlenen, bu derse özgü eğitim kurgusu',
-      'Gerçek bir ulaşım şirketinin tarifesi',
+      'Digicars’tan esinlenen, bu derse özgü kurgu',
+      'Gerçek bir vapur şirketinin tarifesi',
       'Voros’un gelecek konisinden bir kategori',
     ],
     correctIndex: 1,
     timeLimitSec: 20,
-    explanation: 'Fiş, United Micro Kingdoms: A Design Fiction (2013) eserinden esinlenen özgün bir eğitim kurgusudur; Dunne ve Raby’nin özgün nesnesi veya gerçek bir tarife değildir.',
+    explanation: 'Fiş, Digicars’ın P5 tarifesinden (Dunne & Raby, s. 175–176) esinlenen, bu derse özgü bir kurgu; gerçek bir tarife ya da Dunne ve Raby’nin özgün nesnesi değil.',
     specimenKind: 'receipt',
   },
   {
@@ -59,8 +59,8 @@ export const LIVE_QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: 4,
-    topic: 'Biyo-eksen · Anlamsal gradyan',
-    question: 'Kutu → Eğri → Döngü → Büyüme → Yetki gradyanının statüsü nedir?',
+    topic: 'Biyo-eksen · Kutudan yetkiye',
+    question: 'Kutu → Eğri → Döngü → Büyüme → Yetki dizisi aslında nedir?',
     options: [
       'Dunne & Raby’nin 2013’te yayımladığı terim',
       'Ölçülmüş bir biyolojik ölçek',
@@ -124,7 +124,7 @@ export const LIVE_QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctIndex: 1,
     timeLimitSec: 25,
-    explanation: 'Tercih edilen normatif bir değer yargısıdır ve muhtemel, makul veya mümkün geleceklerle kesişebilir; yüzdelik bir ölçü değildir.',
+    explanation: 'Tercih edilen bir değer yargısıdır ve muhtemel, makul veya mümkün geleceklerle kesişebilir; yüzdelik bir ölçü değildir.',
     specimenKind: 'standpoints',
   },
   {
@@ -154,7 +154,7 @@ export const LIVE_QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctIndex: 0,
     timeLimitSec: 25,
-    explanation: 'Karne önermesi Burton & Nitta’ya (2010–2011), mevcut eşitsizlikleri Batı için distopya olarak çerçeveleme eleştirisi Prado & Oliveira’ya (2015) aittir.',
+    explanation: 'Karne önermesi Burton & Nitta’ya (2010–2011), mevcut eşitsizliklerin Batı için distopya gibi sunulmasına yönelik itiraz Prado & Oliveira’ya (2015) aittir.',
     specimenKind: 'contested-split',
   },
   {

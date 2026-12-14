@@ -229,7 +229,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
             <!-- SLIDE 5: 5-Stop Semantic Bio-Design Gradient -->
             <template v-else-if="current.num === 5">
               <p class="mono-index-tag" style="margin: 0;">Beş okuma, ders için hazırlanmış bir karşılaştırmadır.</p>
-              <div v-if="!isExport" class="pill-strip" role="group" aria-label="Anlamsal gradyan durakları">
+              <div v-if="!isExport" class="pill-strip" role="group" aria-label="Kutudan yetkiye durakları">
                 <button
                   v-for="(s, i) in BIO_GRADIENT_STAGES"
                   :key="s.id"
@@ -596,7 +596,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
                     <span v-else style="color: var(--ink);">{{ c.title }}</span>
                   </strong>
                   <span>{{ c.maker }} · {{ c.tradition }}</span>
-                  <span v-if="c.advisory" style="display:block; color: var(--ink); font-size: .72rem;">İçerik notu: {{ c.advisory }}</span>
+                  <span v-if="c.advisory" style="display:block; color: var(--amber, #ffc177); font-size: .72rem;">İçerik notu: {{ c.advisory }}</span>
                 </div>
               </div>
             </template>
@@ -677,7 +677,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
 
 <style scoped>
 .receipt-paper {
-  background: #ffffff;
+  background: var(--paper);
   color: var(--ink-dark);
 }
 

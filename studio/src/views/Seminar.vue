@@ -34,9 +34,9 @@ const lesson: LessonSlide[] = [
   {
     id: 'alarm',
     title: 'İki çalar saat',
-    time: '00:30–01:30',
+    time: '00:30–01:25',
     bg: './images/slides/bg-alarm.webp',
-    note: 'Kapaktaki 3B sarmaldan gündelik hayata geçelim: uyku ve rüya en mahrem biyolojik deneyimimiz. Hocam “Rüyalarımızı okuyup izleyebilsek nasıl olurdu?” diye sorduğunda ben de çok merak ettim. İki saate bakalım: solda ertelemeye basın, sağda rüyayı oynatın (görüntüler Gemini ile üretildi). Bu bir bilimkurgu fantezisi değil: Horikawa vd. (2013, Science) uyku görsellerini fMRI ile çözmeye başladı; Takagi ve Nishimoto (2023, CVPR) beyin aktivitesinden görüntü yeniden kurdu. Aynı nesneye iki farklı soruyla yaklaşıyoruz: biri sorunu çözüyor, diğeri “Ya başka türlü olsaydı?” diye soruyor.',
+    note: 'Kapaktaki 3B sarmaldan gündelik hayata geçelim: uyku ve rüya en mahrem biyolojik deneyimimiz. Hocam “Rüyalarımızı okuyup izleyebilsek nasıl olurdu?” diye sorduğunda ben de çok merak ettim. [Solda ertelemeye basın, sağda rüyayı oynatın; görüntüler Gemini ile üretildi.] Bu bir bilimkurgu fantezisi değil: Horikawa vd. (2013, Science) uykuya dalarken görülen imgeleri fMRI ile kaba da olsa okumaya başladı; Takagi ve Nishimoto (2023, CVPR) beyin aktivitesinden görüntü yeniden kurdu. Aynı nesneye iki farklı soruyla yaklaşıyoruz: biri sorunu çözüyor, diğeri “Ya başka türlü olsaydı?” diye soruyor.',
     sources: [
       { label: 'Horikawa vd. (2013), Neural Decoding of Visual Imagery During Sleep, Science', href: 'https://doi.org/10.1126/science.1234330', textAfter: ' · ' },
       { label: 'Takagi & Nishimoto (2023), CVPR', href: 'https://doi.org/10.1109/CVPR52729.2023.01389', textAfter: '. Saat arayüzü ders kurgusudur.' },
@@ -45,7 +45,7 @@ const lesson: LessonSlide[] = [
   {
     id: 'definition',
     title: 'Spekülatif tasarım nedir?',
-    time: '01:30–02:30',
+    time: '01:25–02:20',
     bg: './images/slides/bg-definition.webp',
     note: 'Az önce saatten rüyamızı izledik. Peki bu özellik yarın hayatımıza girseydi neler değişirdi? Üç adımı sırayla açın. Varsayımımızı elle tutulur kılan şey, saatin üstündeki “Rüyayı izle” düğmesi. Düğmeye kimin basabildiğini sorduğumuz an bugünkü mahremiyet tercihlerimizi konuşmaya başlıyoruz.',
     sources: [
@@ -55,7 +55,7 @@ const lesson: LessonSlide[] = [
   {
     id: 'ab-shift',
     title: 'Sorun çözmekten soru sormaya',
-    time: '02:30–03:30',
+    time: '02:20–03:15',
     bg: './images/slides/bg-ab.webp',
     note: '2. slayttaki geleneksel çalar saat A sütunudur. Ana odağımız spekülatif tasarım; Dunne ve Raby’nin A/B şeması ticari tasarımı reddetmez, B sütunu A’nın yerini almaz, yanında ikinci bir mercek açar. A ve B sütunlarını karşılaştırarak tüketici ile yurttaş, uygulama ile sonuç farkını gösterin.',
     sources: [
@@ -64,11 +64,21 @@ const lesson: LessonSlide[] = [
     ],
   },
   {
+    id: 'design-systems',
+    title: 'Tasarım sistemleri',
+    time: '03:15–04:00',
+    bg: './images/slides/bg-ab.webp',
+    note: 'A/B farkını tek bir karşılaştırma tablosuyla özetleyelim. Reklam tasarımında ürün, hedef kitle ve pazar vardır; ürün tasarımında ürün yerini çözüme bırakır ama hedef kitle ve pazar hâlâ merkezdedir. Spekülatif tasarımda ise ürün ve hedef kitle eksilir; yerini toplum, amaç ve gelecek manzaraları alır.',
+    sources: [
+      { label: 'Ders sentezi · Reklam / Ürün / Spekülatif tasarım matrisi (Tharp & Tharp 2019; Dunne & Raby 2013)', href: SE(7), textAfter: '.' },
+    ],
+  },
+  {
     id: 'umbrella',
     title: 'Spekülatif tasarım nerede?',
-    time: '03:30–04:30',
+    time: '04:00–05:00',
     bg: './images/slides/bg-umbrella.webp',
-    note: 'Bruce ve Stephanie Tharp’ın söylemsel tasarım haritasından uyarladığımız bu 15 yaklaşımlık şemsiyede, her öğe çalar saat örneğimizle karşılaştırılabilir. Önce Eleştirel Tasarım, Tasarım Kurgusu ve Spekülatif Tasarım’a basın; sınıftan merak edilen diğer başlıklara da tıklayabilirsiniz.',
+    note: 'Bruce ve Stephanie Tharp’ın haritasından uyarladım: nesneyle tartışma açan 15 yaklaşım, hepsi aynı çalar saat üzerinden. Spekülatif tasarım bunlardan sadece biri. [Önce Critical Design, Design Fiction, Speculative Design’a bas; sınıf merak ederse diğerlerine geç.]',
     sources: [
       { label: 'Tharp & Tharp (2019), Discursive Design: Critical, Speculative, and Alternative Things, MIT Press, s. 84', href: 'https://mitpress.mit.edu/9780262038980/discursive-design/', textAfter: '. Çalar saat örnekleri ders yorumudur.' },
     ],
@@ -76,7 +86,7 @@ const lesson: LessonSlide[] = [
   {
     id: 'histories',
     title: 'Tek bir köken değil, beş damar',
-    time: '04:30–05:15',
+    time: '05:00–05:45',
     bg: './images/slides/bg-histories.webp',
     note: 'Spekülatif tasarım 1990’larda Londra’da sıfırdan doğmadı. Soldaki beş damara tıklayarak 1960–80’lerin radikal tasarımı ile Colani’nin, gelecek çalışmalarının, bilimkurgu prototiplerinin, kamusal sanatın ve kıt kaynaklı gündelik yaratıcılığın nasıl kesiştiğini gösterin.',
     sources: [
@@ -87,7 +97,7 @@ const lesson: LessonSlide[] = [
   {
     id: 'bridge',
     title: 'Ne fazla normal, ne fazla tuhaf',
-    time: '05:15–06:15',
+    time: '05:45–06:35',
     bg: './images/istanbul/makul.webp',
     note: 'Çalar saat örneğimizde denge kritik: Dunne ve Raby’ye (2013, s. 43) göre bir önerme fazla tuhafsa “sanat” diye elenir, fazla normalse sistem tarafından kolayca yutulur. James Auger’ın “algısal köprü” kavramı ile ders için kurduğumuz Z1–Z2 üretken bandını eğri üzerinde gösterin.',
     sources: [
@@ -98,7 +108,7 @@ const lesson: LessonSlide[] = [
   {
     id: 'receipt',
     title: 'Mahremiyet için ödeme yapar mıydınız?',
-    time: '06:15–07:15',
+    time: '06:35–07:30',
     bg: './images/istanbul/bugun.webp',
     note: 'Canlı sınıf sorusu: Önce el kaldırarak tercih alın. Rota kaydını kapatın ve 60 yolculuk için farkı gösterin. Fişteki “mahremiyet +10 TL” satırı, az sonra göreceğimiz Digicars’ın P5 tarifesindeki mahremiyet fiyatlandırmasından esinlenen bir ders kurgusudur.',
     sources: [
@@ -108,7 +118,7 @@ const lesson: LessonSlide[] = [
   {
     id: 'lenses',
     title: 'Bir fiş, dört bakış açısı',
-    time: '07:15–08:15',
+    time: '07:30–08:25',
     bg: './images/istanbul/bugun.webp',
     note: 'Aynı fişi sırayla dört mercekten okuyun ve sağdaki fişte hangi satırın aydınlandığını gösterin: (1) Spekülatif tasarım “Ya mahremiyet +10 TL olsaydı?” diye sorar. (2) Tasarım kurgusu o dünyanın sıradan belgesini sunar. (3) Söylemsel tasarım toplam bedel üzerinden tartışma başlatır. (4) Eleştirel tasarım rota kaydının neden baştan açık olduğunu sorgular.',
     sources: [
@@ -119,7 +129,7 @@ const lesson: LessonSlide[] = [
   {
     id: 'umk',
     title: 'United Micro Kingdoms',
-    time: '08:15–09:45',
+    time: '08:25–09:50',
     note: 'Fişteki mahremiyet satırı buradaki Digicars’tan esinlenmişti. Sağ alttaki dallanma şemasından dört mikro krallığı sırayla açın (retorik sorular; uzun yanıt beklemeyin). Özellikle Bioliberals’ta biyolojik ve liberal dönüşümün ulaşıma nasıl yansıdığını vurgulayın.',
     sources: [
       { label: 'Dunne & Raby, Speculative Everything (2013), United Micro Kingdoms, s. 173–187', href: SE(184), textAfter: '. Eleştirel sorular ders yorumudur.' },
@@ -127,10 +137,10 @@ const lesson: LessonSlide[] = [
   },
   {
     id: 'futures-cone',
-    title: 'Gelecekler Konisi nedir?',
-    time: '09:45–10:30',
+    title: 'Gelecekler Konisi: geçmiş ve gelecek',
+    time: '09:50–10:45',
     bg: './images/istanbul/mumkun.webp',
-    note: 'İstanbul 2050’ye geçmeden önce Gelecekler Konisi’nin ne olduğunu netleştirelim. Bugünden geleceğe bakarken zaman tek bir çizgi değil, genişleyen bir olasılık konisi gibi açılır. Muhtemel, makul ve mümkün alanlar mevcut bilgiye dayalı beklentiyi gösterir; bilimsel dayanağı olmayan fantezi koninin dışında kalır. Örneğin başlangıçtaki rüya çalar saati fantezi değil “Mümkün” alanındadır: Horikawa vd. (2013, Science) uykudaki görsel imgeleri fMRI ile sınıflandırdı; Takagi ve Nishimoto (2023, CVPR) beyin taramasından görüntü yeniden kurdu — henüz laboratuvar düzeyinde ve kaba çözünürlükte, tam da bu yüzden “Muhtemel” değil “Mümkün”. Kesikli elips olan “Tercih edilen” ise bir değer yargısıdır: “Kimin için arzu edilir ve buna kim karar verir?” (Dunne & Raby, s. 3–5).',
+    note: 'İstanbul 2050’ye geçmeden koniyi netleştirelim. Zaman tek bir çizgi değil, bugünden iki yana açılan bir koni: sağda geleceğe doğru muhtemel, makul ve mümkün alanlar; solda bugünü kuran alternatif geçmişler var. Dayanağı olmayan her şey koninin dışında, fantezide. Rüya saati bence fantezi değil, burada el sallamaya gerek yok: Horikawa vd. (2013, Science) uykuya dalarkenki görsel imgeleri fMRI ile sınıflandırdı; Takagi ve Nishimoto (2023, CVPR) beyin aktivitesinden görüntü yeniden kurdu. Henüz laboratuvarda ve kaba çözünürlükte; o yüzden “Muhtemel” değil, “Mümkün”. Kesikli elips “Tercih edilen” ise bir değer yargısı: kimin için arzu edilir, buna kim karar verir? (Dunne & Raby, s. 3–5)',
     sources: [
       { label: 'Dunne & Raby (2013), PPPP şeması, s. 3–5', href: SE(14), textAfter: ' · ' },
       { label: 'Voros atfı, s. 190, not 3', href: SE(201), textAfter: ' · ' },
@@ -141,8 +151,8 @@ const lesson: LessonSlide[] = [
   {
     id: 'city',
     title: 'İstanbul 2050',
-    time: '10:30–11:45',
-    note: 'Canlı sınıf sorusu: Sınıftan bir kıyı seçmesini isteyin. Hangisini bekliyoruz, hangisinde yaşamak istiyoruz? Kıyı yeşillendiğinde bugün orada yaşayanlar mahallede kalabilecek mi? Başlangıç fotoğrafı günümüz İstanbul’u; dört gelecek görseli Gemini ile üretildi.',
+    time: '10:45–12:00',
+    note: 'Canlı sınıf sorusu: Önce sağdan 2050 olasılıklarını, sonra soldan alternatif geçmiş senaryolarını açın. Bugünkü İstanbul seçtiğimiz geçmişin bir sonucu olduğu gibi, 2050 de bugünkü kararlarımızın sonucu olacak. Başlangıç fotoğrafı günümüz İstanbul’u; geçmiş ve gelecek sahneleri Gemini ile üretildi.',
     sources: [
       { label: 'Dunne & Raby (2013), s. 4–5', href: SE(15), textAfter: ' · ' },
       { label: 'Bugün fotoğrafı: Julien Goettelmann, Unsplash', href: 'https://unsplash.com/photos/oX244DoPdb4', textAfter: '.' },
@@ -151,9 +161,9 @@ const lesson: LessonSlide[] = [
   {
     id: 'colani',
     title: 'Spekülatif tasarım ve biyo-tasarım',
-    time: '11:45–12:30',
+    time: '12:00–12:45',
     bg: './images/projects/colani-car.webp',
-    note: 'Benim bu alanda en çok ilgimi çeken kesişim biyo-tasarım — ama burada gizli bir çelişki var. Dunne ve Raby (s. 28–29), Luigi Colani’yi spekülatif endüstriyel tasarımın öncüsü olarak anar; fakat Colani’nin Ferrari Testa d’Oro gibi heykelsi kıvrımları aslında arzu, hız ve satış üretir (“seksi biçim satar”). Anthony Dunne da 1997 doktora tezinde (Hertzian Tales, s. 30) yüzeysel organik kabukları “biyo-biçim klişesi” diye eleştirir. Canlı biyo-tasarımda ise (Philips Microbial Home, Biocars) mesele satan kıvrımlar değil; büyüyen, beslenen ve günlük bakım emeği isteyen canlı bir döngü kurmaktır.',
+    note: 'Bu alanda beni en çok ilgilendiren kesişim biyo-tasarım. Ama açık konuşmak lazım: Dunne ve Raby (s. 28–29) Luigi Colani’yi spekülatif endüstriyel tasarımın öncüleri arasında sayıyor ve bence bu sessiz bir çelişki. Colani’nin Ferrari Testa d’Oro gibi kıvrımları kadın bedenini andıran, arzu ve hız satan biçimler. Seksi olduğu için satıyor; soru sormuyor, satıyor. Anthony Dunne’ın kendisi de 1997 doktora tezinde (Hertzian Tales, s. 30) bu yüzeysel organik kabukları “biyo-biçim klişesi” diye eleştiriyor. Canlı biyo-tasarımda (Philips Microbial Home, Biocars) mesele kabuğun kıvrımı değil; büyüyen, beslenen, her gün birinin bakımını isteyen bir döngü.',
     sources: [
       { label: 'Dunne & Raby (2013), s. 28–29', href: SE(39), textAfter: ' · ' },
       { label: 'Dunne (1997), Hertzian Tales, s. 30 (bio-form eleştirisi)', href: 'https://researchonline.rca.ac.uk/5943/', textAfter: ' · ' },
@@ -163,9 +173,9 @@ const lesson: LessonSlide[] = [
   {
     id: 'auger-loizeau',
     title: 'James Auger ve Jimmy Loizeau',
-    time: '12:30–13:15',
+    time: '12:45–13:30',
     bg: './images/slides/bg-definition.webp',
-    note: 'Sırada ikisinin de tasarımcısı olan iki isim var: James Auger ve Jimmy Loizeau (Royal College of Art, Londra). 2001’de Audio Tooth Implant’ı, 2009’da biyo-enerjili Flypaper Robotic Clock’u tasarladılar. Kemik iletimi hissini göstermek için ziyaretçilere küçük bir çubuğu ısırtıyorlardı; Time dergisi işi 2002’nin en iyi icatları arasında andı.',
+    note: 'Sıradaki iki nesnenin tasarımcıları aynı ikili: James Auger ve Jimmy Loizeau (Royal College of Art, Londra). 2001’de Audio Tooth Implant’ı, 2009’da biyo-enerjili Flypaper Robotic Clock’u tasarladılar. Kemik iletimi hissini göstermek için ziyaretçilere küçük bir çubuğu ısırtıyorlardı; Time dergisi işi 2002’nin en iyi icatları arasında andı.',
     sources: [
       { label: 'Auger (2012), Why Robot? (RCA PhD)', href: 'https://researchonline.rca.ac.uk/1660/', textAfter: ' · ' },
       { label: 'Auger (2013), Digital Creativity', href: 'https://doi.org/10.1080/14626268.2013.767276', textAfter: '.' },
@@ -174,7 +184,7 @@ const lesson: LessonSlide[] = [
   {
     id: 'clock',
     title: 'Bir saatin çalışması için kaç sinek feda ederdiniz?',
-    time: '13:15–14:15',
+    time: '13:30–14:30',
     note: 'İlk saatimiz rüyayı kaydediyordu; bu biyo-mekanik saat sinekle besleniyor. Sağ alttan Tuzak, Saat ve Tartışma düğmelerine bastıkça 3B kamera nesnenin etrafında gezip şeridi, yakıt hücresini ve yeşil 05:45 ekranını gösterir; Fotoğraf ile özgün kareye geçebilirsiniz. Retorik soru: Sinekleri uzaklaştırmakla enerji için yakalamak arasındaki fark nedir?',
     sources: [
       { label: 'Auger–Loizeau, Flypaper Robotic Clock (2009), Dunne & Raby (2013), s. 50', href: SE(61), textAfter: '.' },
@@ -183,7 +193,7 @@ const lesson: LessonSlide[] = [
   {
     id: 'home',
     title: 'Bu evde ne değişmiş?',
-    time: '14:15–15:00',
+    time: '14:30–15:15',
     note: 'Önce salondaki bir ayrıntıyı tarif etmelerini isteyin. Sağ alttan Gazete ve Mutfak karelerine geçin. Superflux’ın kurguladığı Londra dairesi 2050 civarında geçiyor; yerleştirmedeki bitki yetiştirme düzenekleri gerçekten çalışıyordu — spekülatif tasarım ile biyo-tasarımın gündelik hayattaki somut kesişimi.',
     sources: [
       { label: 'Superflux, Mitigation of Shock (London), 2017–2019', href: 'https://superflux.in/work/mitigation-of-shock/', textAfter: '.' },
@@ -192,7 +202,7 @@ const lesson: LessonSlide[] = [
   {
     id: 'fan',
     title: 'Fan bozulursa ne olur?',
-    time: '15:00–15:45',
+    time: '15:15–16:00',
     bg: './images/projects/kitchen.jpg',
     note: 'Önce ilk sonucu alın, sonra onun sonucunu sorun. Canlı bir sistem evde bozulduğunda bakım emeği hemen geçim sorusuna bağlanır. Bu olasılık zinciri bizim sınıf yorumumuz.',
     sources: [
@@ -203,7 +213,7 @@ const lesson: LessonSlide[] = [
   {
     id: 'tooth',
     title: 'Kulaklığınızı dişinize taktırır mıydınız?',
-    time: '15:45–16:45',
+    time: '16:00–17:00',
     note: 'Sağ alttan Ses, Maket ve Kurgu düğmelerine basarak 3B kameranın saydam dişin köklerinden çipine doğru yakınlaşmasını izleyin; Fotoğraf ile 2001 maketine geçebilirsiniz. Tanıtım materyali ve MIBEC şirketi de kurgunun parçasıydı.',
     sources: [
       { label: 'Auger–Loizeau, Audio Tooth Implant (2001–2002)', href: 'https://doi.org/10.1080/14626268.2013.767276', textAfter: '. Türkçe araştırma raporu §5.1 etik kenar notu.' },
@@ -212,9 +222,9 @@ const lesson: LessonSlide[] = [
   {
     id: 'hoax',
     title: 'İnandırmak mı, kandırmak mı?',
-    time: '16:45–17:15',
+    time: '17:00–17:35',
     bg: './images/slides/bg-ab.webp',
-    note: 'Audio Tooth Implant basında gerçek sanıldığında kurgu sinyalinin kaybolduğu görüldü. Dunne ve Raby (s. 94) izleyiciyi kandırmanın “hile” olduğunu savunur (bu eşleştirme ders yorumumuzdur; kitap Audio Tooth’u anmaz). Ama burada kendilerine şu karşı soruyu sorabiliriz: Üretim hattına hiç giremeyecek maketleri kusursuz ürün fotoğrafı gibi sunmak da kibarca bir kandırmaca değil mi? Blythe vd. (2016) tam da bu parlak maket estetiğinin gerçek kısıtları gizleyebildiğini eleştirir; Dunne ve Raby ise Kendall Walton’a yaslanarak nesnenin mühendislik prototipi değil, gönüllü bir düşünce deneyi (make-believe) olduğunu savunur.',
+    note: 'Audio Tooth Implant basında gerçek sanıldığında kurgu olduğu anlaşılmaz hale geldi. Dunne ve Raby (s. 94) izleyiciyi kandırmayı “hile” sayıyor (bu eşleştirme benim yorumum; kitap Audio Tooth’u anmıyor). Bence burada fazla kibarlar. Üretim hattına hiç giremeyecek, fiziksel olarak çalışması mümkün olmayan bir maketi kusursuz ürün fotoğrafı gibi sunmak da bir hile. Blythe vd. (2016) bu parlak maket estetiğinin gerçek kısıtları gizleyebildiğini söylüyor; Dunne ve Raby ise Kendall Walton’a dayanarak bunun mühendislik prototipi değil, bilerek katıldığımız bir düşünce deneyi (make-believe) olduğunu savunuyor. [Sınıfa: Siz hangisine yakınsınız?]',
     sources: [
       { label: 'Dunne & Raby (2013), make-believe ve aldatmaca sınırı, s. 90–96', href: SE(101), textAfter: ' · ' },
       { label: 'Coulton vd. (2016)', href: 'https://doi.org/10.21606/drs.2016.148', textAfter: ' · ' },
@@ -224,7 +234,7 @@ const lesson: LessonSlide[] = [
   {
     id: 'growth',
     title: 'Ya ürünler bitkilerin içinde yetişseydi?',
-    time: '17:15–18:00',
+    time: '17:35–18:15',
     bg: './images/projects/biocar.png',
     note: 'Spekülatif tasarım ile biyo-tasarımın en güçlü örneklerinden biri: Alexandra Daisy Ginsberg ve Sascha Pohflepp’in Growth Assembly (2009) işi (çizimler: Sion Ap Tomos). Sentetik biyolojiyle endüstriyel parçaların fabrikada değil bitkilerin içinde yetiştiği bir dünya kurgulanır. Üretim tarıma dönüştüğünde tohumun, patentin ve karar yetkisinin kime ait olacağını sorun.',
     sources: [
@@ -235,9 +245,9 @@ const lesson: LessonSlide[] = [
   {
     id: 'critique',
     title: 'Kimin bugünü, kimin gelecek şoku?',
-    time: '18:00–18:45',
+    time: '18:15–19:00',
     bg: './images/projects/newspaper.jpg',
-    note: 'Kısa içerik notu: Bu iş kıtlık ve gıda güvencesizliği üzerine; tartışmaya katılım isteğe bağlıdır. Burton ve Nitta’nın Republic of Salivation (2010–2011) işi ile Luiza Prado ve Pedro Oliveira’nın (2015) itirazını zaman ekseni üzerinde karşılaştırın. Eleştiriyi gizli bir doğru yanıt değil, konumlanmış bir argüman olarak sunun.',
+    note: 'Kısa içerik notu: Bu iş kıtlık ve gıda güvencesizliği üzerine; tartışmaya katılım isteğe bağlı. Burton ve Nitta’nın Republic of Salivation (2010–2011) işi ile Luiza Prado ve Pedro Oliveira’nın (2015) itirazını zaman ekseni üzerinde karşılaştırın. [Bunu doğru cevap diye sunmuyorum.] Prado ve Oliveira belli bir yerden konuşuyor; bence gücü tam da burada.',
     sources: [
       { label: 'Burton & Nitta, Republic of Salivation (2010–2011)', href: 'https://we-make-money-not-art.com/after_agri/', textAfter: ' · ' },
       { label: 'Prado & Oliveira (2015), Futuristic Gizmos, Conservative Ideals', href: 'https://modesofcriticism.org/futuristic-gizmos-conservative-ideals/', textAfter: '.' },
@@ -246,7 +256,7 @@ const lesson: LessonSlide[] = [
   {
     id: 'plural',
     title: 'Başka gelenekler, başka sorular',
-    time: '18:45–19:30',
+    time: '19:00–19:45',
     bg: './images/slides/bg-umbrella.webp',
     note: 'Bu üç çalışma Birleşik Krallık spekülatif tasarımının devamı değil, kendi kavramlarından yola çıkan ayrı düşünce gelenekleridir. Her birini derste gördüğümüz bir nesneye bağlayın: rüya verisi (IP//AI), çok kişilik bisiklet (Remote Access) ve çalar saatin zaman standardı (Time Zone Protocols).',
     sources: [
@@ -258,9 +268,9 @@ const lesson: LessonSlide[] = [
   {
     id: 'access',
     title: 'Rüyamı kim izleyebilir?',
-    time: '19:30–20:15',
+    time: '19:45–20:30',
     bg: './images/slides/bg-alarm.webp',
-    note: 'Canlı sınıf sorusu: Hocamın sorusuna döndüğümde ilk aklıma gelen şey unutmak istemediğim bir rüyayı saklamak oldu. Nörobilimde fMRI tabanlı görsel çözümleme (Horikawa vd., 2013; Takagi & Nishimoto, 2023) bu soruyu artık yalnızca bilimkurgu olmaktan çıkarıyor. Peki rüyamda siz de varsınız ve ben bunu sınıfta gösterirsem? İki seçeneği de deneyip sağdaki paylaşım kartını gösterin. Bu bir arayüz kurgusu, hiçbir şeyi kaydetmiyor.',
+    note: 'Canlı sınıf sorusu: Hocamın sorusuna döndüğümde ilk aklıma gelen şey unutmak istemediğim bir rüyayı saklamak oldu. Bu artık sadece bilimkurgu değil: fMRI ile görsel imgeler kaba da olsa okunabiliyor (Horikawa vd., 2013; Takagi & Nishimoto, 2023). Peki rüyamda siz de varsınız ve ben bunu sınıfta gösterirsem? [İki seçeneği de deneyip sağdaki paylaşım kartını göster; hiçbir veri kaydedilmez.]',
     sources: [
       { label: 'Horikawa vd. (2013), Science', href: 'https://doi.org/10.1126/science.1234330', textAfter: ' · ' },
       { label: 'Takagi & Nishimoto (2023), CVPR', href: 'https://doi.org/10.1109/CVPR52729.2023.01389', textAfter: '. Paylaşım kartı ders kurgusudur.' },
@@ -269,7 +279,7 @@ const lesson: LessonSlide[] = [
   {
     id: 'workshop',
     title: 'Bu rüya kimin?',
-    time: '20:15–24:00',
+    time: '20:30–24:00',
     bg: './images/istanbul/tercih.webp',
     note: 'Önce ekrandaki rıza notunu okuyun: kelimeler sınıfta görünecek ve yapay zekâ görsel aracına gidecek, kimse kişisel bilgi yazmasın. Sınıfı aç düğmesi atölyeyi ayrı sayfada açar. Zaman daralırsa örneği açın. Quiz ve Blooket ayrı sayfalardadır; ders sonrası paylaşılabilir.',
   },
@@ -278,7 +288,7 @@ const lesson: LessonSlide[] = [
     title: 'Saat yarın satışa çıksa…',
     time: '24:00–25:00',
     bg: './images/slides/bg-cover.webp',
-    note: '24. dakikada açın. Canlı oylama: Önce el kaldırarak oylayın, sonra bir kişinin gerekçesini dinleyin. Başlangıçtaki çalar saate tek bir “Ya … olsaydı?” düğmesi ekledik. Biyo-tasarımdan rüya kaydına kadar o küçük soruyu sorduğumuz her an, aslında nasıl bir dünyada yaşamak istediğimizi konuşuyoruz.',
+    note: '24. dakikada açın. Canlı oylama: Önce el kaldırarak oylayın, sonra bir kişinin gerekçesini dinleyin. Bir çalar saate tek bir düğme ekledik, hepsi bu. Ama o küçük “Ya … olsaydı?” sorusunu her sorduğumuzda aslında şunu konuşuyoruz: nasıl bir dünyada yaşamak istiyoruz?',
   },
 ]
 
@@ -296,7 +306,7 @@ const concept = ref(0)
 const concepts = [
   ['01', 'Varsayım', 'Spekülatif tasarım önce bugünün olağan bir kuralını değiştirir ve “Ya … olsaydı?” diye sorar.', 'Ya rüyalarımızı kaydedebilseydik?'],
   ['02', 'Nesne', 'Bu soyut soruyu elle tutulur bir gündelik nesneye ve deneyime çevirir.', 'Çalar saatte yeni bir düğme var: “Rüyayı izle.”'],
-  ['03', 'Sonuç', 'Nesneye dokunduğumuz an, o dünyada yaşamanın toplumsal ve etik sonuçlarını tartışmaya açar.', 'Aynı odada uyuyan biri de o düğmeye basabilir mi?'],
+  ['03', 'Sonuç', 'Nesneye dokunduğumuz an, o dünyada yaşamanın toplumsal ve etik sonuçları masaya gelir.', 'Aynı odada uyuyan biri de o düğmeye basabilir mi?'],
 ]
 const abMode = ref<'a' | 'b'>('b')
 const abPairs: Array<[string, string]> = [
@@ -304,6 +314,27 @@ const abPairs: Array<[string, string]> = [
   ['Tüketici için', 'Yurttaş için'],
   ['Uygulamalar tasarlamak', 'Sonuçları tasarlamak'],
   ['Mevcut dünyayı onaylar', 'Başka dünyalar sorar'],
+]
+const systemIdx = ref(2)
+const designSystems = [
+  {
+    name: 'Reklam tasarımı',
+    cols: ['Ürün', 'Hedef kitle', 'Pazar', 'Hedef'],
+    out: 'İletişim stratejileri',
+    note: 'Var olan ürünü belirli hedef kitleye ve pazara satacak ikna stratejileri kurar.',
+  },
+  {
+    name: 'Ürün tasarımı',
+    cols: ['×', 'Hedef kitle', 'Pazar', 'Hedef'],
+    out: 'Tasarım odaklı düşünme',
+    note: 'Ürünün kendisi sorgulanabilir ama kullanıcı ve pazar hâlâ çözüm odaklı merkezdedir.',
+  },
+  {
+    name: 'Spekülatif tasarım',
+    cols: ['×', '×', 'Toplum', 'Amaç'],
+    out: 'Gelecek manzaraları / senaryolar',
+    note: 'Ürün ve hedef kitle yerine toplumu ve amacı merkeze alır; tartışılacak gelecek senaryoları üretir.',
+  },
 ]
 const historyIdx = ref(0)
 const histories = [
@@ -322,16 +353,17 @@ const bridgeStops = [
 ]
 const coneIdx = ref(3)
 const coneLayers = [
-  ['Mümkün', 'Beklenti · Mevcut bilimsel bilgiyle olanaklı olanlar. Örn: fMRI görsel çözümleme çalışmaları rüya saatini fanteziden “Mümkün” alanına taşır (Horikawa vd., 2013; Takagi & Nishimoto, 2023).'],
+  ['Mümkün', 'Beklenti · Mevcut bilimsel bilgiyle olanaklı olanlar. fMRI ile uykuya dalarkenki imgeler kaba da olsa okunabiliyor; rüya saati bu yüzden fantezi değil, “Mümkün” (Horikawa vd., 2013; Takagi & Nishimoto, 2023).'],
   ['Makul', 'Beklenti · İnandırıcı bir toplumsal ve teknik değişim zinciriyle açıklanabilenler.'],
   ['Muhtemel', 'Beklenti · Mevcut gidişat sürerse gerçekleşmesi beklenen dar alan.'],
-  ['Tercih edilen', 'Değer yargısı · Kimin için arzu edilir, buna kim karar verir? (Dunne & Raby, s. 4)'],
+  ['Tercih edilen', 'Değer yargısı · Kimin için arzu edilir, buna kim karar verir? (Dunne & Raby, s. 4–5)'],
+  ['Alternatif geçmiş', 'Karşı-olgusal tarih · Geçmişteki kararlar başka türlü verilseydi bugün hangi normalin içinde yaşıyor olurduk?'],
 ]
 const colaniIdx = ref(1)
 const colaniStages = [
   ['Kutu', 'Ortogonal endüstriyel muhafaza', 'Düz yüzeyler ve dik açılar, nesneyi kapalı mekanik bir araç olarak kodlar.'],
-  ['Colani eğrisi', 'Luigi Colani · Ferrari Testa d’Oro (1989) · Canon T90 (1986)', 'Arzu ve hız üreten biyomorfik kıvrımlar satışı hedefler; Dunne (1997, s. 30) bu yüzeyi “biyo-biçim klişesi” diye eleştirir.'],
-  ['Canlı döngü', 'Canlı biyo-tasarım · Philips Microbial Home (2011)', 'Satan biçim yerine metabolik süreç: nesne artık büyüyen, beslenen ve günlük bakım emeği isteyen canlı bir sisteme dönüşür.'],
+  ['Colani eğrisi', 'Luigi Colani · Ferrari Testa d’Oro (1989) · Canon T90 (1986)', 'Kıvrımlar soru sormuyor, satıyor: arzu, hız, beden. Dunne (1997, s. 30) buna “biyo-biçim klişesi” diyor.'],
+  ['Canlı döngü', 'Canlı biyo-tasarım · Philips Microbial Home (2011)', 'Satan kabuk yerine yaşayan bir döngü: nesne büyüyor, besleniyor ve her gün birinin bakımını istiyor.'],
 ]
 const augerIdx = ref(0)
 const augerItems = [
@@ -349,8 +381,8 @@ const growthStages = [
 const critiqueIdx = ref(0)
 const critiqueTabs = [
   ['Önerme', 'Burton ve Nitta · Republic of Salivation (2010–2011)', 'Devletin gıdayı yapılan emeğe göre karneyle dağıttığı bir kıtlık düzeni kurgular.'],
-  ['İtiraz', 'Luiza Prado ve Pedro Oliveira (2015)', 'Mevcut küresel eşitsizliklerin Batı için yeni bir distopya şoku gibi sunulmasını eleştirir.'],
-  ['Soru', 'Konumlanmış okuma', 'Bir coğrafyanın bugünkü gerçeği, ne zaman bir başkasının gelecek uyarısına dönüşür?'],
+  ['İtiraz', 'Luiza Prado ve Pedro Oliveira (2015)', 'Dünyanın bir kısmında bugün yaşanan kıtlığın Batı için “yeni bir distopya” gibi sahnelenmesine itiraz eder.'],
+  ['Soru', 'Nereden bakıyoruz?', 'Bir coğrafyanın bugünkü gerçeği, ne zaman bir başkasının gelecek uyarısına dönüşür?'],
 ]
 const pluralIdx = ref<number | null>(null)
 const pluralTraditions = [
@@ -359,14 +391,14 @@ const pluralTraditions = [
     label: 'İlişki',
     title: 'Indigenous Protocol and AI',
     meta: 'Lewis ve katkı sunanlar (2020)',
-    linkText: 'Rüya kaydı kimin verisi? Akrabalık, toprak ve veri egemenliği ticari kontrol listelerini aşar.',
+    linkText: 'Rüya kaydı kimin verisi? Burada cevap akrabalıktan, topraktan, veri egemenliğinden geçiyor; şirketin “onayla” kutusundan değil.',
   },
   {
     key: 'acc',
     label: 'Erişim',
     title: 'Remote Access',
     meta: 'Critical Design Lab',
-    linkText: 'Çok kişilik bisikletteki erişim sorusunu, ortaklaşa üretilen bir bakım emeği olarak kurar.',
+    linkText: 'Çok kişilik bisiklette pedal çeviremeyen biri ne olacak? Erişimi birlikte örülen bir bakım işi olarak düşünür.',
   },
   {
     key: 'time',
@@ -459,7 +491,7 @@ function endSwipe(event: TouchEvent) {
   if (Math.abs(dx) > Math.max(70, Math.abs(dy))) move(dx < 0 ? 1 : -1)
 }
 function resetStates() {
-  concept.value = 0; abMode.value = 'b'; historyIdx.value = 0; bridge.value = 1
+  concept.value = 0; abMode.value = 'b'; systemIdx.value = 2; historyIdx.value = 0; bridge.value = 1
   coneIdx.value = 3; colaniIdx.value = 1; augerIdx.value = 0; hoaxMode.value = 1
   growthIdx.value = 0; critiqueIdx.value = 0; pluralIdx.value = null
   shared.value = false; example.value = false; choice.value = ''
@@ -566,7 +598,7 @@ onBeforeUnmount(() => {
 
         <template v-if="slide.id === 'cover'">
           <p class="statement">Her şey tek bir soruyla başlar: <strong>Ya … olsaydı?</strong></p>
-          <p class="poetic-sub">Gündelik nesnelerin, olası geleceklerin ve biyo-tasarımın kesişiminde olası dünyaları düşünmek.</p>
+          <p class="poetic-sub">Bir çalar saatten, bir sinek kapanından, bitkide yetişen parçalardan başka dünyalar düşünmek.</p>
           <hr class="cover-rule" />
           <small class="meta-line">{{ COURSE_META.institution }} · {{ COURSE_META.course }} · {{ COURSE_META.term }} · {{ COURSE_META.week }} · {{ COURSE_META.studentNo }}</small>
           <small>→ Başla · N Konuşmacı notları · F Tam ekran</small>
@@ -600,6 +632,25 @@ onBeforeUnmount(() => {
           <small>B, A’nın yerini almaz; yanında ikinci bir mercek açar. · Dunne ve Raby (2013), s. vi–vii’deki A/B şemasından uyarlandı</small>
         </template>
 
+        <template v-else-if="slide.id === 'design-systems'">
+          <p>Üründen ve hedef kitleden çıkıp toplumu ve amacı merkeze aldığımızda tasarımın çıktısı da değişir.</p>
+          <div class="sys-table" role="group" aria-label="Tasarım sistemleri karşılaştırması">
+            <div class="sys-head" aria-hidden="true">
+              <span>Yaklaşım</span><span>Nesne</span><span>Kitle</span><span>Bağlam</span><span>Odak</span><span>Çıktı</span>
+            </div>
+            <button v-for="(row, i) in designSystems" :key="row.name" type="button" class="sys-row"
+              :aria-pressed="systemIdx === i" @click="systemIdx = i">
+              <strong>{{ row.name }}</strong>
+              <span v-for="(c, ci) in row.cols" :key="ci" :class="{ muted: c === '×' }">{{ c }}</span>
+              <span class="sys-out">→ {{ row.out }}</span>
+            </button>
+          </div>
+          <div class="reading quote-bar" aria-live="polite">
+            <div :key="systemIdx"><strong>{{ designSystems[systemIdx].name }} → {{ designSystems[systemIdx].out }}</strong><p>{{ designSystems[systemIdx].note }}</p></div>
+          </div>
+          <small>Tasarım sistemleri çerçevesi · Reklam / Ürün / Spekülatif tasarım karşılaştırması · Ders sentezi</small>
+        </template>
+
         <template v-else-if="slide.id === 'histories'">
           <div class="tributaries">
             <div class="trib-buttons">
@@ -623,7 +674,7 @@ onBeforeUnmount(() => {
 
         <template v-else-if="slide.id === 'bridge'">
           <p>Fazla tuhafsa sanat diye elenir; fazla normalse sistem tarafından kolayca yutulur.</p>
-          <svg class="bridge-svg" viewBox="0 0 960 156" role="group" aria-label="Anlamsal gradyan eğrisi">
+          <svg class="bridge-svg" viewBox="0 0 960 156" role="group" aria-label="Normalden tuhafa eğri">
             <rect x="295" y="14" width="370" height="122" fill="rgb(129 225 250 / 14%)" />
             <line x1="295" y1="14" x2="295" y2="136" stroke="#81e1fa" stroke-dasharray="4 4" stroke-width="1.5" />
             <line x1="665" y1="14" x2="665" y2="136" stroke="#81e1fa" stroke-dasharray="4 4" stroke-width="1.5" />
@@ -639,7 +690,7 @@ onBeforeUnmount(() => {
           </svg>
           <div class="track">
             <input type="range" min="0" max="3" v-model.number="bridge"
-              aria-label="Anlamsal gradyan konumu" :aria-valuetext="bridgeStops[bridge].code" />
+              aria-label="Eğri üzerindeki konum" :aria-valuetext="bridgeStops[bridge].code" />
             <div class="stops">
               <button v-for="(s, i) in bridgeStops" :key="s.code" type="button"
                 :style="{ '--i': i, '--n': bridgeStops.length - 1 }"
@@ -675,27 +726,38 @@ onBeforeUnmount(() => {
         </template>
 
         <template v-else-if="slide.id === 'futures-cone'">
-          <p>Bugünden ileriye bakarken zaman tek bir çizgi değil, genişleyen bir olasılık konisidir. İç içe alanlar beklentiyi, kesikli elips ise değer yargısını gösterir; koninin dışı fantezidir.</p>
-          <svg class="cone-svg" viewBox="0 0 760 228" role="group" aria-label="Gelecekler Konisi şeması">
-            <text x="645" y="16" text-anchor="middle" class="fantasy-lbl">Fantezi (koni dışı)</text>
+          <p>Zaman çizgisi tek yönlü değildir: sağda bugünden açılan gelecek olasılıkları, solda ise bugünü kuran alternatif geçmişler uzanır.</p>
+          <svg class="cone-svg" viewBox="0 0 880 232" role="group" aria-label="Çift yönlü Geçmiş ve Gelecekler Konisi şeması">
+            <line x1="76" y1="22" x2="804" y2="22" stroke="rgb(255 255 255 / 35%)" stroke-width="1.2" />
+            <text x="150" y="15" text-anchor="middle" class="axis-lbl">← Alternatif geçmiş</text>
+            <text x="440" y="15" text-anchor="middle" class="origin-lbl">Şimdi</text>
+            <text x="730" y="15" text-anchor="middle" class="axis-lbl">Gelecekler →</text>
+            <text x="844" y="31" text-anchor="end" class="fantasy-lbl">Fantezi (koni dışı)</text>
+            <g role="button" tabindex="0" aria-label="Alternatif geçmiş" :aria-pressed="coneIdx === 4" :class="{ active: coneIdx === 4 }" @click="coneIdx = 4" @keydown.enter.prevent="coneIdx = 4">
+              <path d="M 440 124 L 34 36 V 212 Z" />
+              <path d="M 440 124 L 34 68 V 180 Z" stroke-dasharray="4 4" />
+              <path d="M 440 124 L 34 98 V 150 Z" stroke-dasharray="4 4" />
+              <text x="116" y="116" text-anchor="middle">Alternatif</text>
+              <text x="116" y="138" text-anchor="middle">geçmiş</text>
+            </g>
             <g role="button" tabindex="0" aria-label="Mümkün" :aria-pressed="coneIdx === 0" :class="{ active: coneIdx === 0 }" @click="coneIdx = 0" @keydown.enter.prevent="coneIdx = 0">
-              <path d="M 30 118 L 720 26 V 210 Z" />
-              <text x="645" y="54" text-anchor="middle">Mümkün</text>
+              <path d="M 440 124 L 846 36 V 212 Z" />
+              <text x="794" y="66" text-anchor="middle" class="cone-lbl-sm">Mümkün</text>
             </g>
             <g role="button" tabindex="0" aria-label="Makul" :aria-pressed="coneIdx === 1" :class="{ active: coneIdx === 1 }" @click="coneIdx = 1" @keydown.enter.prevent="coneIdx = 1">
-              <path d="M 30 118 L 720 60 V 176 Z" />
-              <text x="645" y="84" text-anchor="middle">Makul</text>
+              <path d="M 440 124 L 846 68 V 180 Z" />
+              <text x="794" y="92" text-anchor="middle" class="cone-lbl-sm">Makul</text>
             </g>
             <g role="button" tabindex="0" aria-label="Muhtemel" :aria-pressed="coneIdx === 2" :class="{ active: coneIdx === 2 }" @click="coneIdx = 2" @keydown.enter.prevent="coneIdx = 2">
-              <path d="M 30 118 L 720 92 V 144 Z" />
-              <text x="645" y="124" text-anchor="middle">Muhtemel</text>
+              <path d="M 440 124 L 846 98 V 150 Z" />
+              <text x="794" y="129" text-anchor="middle" class="cone-lbl-sm">Muhtemel</text>
             </g>
             <g role="button" tabindex="0" aria-label="Tercih edilen" :aria-pressed="coneIdx === 3" :class="{ active: coneIdx === 3 }" @click="coneIdx = 3" @keydown.enter.prevent="coneIdx = 3">
-              <ellipse cx="315" cy="100" rx="118" ry="38" stroke-dasharray="6 4" />
-              <text x="315" y="106" text-anchor="middle">Tercih edilen</text>
+              <ellipse cx="628" cy="105" rx="90" ry="33" stroke-dasharray="6 4" />
+              <text x="628" y="111" text-anchor="middle">Tercih edilen</text>
             </g>
-            <circle cx="30" cy="118" r="6" fill="#80efbe" />
-            <text x="30" y="146" text-anchor="middle" class="origin-lbl">Bugün</text>
+            <circle cx="440" cy="124" r="7" fill="#80efbe" />
+            <text x="440" y="154" text-anchor="middle" class="origin-lbl">Bugün</text>
           </svg>
           <div class="reading quote-bar" aria-live="polite">
             <div :key="coneIdx"><strong>{{ coneLayers[coneIdx][0] }}</strong><p>{{ coneLayers[coneIdx][1] }}</p></div>
@@ -704,7 +766,7 @@ onBeforeUnmount(() => {
         </template>
 
         <template v-else-if="slide.id === 'colani'">
-          <p>“Ya … olsaydı?” sorusu canlı malzemeyle buluştuğunda tasarım biçimden metabolik döngüye geçer.</p>
+          <p>“Ya … olsaydı?” canlı malzemeye değdiğinde mesele artık kabuğun şekli değil, içinde neyin yaşadığı.</p>
           <div class="morph-row">
             <button v-for="([name], i) in colaniStages" :key="name" type="button" class="morph-btn"
               :aria-pressed="colaniIdx === i" @click="colaniIdx = i">
@@ -777,10 +839,10 @@ onBeforeUnmount(() => {
                 <circle cx="232" cy="28" r="10" fill="currentColor" />
               </svg>
               <strong>Gönüllü kurgu (<span lang="en">Make-believe</span>)</strong>
-              <p>Nesne inandırıcı görünür ama kurgu olduğunu sezdirir. İzleyici düşünce deneyine bilerek ve özgürce katılır.</p>
+              <p>Nesne inandırıcı görünür ama kurgu olduğunu sezdirir. İzleyici oyuna bilerek katılır.</p>
             </button>
           </div>
-          <p class="counter-q"><strong>Karşı soru:</strong> Üretim hattına giremeyecek maketleri kusursuz ürün fotoğrafı gibi sunmak da kibarca bir kandırmaca değil mi?</p>
+          <p class="counter-q"><strong>Karşı soru:</strong> Üretim hattına giremeyecek bir maketi kusursuz ürün fotoğrafıyla sunmak, kibarca yapılmış bir hile değil mi?</p>
           <small>Dunne ve Raby (2013), s. 90–96 · Kendall Walton · Blythe vd. (2016) · Ders yorumu</small>
         </template>
 
@@ -823,11 +885,11 @@ onBeforeUnmount(() => {
           <div class="reading" aria-live="polite">
             <div :key="critiqueIdx"><strong>{{ critiqueTabs[critiqueIdx][1] }}</strong><p>{{ critiqueTabs[critiqueIdx][2] }}</p></div>
           </div>
-          <small>Eleştiri gizli bir doğru yanıt değil, konumlanmış bir argümandır. · Prado ve Oliveira (2015)</small>
+          <small>Eleştiri gizli doğru cevap değil; belli bir yerden, belli bir hayattan konuşan bir itiraz. · Prado ve Oliveira (2015)</small>
         </template>
 
         <template v-else-if="slide.id === 'plural'">
-          <p>Kendi kavramlarından yola çıkan üç ayrı düşünce geleneği — derste gördüğümüz nesnelere doğrudan bağlanır.</p>
+          <p>Bu üçü Birleşik Krallık spekülatif tasarımının devamı değil; kendi sorularını kendi kavramlarıyla soruyorlar. Üçü de bizim nesnelerimize dokunuyor.</p>
           <div class="triptych">
             <button v-for="(t, i) in pluralTraditions" :key="t.key" type="button" class="trip-col"
               :class="{ dim: pluralIdx !== null && pluralIdx !== i }"
@@ -964,7 +1026,7 @@ onBeforeUnmount(() => {
         </svg>
         <dl>
           <div><dt>Görünürlük</dt><dd>{{ shared ? 'Tüm sınıf' : 'Yalnızca ben' }}</dd></div>
-          <div><dt>Kayıttaki kişiler</dt><dd>Sen + 1 kişi</dd></div>
+          <div><dt>Kayıttaki kişiler</dt><dd>Ben + siz</dd></div>
           <div><dt>Onay</dt><dd>{{ shared ? 'Tek taraflı' : 'Yerel kilit' }}</dd></div>
         </dl>
       </div>
@@ -1144,6 +1206,27 @@ button { font-size: max(.76em, 15px); border-radius: 0; padding: .55em .85em; mi
 .ab-list dt, .ab-list dd { margin: 0; text-align: left; color: #8fa3b8; }
 .ab-list .active { color: #fff; font-weight: 700; }
 
+/* Slide 5 Design Systems comparison */
+.sys-table { display: grid; gap: .38rem; width: 100%; }
+.sys-head, .sys-row {
+  display: grid; grid-template-columns: 12.2rem 4.6rem 7.6rem 5.4rem 5rem 1fr; gap: .7rem; align-items: center; text-align: left; width: 100%;
+}
+.sys-head {
+  font: 600 .72rem/1.2 var(--font-mono); color: #8fa3b8; text-transform: uppercase; letter-spacing: .06em; padding: 0 .85rem .25rem;
+}
+.sys-row {
+  padding: .65em .85em; border: 1px solid rgb(255 255 255 / 22%); background: rgb(10 15 22 / 64%);
+  color: #e2edf8; font: 400 .88rem/1.25 var(--font-mono); border-radius: 0;
+}
+.sys-row strong { color: #fff; font-weight: 700; }
+.sys-row .muted { color: #6e8399; }
+.sys-row .sys-out { color: #81e1fa; font-weight: 600; }
+.sys-row:hover:not([aria-pressed="true"]) { background: rgb(255 255 255 / 12%); color: #fff; }
+.sys-row[aria-pressed="true"] { background: #80efbe; border-color: #80efbe; color: #081117; }
+.sys-row[aria-pressed="true"] strong,
+.sys-row[aria-pressed="true"] .sys-out { color: #081117; }
+.sys-row[aria-pressed="true"] .muted { color: #214e41; }
+
 /* Slide 6 Five tributaries SVG */
 .tributaries { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.5vw; }
 .trib-buttons { display: grid; gap: .32em; }
@@ -1167,16 +1250,18 @@ button { font-size: max(.76em, 15px); border-radius: 0; padding: .55em .85em; mi
 .bridge-node circle.active { fill: #80efbe; stroke: #80efbe; }
 .bridge-node:focus-visible circle { stroke: #81e1fa; stroke-width: 4; }
 
-/* Slide 11 Futures cone SVG */
-.cone-svg { width: 100%; max-height: 27vh; display: block; }
+/* Slide 12 Mirrored Past/Futures cone SVG */
+.cone-svg { width: 100%; max-height: 28vh; display: block; }
 .cone-svg g { cursor: pointer; outline: none; }
 .cone-svg path, .cone-svg ellipse { fill: rgb(12 18 26 / 74%); stroke: rgb(255 255 255 / 72%); stroke-width: 1.4; }
 .cone-svg g:hover path, .cone-svg g:hover ellipse { fill: rgb(255 255 255 / 16%); }
 .cone-svg g.active path, .cone-svg g.active ellipse { fill: #80efbe; stroke: #fff; }
-.cone-svg text { font: 600 16px var(--font-mono); fill: #fff; }
+.cone-svg text { font: 600 15px var(--font-mono); fill: #fff; }
+.cone-svg text.cone-lbl-sm { font-size: 13.5px; }
 .cone-svg g.active text { fill: #081117; }
-.origin-lbl { font: 600 14px var(--font-mono); fill: #80efbe; }
-.fantasy-lbl { font: 500 13px var(--font-mono); fill: #ffc177; letter-spacing: .04em; }
+.axis-lbl { font: 500 12px var(--font-mono); fill: #9ab0c7; letter-spacing: .04em; }
+.origin-lbl { font: 600 13px var(--font-mono); fill: #80efbe; }
+.fantasy-lbl { font: 500 12px var(--font-mono); fill: #ffc177; letter-spacing: .04em; }
 
 /* Slide 13 Colani / Biodesign morph */
 .morph-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4vw; }
@@ -1361,11 +1446,12 @@ button.object, button.object:hover:not(:disabled) {
   pointer-events: none;
 }
 
-dialog { width: min(94%, 46rem); padding: 1.8rem; border: 1px solid #101826; font-size: 1.02rem; background: #fff; color: #101826; }
-dialog p, dialog small, dialog .sources { color: #243244; }
-dialog a { color: #162d50; }
+dialog { width: min(94%, 46rem); padding: 1.8rem; border: 1px solid rgb(255 255 255 / 24%); font-size: 1.02rem; background: #111824; color: #e6f0fa; box-shadow: 0 24px 64px rgb(0 0 0 / 72%); }
+dialog::backdrop { background: rgb(5 8 13 / 78%); backdrop-filter: blur(4px); }
+dialog p, dialog small, dialog .sources { color: #b8c9dc; }
+dialog a { color: #81e1fa; }
 .dialog-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .5rem; }
-.dialog-top h2 { margin: 0; font-size: 1.35rem; color: #101826; }
+.dialog-top h2 { margin: 0; font-size: 1.35rem; color: #fff; font-family: var(--font-display); text-transform: uppercase; font-weight: 300; }
 .dialog-actions { display: flex; gap: .5rem; }
 dialog p, .sources { margin: 1.1rem 0; }
 dialog::backdrop { background: rgb(0 0 0 / 62%); }
@@ -1402,6 +1488,8 @@ dialog::backdrop { background: rgb(0 0 0 / 62%); }
   .morph-btn { padding: .45em .25em; font-size: .78em; }
   .morph-btn svg { height: 42px; }
   .colani-plate { display: none; }
+  .sys-head { display: none; }
+  .sys-row { grid-template-columns: 1fr; gap: .25rem; font-size: .82rem; }
   .room-dock { left: 16px; right: 16px; bottom: 52px; justify-content: stretch; }
   .room-dock button { flex: 1; }
 }

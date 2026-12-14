@@ -38,7 +38,10 @@ onMounted(() => {
   if (!context) { unavailable.value = true; return }
   const renderer = new THREE.WebGLRenderer({ canvas: el, context, alpha: true })
   renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+  renderer.toneMapping = THREE.ACESFilmicToneMapping
+  renderer.toneMappingExposure = 1.12
   const scene = new THREE.Scene()
+  scene.environmentIntensity = 1.15
   const room = new RoomEnvironment()
   const pmrem = new THREE.PMREMGenerator(renderer)
   const env = pmrem.fromScene(room)
@@ -47,8 +50,12 @@ onMounted(() => {
   pmrem.dispose()
   const sun = new THREE.DirectionalLight(0xfff3d9,2.15)
   sun.position.set(-5,9,4)
+  const rim = new THREE.DirectionalLight(0x81e1fa,1.45)
+  rim.position.set(10,6,-12)
+  const bounce = new THREE.DirectionalLight(0xffc177,.75)
+  bounce.position.set(2,-8,6)
   model = ornithopter()
-  scene.add(model.body,sun,new THREE.HemisphereLight(0xffffff,0xd1c0a3,1))
+  scene.add(model.body,sun,rim,bounce,new THREE.HemisphereLight(0xe6f1ff,0x1a2233,1.15))
   controls = new OrbitControls(camera,el)
   controls.enablePan = false
   controls.minZoom = .6
@@ -109,7 +116,7 @@ onBeforeUnmount(() => cleanup?.())
             <button @click="view()">İlk açı</button>
           </div>
         </template>
-        <figcaption>Atreides ornitopteri · Dune (2021) tasarımının derse özgü 3B yorumu. Döndürmek için sürükleyin.</figcaption>
+        <figcaption>Atreides ornitopteri · Dune (2021) tasarımının benim 3B yorumum. Döndürmek için sürükleyin.</figcaption>
       </figure>
     </section>
 
@@ -166,19 +173,20 @@ onBeforeUnmount(() => cleanup?.())
 .study:first-child { min-height: calc(95svh - 62px); }
 h1 { font-size: clamp(2.4rem,5vw,4.65rem); line-height: 1.13; }
 header p { font-size: clamp(1rem,1.45vw,1.28rem); margin: 1.5rem 0 2rem; }
-canvas { display: block; width: 100%; height: clamp(360px,57vh,660px); cursor: grab; }
+canvas { display: block; width: 100%; height: clamp(360px,57vh,660px); cursor: grab; background: radial-gradient(ellipse at 50% 48%, #1d2736 0%, #101723 56%, #0b0f16 100%); border: 1px solid rgb(255 255 255 / 14%); }
 canvas:active { cursor: grabbing; }
 .tools, label { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
-figure .tools { border-top: 1px solid; padding-top: .9rem; }
-label { margin-right: auto; }
+figure .tools { border-top: 1px solid var(--line); padding-top: .9rem; }
+label { margin-right: auto; color: var(--ink); }
 button { border-radius: 0; font-size: .9rem; }
-button[aria-pressed=true] { background: black; color: white; }
-.reading, footer { border-top: 1px solid; padding-block: 3rem; }
+button[aria-pressed=true] { background: #80efbe; color: #081117; border-color: #80efbe; font-weight: 600; }
+.reading, footer { border-top: 1px solid var(--line); padding-block: 3rem; }
 .reading { grid-template-columns: 2fr 3fr; align-items: start; gap: 6vw; }
 .reading p { margin-top: 0; }
-dl > div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed; padding-block: .7rem; }
-dd { margin: 0; font-weight: 600; text-align: right; }
-footer > a { display: inline-block; margin: .8rem 2rem 0 0; }
+.project-photo img { border: 1px solid var(--line); filter: none; }
+dl > div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed var(--line-strong); padding-block: .7rem; }
+dd { margin: 0; font-weight: 600; text-align: right; color: #fff; }
+footer > a { display: inline-block; margin: .8rem 2rem 0 0; color: var(--approach-bright); }
 @media(max-width: 850px) {
   .study { grid-template-columns: 1fr; gap: 1rem; padding-block: 2rem; }
   .study:first-child { min-height: auto; }

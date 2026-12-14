@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import LandingHub from './views/LandingHub.vue'
 import Seminar from './views/Seminar.vue'
 import DreamRoom from './views/DreamRoom.vue'
-import InteractiveDeck from './views/InteractiveDeck.vue'
-import Ornithopter from './views/Ornithopter.vue'
-import LiveQuiz from './views/LiveQuiz.vue'
-import TurntableCapture from './views/TurntableCapture.vue'
 import Documentation from './views/Documentation.vue'
+
+const InteractiveDeck = defineAsyncComponent(() => import('./views/InteractiveDeck.vue'))
+const Ornithopter = defineAsyncComponent(() => import('./views/Ornithopter.vue'))
+const LiveQuiz = defineAsyncComponent(() => import('./views/LiveQuiz.vue'))
+const TurntableCapture = defineAsyncComponent(() => import('./views/TurntableCapture.vue'))
 
 interface ParsedHash {
   route: string
@@ -69,7 +70,7 @@ const activeTab = computed(() => {
 <template>
   <div class="obs-app">
     <header v-if="!isExportOrGif && activeTab !== 'slides' && activeTab !== 'dream'"
-      class="obs-topbar" :class="{ 'obs-topbar--dark': activeTab === 'home' || activeTab === 'rapor' || activeTab === 'docs' }">
+      class="obs-topbar">
       <div class="obs-topbar-inner">
         <a href="#/" class="obs-brand" @click.prevent="navigate('/')">
           <img
@@ -96,7 +97,7 @@ const activeTab = computed(() => {
 
     <main>
       <TurntableCapture v-if="currentHash.route === '/gif' || currentHash.query.get('gif') === '1'" :query="currentHash.query" />
-      <DreamRoom v-else-if="activeTab === 'dream'" :key="currentHash.route" :guest="currentHash.route === '/katil'" :query="currentHash.query" />
+      <DreamRoom v-else-if="activeTab === 'dream'" :key="currentHash.route + ':' + (currentHash.query.room || '')" :guest="currentHash.route === '/katil'" :query="currentHash.query" />
       <Seminar v-else-if="activeTab === 'slides'" :step="currentHash.query.get('step')" @navigate="navigate" />
       <InteractiveDeck v-else-if="activeTab === 'archive'" :query="currentHash.query" @navigate="navigate" />
       <Ornithopter v-else-if="activeTab === 'ornitopter'" />

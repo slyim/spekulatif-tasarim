@@ -10,11 +10,11 @@ function build() {
   const group=new T.Group(), figure=new T.Group()
   group.add(figure)
   const base=sculpture(group), {mesh,oval,box,rod,ring,tube}=sculpture(figure)
-  const dark=0x111111, graphite=0x4a4a4a, pearl=0xd4d4d4
+  const dark=0x2a3444, graphite=0x64748b, pearl=0xd4d4d4
   const skin=SKIN_TONES.find(s=>s.id===cfg.skinId) ?? SKIN_TONES[0]
   function finish(part:T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>) {
     part.material.color.set(skin.hex)
-    part.material.roughness=skin.id==='chrome'?.25:skin.id==='obsidian'?.81:.68
+    part.material.roughness=skin.id==='chrome'?.25:skin.id==='obsidian'?.42:.68
     part.material.metalness=skin.id==='chrome'?.82:.02
     return part
   }

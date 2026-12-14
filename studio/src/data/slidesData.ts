@@ -136,7 +136,7 @@ export const SLIDES_META: SlideMeta[] = [
     durationMin: 1,
     cumulativeTime: '5:00',
     specimen: 'colani-morph',
-    specimenCaption: 'Ortogonal Kutu → Colani Biyodinamik Eğrisi → Canlı ve Biyo-Spekülasyon (özgün karşılaştırma şeması).',
+    specimenCaption: 'Düz kutu → Colani’nin kıvrımı → canlı döngü (benim karşılaştırma şemam).',
     interactionHint: 'Düğmelerle kutudan eğriye, eğriden ev içi metabolik döngüye geçin.',
     blocks: [
       { heading: 'Biçim', text: 'Dunne ve Raby, Colani’yi spekülatif endüstriyel tasarımın öncüleri arasında anar. Canon T90’ın kıvrımlı gövdesi bu biyodinamik dili elde tutulur kılar.', meta: 'Canon T90 · 1986' },
@@ -155,8 +155,8 @@ export const SLIDES_META: SlideMeta[] = [
   {
     num: 5,
     id: 'bio-gradient',
-    title: 'Anlamsal gradyan: Spekülatif tasarım neden biyolojiye yönelir?',
-    subtitle: 'Kutu → Eğri → Döngü → Büyüme → Yetki · özgün ders sentezi',
+    title: 'Kutudan yetkiye: spekülatif tasarım neden biyolojiye yöneliyor?',
+    subtitle: 'Kutu → Eğri → Döngü → Büyüme → Yetki · ders için hazırlanan karşılaştırma',
     act: 'BİYO-EKSEN',
     durationMin: 1,
     cumulativeTime: '6:00',
@@ -194,7 +194,7 @@ export const SLIDES_META: SlideMeta[] = [
     num: 7,
     id: 'futures',
     title: 'Beklenti ile tercih ayrı sorulardır',
-    subtitle: 'PPPP · Backcasting · Algısal köprü',
+    subtitle: 'PPPP · Geriye doğru planlama (backcasting) · Algısal köprü',
     act: 'BİYO-EKSEN',
     durationMin: 1,
     cumulativeTime: '10:00',
@@ -259,7 +259,7 @@ export const SLIDES_META: SlideMeta[] = [
     durationMin: 2,
     cumulativeTime: '16:00',
     specimen: 'contested-split',
-    specimenCaption: 'Önerme ile itiraz aynı görünümde; eleştiri gizli bir doğru yanıt değil, konumlanmış bir argümandır.',
+    specimenCaption: 'Önerme ile itiraz aynı görünümde; eleştiri gizli bir doğru yanıt değil, belli bir yerden konuşan bir itirazdır.',
     interactionHint: 'Önce içerik notunu okuyun; tam örnek, kısa özet veya bu örneği geçmek eşit derecede geçerlidir.',
     presenterNote: 'Tam örneği açmadan önce gıda güvencesizliği ve tayınlamaya ilişkin içerik notunu okuyun. Kısa özet ya da bu örneği geçmek tam metinle eşit derecede geçerlidir; kimsenin tercihini açıklaması gerekmez. Projeyi Prado ve Oliveira’nın eleştirisiyle aynı ekranda yan yana tutun. Devlet eliyle karne dağıtımı kurgusunu Burton ve Nitta’ya, “felaket turizmi” itirazını ise Prado ve Oliveira’ya açıkça atfedin; sunucunun anonim hükmü gibi aktarmayın. Kimin bugün yaşadığı gerçekliğin bir başkası için distopik gelecek uyarısına dönüştüğünü sorun. Şok etkisini dikkat çekme aracı yapmayın ve eleştiriyi gizli bir doğru cevaba indirgemeyin. Örnek geçilirse, yalnızca bir provokasyonun sorguladığı hiyerarşiyi yeniden üretebileceğini belirtip bir sonraki slayta geçin.',
     sourceItems: [
@@ -320,7 +320,7 @@ export const SLIDES_META: SlideMeta[] = [
     durationMin: 2,
     cumulativeTime: '20:00',
     specimen: 'maintenance-loop',
-    specimenCaption: 'Çıkarımlar kesin tahminler değil, araştırılacak stüdyo varsayımlarıdır.',
+    specimenCaption: 'Çıkarımlar kesin tahminler değil, üzerine düşünülecek varsayımlardır.',
     interactionHint: 'İki sorgu seçin; kural → yer değiştiren yük → etkilenen topluluk zincirini kurun.',
     presenterNote: 'Superflux’ın dairesine dönün ve dört sorudan ikisini seçin. “Her hane kendi sebzesini yetiştirmek zorunda olsaydı ne değişirdi?” İlk sonucu örnekleyin. Fan bozulduğunda birinin onu onarması gerekir. Sonra bir adım daha gidin. “Tamirciyi beklemek için vardiyasını kaçıran birinin ücret kaybını kim karşılar?” Bu, derste kurduğumuz bir varsayım. “Bu varsayımı sınamak için kiminle konuşurduk?”',
     sourceItems: [
@@ -331,7 +331,7 @@ export const SLIDES_META: SlideMeta[] = [
   {
     num: 14,
     id: 'worked-card',
-    title: 'Örnek bir Stüdyo Gerilim Kartı',
+    title: 'Örnek bir gerilim kartı',
     subtitle: 'Eğitim kurgusudur; gerçek bir politika veya öneri değildir.',
     act: 'STÜDYO',
     durationMin: 1,
@@ -349,7 +349,7 @@ export const SLIDES_META: SlideMeta[] = [
     num: 15,
     id: 'studio',
     title: 'Çözülmemiş bir soruyla ayrılın',
-    subtitle: 'Eğitim kurgusu stüdyosu · dört alanın tamamı isteğe bağlıdır',
+    subtitle: 'Ders kurgusu atölyesi · dört alanın tamamı isteğe bağlıdır',
     act: 'STÜDYO',
     durationMin: 3,
     cumulativeTime: '24:00',
@@ -492,11 +492,11 @@ export const CONTESTED_DATA = {
   actions: { full: 'Örneği ve eleştiriyi oku', summary: 'Kısa özeti oku', skip: 'Bu örneği geç', back: 'İçerik notuna dön', readAll: 'Tartışmanın tamamını oku' },
   skip: { statement: 'Bu tartışmayı yanıtsız bırakabilirsiniz.', hint: 'Devam etmek için sonraki slayt düğmesini kullanın.' },
   summary: {
-    title: 'Kurgusal bir tayınlama sistemi, çerçeveleme eleştirisini tetikledi.',
-    text: 'Burton & Nitta’nın projesi ile Prado & Oliveira’nın eleştirisi, kimin bugün yaşadığı güçlüklerin yeni bir gelecek şoku olarak sunulduğunu sorgulamaya açar.',
+    title: 'Kurgusal bir karne düzeni ve ona gelen itiraz.',
+    text: 'Burton & Nitta’nın projesi ile Prado & Oliveira’nın itirazı, kimin bugün yaşadığı güçlüklerin yeni bir gelecek şoku olarak sunulduğunu sorgular.',
   },
   premise: { heading: 'Önerme', text: 'Michael Burton & Michiko Nitta’nın Republic of Salivation (2010–2011) işi, devletin gıdayı yapılan işe göre dağıttığı bir düzen hayal eder.' },
-  critique: { heading: 'İtiraz', text: 'Luiza Prado & Pedro Oliveira (2015), mevcut eşitsizliklerin Batı için yeni bir distopya olarak çerçevelenmesini eleştirir.' },
+  critique: { heading: 'İtiraz', text: 'Luiza Prado & Pedro Oliveira (2015): dünyanın bir yerinde bugün yaşanan eşitsizlik, Batı için neden “yeni bir distopya” diye sunuluyor?' },
   prompt: 'Kimin bugünü, başkasının gelecek uyarısına dönüşür?',
   literal: 'Kurgu olduğunu açıkça belirtmek, uydurulan bir şeyi gerçekmiş gibi sunmaktan farklıdır. Eleştiri, belirli bir konumdan kurulan bir argümandır; gizli bir doğru cevap değildir.',
 }
@@ -507,7 +507,7 @@ export const WORKED_CARD = {
     { heading: 'Kural, yer ve zaman', text: '2040’ta kurgusal bir liman bölgesinde gece seferi değişiklikleri, katılımcılarına ücret ödenen yolcu–işletmeci meclisinin onayını gerektirir.' },
     { heading: 'Topluluk ve bakım', text: 'Gece çalışanları ve işletmeciler. Bakım verenler toplantıyı kaçırabilir; kabul edilen kimliği olmayanlar dışlanır. Tutanakları ve tarifeleri depo personeli günceller.' },
     { heading: 'Gündelik nesne', text: 'Güzergâh değişikliğini ve itiraz zamanını gösteren bir “meclise katılamama” yolculuk fişi.' },
-    { heading: 'Açık stüdyo sorusu', text: 'En çok etkilenenler katılamadığında ortak denetim meşruiyetini koruyabilir mi?' },
+    { heading: 'Açık bırakılan soru', text: 'En çok etkilenenler katılamadığında ortak denetim meşruiyetini koruyabilir mi?' },
   ],
 }
 
@@ -517,7 +517,7 @@ export const CARD_FIELDS: Array<{ key: CardFieldKey; label: string; placeholder:
   { key: 'rule', label: 'Kuraldaki en küçük değişiklik', placeholder: '2040 yılında, bu semtte…' },
   { key: 'public', label: 'Belirli bir topluluk ve dışarıda kalanlar', placeholder: 'Hangi topluluk? Bedeli kim öder, bakımı kim yapar, kim dışarıda kalır?' },
   { key: 'artifact', label: 'Gündelik bir nesne veya belge', placeholder: 'Bir makbuz, onarım çizelgesi, kira maddesi, hizmet duyurusu…' },
-  { key: 'question', label: 'Yanıtı açık bırakılan stüdyo sorusu', placeholder: 'Kurala kim itiraz edebilir, ardından ne olur?' },
+  { key: 'question', label: 'Açık bırakılan soru', placeholder: 'Kurala kim itiraz edebilir, ardından ne olur?' },
 ]
 
 export const CARD_FOOTER = 'Bu ders için hazırlanmış özgün bir etkinliktir. Tüm alanlar isteğe bağlıdır.'

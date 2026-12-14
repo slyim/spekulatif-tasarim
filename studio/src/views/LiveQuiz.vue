@@ -5,7 +5,14 @@ import BioMotifs from '../components/BioMotifs.vue'
 import CharacterStage from '../three/CharacterStage.vue'
 import { DEFAULT_AVATAR, decodeAvatarDna, encodeAvatarDna } from '../three/avatarTypes'
 import { LIVE_QUIZ_QUESTIONS } from '../data/quizData'
-import { createRoomChannel, generateRoomCode, type LeaderboardEntry, type RoomChannelHandle, type RoomMessage } from '../lib/roomSync'
+import {
+  createRoomChannel,
+  generateRoomCode,
+  isClassroomApiHost,
+  type LeaderboardEntry,
+  type RoomChannelHandle,
+  type RoomMessage,
+} from '../lib/roomSync'
 
 const props = defineProps<{ query: URLSearchParams }>()
 const emit = defineEmits<{ navigate: [path: string] }>()
@@ -19,6 +26,10 @@ const role = ref<RoleMode>(
       : 'host'
 )
 
+const apiHost = isClassroomApiHost()
+const presenterPin = ref(sessionStorage.getItem('presenter') || '')
+const authError = ref('')
+
 // Shared player & room state
 const clientId = `u_${Math.random().toString(36).slice(2, 9)}`
 const hostRoomCode = ref((props.query.get('room') || generateRoomCode()).toUpperCase())
@@ -31,7 +42,9 @@ const channel = shallowRef<RoomChannelHandle | null>(null)
 const syncStatus = computed(() => channel.value?.status.value || 'offline')
 const syncStatusLabel = computed(() => {
   switch (syncStatus.value) {
-    case 'connected': return 'Bağlı'
+    case 'api': return 'Canlı Sunucu'
+    case 'wss': return 'Canlı Ağ'
+    case 'local': return 'Yerel Oturum'
     case 'connecting': return 'Bağlanıyor'
     default: return 'Çevrimdışı'
   }
@@ -102,7 +115,7 @@ async function refreshQr() {
   try {
     qrSvg.value = await QRCode.toString(hubJoinUrl.value, {
       type: 'svg',
-      margin: 1,
+      margin: 4,
       color: { dark: '#07070A', light: '#ffffff' },
     })
   } catch {
@@ -184,8 +197,19 @@ function connectRoom(code: string) {
     clearInterval(heartbeatTimer)
     heartbeatTimer = null
   }
+  authError.value = ''
   channel.value?.destroy()
-  channel.value = createRoomChannel(code, handleMessage)
+  channel.value = createRoomChannel(code, handleMessage, {
+    role: role.value === 'host' ? 'host' : 'player',
+    presenterPin: presenterPin.value,
+    onAuthError: (msg) => { authError.value = msg },
+  })
+}
+
+function unlockHostApi() {
+  if (!presenterPin.value.trim()) return
+  sessionStorage.setItem('presenter', presenterPin.value.trim())
+  startHostSession()
 }
 
 function startHostSession() {
@@ -237,10 +261,12 @@ function joinAsPlayer() {
     })
   }
   sendJoin()
-  setTimeout(sendJoin, 650)
-  heartbeatTimer = window.setInterval(() => {
-    if (playerPhase.value === 'lobby') sendJoin()
-  }, 2500)
+  if (!apiHost) {
+    setTimeout(sendJoin, 650)
+    heartbeatTimer = window.setInterval(() => {
+      if (playerPhase.value === 'lobby') sendJoin()
+    }, 2500)
+  }
 }
 
 function submitPlayerChoice(idx: number) {
@@ -320,7 +346,7 @@ const myLeaderboardEntry = computed(() =>
       <BioMotifs variant="botanical-vein" placement="top-right" />
       <div class="slide-head quiz-head" style="position: relative; z-index: 1;">
         <div>
-          <h1 style="font-size: clamp(1.38rem, 2.6vw, 2.15rem); margin: 0;">Spekülatif Tasarım Canlı Quiz</h1>
+          <h1 style="font-size: clamp(1.38rem, 2.6vw, 2.15rem); margin: 0;">Spekülatif Tasarım · Canlı quiz</h1>
           <p class="quiz-subtitle">Ders sonu tartışması için 12 soruluk isteğe bağlı sınıf quizi.</p>
         </div>
         <div class="pill-strip" role="group" aria-label="Quiz kipi seçimi">
@@ -332,6 +358,13 @@ const myLeaderboardEntry = computed(() =>
 
       <!-- HOST MODE -->
       <template v-if="role === 'host'">
+        <form v-if="apiHost && syncStatus !== 'api'" class="quiz-pin-bar" @submit.prevent="unlockHostApi">
+          <label for="quiz-pin" class="mono-index-tag">Sunucu anahtarı</label>
+          <input id="quiz-pin" v-model="presenterPin" type="password" class="mono-input" autocomplete="off" placeholder="Telefonların bağlanması için anahtar" />
+          <button type="submit" class="obs-btn-ghost quiz-cta" :disabled="!presenterPin.trim()">Sunucu odasını aç</button>
+        </form>
+        <p v-if="authError" role="alert" style="color: var(--amber); margin: .4rem 0 0;">{{ authError }}</p>
+
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.6rem; margin-top:.75rem;">
           <span class="mono-index-tag" data-sync-status>
             BAĞLANTI: {{ syncStatusLabel.toUpperCase() }} · ODA: {{ hostRoomCode }}
@@ -346,7 +379,7 @@ const myLeaderboardEntry = computed(() =>
 
         <div v-if="hostPhase === 'lobby'" class="quiz-lobby-grid">
           <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.75rem; text-align:center;">
-            <span class="mono-index-tag" style="color: var(--accent);">Telefonla okutun ve doğrudan odaya katılın</span>
+            <span class="mono-index-tag" style="color: var(--accent);">Telefonunuzla okutun, doğrudan odaya girin</span>
             <div class="qr-frame">
               <div v-if="qrSvg" v-html="qrSvg" aria-label="Odaya katılım karekodu"></div>
               <div class="room-code-big" data-host-room-code>{{ hostRoomCode }}</div>
@@ -401,7 +434,7 @@ const myLeaderboardEntry = computed(() =>
               </div>
 
               <div v-if="hostPhase === 'reveal'" class="mono-box inverted" style="margin-top: .75rem;">
-                <h3>Doğru Yanıt Açıklaması</h3>
+                <h3>Neden bu cevap?</h3>
                 <p>{{ currentQuestion.explanation }}</p>
               </div>
 
@@ -433,12 +466,11 @@ const myLeaderboardEntry = computed(() =>
                 </button>
               </div>
             </div>
-
           </div>
         </div>
 
         <div v-else style="margin-top: 1rem;">
-          <h2>Sıralama ve Sonuçlar</h2>
+          <h2>Sıralama ve sonuçlar</h2>
           <table class="table-mono">
             <thead><tr><th>#</th><th>Katılımcı</th><th>Puan</th></tr></thead>
             <tbody>
@@ -448,7 +480,7 @@ const myLeaderboardEntry = computed(() =>
             </tbody>
           </table>
           <div class="quiz-actions">
-            <button type="button" class="obs-btn-primary" @click="startHostSession">Lobiyi Yeniden Aç</button>
+            <button type="button" class="obs-btn-primary" @click="startHostSession">Odayı yeniden aç</button>
           </div>
         </div>
       </template>
@@ -457,21 +489,21 @@ const myLeaderboardEntry = computed(() =>
       <template v-else-if="role === 'player'">
         <div v-if="!joined" class="quiz-lobby-grid">
           <div style="display:flex; flex-direction:column; gap:.75rem; align-items:center;">
-            <span class="mono-index-tag">3B GÖRÜNÜMÜNÜZ</span>
+            <span class="mono-index-tag">3B GÖRÜNÜMÜN</span>
             <div style="width: 180px;">
               <CharacterStage :config="playerConfig" :miniature="true" label="Seçili 3B figür" />
             </div>
           </div>
           <form style="display:flex; flex-direction:column; gap:.75rem;" @submit.prevent="joinAsPlayer">
             <div>
-              <label for="player-room" class="mono-index-tag">Oda Kodu</label>
+              <label for="player-room" class="mono-index-tag">Oda kodu</label>
               <input id="player-room" v-model="joinRoomInput" class="mono-input" required maxlength="8" placeholder="Örn. 7K4P" />
             </div>
             <div>
-              <label for="player-nick" class="mono-index-tag">Takma Adınız</label>
+              <label for="player-nick" class="mono-index-tag">Takma adın</label>
               <input id="player-nick" v-model="playerName" class="mono-input" required maxlength="24" placeholder="Ekranda görünecek ad" />
             </div>
-            <button type="submit" class="obs-btn-primary" style="width:100%;">Odaya Katıl</button>
+            <button type="submit" class="obs-btn-primary" style="width:100%;">Odaya katıl</button>
           </form>
         </div>
 
@@ -482,7 +514,7 @@ const myLeaderboardEntry = computed(() =>
           </div>
 
           <div v-if="playerPhase === 'lobby'" class="mono-box inverted">
-            <h2>Odaya katıldınız; sunucunun başlatması bekleniyor</h2>
+            <h2>Odadasın; sunucunun başlatmasını bekliyoruz</h2>
             <p>Şu ana kadar {{ remoteRosterCount || 1 }} kişi katıldı. Sunucu başlattığında ilk soru otomatik açılır.</p>
           </div>
 
@@ -504,19 +536,19 @@ const myLeaderboardEntry = computed(() =>
               </button>
             </div>
             <p v-if="playerChoice !== null" class="mono-box inverted" role="status">
-              Yanıtınız ({{ ['A', 'B', 'C', 'D'][playerChoice] }}) odaya gönderildi. Sonuç bekleniyor.
+              Cevabın ({{ ['A', 'B', 'C', 'D'][playerChoice] }}) gönderildi, sonucu bekliyoruz.
             </p>
           </div>
 
           <div v-else-if="playerPhase === 'reveal'" class="mono-box inverted">
             <h2>
-              {{ playerChoice === currentQuestion.correctIndex ? 'Doğru Yanıt' : 'Doğru Yanıt: ' + ['A', 'B', 'C', 'D'][currentQuestion.correctIndex] }}
+              {{ playerChoice === currentQuestion.correctIndex ? 'Doğru cevap' : 'Doğru cevap: ' + ['A', 'B', 'C', 'D'][currentQuestion.correctIndex] }}
             </h2>
             <p>{{ currentQuestion.explanation }}</p>
           </div>
 
           <div v-else>
-            <h2>Sınav Tamamlandı</h2>
+            <h2>Quiz bitti</h2>
             <table class="table-mono">
               <thead><tr><th>#</th><th>Katılımcı</th><th>Puan</th></tr></thead>
               <tbody>
@@ -559,10 +591,10 @@ const myLeaderboardEntry = computed(() =>
           </div>
         </div>
         <div v-else class="mono-box inverted" style="margin-top: 1rem;">
-          <h2>Alıştırma Tamamlandı — {{ soloScore }} / {{ LIVE_QUIZ_QUESTIONS.length * 100 }} Puan</h2>
-          <p>Canlı sınıf oturumuna katılmak için Oyuncu / Telefon sekmesine geçebilirsiniz.</p>
+          <h2>Bitti! {{ soloScore }} / {{ LIVE_QUIZ_QUESTIONS.length * 100 }} puan</h2>
+          <p>Canlı oturuma katılmak için Öğrenci / Telefon sekmesine geç.</p>
           <div class="quiz-actions">
-            <button type="button" class="obs-btn-primary" @click="resetSolo">Tekrar Çöz</button>
+            <button type="button" class="obs-btn-primary" @click="resetSolo">Tekrar çöz</button>
             <button type="button" class="obs-btn-ghost" @click="emit('navigate', '/slides')">Sunuma dön</button>
           </div>
         </div>
@@ -574,6 +606,22 @@ const myLeaderboardEntry = computed(() =>
 <style scoped>
 .quiz-head {
   flex-wrap: wrap;
+}
+
+.quiz-pin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.quiz-pin-bar .mono-input {
+  width: min(100%, 16rem);
+  min-height: 36px;
+  padding: 0.35rem 0.65rem;
 }
 
 .quiz-subtitle {
@@ -616,6 +664,10 @@ const myLeaderboardEntry = computed(() =>
   margin: 0 0 0.65rem;
 }
 
+.quiz-opt-btn:disabled {
+  opacity: 0.74;
+}
+
 .quiz-opt-btn[aria-pressed="true"] {
   background: var(--surface-2);
   border-color: var(--accent);
@@ -623,7 +675,7 @@ const myLeaderboardEntry = computed(() =>
 }
 
 .quiz-opt-btn[aria-pressed="true"]:disabled {
-  opacity: 0.92;
+  opacity: 0.96;
 }
 
 .quiz-opt-btn[aria-pressed="true"] .quiz-opt-key {
