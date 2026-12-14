@@ -102,7 +102,7 @@ onBeforeUnmount(() => {
 <template>
   <section class="seminar" aria-label="Spekülatif tasarım sunumu">
     <article :key="index" :data-step="index+1" :class="{ split: [0,1,4,5,6,7].includes(index) }">
-      <IstanbulFutures v-if="index === 3" />
+      <IstanbulFutures v-if="index === 3" @move="to(index + 1 + $event)" />
       <div v-else class="copy">
         <h1 aria-live="polite">{{ slide.title }}</h1>
         <template v-if="index === 0">
@@ -184,7 +184,7 @@ onBeforeUnmount(() => {
         <circle v-for="i in 4" :key="i" :r="i*24+24" fill="none" stroke="black" stroke-width=".8"/>
       </svg>
     </article>
-    <nav aria-label="Sunum denetimleri">
+    <nav v-if="index !== 3" aria-label="Sunum denetimleri">
       <button @click="emit('navigate','/')">Çıkış</button>
       <button @click="notes?.showModal()" aria-keyshortcuts="N">Notlar</button>
       <button v-if="canExpand" @click="toggleFull" aria-keyshortcuts="F">{{ full ? 'Küçült' : 'Tam ekran' }}</button>
