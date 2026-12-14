@@ -15,6 +15,7 @@ async function call(action, status, auth = false, word = 'rüya', user = partici
   return r.json()
 }
 await call('open',403)
+await call('generate',403)
 room = (await call('open',200,true)).room
 assert(room)
 try {

@@ -73,6 +73,7 @@ async function submit() {
       sessionStorage.removeItem('room')
       room.value = null
       sessionStorage.setItem('dreamWords',data.words.join(', '))
+      sessionStorage.setItem('canGenerate', String(data.canGenerate))
       location.assign('./sources/ortak-ruya.html')
     }
   } catch (e) { error.value = (e as Error).message }
