@@ -3,23 +3,35 @@ import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import AlarmComparison from './AlarmComparison.vue'
 import DiscursiveMap from './DiscursiveMap.vue'
 import IstanbulFutures from './IstanbulFutures.vue'
-import { SLIDES_META, rooms } from '../data/slidesData'
+import { COURSE_META, SLIDES_META, rooms } from '../data/slidesData'
 
 const props = defineProps<{ step: string | null }>()
 const emit = defineEmits<{ navigate: [path: string] }>()
 const lesson = [
-  { id: 'alarm', title: 'Spekülatif Tasarım', time: '00:00–01:15', source: 0, note: 'Hocam, “Rüyalarımızı okuyup izleyebilsek nasıl olurdu?” diye sorduğunda ben de çok merak ettim. İki saate bakalım. Solda ertelemeye basın. Sağda rüyayı oynatın. Bu, İstanbul görselleriyle hazırladığım kurgusal bir kayıt. Sizce bu kaydı kimler izleyebilmeli? Burada aynı nesneye iki farklı soruyla yaklaşıyoruz. Bir tasarım ikisini de sorabilir.' },
-  { id: 'definition', title: 'Spekülatif tasarım nedir?', time: '01:15–02:30', source: 2, note: 'Az önce saatten rüyamızı izledik. Peki bu özellik yarın hayatımıza girseydi neler değişirdi? Üç başlığı sırayla açın. Varsayımımızı elle tutulur kılan şey, saatin üstündeki “Rüyayı izle” düğmesi. Düğmeye kimin basabildiğini sorduğumuz an bugünkü mahremiyet tercihlerimizi de konuşmaya başlıyoruz. Şimdi bu yaklaşımın diğer eleştirel ve alternatif tasarımlar arasındaki yerine bakalım.' },
-  { id: 'umbrella', title: 'Spekülatif tasarım nerede?', time: '02:30–03:30', source: 0, note: 'Bruce ve Stephanie Tharp, nesneler üzerinden tartışma başlatan 15 yaklaşımı “Söylemsel Tasarım” (Discursive Design) çatısı altında topluyor. Bizim önümüzde sunulan Eleştirel Tasarım da, Tasarım Kurgusu da, Spekülatif Tasarım da bu şemsiyenin içinde. Çalar saat örneğimiz üzerinden üçüne sırayla basın: eleştirel tasarım bugünkü alışkanlığı sorgular, tasarım kurgusu kurgusal dünyanın ayrıntısını gösterir, spekülatif tasarım “Ya … olsaydı?” diye sorar. Kaynak: Tharp ve Tharp (2019), Discursive Design, MIT Press, s. 84. Şimdi bu bakış açısını her gün aldığımız bir bilete taşıyalım.' },
-  { id: 'receipt', title: 'Mahremiyet için ödeme yapar mıydınız?', time: '03:30–04:45', source: 1, note: 'Önce sınıftan el kaldırarak bir tercih yapmasını isteyin. Rota kaydını kapatın. Ayda 60 yolculuk için farkı gösterin. Ücret ve rota kaydı bu dersin varsayımları. Her gün bu yolu kullanan biri için seçim değişir mi?' },
-  { id: 'lenses', title: 'Bir fiş, dört bakış açısı', time: '04:45–06:15', source: 2, note: 'Aynı fişi dört açıdan okuyalım. Fişle bir tartışma başlatmak söylemsel tasarımın amacı. “Ya mahremiyet her yolculukta 10 TL olsaydı?” sorusu spekülatif tasarımın çıkış noktası. Bu dünyadan elimize geçen fiş bir tasarım kurgusu örneği. Peki rota kaydının kendiliğinden açık olmasını neden normal karşılıyoruz? Bu da eleştirel tasarımın sorusu.' },
-  { id: 'city', title: 'İstanbul 2050', time: '06:15–07:45', source: 7, note: 'Koninin geniş alanı mümkün, onun içindeki alan makul, dar alan muhtemel gelecekleri gösteriyor. Kesikli alan bir değer yargısı. Sınıftan bir kıyı seçmesini isteyin. Hangisini bekliyoruz, hangisinde yaşamak istiyoruz? Kıyı yeşillendiğinde orada yaşayanlar mahallede kalabilecek mi? Başlangıçtaki fotoğraf günümüz İstanbul’unu temsil ediyor. Dört gelecek senaryosunun görselleri Gemini ile üretildi. Dunne ve Raby, Speculative Everything, s. 5.' },
-  { id: 'clock', title: 'Bir saatin çalışması için kaç sinek feda ederdin?', time: '07:45–09:30', source: 0, note: 'Önce fotoğrafı gösterin. Bu bir tuzak mı, saat mi? Sinekleri evden uzaklaştırmakla bir saati çalıştırmak için yakalamak arasındaki farkı sorun.' },
-  { id: 'home', title: 'Bu evde ne değişmiş?', time: '09:30–10:15', source: 9, note: 'Önce gördükleri bir ayrıntıyı tarif etmelerini isteyin. Sonra gazete ve mutfak fotoğraflarını gösterin. Superflux’ın kurguladığı Londra dairesi 2050 civarında geçiyor. Yerleştirmedeki yetiştirme düzenekleri gerçekten çalışıyordu.' },
-  { id: 'fan', title: 'Fan bozulursa ne olur?', time: '10:15–11:00', source: 13, note: 'Önce ilk sonucu alın, sonra onun sonucunu sorun. Bu olasılık zinciri bizim sınıf yorumumuz. Gerçekte neler olduğunu anlamak için hangi haneyle konuşmamız gerekir?' },
-  { id: 'tooth', title: 'Kulaklığını dişine taktırır mıydın?', time: '11:00–13:00', source: 0, note: 'Bu fotoğraf cihazın çalıştığına inanmaya yeter mi? Maketi ve kurgusal şirketi açıklayın. Ardından kendi projenize geçin. Burada dışarıdan gelen sesi yalnızca ben duyuyorum. Peki sadece benim gördüğüm bir şeyi başkaları da görebilseydi?' },
-  { id: 'access', title: 'Rüyamı kim izleyebilir?', time: '13:00–15:00', source: 0, note: 'Hocamın sorusuna döndüğümde ilk aklıma gelen şey unutmak istemediğim bir rüyayı saklamak oldu. Sonra, ya rüyamda siz de varsınız ve ben bunu sınıfta gösterirsem diye düşündüm. İki seçeneği de deneyin. İzleme iznini kim vermeli? Bu bir arayüz kurgusu, hiçbir şeyi kaydetmiyor.' },
-  { id: 'workshop', title: 'Bu rüya kimin?', time: '15:00–20:00', source: 0, note: '15. dakikada başlayın. İlk dakika isteyenler gerçek veya hayalî bir kelime göndersin. İki dakika içinde kelimeleri kontrol edip görseli hazırlayın. Zaman daralırsa örneği açın. Son iki dakikada sorun. Hangi kelimeyi tanıdınız? Ortak görüntüyü sınıf dışında kim paylaşabilir? 20. dakikada ayrı sekmede hazır olan Blooket oyununa geçin. Dört dakika sonra sonuçları kaydedip son sayfayı açın.' },
+  { id: 'cover', title: 'Spekülatif Tasarım', time: '00:00–00:30', source: 0, note: 'Bu 25 dakikalık seminerde, gündelik bir nesnedeki tek bir kural değişiminin nasıl başka bir dünyayı görünür kıldığını birlikte tartışacağız. Sunum boyunca N tuşuyla konuşmacı notlarına, F ile tam ekrana geçebilirsiniz.' },
+  { id: 'alarm', title: 'Spekülatif Tasarım', time: '00:30–01:45', source: 0, note: 'Hocam, “Rüyalarımızı okuyup izleyebilsek nasıl olurdu?” diye sorduğunda ben de çok merak ettim. İki saate bakalım. Solda ertelemeye basın. Sağda rüyayı oynatın. Bu, İstanbul görselleriyle hazırladığım kurgusal bir kayıt. Sizce bu kaydı kimler izleyebilmeli? Burada aynı nesneye iki farklı soruyla yaklaşıyoruz. Bir tasarım ikisini de sorabilir.' },
+  { id: 'definition', title: 'Spekülatif tasarım nedir?', time: '01:45–02:45', source: 2, note: 'Az önce saatten rüyamızı izledik. Peki bu özellik yarın hayatımıza girseydi neler değişirdi? Üç başlığı sırayla açın. Varsayımımızı elle tutulur kılan şey, saatin üstündeki “Rüyayı izle” düğmesi. Düğmeye kimin basabildiğini sorduğumuz an bugünkü mahremiyet tercihlerimizi de konuşmaya başlıyoruz.' },
+  { id: 'ab-shift', title: 'Sorun çözmekten soru sormaya', time: '02:45–03:45', source: 2, note: 'Dunne ve Raby’nin A/B listesi ticari tasarımı reddetmez; B, A’nın yerini almaz, yanında karşılaştırmalı bir mercek açar. A ve B düğmelerine basarak tüketici ile yurttaş, uygulama ile sonuç arasındaki farkı gösterin. Kaynak: Dunne ve Raby (2013), Speculative Everything, s. vi–vii, 44.' },
+  { id: 'umbrella', title: 'Spekülatif tasarım nerede?', time: '03:45–04:45', source: 0, note: 'Bruce ve Stephanie Tharp, nesneler üzerinden tartışma başlatan 15 yaklaşımı “Söylemsel Tasarım” (Discursive Design) çatısı altında topluyor. Çalar saat örneğimiz üzerinden öne çıkan yaklaşımlara sırayla basın: eleştirel tasarım bugünkü alışkanlığı sorgular, tasarım kurgusu kurgusal dünyanın ayrıntısını gösterir, spekülatif tasarım “Ya … olsaydı?” diye sorar. Kaynak: Tharp ve Tharp (2019), Discursive Design, MIT Press, s. 84.' },
+  { id: 'histories', title: 'Tek bir köken değil, beş damar', time: '04:45–05:30', source: 3, note: 'Spekülatif tasarım 1990’larda Londra’da sıfırdan doğmadı. Beş başlığa sırayla basın: 1960–70’lerin radikal tasarımı ve Luigi Colani, gelecek çalışmaları, bilimkurgu prototiplemesi, kamusal sanat ve Küresel Güney’in gündelik gelecek pratikleri bu haritada kesişir. Kaynak: Beyond Speculative Design (2021), s. 24–84.' },
+  { id: 'receipt', title: 'Mahremiyet için ödeme yapar mıydınız?', time: '05:30–06:30', source: 1, note: 'Önce sınıftan el kaldırarak bir tercih yapmasını isteyin. Rota kaydını kapatın. Ayda 60 yolculuk için farkı gösterin. Ücret ve rota kaydı bu dersin varsayımları. Her gün bu yolu kullanan biri için seçim değişir mi?' },
+  { id: 'lenses', title: 'Bir fiş, dört bakış açısı', time: '06:30–07:30', source: 2, note: 'Aynı fişi dört açıdan okuyalım. Fişle bir tartışma başlatmak söylemsel tasarımın amacı. “Ya mahremiyet her yolculukta 10 TL olsaydı?” sorusu spekülatif tasarımın çıkış noktası. Bu dünyadan elimize geçen fiş bir tasarım kurgusu örneği. Peki rota kaydının kendiliğinden açık olmasını neden normal karşılıyoruz? Bu da eleştirel tasarımın sorusu.' },
+  { id: 'bridge', title: 'Ne fazla normal, ne fazla tuhaf', time: '07:30–08:15', source: 5, note: 'Dunne ve Raby’ye (2013, s. 43) göre bir önerme fazla tuhafsa “sanat” diye elenir, fazla normalse sisteme soğurulur. Sürgüyü Z0’dan Z3’e kaydırarak James Auger’ın (2012) “algısal köprü” kavramını ve ders için kurduğumuz anlamsal gradyan bandını (Z1–Z2) gösterin.' },
+  { id: 'umk-intro', title: 'Aynı ada, dört farklı gelecek', time: '08:15–09:00', source: 6, note: 'Dunne ve Raby’nin 2013 tarihli United Micro Kingdoms sergisi, Birleşik Krallık’ı dört deneysel mikro krallığa böler. Her siyasal kural kendi ulaşım aracını üretir. Sonraki dört sayfada bu araçları tek tek inceleyeceğiz; isterseniz herhangi birine doğrudan tıklayabilirsiniz.' },
+  { id: 'umk-digicars', title: 'Digitarians · Digicars', time: '09:00–09:45', source: 6, note: 'Digitarians toplumunda ulaşım anlık piyasa sözleşmeleriyle işler. P5 tarifesinde fiyat, hız, alan, öncelik ve mahremiyet ayrı ayrı fiyatlanır. Kural, gerilim ve soru sekmelerini açın. Kaynak: Dunne ve Raby (2013), s. 175–176.' },
+  { id: 'umk-biocars', title: 'Bioliberals · Biocars', time: '09:45–10:30', source: 6, note: 'Bioliberals biyoyakıtlı ve yavaş araçlar yetiştirir. Hız önceliğini kaybettiğinde ortaya çıkan yeni soru bakım emeğidir: canlı bir aracı kim besler, kim onarır? Kaynak: Dunne ve Raby (2013), s. 180–182.' },
+  { id: 'umk-bikes', title: 'Anarcho-Evolutionists · Very Large Bikes', time: '10:30–11:15', source: 6, note: 'Çok kişilik bisikletlerde herkes aracın bir bölümünden sorumludur. Kolektif hareketlilik özgürleştirici görünür; ancak bedensel güç normu kimi dışarıda bırakır? Kaynak: Dunne ve Raby (2013), s. 183–184.' },
+  { id: 'umk-train', title: 'Communo-Nuclearists · Toryum Treni', time: '11:15–12:00', source: 6, note: 'Üç kilometrelik toryumla çalışan trende nüfus sabittir ve büyüme durdurulmuştur. Tüm ihtiyaçlar karşılansa bile içeri kimin alınacağına ve trenden kimin inebileceğine kim karar verir? Kaynak: Dunne ve Raby (2013), s. 185–187.' },
+  { id: 'city', title: 'İstanbul 2050', time: '12:00–13:15', source: 7, note: 'Koninin geniş alanı mümkün, onun içindeki alan makul, dar alan muhtemel gelecekleri gösteriyor. Kesikli alan bir değer yargısı. Sınıftan bir kıyı seçmesini isteyin. Hangisini bekliyoruz, hangisinde yaşamak istiyoruz? Kıyı yeşillendiğinde orada yaşayanlar mahallede kalabilecek mi? Başlangıçtaki fotoğraf günümüz İstanbul’unu temsil ediyor. Dört gelecek senaryosunun görselleri Gemini ile üretildi. Dunne ve Raby, Speculative Everything, s. 5.' },
+  { id: 'clock', title: 'Bir saatin çalışması için kaç sinek feda ederdin?', time: '13:15–14:15', source: 0, note: 'Önce fotoğrafı gösterin. Bu bir tuzak mı, saat mi? Sinekleri evden uzaklaştırmakla bir saati çalıştırmak için yakalamak arasındaki farkı sorun.' },
+  { id: 'home', title: 'Bu evde ne değişmiş?', time: '14:15–15:00', source: 9, note: 'Önce gördükleri bir ayrıntıyı tarif etmelerini isteyin. Sonra gazete ve mutfak fotoğraflarını gösterin. Superflux’ın kurguladığı Londra dairesi 2050 civarında geçiyor. Yerleştirmedeki yetiştirme düzenekleri gerçekten çalışıyordu.' },
+  { id: 'fan', title: 'Fan bozulursa ne olur?', time: '15:00–15:45', source: 13, note: 'Önce ilk sonucu alın, sonra onun sonucunu sorun. Bu olasılık zinciri bizim sınıf yorumumuz. Gerçekte neler olduğunu anlamak için hangi haneyle konuşmamız gerekir?' },
+  { id: 'tooth', title: 'Kulaklığını dişine taktırır mıydın?', time: '15:45–16:45', source: 0, note: 'Bu fotoğraf cihazın çalıştığına inanmaya yeter mi? Maketi ve kurgusal şirketi açıklayın. Ardından inandırma ile kandırma arasındaki etik sınıra geçin.' },
+  { id: 'hoax', title: 'İnandırmak mı, kandırmak mı?', time: '16:45–17:15', source: 0, note: 'Audio Tooth Implant basın tarafından gerçek sanıldığında etik bir sınır görünür oldu. Dunne ve Raby’ye (2013, s. 94) göre izleyiciyi bir şeyin gerçek olduğuna kandırmak hiledir; spekülatif tasarım gönüllü bir “mış gibi yapma” (make-believe) sözleşmesi kurar.' },
+  { id: 'critique', title: 'Kimin bugünü, kimin gelecek şoku?', time: '17:15–18:15', source: 10, note: 'Burton ve Nitta’nın Republic of Salivation (2010–2011) işi ile Luiza Prado ve Pedro Oliveira’nın (2015) itirazını yan yana okuyun. Batı’da distopik gelecek uyarısı olarak sunulan bir koşul, başka bir coğrafyada bugünün gerçeği olabilir. Eleştiriyi gizli bir doğru yanıt değil, konumlanmış bir argüman olarak aktarın.' },
+  { id: 'plural', title: 'Başka gelenekler, başka sorular', time: '18:15–19:00', source: 11, note: 'Bu üç çalışma Birleşik Krallık spekülatif tasarımının devamı değil, kendi kavramlarıyla duran bağımsız düşünce gelenekleridir: Indigenous Protocol and AI (Lewis vd., 2020), Remote Access (Critical Design Lab) ve Time Zone Protocols (Black Quantum Futurism). Şimdi kendi sınıf sorumuza dönelim.' },
+  { id: 'access', title: 'Rüyamı kim izleyebilir?', time: '19:00–20:00', source: 0, note: 'Hocamın sorusuna döndüğümde ilk aklıma gelen şey unutmak istemediğim bir rüyayı saklamak oldu. Sonra, ya rüyamda siz de varsınız ve ben bunu sınıfta gösterirsem diye düşündüm. İki seçeneği de deneyin. İzleme iznini kim vermeli? Bu bir arayüz kurgusu, hiçbir şeyi kaydetmiyor.' },
+  { id: 'workshop', title: 'Bu rüya kimin?', time: '20:00–24:00', source: 0, note: '20. dakikada başlayın. İlk dakika isteyenler gerçek veya hayalî bir kelime göndersin. Kelimeleri kontrol edip görseli hazırlayın; zaman daralırsa örneği açın. Ortak görüntüyü sınıf dışında kim paylaşabilir? Ardından ayrı sekmede hazır olan Blooket oyununa geçip son sayfayı açın.' },
   { id: 'closing', title: 'Saat yarın satışa çıksa…', time: '24:00–25:00', source: 0, note: '24. dakikada açın. Önce oylayın, sonra bir kişinin gerekçesini dinleyin. İlk sayfadaki saate bir düğme ekledik. O düğmenin kime ait olduğuna karar verirken nasıl bir dünyada yaşamak istediğimizi konuştuk. Benim için spekülatif tasarımın en ilginç yanı bu.' },
 ]
 const index = computed(() => {
@@ -32,6 +44,86 @@ const concepts = [
   ['Varsayım', 'Ya rüyalarımızı kaydedebilseydik?'],
   ['Nesne', 'Çalar saatte yeni bir düğme var. “Rüyayı izle.”'],
   ['Sonuç', 'Aynı odada uyuyan biri de o düğmeye basabilir mi?'],
+]
+const abMode = ref<'a' | 'b'>('b')
+const abPairs: Array<[string, string]> = [
+  ['Sorun çözmek', 'Sorun bulmak'],
+  ['Tüketici için', 'Yurttaş için'],
+  ['Uygulamalar tasarlamak', 'Sonuçları tasarlamak'],
+  ['Mevcut dünyayı onaylar', 'Başka dünyalar sorar'],
+]
+const historyIdx = ref(0)
+const histories = [
+  ['Radikal tasarım', '1960–70’ler · Superstudio, Archizoom, Luigi Colani', 'Endüstriyel normları kavramsal önermeler ve biyodinamik biçimlerle sarstı.'],
+  ['Gelecek çalışmaları', 'Polak, Voros, Stuart Candy', 'Tek bir tahmin yerine olası ve tercih edilen gelecek senaryoları kurdu.'],
+  ['Bilimkurgu prototipleri', 'David Kirby, Bruce Sterling, Julian Bleecker', 'Kurgusal dünyaları sıradan gündelik nesneler üzerinden okunur kıldı.'],
+  ['Kamusal sanat', 'Krzysztof Wodiczko', 'İşlevsel sokak araçlarıyla dışlanan deneyimlere kamusal görünürlük açtı.'],
+  ['Gündelik gelecek', 'Jugaad · Gambiarra · Kurumsal filmler', 'Şirket vizyonlarının karşısında kıt kaynaklı yerel yaratıcılık pratikleri durur.'],
+]
+const bridge = ref(1)
+const bridgeStops = [
+  ['Z0 · Olağan', 'Alışılmış bir çalar saat.', 'Hemen tanınır ve sorgulanmadan kabul edilir.'],
+  ['Z1 · Algısal köprü', 'Tanıdık saate tek bir sapma: “Rüyayı izle.”', 'İzleyici önce tanır, ikinci bakışta yeni kuralı fark eder.'],
+  ['Z2 · Para-işlevsel', 'İşlevin kendisi eleştiriye dönüşür.', '“Bu kaydın bedelini ve iznini kim üstleniyor?”'],
+  ['Z3 · Sanat sınırı', 'Gündelik bağlamdan bütünüyle kopar.', 'İzleyici “bu sadece sanat” diyerek mesafe koyar.'],
+]
+const umkTab = ref(0)
+const umkTabs = ['Kural', 'Gerilim', 'Soru']
+const umkSlides = [
+  {
+    id: 'umk-digicars', step: 11, name: 'Digitarians', vehicle: 'Digicars', file: 'digicars', page: 186, pages: 's. 175–176',
+    alt: 'Bir masa etrafında Digicar maketleri',
+    texts: [
+      'Hareketliliği bireysel sözleşmeler ve P5 tarifesi düzenler: fiyat, hız, alan, öncelik ve mahremiyet.',
+      'Kolektif erişim hakkı doğrudan satın alma gücüne ve veri paylaşımına bağlanır.',
+      'Ödeme yapmadan ya da veri paylaşmadan kim yolculuk edebilir?',
+    ],
+  },
+  {
+    id: 'umk-biocars', step: 12, name: 'Bioliberals', vehicle: 'Biocars', file: 'biocar', page: 191, pages: 's. 180–182',
+    alt: 'Biocar için hazırlanan biyolojik malzemeler',
+    texts: [
+      'Tankta yetiştirilen biyoyakıtlı araçlar; hızın yerini yavaşlık ve kendi kendine yeterlilik alır.',
+      'Canlı ulaşım sistemleri sürekli malzeme, zaman ve günlük bakım emeği gerektirir.',
+      'Hızdan vazgeçtiğimizde canlı bir aracın bakımını kim üstlenir?',
+    ],
+  },
+  {
+    id: 'umk-bikes', step: 13, name: 'Anarcho-Evolutionists', vehicle: 'Very Large Bikes', file: 'bike', page: 194, pages: 's. 183–184',
+    alt: 'Çok kişilik bisikletin pedal düzeneği',
+    texts: [
+      'Çok kişilik dev bisikletlerde herkes aracın bir bölümünden ve ortak ritimden sorumludur.',
+      'Kendi kendine yeterlilik ve bedensel güç normu, yeni erişim engelleri üretebilir.',
+      'Farklı bedenlere ve destek gereksinimlerine sahip kişiler bu yolculuğa nasıl katılır?',
+    ],
+  },
+  {
+    id: 'umk-train', step: 14, name: 'Communo-Nuclearists', vehicle: '3 km’lik toryum treni', file: 'train', page: 196, pages: 's. 185–187',
+    alt: 'Tren maketinin yanında bir ziyaretçi',
+    texts: [
+      'Üç kilometrelik toryumla çalışan tren, sabit nüfuslu ve sıfır büyümeli bir toplumu taşır.',
+      'Paylaşılan dev altyapı temel ihtiyaçları karşılarken bireysel ayrılma özgürlüğünü daraltır.',
+      'Her ihtiyacınız karşılansa da içeri kimin alınacağına kim karar verir?',
+    ],
+  },
+]
+const activeUmk = computed(() => umkSlides.find(item => item.id === slide.value.id))
+const hoaxMode = ref(1)
+const hoaxModes = [
+  ['Aldatmaca (Hoax)', 'İzleyiciyi gerçek bir ürüne inandırmak hiledir.', 'Gerçek olmadığı ortaya çıktığında güven kırılır ve tartışma kapanır.'],
+  ['Gönüllü kurgu (Make-believe)', 'Nesne inandırıcı görünür ama kurgu olduğunu sezdirir.', 'İzleyici, “ya böyle olsaydı?” düşünce deneyine bilerek ve özgürce katılır.'],
+]
+const critiqueIdx = ref(0)
+const critiqueTabs = [
+  ['Önerme', 'Burton ve Nitta · Republic of Salivation (2010–2011)', 'Devletin gıdayı yapılan emeğe göre karneyle dağıttığı bir kıtlık düzeni kurgular.'],
+  ['İtiraz', 'Luiza Prado ve Pedro Oliveira (2015)', 'Mevcut küresel eşitsizliklerin Batı için yeni bir distopya şoku gibi sunulmasını eleştirir.'],
+  ['Soru', 'Konumlanmış okuma', 'Bir coğrafyanın bugünkü gerçeği, ne zaman bir başkasının gelecek uyarısına dönüşür?'],
+]
+const pluralIdx = ref(0)
+const pluralTraditions = [
+  ['İlişki', 'Indigenous Protocol and AI · Lewis ve katkı sunanlar (2020)', 'Akrabalık, toprak ve veri egemenliği, teknolojiyle kurulan ilişkiyi ticari kontrol listelerinin ötesine taşır.'],
+  ['Erişim', 'Remote Access · Critical Design Lab', 'Erişim ortaklaşa üretilen bir bakım emeğidir; kimlerin hâlâ dışarıda kaldığını gizlemeden altyapıyı sorgular.'],
+  ['Zaman', 'Time Zone Protocols · Black Quantum Futurism', 'Zaman standartları tarafsız ölçüler değil, siyasal altyapılardır. Kimin zamanı varsayılan kabul edilir?'],
 ]
 const shared = ref(false)
 const example = ref(false)
@@ -143,6 +235,7 @@ function keys(e: KeyboardEvent) {
 }
 watch(index, () => {
   notes.value?.close()
+  umkTab.value = 0
   window.scrollTo({ top: 0, behavior: 'instant' })
 })
 onMounted(() => {
@@ -159,13 +252,18 @@ onBeforeUnmount(() => {
 <template>
   <section class="seminar" aria-label="Spekülatif tasarım sunumu">
     <article @click="edgeClick" @touchstart.passive="startSwipe" @touchend.passive="endSwipe"
-      :key="index" :data-step="index+1" :data-topic="slide.id" :class="{ split: ['receipt','clock','home','fan','tooth'].includes(slide.id) }">
+      :key="index" :data-step="index+1" :data-topic="slide.id" :class="{ split: ['receipt','clock','home','fan','tooth'].includes(slide.id) || !!activeUmk }">
       <IstanbulFutures v-if="slide.id === 'city'" />
       <AlarmComparison v-else-if="slide.id === 'alarm'" />
       <DiscursiveMap v-else-if="slide.id === 'umbrella'" />
       <div v-else class="copy">
         <h1 aria-live="polite">{{ slide.title }}</h1>
-        <template v-if="slide.id === 'definition'">
+        <template v-if="slide.id === 'cover'">
+          <p class="statement">Olası dünyaları gündelik nesnelerle düşünmek.</p>
+          <small class="meta-line">{{ COURSE_META.institution }} · {{ COURSE_META.course }} · {{ COURSE_META.term }} · {{ COURSE_META.week }} · {{ COURSE_META.studentNo }}</small>
+          <small>→ Başla · N Konuşmacı notları · F Tam ekran</small>
+        </template>
+        <template v-else-if="slide.id === 'definition'">
           <p class="statement">Spekülatif tasarım, olası bir dünyayı nesneler ve deneyimlerle somutlaştırır. O dünyada yaşamanın ne anlama geleceğini tartışmaya açar.</p>
           <div class="sequence concept">
             <button v-for="([name], i) in concepts" :key="name" :aria-pressed="concept === i"
@@ -173,6 +271,30 @@ onBeforeUnmount(() => {
           </div>
           <div class="reading" aria-live="polite"><div :key="concept"><strong>{{ concepts[concept][1] }}</strong></div></div>
           <small>Dunne ve Raby · Speculative Everything (2013) · Bölüm 1</small>
+        </template>
+        <template v-else-if="slide.id === 'ab-shift'">
+          <div class="sequence pair">
+            <button :aria-pressed="abMode === 'a'" @click="abMode = 'a'">A · Olumlayıcı tasarım</button>
+            <button :aria-pressed="abMode === 'b'" @click="abMode = 'b'">B · Eleştirel / spekülatif</button>
+          </div>
+          <dl class="ab-list" :data-mode="abMode">
+            <div v-for="[a, b] in abPairs" :key="a">
+              <dt :class="{ active: abMode === 'a' }">{{ a }}</dt>
+              <dd :class="{ active: abMode === 'b' }">{{ b }}</dd>
+            </div>
+          </dl>
+          <small>B, A’nın yerini almaz; yanında ikinci bir mercek açar. · Dunne ve Raby (2013), s. vi–vii, 44</small>
+        </template>
+        <template v-else-if="slide.id === 'histories'">
+          <p>Spekülatif tasarım tek bir okulda başlamadı; beş ayrı pratik bu alanda kesişir.</p>
+          <div class="sequence five">
+            <button v-for="([name], i) in histories" :key="name" :aria-pressed="historyIdx === i"
+              @click="historyIdx = i">{{ name }}</button>
+          </div>
+          <div class="reading" aria-live="polite">
+            <div :key="historyIdx"><strong>{{ histories[historyIdx][1] }}</strong><p>{{ histories[historyIdx][2] }}</p></div>
+          </div>
+          <small>Mitrović vd. · Beyond Speculative Design (2021), s. 24–84</small>
         </template>
         <template v-else-if="slide.id === 'receipt'">
           <p>Eve dönüyorsunuz. Rota bilgilerinizin kaydedilmemesi için biletinize 10 TL ekleniyor.</p>
@@ -194,6 +316,44 @@ onBeforeUnmount(() => {
           </div>
           <small>Ders yorumu · Dunne ve Raby (2013), Tharp ve Tharp (2019), Bleecker (2024)</small>
         </template>
+        <template v-else-if="slide.id === 'bridge'">
+          <p>Fazla tuhafsa sanat diye elenir; fazla normalse sisteme soğurulur.</p>
+          <div class="track">
+            <input type="range" min="0" max="3" v-model.number="bridge"
+              aria-label="Anlamsal gradyan konumu" :aria-valuetext="bridgeStops[bridge][0]" />
+            <div class="stops">
+              <button v-for="([name], i) in bridgeStops" :key="name" :aria-pressed="bridge === i" @click="bridge = i">{{ name }}</button>
+            </div>
+          </div>
+          <div class="reading" aria-live="polite">
+            <div :key="bridge">
+              <strong>{{ bridgeStops[bridge][1] }}</strong>
+              <p>{{ bridgeStops[bridge][2] }}</p>
+            </div>
+          </div>
+          <small>Üretken bant: Z1–Z2 · Dunne ve Raby (2013), s. 43 · Auger (2012), s. 138–145 · Ders sentezi</small>
+        </template>
+        <template v-else-if="slide.id === 'umk-intro'">
+          <p>Siyasal kural değiştikçe gündelik ulaşım aracı da baştan biçimlenir.</p>
+          <div class="umk-grid">
+            <button v-for="item in umkSlides" :key="item.id" class="umk-tile" @click="to(item.step)">
+              <img :src="'./images/projects/' + item.file + '.png'" :alt="item.alt" />
+              <strong>{{ item.name }}</strong>
+              <span>{{ item.vehicle }}</span>
+            </button>
+          </div>
+          <small>Dunne ve Raby · United Micro Kingdoms: A Design Fiction (2013), s. 173–188</small>
+        </template>
+        <template v-else-if="activeUmk">
+          <div class="sequence concept">
+            <button v-for="(label, i) in umkTabs" :key="label" :aria-pressed="umkTab === i"
+              @click="umkTab = i">{{ label }}</button>
+          </div>
+          <div class="reading" aria-live="polite">
+            <div :key="activeUmk.id + '-' + umkTab"><strong>{{ activeUmk.texts[umkTab] }}</strong></div>
+          </div>
+          <small>United Micro Kingdoms (2013) · {{ activeUmk.pages }}</small>
+        </template>
         <template v-else-if="stages">
           <small v-if="slide.id === 'fan'">Yerleştirmeden yola çıkan sınıf senaryosu</small>
           <div class="track">
@@ -214,6 +374,39 @@ onBeforeUnmount(() => {
               <p v-else>{{ toothStory[tooth] }}</p>
             </div>
           </div>
+        </template>
+        <template v-else-if="slide.id === 'hoax'">
+          <p>Audio Tooth Implant basın tarafından gerçek sanıldığında etik bir sınır açığa çıktı.</p>
+          <div class="sequence pair">
+            <button v-for="([name], i) in hoaxModes" :key="name" :aria-pressed="hoaxMode === i"
+              @click="hoaxMode = i">{{ name }}</button>
+          </div>
+          <div class="reading" aria-live="polite">
+            <div :key="hoaxMode"><strong>{{ hoaxModes[hoaxMode][1] }}</strong><p>{{ hoaxModes[hoaxMode][2] }}</p></div>
+          </div>
+          <small>Dunne ve Raby · Speculative Everything (2013), s. 90–96 · Kendall Walton (make-believe)</small>
+        </template>
+        <template v-else-if="slide.id === 'critique'">
+          <p>Spekülatif tasarımın kendisine yöneltilen en keskin soru: Bu gelecek kime yeni?</p>
+          <div class="sequence concept">
+            <button v-for="([name], i) in critiqueTabs" :key="name" :aria-pressed="critiqueIdx === i"
+              @click="critiqueIdx = i">{{ name }}</button>
+          </div>
+          <div class="reading" aria-live="polite">
+            <div :key="critiqueIdx"><strong>{{ critiqueTabs[critiqueIdx][1] }}</strong><p>{{ critiqueTabs[critiqueIdx][2] }}</p></div>
+          </div>
+          <small>Eleştiri gizli bir doğru yanıt değil, konumlanmış bir argümandır. · Prado ve Oliveira (2015)</small>
+        </template>
+        <template v-else-if="slide.id === 'plural'">
+          <p>Kendi koşullarıyla duran üç ayrı düşünce geleneği.</p>
+          <div class="sequence concept">
+            <button v-for="([name], i) in pluralTraditions" :key="name" :aria-pressed="pluralIdx === i"
+              @click="pluralIdx = i">{{ name }}</button>
+          </div>
+          <div class="reading" aria-live="polite">
+            <div :key="pluralIdx"><strong>{{ pluralTraditions[pluralIdx][1] }}</strong><p>{{ pluralTraditions[pluralIdx][2] }}</p></div>
+          </div>
+          <small>Birleşik Krallık spekülatif tasarımının devamı değil, ayrı düşünce gelenekleridir.</small>
         </template>
         <template v-else-if="slide.id === 'access'">
           <p>Rüyamda sen de varsın. Kaydı sınıfa göstermek istiyorum.</p>
@@ -249,7 +442,11 @@ onBeforeUnmount(() => {
           </div>
         </template>
       </div>
-      <figure v-if="slide.id === 'home'">
+      <figure v-if="activeUmk">
+        <img :src="'./images/projects/' + activeUmk.file + '.png'" :alt="activeUmk.alt" />
+        <figcaption><a :href="'./sources/speculative-everything.pdf#page=' + activeUmk.page" target="_blank" rel="noopener">Dunne &amp; Raby · United Micro Kingdoms, 2013 · {{ activeUmk.pages }}</a></figcaption>
+      </figure>
+      <figure v-else-if="slide.id === 'home'">
         <button class="object gallery" aria-label="Sonraki fotoğraf" @click="scene = (scene+1)%3">
           <img v-for="photo in rooms" :key="photo.file" :src="'./images/projects/' + photo.file + '.jpg'"
             :alt="photo.alt" :aria-hidden="room !== photo" :class="{ shown: photo === room }" />
@@ -365,6 +562,22 @@ button:hover:not(:disabled) { background: #eee; color: black; }
 .sequence button[aria-pressed=true], .sequence button:hover:not(:disabled) { color: white; background: #101826; }
 .sequence.concept { grid-template-columns: repeat(3,1fr); }
 .sequence.pair { grid-template-columns: 1fr 1fr; }
+.sequence.five { grid-template-columns: repeat(5,1fr); }
+.meta-line { font-family: var(--font-mono); color: #375580; }
+.ab-list { display: grid; }
+.ab-list div { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; padding: .55em 0; border-top: 1px solid #bfccda; }
+.ab-list div:last-child { border-top: 1px solid #bfccda; border-bottom: 1px solid #bfccda; font-weight: 400; }
+.ab-list dt, .ab-list dd { margin: 0; text-align: left; color: #526073; transition: color .2s ease; }
+.ab-list .active { color: #101826; font-weight: 700; }
+.umk-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.5vw; }
+.umk-tile {
+  display: grid; gap: .45em; align-content: start; width: 100%; text-align: left;
+  padding: 0 0 .6em; border: 0; border-bottom: 1px solid #8290a3; background: transparent;
+}
+.umk-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.umk-tile strong { font-size: .95em; color: #101826; }
+.umk-tile span { font-size: .78em; color: #375580; }
+.umk-tile:hover:not(:disabled) { background: #f3f6fa; }
 .activities { display: flex; align-items: center; gap: 1.5em; flex-wrap: wrap; }
 .activities button { border-bottom: 1px solid; }
 .reading { min-height: 5.2em; }
@@ -375,9 +588,9 @@ button:hover:not(:disabled) { background: #eee; color: black; }
 .slip { margin: auto; width: min(100%,21em); border-top: 3px solid; padding: 1.3em; box-shadow: 0 16px 42px #14285020,0 2px 5px #14285012; }
 .slip b { font-size: 1.5em; }
 .slip small { display: block; margin-bottom: .3em; }
-dl div { display: flex; justify-content: space-between; gap: .5em; padding: .55em 0; border-top: 1px dashed; }
-dd { margin: 0; text-align: right; }
-dl div:last-child { border-top: 1px solid; font-weight: 700; }
+.slip dl div { display: flex; justify-content: space-between; gap: .5em; padding: .55em 0; border-top: 1px dashed; }
+.slip dd { margin: 0; text-align: right; }
+.slip dl div:last-child { border-top: 1px solid; font-weight: 700; }
 input[type="range"] {
   display: block; width: 100%; height: 44px; margin: 0; padding: 0; border: none;
   appearance: none; background: linear-gradient(black,black) center / 100% 2px no-repeat; cursor: ew-resize;
@@ -457,6 +670,9 @@ dialog::backdrop { background: rgb(0 0 0 / 45%); }
   article { padding-block: 2vh; }
   .copy { gap: 1rem; }
   .sequence { grid-template-columns: 1fr 1fr; font-size: .87em; }
+  .sequence.five { grid-template-columns: 1fr 1fr; }
+  .umk-grid { grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .ab-list div { gap: .8rem; font-size: .9em; }
   .split { grid-template-columns: 1fr; gap: 1.1rem; }
   h1, .split h1 { font-size: clamp(1.85rem,7.6vw,3rem); overflow-wrap: anywhere; }
   .statement { font-size: 1.08em; }

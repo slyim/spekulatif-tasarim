@@ -8,8 +8,10 @@ const approaches = [
   'Speculative Re-design', 'Tactical Media', 'Un-Design',
 ]
 const examples: Record<string, string> = {
+  'Adversarial Design': 'Veri toplayan saatin karşısına rüyayı şifreleyen bir karşı-araç koyuyoruz.',
   'Critical Design': 'Neden her anımızı kaydetmek istiyoruz?',
   'Design Fiction': 'Saatin kutusunda bir uyarı var. “Rüyalarınız 30 gün sonra silinir.”',
+  'Interrogative Design': 'Gece vardiyasında çalışanların uyku hakkını kamusal alana taşıyan bir araç kuruyoruz.',
   'Speculative Design': 'Ya her sabah rüyamızı tekrar izleyebilseydik?',
 }
 const selected = ref('Speculative Design')
