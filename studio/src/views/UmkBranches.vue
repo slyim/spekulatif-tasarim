@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { playCue } from '../lib/soundscape'
 
 interface Kingdom {
   name: string
@@ -76,6 +77,10 @@ function hover(event: PointerEvent, i: number) {
 function choose(i: number) {
   selected.value = i
   preview.value = null
+  if (i === 0) playCue('select', { rate: 1.15 })
+  else if (i === 1) playCue('growth', { variant: 1 })
+  else if (i === 2) playCue('clock-mech')
+  else playCue('fan-fault', { volume: 0.42 })
 }
 </script>
 

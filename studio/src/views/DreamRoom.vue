@@ -2,6 +2,7 @@
 import { computed, onUnmounted, ref } from 'vue'
 import QRCode from 'qrcode'
 import { isClassroomApiHost } from '../lib/roomSync'
+import { playCue } from '../lib/soundscape'
 
 const props = defineProps<{ guest: boolean; query: URLSearchParams }>()
 
@@ -75,6 +76,16 @@ async function request(action: string, extra?: Record<string, unknown>) {
     stage.value = 'setup'
   }
   if (!response.ok) {
+    const errBody = await response.json().catch(() => null)
+    const errCode = typeof errBody?.code === 'string' ? errBody.code : ''
+    const codeMessages: Record<string, string> = {
+      supabase_secret_mismatch: 'Supabase dream_room fonksiyonundaki hash ile Vercel DREAM_PRESENTER eşleşmiyor. SQL Editor’da fonksiyon hash’ini güncelle.',
+      supabase_rpc_missing: 'Supabase’de public.dream_room fonksiyonu bulunamadı; migration SQL dosyasını çalıştır.',
+      supabase_auth: 'Supabase URL veya PUBLISHABLE_KEY hatalı görünüyor.',
+      cloudflare_auth: 'Cloudflare Workers AI token yetkisi reddedildi (Workers AI yetkisini kontrol et).',
+      cloudflare_config: 'Cloudflare Account ID veya model adresi hatalı görünüyor.',
+    }
+    if (errCode && codeMessages[errCode]) throw new Error(codeMessages[errCode])
     const messages: Record<number, string> = {
       400: 'En fazla 32 harften oluşan tek kelime yaz.',
       403: 'Sunucu anahtarını kontrol et.',
@@ -180,10 +191,35 @@ async function finishCollection() {
   }
 }
 
+async function activateGeneration() {
+  if (!apiAvailable || !pin.value.trim() || busy.value) return
+  busy.value = true
+  error.value = ''
+  try {
+    const res = await request('status')
+    const data = await res.json()
+    sessionStorage.setItem('presenter', pin.value.trim())
+    updateGeneration(data)
+  } catch (e) {
+    error.value = (e as Error).message
+  } finally {
+    busy.value = false
+  }
+}
+
 function enterManualMode() {
   clearTimeout(pollTimer)
   error.value = ''
   stage.value = 'review'
+  if (apiAvailable && pin.value.trim()) {
+    void request('status')
+      .then(r => r.json())
+      .then(data => {
+        sessionStorage.setItem('presenter', pin.value.trim())
+        updateGeneration(data)
+      })
+      .catch(() => {})
+  }
 }
 
 function addManualWords() {
@@ -215,6 +251,7 @@ async function generateScene() {
     const blob = await res.blob()
     generatedUrl.value = URL.createObjectURL(blob)
     stage.value = 'present'
+    playCue('dream')
   } catch (e) {
     error.value = (e as Error).message
     stage.value = 'review'
@@ -239,6 +276,7 @@ function onLocalFile(ev: Event) {
   revokeImage()
   generatedUrl.value = URL.createObjectURL(file)
   stage.value = 'present'
+  playCue('dream')
 }
 
 function resetAll() {
@@ -388,11 +426,22 @@ function resetAll() {
             </label>
             <a class="dream-link" href="./sources/ortak-ruya.html">HTML yedek sayfa →</a>
           </div>
+          <div v-if="apiAvailable && !canGenerate" class="dream-manual-add">
+            <input
+              v-model="pin"
+              type="password"
+              autocomplete="off"
+              placeholder="Sunucu anahtarıyla Cloudflare FLUX üretimini aç"
+              @keydown.enter.prevent="activateGeneration"
+            />
+            <button type="button" class="obs-btn-ghost" :disabled="busy || !pin.trim()" @click="activateGeneration">
+              {{ busy ? 'Kontrol ediliyor…' : 'AI üretimini etkinleştir' }}
+            </button>
+          </div>
           <p v-if="apiAvailable && !canGenerate" class="dream-note">
             İstemi kopyalayıp başka bir araçta ürettiğin görseli buraya yükleyebilirsin.
-            Cloudflare Workers AI’ın ücretsiz kotasını kullanmak için sunucuda
-            <code>CLOUDFLARE_ACCOUNT_ID</code> ve <code>CLOUDFLARE_API_TOKEN</code> tanımla.
-            Gemini’yi tercih edersen <code>GEMINI_API_KEY</code> yeterli.
+            Sunucuda <code>CLOUDFLARE_ACCOUNT_ID</code> ve <code>CLOUDFLARE_API_TOKEN</code>
+            (veya <code>GEMINI_API_KEY</code>) tanımlıysa yukarıya <code>DREAM_PRESENTER</code> anahtarını gir.
           </p>
           <p v-if="error" role="alert" class="dream-alert">{{ error }}</p>
         </div>

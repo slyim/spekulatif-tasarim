@@ -1,6 +1,24 @@
 import { ref } from 'vue'
 
-export type SoundCue = 'step' | 'select' | 'receipt' | 'fan-fault' | 'fan-stop' | 'growth' | 'dream' | 'toggle'
+export type SoundCue =
+  | 'step'
+  | 'select'
+  | 'receipt'
+  | 'fan-fault'
+  | 'fan-stop'
+  | 'clock-mech'
+  | 'tooth'
+  | 'growth'
+  | 'chime-bright'
+  | 'dream'
+  | 'toggle'
+
+export interface CueOptions {
+  variant?: number
+  rate?: number
+  volume?: number
+}
+
 export const soundEnabled = ref(false)
 
 const notes: Record<SoundCue, number[]> = {
@@ -9,16 +27,20 @@ const notes: Record<SoundCue, number[]> = {
   receipt: [523, 659, 784],
   'fan-fault': [220, 207, 196],
   'fan-stop': [196, 147, 98],
+  'clock-mech': [247, 185],
+  tooth: [311, 466],
   growth: [262, 330, 392, 523],
+  'chime-bright': [523, 659, 784, 1046],
   dream: [294, 440, 554, 659],
   toggle: [330, 494],
 }
 
 let context: AudioContext | undefined
 let manifestPromise: Promise<void> | undefined
-let cues: Partial<Record<SoundCue, unknown>> = {}
-const preloaded = new Map<SoundCue, HTMLAudioElement>()
-const playing = new Set<HTMLAudioElement>()
+const cueLists = new Map<SoundCue, string[]>()
+const lastPlayedIdx = new Map<SoundCue, number>()
+const preloaded = new Map<string, HTMLAudioElement>()
+const playing = new Map<HTMLAudioElement, SoundCue>()
 
 function isAudioPath(url: unknown): url is string {
   if (typeof url !== 'string' || !/^(?:\.\/)?audio\//.test(url)) return false
@@ -27,12 +49,21 @@ function isAudioPath(url: unknown): url is string {
   )
 }
 
-function preloadManifestAudio() {
-  for (const [key, url] of Object.entries(cues) as [SoundCue, unknown][]) {
-    if (!isAudioPath(url) || preloaded.has(key)) continue
-    const audio = new Audio(url)
-    audio.preload = 'auto'
-    preloaded.set(key, audio)
+function parseManifest(raw: unknown) {
+  if (!raw || typeof raw !== 'object') return
+  const entries = (raw as { cues?: Record<string, unknown> }).cues
+  if (!entries || typeof entries !== 'object') return
+  for (const [key, val] of Object.entries(entries)) {
+    const rawUrls = Array.isArray(val) ? val : [val]
+    const clean = rawUrls.filter(isAudioPath)
+    if (!clean.length) continue
+    cueLists.set(key as SoundCue, clean)
+    for (const url of clean) {
+      if (preloaded.has(url)) continue
+      const audio = new Audio(url)
+      audio.preload = 'auto'
+      preloaded.set(url, audio)
+    }
   }
 }
 
@@ -40,10 +71,7 @@ function loadManifest(): Promise<void> {
   if (manifestPromise) return manifestPromise
   manifestPromise = fetch('./audio/manifest.json')
     .then(async response => {
-      if (response.ok) {
-        cues = (await response.json())?.cues ?? {}
-        preloadManifestAudio()
-      }
+      if (response.ok) parseManifest(await response.json())
     })
     .catch(() => {
       // The synth works offline and without a manifest.
@@ -51,18 +79,35 @@ function loadManifest(): Promise<void> {
   return manifestPromise
 }
 
-function stopPlaying() {
-  for (const audio of playing) {
+function stopCues(onlyCues?: SoundCue[]) {
+  for (const [audio, cue] of playing) {
+    if (onlyCues && !onlyCues.includes(cue)) continue
     audio.pause()
     audio.currentTime = 0
+    playing.delete(audio)
   }
-  playing.clear()
+}
+
+function pickUrl(cue: SoundCue, variant?: number): string | undefined {
+  const list = cueLists.get(cue)
+  if (!list?.length) return undefined
+  if (list.length === 1) return list[0]
+  if (typeof variant === 'number' && Number.isFinite(variant)) {
+    const idx = ((Math.trunc(variant) % list.length) + list.length) % list.length
+    lastPlayedIdx.set(cue, idx)
+    return list[idx]
+  }
+  const prev = lastPlayedIdx.get(cue)
+  let idx = Math.floor(Math.random() * list.length)
+  if (idx === prev) idx = (idx + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length
+  lastPlayedIdx.set(cue, idx)
+  return list[idx]
 }
 
 export function setSoundEnabled(on: boolean): void {
   soundEnabled.value = on
   if (!on) {
-    stopPlaying()
+    stopCues()
     void context?.close().catch(() => {})
     context = undefined
     return
@@ -83,7 +128,7 @@ export function toggleSound(): boolean {
 }
 
 function synthesize(ctx: AudioContext, cue: SoundCue) {
-  const airy = cue === 'dream' || cue === 'growth'
+  const airy = cue === 'dream' || cue === 'growth' || cue === 'chime-bright' || cue === 'tooth'
   const duration = airy ? 1.25 : cue === 'step' ? 0.16 : 0.38
   const now = ctx.currentTime
   notes[cue].forEach((frequency, i) => {
@@ -104,25 +149,36 @@ function synthesize(ctx: AudioContext, cue: SoundCue) {
   })
 }
 
-async function triggerCue(cue: SoundCue): Promise<void> {
+async function triggerCue(cue: SoundCue, opts?: CueOptions): Promise<void> {
   await loadManifest()
   if (!soundEnabled.value) return
-  if (cue === 'step') stopPlaying()
+  // Stop lingering buzzes on slide advance without cutting tail chimes harshly.
+  if (cue === 'step') stopCues(['fan-fault'])
 
-  const url = cues[cue]
+  const url = pickUrl(cue, opts?.variant)
   try {
-    if (isAudioPath(url)) {
-      let audio = preloaded.get(cue)
+    if (url) {
+      let audio = preloaded.get(url)
       if (!audio) {
         audio = new Audio(url)
         audio.preload = 'auto'
-        preloaded.set(cue, audio)
+        preloaded.set(url, audio)
       }
       audio.pause()
       audio.currentTime = 0
-      audio.volume = cue === 'step' ? 0.28 : 0.36
-      playing.add(audio)
-      const release = () => playing.delete(audio)
+      const baseRate = typeof opts?.rate === 'number'
+        ? Math.max(0.65, Math.min(1.45, opts.rate))
+        : cue === 'step' || cue === 'select'
+          ? 0.96 + Math.random() * 0.09
+          : 1.0
+      audio.playbackRate = baseRate
+      audio.volume = typeof opts?.volume === 'number'
+        ? Math.max(0, Math.min(1, opts.volume))
+        : cue === 'step' || cue === 'select'
+          ? 0.42
+          : 0.58
+      playing.set(audio, cue)
+      const release = () => playing.delete(audio!)
       audio.onended = audio.onerror = release
       void audio.play().catch(release)
     } else if (context) {
@@ -133,7 +189,7 @@ async function triggerCue(cue: SoundCue): Promise<void> {
   }
 }
 
-export function playCue(cue: SoundCue): void {
+export function playCue(cue: SoundCue, opts?: CueOptions): void {
   if (!soundEnabled.value) return
-  void triggerCue(cue)
+  void triggerCue(cue, opts)
 }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { playCue } from '../lib/soundscape'
 
 interface Approach {
   name: string
@@ -92,6 +93,14 @@ const approaches: Approach[] = [
 ]
 
 const selected = ref<Approach>(approaches[11])
+
+function chooseApproach(item: Approach, idx: number) {
+  selected.value = item
+  playCue(item.core ? 'toggle' : 'select', {
+    rate: 0.92 + (idx % 5) * 0.04,
+    volume: item.core ? 0.44 : 0.40,
+  })
+}
 </script>
 
 <template>
@@ -108,7 +117,7 @@ const selected = ref<Approach>(approaches[11])
     </div>
     <ul lang="en" aria-label="Söylemsel tasarım şemsiyesindeki 15 yaklaşım">
       <li v-for="(item, i) in approaches" :key="item.name" :style="{ '--row': i }">
-        <button type="button" :class="{ core: item.core }" :aria-pressed="selected.name === item.name" @click="selected = item">
+        <button type="button" :class="{ core: item.core }" :aria-pressed="selected.name === item.name" @click="chooseApproach(item, i)">
           <span class="dot" aria-hidden="true" />{{ item.name }}
         </button>
       </li>

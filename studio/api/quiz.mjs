@@ -16,7 +16,7 @@ export default async function quiz(req, res) {
   if (!req.headers['content-type']?.startsWith('application/json')) return fail(415)
 
   const pin = process.env.DREAM_PRESENTER?.trim()
-  const endpoint = process.env.SUPABASE_URL?.trim()
+  const endpoint = process.env.SUPABASE_URL?.trim().replace(/\/+$/, '')
   const apikey = process.env.SUPABASE_PUBLISHABLE_KEY?.trim()
   if (!pin || !endpoint || !apikey) return fail(503)
 
@@ -65,10 +65,16 @@ export default async function quiz(req, res) {
     safePayload = payload
   }
 
+  const sbHeaders = {
+    apikey,
+    'Content-Type': 'application/json',
+    ...(apikey.startsWith('eyJ') ? { Authorization: 'Bearer ' + apikey } : {}),
+  }
+
   try {
     const response = await fetch(endpoint + '/rest/v1/rpc/quiz_room', {
       method: 'POST',
-      headers: { apikey, 'Content-Type': 'application/json' },
+      headers: sbHeaders,
       body: JSON.stringify({
         secret: hash('room:' + pin).toString('hex'),
         action,

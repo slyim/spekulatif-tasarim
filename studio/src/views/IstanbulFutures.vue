@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { playCue } from '../lib/soundscape'
 
 interface CityScene {
   name: string
@@ -98,6 +99,10 @@ function hover(event: PointerEvent, i: number) {
 function choose(i: number) {
   selected.value = i
   preview.value = null
+  const chosen = scenes[i]
+  if (chosen.side === 'past') playCue('chime-bright', { rate: 0.82 + i * 0.04, volume: 0.48 })
+  else if (chosen.side === 'today') playCue('select')
+  else playCue('chime-bright', { rate: 0.98 + (i - 4) * 0.05, volume: 0.52 })
 }
 </script>
 

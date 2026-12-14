@@ -43,12 +43,12 @@ export default async function dream(req, res) {
   if (!req.headers['content-type']?.startsWith('application/json')) return fail(415)
 
   const pin = process.env.DREAM_PRESENTER?.trim()
-  const endpoint = process.env.SUPABASE_URL?.trim()
+  const endpoint = process.env.SUPABASE_URL?.trim().replace(/\/+$/, '')
   const apikey = process.env.SUPABASE_PUBLISHABLE_KEY?.trim()
   if (!pin || !endpoint || !apikey) return fail(503, 'config')
 
   const { action, participant } = req.body ?? {}
-  if (!['open', 'submit', 'read', 'close', 'generate'].includes(action)) return fail(400)
+  if (!['open', 'submit', 'read', 'close', 'generate', 'status'].includes(action)) return fail(400)
 
   const normalizedWord = cleanWord(req.body?.word)
   if (action === 'submit') {
@@ -66,6 +66,10 @@ export default async function dream(req, res) {
   const provider = preferred === 'gemini' ? (geminiKey ? 'gemini' : 'none')
     : (cfAccount && cfToken) ? 'cloudflare-flux' : geminiKey ? 'gemini' : 'none'
   const canGenerate = provider !== 'none'
+
+  if (action === 'status') {
+    return res.status(200).json({ ok: true, canGenerate, provider })
+  }
 
   if (action === 'generate') {
     if (!canGenerate) return fail(503, 'missing_provider_key')
@@ -88,7 +92,13 @@ export default async function dream(req, res) {
             signal: AbortSignal.timeout(45000),
           }
         )
-        if (!result.ok) return fail(result.status === 429 ? 429 : 502)
+        if (!result.ok) {
+          console.error('[dream] cloudflare failed', result.status)
+          if (result.status === 429) return fail(429)
+          if (result.status === 401 || result.status === 403) return fail(502, 'cloudflare_auth')
+          if (result.status === 400 || result.status === 404) return fail(502, 'cloudflare_config')
+          return fail(502, 'cloudflare_error')
+        }
         const data = await result.json()
         if (!data?.success || typeof data?.result?.image !== 'string' || !data.result.image) return fail(422)
         const buffer = Buffer.from(data.result.image, 'base64')
@@ -147,10 +157,16 @@ export default async function dream(req, res) {
   const room = action === 'open' ? randomUUID() : req.body.room
   if (typeof room !== 'string' || !uuid.test(room)) return fail(400)
 
+  const sbHeaders = {
+    apikey,
+    'Content-Type': 'application/json',
+    ...(apikey.startsWith('eyJ') ? { Authorization: 'Bearer ' + apikey } : {}),
+  }
+
   try {
     const response = await fetch(endpoint + '/rest/v1/rpc/dream_room', {
       method: 'POST',
-      headers: { apikey, 'Content-Type': 'application/json' },
+      headers: sbHeaders,
       body: JSON.stringify({
         secret: hash('room:' + pin).toString('hex'),
         action,
@@ -160,7 +176,22 @@ export default async function dream(req, res) {
       }),
       signal: AbortSignal.timeout(8000),
     })
-    if (!response.ok) return fail(502)
+    if (!response.ok) {
+      const rawText = await response.text().catch(() => '')
+      let parsed = null
+      try {
+        parsed = rawText ? JSON.parse(rawText) : null
+      } catch {
+        parsed = null
+      }
+      const sbCode = typeof parsed?.code === 'string' ? parsed.code : ''
+      const sbMessage = typeof parsed?.message === 'string' ? parsed.message : rawText.slice(0, 200)
+      console.error('[dream] supabase rpc failed', response.status, sbCode, sbMessage)
+      if (sbMessage.includes('Access denied')) return fail(502, 'supabase_secret_mismatch')
+      if (response.status === 404 || sbCode === 'PGRST202') return fail(502, 'supabase_rpc_missing')
+      if (response.status === 401 || response.status === 403) return fail(502, 'supabase_auth')
+      return fail(502, 'supabase_error')
+    }
     const result = await response.json()
     if (!result) return fail(409)
     if (Array.isArray(result)) return res.status(200).json({ words: result, canGenerate, provider })

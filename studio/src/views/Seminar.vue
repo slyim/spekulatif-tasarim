@@ -585,13 +585,30 @@ watch(index, (i, oldVal) => {
   if (oldVal === undefined) return
   notes.value?.close()
   window.scrollTo({ top: 0, behavior: 'instant' })
-  playCue('step')
+  switch (lesson[i]?.id) {
+    case 'alarm': playCue('dream', { volume: 0.48 }); break
+    case 'city': playCue('chime-bright', { volume: 0.48 }); break
+    case 'clock': playCue('clock-mech'); break
+    case 'fan': playCue('fan-fault'); break
+    case 'tooth': playCue('tooth', { rate: 0.98 }); break
+    case 'growth': playCue('growth', { variant: 0 }); break
+    case 'closing': playCue('chime-bright', { rate: 0.92, volume: 0.48 }); break
+    default: playCue('step')
+  }
 }, { immediate: true })
 watch([privacy, trips], () => playCue('receipt'))
+watch(lens, v => playCue('receipt', { rate: 0.94 + v * 0.05, volume: 0.42 }))
+watch(coneIdx, v => playCue('chime-bright', { rate: v === 4 ? 0.84 : 0.96 + v * 0.05 }))
 watch(chain, v => playCue(v === 0 ? 'fan-fault' : 'fan-stop'))
-watch(growthIdx, () => playCue('growth'))
+watch(growthIdx, v => playCue('growth', { variant: v, rate: 0.95 + v * 0.05 }))
+watch(scene, () => playCue('select'))
+watch(example, on => playCue(on ? 'dream' : 'select'))
 watch(shared, () => playCue('dream'))
-watch([concept, abMode, systemIdx, historyIdx, bridge, coneIdx, colaniIdx, augerIdx, hoaxMode, critiqueIdx, pluralIdx, lens, choice], () => playCue('select'))
+watch(choice, v => {
+  if (v === 'Açık') playCue('chime-bright', { rate: 1.05 })
+  else if (v === 'Kapalı') playCue('fan-stop')
+})
+watch([concept, abMode, systemIdx, historyIdx, bridge, colaniIdx, augerIdx, hoaxMode, critiqueIdx, pluralIdx], () => playCue('select'))
 onMounted(() => {
   document.addEventListener('fullscreenchange', syncFull)
   window.addEventListener('keydown', keys)

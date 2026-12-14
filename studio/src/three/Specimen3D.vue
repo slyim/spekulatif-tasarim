@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import * as THREE from 'three'
+import { playCue } from '../lib/soundscape'
 
 const props = defineProps<{
   kind: 'clock' | 'tooth'
@@ -440,8 +441,17 @@ function disposeScene() {
   renderer = null
 }
 
-watch(() => props.phase, updateCameraTarget)
+watch(() => props.phase, (p) => {
+  updateCameraTarget()
+  if (props.kind === 'tooth') {
+    playCue('tooth', { rate: [1.0, 1.16, 0.84][p] ?? 1.0 })
+  } else {
+    if (p === 2) playCue('fan-stop', { rate: 1.04 })
+    else playCue('clock-mech', { rate: p === 0 ? 1.06 : 0.94 })
+  }
+})
 watch(view, (v) => {
+  playCue('select')
   if (v === '3d') nextTick(mountScene)
   else disposeScene()
 })

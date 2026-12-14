@@ -23,10 +23,12 @@ const fluxImage = () => Response.json({ success: true, result: { image: 'YWJj' }
 const geminiPart = part => Response.json({ candidates: [{ content: { parts: [part] } }] })
 const requests = []
 const replies = []
+let rpcReply = null
 
 global.fetch = async (url, request) => {
   const body = JSON.parse(request.body)
   if (url === 'https://example.invalid/rest/v1/rpc/dream_room') {
+    if (rpcReply) return rpcReply.shift()
     return Response.json(['read', 'close'].includes(body.action) ? words : true)
   }
   requests.push({ url, method: request.method, headers: request.headers, body })
@@ -97,16 +99,29 @@ for (const invalid of [[], ['iki kelime'], Array(101).fill('sis')]) {
 assert.equal(requests.length, 0)
 await checkImage(fluxImage())
 checkFlux(fallback)
-for (const [reply, expected] of [
-  [new Response(null, { status: 429 }), 429],
-  [new Response(null, { status: 500 }), 502],
-  [Response.json({ success: false, result: { image: 'YWJj' } }), 422],
-  [Response.json({ success: true, result: { image: '' } }), 422],
+for (const [reply, expected, errCode] of [
+  [new Response(null, { status: 429 }), 429, null],
+  [new Response(null, { status: 401 }), 502, 'cloudflare_auth'],
+  [new Response(null, { status: 500 }), 502, 'cloudflare_error'],
+  [Response.json({ success: false, result: { image: 'YWJj' } }), 422, null],
+  [Response.json({ success: true, result: { image: '' } }), 422, null],
 ]) {
   replies.push(reply)
-  assert.equal((await callDream(generation)).code, expected)
+  const res = await callDream(generation)
+  assert.equal(res.code, expected)
+  if (errCode) assert.equal(res.body.code, errCode)
   checkFlux(fallback)
 }
+
+const statusOk = await callDream({ action: 'status' })
+assert.equal(statusOk.code, 200)
+assert.deepEqual(statusOk.body, { ok: true, canGenerate: true, provider: 'cloudflare-flux' })
+
+rpcReply = [Response.json({ message: 'Access denied' }, { status: 400 })]
+const rpcMismatch = await callDream({ action: 'open' })
+assert.equal(rpcMismatch.code, 502)
+assert.equal(rpcMismatch.body.code, 'supabase_secret_mismatch')
+rpcReply = null
 
 process.env.GEMINI_API_KEY = 'dummy'
 await checkProvider('cloudflare-flux')
