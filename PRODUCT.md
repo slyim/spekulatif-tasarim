@@ -5,7 +5,7 @@
 web
 
 ## Stack
-Vue 3 + TypeScript + Vite + Three.js (`studio/`), statically deployed to GitHub Pages (`slyim/spekulatif-tasarim` root `index.html`, `assets/`, and optional `images/`). Primary language: Turkish (`tr`).
+Vue 3 + TypeScript + Vite + Three.js (`studio/`), statically deployed to Vercel (`https://spekulatif-tasarim.vercel.app`) and GitHub Pages (`https://slyim.github.io/spekulatif-tasarim/` via root `index.html`, `assets/`, and `images/`). Primary language: Turkish (`tr`).
 
 ## Users
 Yıldız Teknik Üniversitesi (YTÜ) Sanat ve Tasarım Fakültesi, İletişim ve Tasarımı Bölümü students and course instructor (Arş. Gör. Dr. Fatih KILAVUZ); student `2308A025`, ILT_3811 Tasarım Teorisi (2026 Güz, Hafta 12 — *Eleştirel ve Alternatif Tasarım*).
@@ -13,18 +13,18 @@ Yıldız Teknik Üniversitesi (YTÜ) Sanat ve Tasarım Fakültesi, İletişim ve
 ## Product Purpose
 The Turkish seminar explores how everyday objects make possible worlds tangible.
 
-1. The 11-slide presentation opens with a fictional journey receipt. The 18-slide archive and the Turkish report provide the longer research trail. Project photographs retain their original colors against a white page with black type.
-2. The student’s separate speculative design project, Dune, lives under Projem. It uses the ornithopter and stillsuit to explore access to travel. Keep both cases outside the seminar, archive, and course report.
-3. **Optional Classroom Companions:** Live Multiplayer Classroom Quiz (`#/quiz`) and 20-question Blooket CSV (`downloads/Spekulatif_Tasarim_Blooket_TR.csv`) preserved cleanly as optional secondary classroom tools.
+1. The **25-slide (25-minute) interactive seminar** (`#/slides`) explores Speculative Design and its intersection with Biodesign through an atmospheric dark-scrim visual system calibrated for bright classroom projection—opening with a 3D double helix and dream-recording alarm clock, mapping Tharp & Tharp's (2019, p. 84) 15-approach Discursive Design umbrella, branching fullscreen *United Micro Kingdoms*, PPPP Futures Cone grounded in fMRI decoding research, *İstanbul 2050*, Luigi Colani's *Ferrari Testa d'Oro* vs. living biodesign, animated 3D *Flypaper Robotic Clock* & *Audio Tooth Implant*, fullscreen *Superflux Mitigation of Shock*, *Growth Assembly*, plural non-UK traditions, and consent/closing questions. The **18-slide archive** (`#/slides?research=1`), **Documentation & AI Prompt Log** (`#/belgeler`), and Turkish/English research reports provide the full verifiable trail. Authentic project photographs retain their original colors (`filter: none`).
+2. The student’s separate Design Fiction project, **Dune / Ornitopter**, lives under **Projem** (`#/ornitopter`). It uses the ornithopter and stillsuit to explore access to travel. Keep both cases strictly outside the seminar, archive, and course report.
+3. **Separate Classroom Companions:** Live Collective Dream Workshop (`#/ruya`), Live Multiplayer Classroom Quiz (`#/quiz`), and 20-question Blooket CSV (`downloads/Spekulatif_Tasarim_Blooket_TR.csv`) live on their own dedicated routes outside the timed seminar flow.
 
 ## Positioning
-Students compare the consequences of changing one rule while holding the situation constant. The seminar returns to a fictional journey receipt after students experiment with transport and food scenarios.
+Students compare the consequences of changing one rule while holding an everyday object or situation constant—from a dream-recording bedside alarm clock and a Kadıköy ferry privacy receipt to transport, biodesign, and food-access scenarios.
 
 ## Operating Context
-Static site served from `https://slyim.github.io/spekulatif-tasarim/` with no backend required. Used both live in a 25-minute seminar classroom presentation on a shared projector screen and browsed independently by students and faculty reviewers. Research sources live in `sources/` (`arastirma-raporu-tr.md`, `research-report.md`, `speculative-everything.pdf`), downloadable deliverables live in `downloads/`, and pre-rendered 3D GIFs live in `gifs/`.
+Static site served from `https://spekulatif-tasarim.vercel.app` and `https://slyim.github.io/spekulatif-tasarim/` with no required backend for presentation playback. Used both live in a 25-minute seminar classroom presentation on a shared projector screen and browsed independently by students and faculty reviewers. Research sources live in `sources/` (`arastirma-raporu-tr.md`, `research-report.md`, `speculative-everything.pdf`), downloadable deliverables live in `downloads/`, and pre-rendered 3D GIFs live in `gifs/`.
 
 ## Capabilities and Constraints
-- All routes use hash routing (`#/`, `#/slides`, `#/ornitopter` (also available at legacy routes `#/spaceborne` and `#/hub`), `#/quiz`) compatible with GitHub Pages static subpath hosting.
+- All routes use hash routing (`#/`, `#/slides`, `#/slides?research=1`, `#/belgeler`, `#/ornitopter` / `#/spaceborne` / `#/hub`, `#/ruya`, `#/quiz`) compatible with both Vercel and GitHub Pages static subpath hosting.
 - Build and sync workflow: `studio/` builds with Vite (`npm run build:deploy`) and syncs `index.html`, `assets/`, and any generated `images/` to the repository root without duplicating large PDFs/fonts.
 - Epistemic transparency is mandatory across research and slides: documented primary facts (`PDF p. = printed p. + 11` for `sources/speculative-everything.pdf`), author claims, critical counter-readings, original analytical syntheses, and studio design fictions remain clearly separated and attributed.
 - Exact UmK assignments (Digitarians → Digicars, Bioliberals → Biocars, Anarcho-Evolutionists → Very Large Bikes, Communo-Nuclearists → 3-km thorium Train) and PPPP vs. Voros boundaries must never be blurred.

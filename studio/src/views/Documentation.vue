@@ -85,9 +85,9 @@ const aiPrompts: AiPromptRecord[] = [
 ]
 
 const provenanceRows = [
-  ['Özgün belge fotoğrafları (değiştirilmeden)', 'United Micro Kingdoms (digicars.png, biocar.png, bike.png, train.png) · Superflux Mitigation of Shock (kitchen.jpg, lounge.jpg, newspaper.jpg) · Auger–Loizeau (clock.png, tooth.png) · İstanbul Bugün (Julien Goettelmann, Unsplash, 27 Aralık 2025) · Dune referans görseli (yalnızca #/ornitopter)'],
-  ['Etkileşimli 3B yeniden kurulumlar (Three.js)', 'Flypaper Robotic Clock (Slayt 15) ve Audio Tooth Implant (Slayt 18) özgün fotoğraflardan esinlenen etkileşimli 3B inceleme modelleridir; her ikisinde de özgün fotoğrafa tek tıkla dönülebilir. Ornitopter 3B modeli ayrı Tasarım Kurgusu sayfasındadır (#/ornitopter).'],
-  ['Ders içi kurgu nesneleri ve analiz sentezleri', 'Kadıköy vapuru yolculuk fişi (Digicar P5 tarifesinden esinlenen ders kurgusu), rüya kaydeden çalar saat arayüzü, Z0–Z3 Anlamsal Gradyan modeli ve 15 yaklaşımlı çalar saat örnekleri özgün eğitim materyalleridir.'],
+  ['Özgün belge fotoğrafları (değiştirilmeden)', 'United Micro Kingdoms (digicars.png, biocar.png, bike.png, train.png) · Superflux Mitigation of Shock (kitchen.jpg, lounge.jpg, newspaper.jpg) · Auger–Loizeau (clock.png, tooth.png) · Luigi Colani Ferrari Testa d’Oro (colani-car.webp — Fotoğraf: Ian Leech, 2014, Wikimedia Commons, CC BY-SA 2.0) · İstanbul Bugün (Julien Goettelmann, Unsplash, 27 Aralık 2025) · Dune referans görseli (yalnızca #/ornitopter)'],
+  ['Etkileşimli 3B yeniden kurulumlar ve ana sayfa videosu', 'Flypaper Robotic Clock (Slayt 15) ve Audio Tooth Implant (Slayt 18) özgün fotoğraflardan esinlenen etkileşimli 3B inceleme modelleridir; her ikisinde de özgün fotoğrafa tek tıkla dönülebilir. Ana sayfadaki 15 saniyelik döngülü arka plan videosu (images/hero-reel.mp4) mevcut atmosferik karelerden FFmpeg ile derlenmiştir; duraklatılabilir ve hareket azaltma tercihinde durağan kapak görseline döner.'],
+  ['Ders içi kurgu nesneleri ve analiz sentezleri', 'Kadıköy vapuru yolculuk fişi (Digicar P5 tarifesinden esinlenen ders kurgusu), nörobilim fMRI çözümleme çalışmalarıyla (Horikawa vd., 2013; Takagi & Nishimoto, 2023) “Mümkün” alanına yerleştirilen rüya kaydeden çalar saat arayüzü, Z0–Z3 Anlamsal Gradyan modeli ve 15 yaklaşımlı çalar saat örnekleri özgün eğitim materyalleridir.'],
   ['Canlı sınıf etkinliği ve veri/rıza sınırı', 'Ortak Rüya Atölyesi (#/ruya) ve Canlı Quiz (#/quiz) seminerden ayrı sayfalarda çalışır. Öğrencilere kelimelerin ekranda gösterileceği ve görsel üretim aracına iletileceği önceden bildirilir; kişisel veri toplanmaz.'],
 ]
 
@@ -102,15 +102,15 @@ const slideMap = [
   ['08', '06:15–07:15', 'Mahremiyet için ödeme yapar mıydınız?', 'Kadıköy vapur fişi etkileşimi · P5 tarife uyarlaması'],
   ['09', '07:15–08:15', 'Bir fiş, dört bakış açısı', 'Canlı vurgulanan fiş + 4 mercek · D&R, Tharp, Bleecker'],
   ['10', '08:15–09:45', 'United Micro Kingdoms', 'Tam ekran dallanma şeması + 4 özgün fotoğraf · s. 173–187'],
-  ['11', '09:45–10:30', 'Gelecekler Konisi nedir?', 'PPPP Gelecekler Konisi + Fantezi sınırı · Dunne & Raby, s. 3–5'],
+  ['11', '09:45–10:30', 'Gelecekler Konisi nedir?', 'PPPP Gelecekler Konisi + fMRI rüya çözümleme sınırı (Horikawa vd. 2013; Takagi & Nishimoto 2023)'],
   ['12', '10:30–11:45', 'İstanbul 2050', 'Tam ekran 5 İstanbul senaryosu · Unsplash + Gemini'],
-  ['13', '11:45–12:30', 'Spekülatif tasarım ve biyo-tasarım', 'Kutu → Colani Eğrisi → Canlı Döngü · s. 28–29'],
+  ['13', '11:45–12:30', 'Spekülatif tasarım ve biyo-tasarım', 'Luigi Colani Ferrari Testa d’Oro (CC BY-SA 2.0) · Satan biyomorfizm (Dunne 1997 s. 30) vs. Canlı döngü'],
   ['14', '12:30–13:15', 'James Auger ve Jimmy Loizeau', 'RCA Londra · Kemik iletimi · Time (2002) · Algısal köprü'],
   ['15', '13:15–14:15', 'Flypaper Robotic Clock', 'Tam ekran 3B kamera turu + özgün fotoğraf · s. 50'],
   ['16', '14:15–15:00', 'Bu evde ne değişmiş?', 'Tam ekran Superflux (Salon / Gazete / Mutfak)'],
   ['17', '15:00–15:45', 'Fan bozulursa ne olur?', 'Sonuç zinciri SVG · Arıza → Bakım → Gelir'],
   ['18', '15:45–16:45', 'Audio Tooth Implant', 'Tam ekran 3B kamera turu + özgün fotoğraf + MIBEC kurgusu'],
-  ['19', '16:45–17:15', 'İnandırmak mı, kandırmak mı?', 'Aldatmaca vs. Gönüllü kurgu · Dunne & Raby s. 90–96'],
+  ['19', '16:45–17:15', 'İnandırmak mı, kandırmak mı?', 'Aldatmaca vs. Gönüllü kurgu + üretim hattı maket karşı sorusu · D&R s. 90–96 · Blythe vd. 2016'],
   ['20', '17:15–18:00', 'Ya ürünler bitkilerin içinde yetişseydi?', 'Growth Assembly (Ginsberg & Pohflepp, 2009) · Biyo-tasarım · s. 112–113'],
   ['21', '18:00–18:45', 'Kimin bugünü, kimin gelecek şoku?', 'Republic of Salivation vs. Prado & Oliveira (2015)'],
   ['22', '18:45–19:30', 'Başka gelenekler, başka sorular', 'IP//AI · Remote Access · Time Zone Protocols (üçlü panel)'],

@@ -34,6 +34,7 @@ const mimeTypes = {
   '.webp': 'image/webp',
   '.gif': 'image/gif',
   '.svg': 'image/svg+xml',
+  '.mp4': 'video/mp4',
   '.ttf': 'font/ttf',
   '.woff2': 'font/woff2',
 }
@@ -137,6 +138,7 @@ try {
   await assertNoOverflow(page, 'LandingHub desktop')
 
   await assertAllVisibleImagesLoaded(page, 'LandingHub', ['ytu-logo.svg', 'kitchen.jpg'])
+  assert.equal(await page.locator('.obs-topbar').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(11, 15, 22)')
   assert.equal(await page.locator('canvas').count(), 0)
   assert.equal(await page.locator('.cover .hero-plate img').evaluate(img => getComputedStyle(img).filter), 'none')
   await page.locator('.cover a.obs-btn-primary').click()
@@ -213,6 +215,8 @@ try {
       await seminar.locator('.umk-stage img.visible').first().waitFor()
     } else if (step === 11) {
       assert.match(await seminar.locator('h1').textContent(), /Gelecekler Konisi nedir/)
+      await seminar.locator('.cone-svg [aria-label="Mümkün"] text').click()
+      assert.match(await seminar.locator('.reading').textContent(), /Horikawa/)
       await seminar.locator('.cone-svg [aria-label="Muhtemel"] text').click()
       assert.match(await seminar.locator('.reading').textContent(), /dar alan/)
     } else if (step === 12) {
@@ -220,8 +224,11 @@ try {
       await seminar.locator('img.visible').waitFor()
       assert.match(await seminar.locator('img.visible').getAttribute('src'), /tercih.webp/)
     } else if (step === 13) {
+      assert.match(await seminar.locator('.colani-plate img').getAttribute('src'), /colani-car\.webp/)
       await click('Canlı döngü')
       assert.match(await seminar.locator('.reading').textContent(), /Microbial Home/)
+      await click('Colani eğrisi')
+      assert.match(await seminar.locator('.reading').textContent(), /biyo-biçim klişesi/)
     } else if (step === 14) {
       await click('Deney')
       assert.match(await seminar.locator('.reading').textContent(), /Time/)
@@ -249,6 +256,7 @@ try {
     } else if (step === 19) {
       await seminar.getByRole('button', { name: /Aldatmaca/ }).click()
       assert.match(await seminar.locator('article').textContent(), /hiledir/)
+      assert.match(await seminar.locator('.counter-q').textContent(), /Üretim hattına giremeyecek/)
     } else if (step === 20) {
       await seminar.getByRole('button', { name: /Yetki/ }).click()
       assert.match(await seminar.locator('.reading').textContent(), /tohumun patentini/)
@@ -349,6 +357,8 @@ try {
     '/sources/speculative-everything.pdf',
     '/downloads/Spekulatif_Tasarim_Arastirma_Raporu_TR.pdf',
     '/downloads/Spekulatif_Tasarim_Blooket_TR.csv',
+    '/images/hero-reel.mp4',
+    '/images/projects/colani-car.webp',
   ]) {
     const r = await page.request.get(`${base}${rel}`)
     assert.equal(r.status(), 200, `${rel} HTTP status`)
@@ -412,6 +422,8 @@ try {
   // 4b. Documentation & AI Prompt Log (#/belgeler)
   await page.goto(`${base}/#/belgeler`, { waitUntil: 'networkidle' })
   await page.locator('.docs-page h1').waitFor()
+  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))
+  assert.equal(await page.locator('.obs-topbar').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(11, 15, 22)')
   assert.equal(await page.locator('.prompt-row').count(), 10)
   await assertNoOverflow(page, 'Documentation desktop')
   await page.screenshot({ path: shot('belgeler.png') })

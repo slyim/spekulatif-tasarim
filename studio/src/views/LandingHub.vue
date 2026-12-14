@@ -1,7 +1,22 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { COURSE_META } from '../data/slidesData'
 
 const emit = defineEmits<{ navigate: [path: string] }>()
+const heroVideo = ref<HTMLVideoElement | null>(null)
+const videoPaused = ref(false)
+
+function toggleHeroVideo() {
+  const el = heroVideo.value
+  if (!el) return
+  if (el.paused) {
+    el.play().catch(() => {})
+    videoPaused.value = false
+  } else {
+    el.pause()
+    videoPaused.value = true
+  }
+}
 
 const pillars = [
   {
@@ -34,7 +49,19 @@ const traditions = [
     <!-- Atmospheric Full-Bleed Hero -->
     <section class="cover home-hero">
       <div class="hero-bg" aria-hidden="true">
-        <img :src="'./images/slides/bg-cover.webp'" alt="" />
+        <video
+          ref="heroVideo"
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          :poster="'./images/slides/bg-cover.webp'"
+        >
+          <source :src="'./images/hero-reel.mp4'" type="video/mp4" />
+        </video>
+        <img class="hero-poster" :src="'./images/slides/bg-cover.webp'" alt="" />
       </div>
       <div class="home-wrap hero-inner">
         <div class="hero-copy">
@@ -51,6 +78,14 @@ const traditions = [
           <figcaption>Superflux, <a href="https://superflux.in/work/mitigation-of-shock/" target="_blank" rel="noopener">Mitigation of Shock (London)</a>, 2017–2019 · Özgün yerleştirme fotoğrafı</figcaption>
         </figure>
       </div>
+      <button
+        type="button"
+        class="hero-reel-toggle"
+        :aria-pressed="videoPaused"
+        @click="toggleHeroVideo"
+      >
+        {{ videoPaused ? 'Arka planı oynat' : 'Arka planı duraklat' }}
+      </button>
     </section>
 
     <!-- Chapter 1: Factual Foundations -->
@@ -176,14 +211,25 @@ const traditions = [
 .hero-bg {
   position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
 }
+.hero-bg video,
 .hero-bg img {
   width: 100%; height: 100%; object-fit: cover; display: block;
 }
+.hero-poster { display: none; }
 .hero-bg::after {
   content: ''; position: absolute; inset: 0;
   background:
-    linear-gradient(100deg, rgb(7 10 15 / 92%) 0%, rgb(7 10 15 / 78%) 52%, rgb(7 10 15 / 58%) 100%),
+    linear-gradient(100deg, rgb(7 10 15 / 92%) 0%, rgb(7 10 15 / 76%) 52%, rgb(7 10 15 / 54%) 100%),
     linear-gradient(180deg, rgb(7 10 15 / 35%) 0%, transparent 30%, rgb(7 10 15 / 88%) 100%);
+}
+.hero-reel-toggle {
+  position: absolute; right: var(--wrap-gutter); bottom: 1rem; z-index: 3;
+  min-height: 36px; padding: .32rem .75rem; border-radius: 0;
+  background: rgb(11 15 22 / 78%); color: #b8c9dc; border: 1px solid rgb(255 255 255 / 24%);
+  font: 500 .74rem var(--font-mono); letter-spacing: .04em;
+}
+.hero-reel-toggle:hover, .hero-reel-toggle[aria-pressed="true"] {
+  background: #162336; color: #fff; border-color: #80efbe;
 }
 .hero-inner {
   position: relative; z-index: 2;
@@ -276,10 +322,10 @@ const traditions = [
 
 .home-foot { padding-block: 2rem; font: 400 .82rem var(--font-mono); color: #8fa3b8; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero-bg img { animation: hero-drift 26s ease-in-out alternate infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-video, .hero-reel-toggle { display: none; }
+  .hero-poster { display: block; }
 }
-@keyframes hero-drift { from { transform: scale(1); } to { transform: scale(1.06); } }
 
 @media (max-width: 900px) {
   .hero-inner, .pillars, .bio-grid, .trad-grid, .portal-grid { grid-template-columns: 1fr; }

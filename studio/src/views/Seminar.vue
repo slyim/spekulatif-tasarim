@@ -36,7 +36,11 @@ const lesson: LessonSlide[] = [
     title: 'İki çalar saat',
     time: '00:30–01:30',
     bg: './images/slides/bg-alarm.webp',
-    note: 'Kapaktaki 3B sarmaldan gündelik hayata geçelim: uyku ve rüya en mahrem biyolojik deneyimimiz. Hocam “Rüyalarımızı okuyup izleyebilsek nasıl olurdu?” diye sorduğunda ben de çok merak ettim. İki saate bakalım: solda ertelemeye basın, sağda rüyayı oynatın (görüntüler Gemini ile üretildi). Aynı nesneye iki farklı soruyla yaklaşıyoruz: biri sorunu çözüyor, diğeri “Ya başka türlü olsaydı?” diye soruyor.',
+    note: 'Kapaktaki 3B sarmaldan gündelik hayata geçelim: uyku ve rüya en mahrem biyolojik deneyimimiz. Hocam “Rüyalarımızı okuyup izleyebilsek nasıl olurdu?” diye sorduğunda ben de çok merak ettim. İki saate bakalım: solda ertelemeye basın, sağda rüyayı oynatın (görüntüler Gemini ile üretildi). Bu bir bilimkurgu fantezisi değil: Horikawa vd. (2013, Science) uyku görsellerini fMRI ile çözmeye başladı; Takagi ve Nishimoto (2023, CVPR) beyin aktivitesinden görüntü yeniden kurdu. Aynı nesneye iki farklı soruyla yaklaşıyoruz: biri sorunu çözüyor, diğeri “Ya başka türlü olsaydı?” diye soruyor.',
+    sources: [
+      { label: 'Horikawa vd. (2013), Neural Decoding of Visual Imagery During Sleep, Science', href: 'https://doi.org/10.1126/science.1234330', textAfter: ' · ' },
+      { label: 'Takagi & Nishimoto (2023), CVPR', href: 'https://doi.org/10.1109/CVPR52729.2023.01389', textAfter: '. Saat arayüzü ders kurgusudur.' },
+    ],
   },
   {
     id: 'definition',
@@ -126,10 +130,12 @@ const lesson: LessonSlide[] = [
     title: 'Gelecekler Konisi nedir?',
     time: '09:45–10:30',
     bg: './images/istanbul/mumkun.webp',
-    note: 'İstanbul 2050’ye geçmeden önce Gelecekler Konisi’nin ne olduğunu netleştirelim. Bugünden geleceğe bakarken zaman tek bir çizgi değil, genişleyen bir olasılık konisi gibi açılır. Muhtemel, makul ve mümkün alanlar mevcut bilgiye dayalı beklentiyi gösterir; bilimsel dayanağı olmayan fantezi koninin dışında kalır. Kesikli elips olan “Tercih edilen” ise bir değer yargısıdır: “Kimin için arzu edilir ve buna kim karar verir?” (Dunne & Raby, s. 3–5).',
+    note: 'İstanbul 2050’ye geçmeden önce Gelecekler Konisi’nin ne olduğunu netleştirelim. Bugünden geleceğe bakarken zaman tek bir çizgi değil, genişleyen bir olasılık konisi gibi açılır. Muhtemel, makul ve mümkün alanlar mevcut bilgiye dayalı beklentiyi gösterir; bilimsel dayanağı olmayan fantezi koninin dışında kalır. Örneğin başlangıçtaki rüya çalar saati fantezi değil “Mümkün” alanındadır: Horikawa vd. (2013, Science) uykudaki görsel imgeleri fMRI ile sınıflandırdı; Takagi ve Nishimoto (2023, CVPR) beyin taramasından görüntü yeniden kurdu — henüz laboratuvar düzeyinde ve kaba çözünürlükte, tam da bu yüzden “Muhtemel” değil “Mümkün”. Kesikli elips olan “Tercih edilen” ise bir değer yargısıdır: “Kimin için arzu edilir ve buna kim karar verir?” (Dunne & Raby, s. 3–5).',
     sources: [
       { label: 'Dunne & Raby (2013), PPPP şeması, s. 3–5', href: SE(14), textAfter: ' · ' },
-      { label: 'Voros atfı, s. 190, not 3', href: SE(201), textAfter: '.' },
+      { label: 'Voros atfı, s. 190, not 3', href: SE(201), textAfter: ' · ' },
+      { label: 'Horikawa vd. (2013), Science', href: 'https://doi.org/10.1126/science.1234330', textAfter: ' · ' },
+      { label: 'Takagi & Nishimoto (2023), CVPR', href: 'https://doi.org/10.1109/CVPR52729.2023.01389', textAfter: '.' },
     ],
   },
   {
@@ -146,11 +152,12 @@ const lesson: LessonSlide[] = [
     id: 'colani',
     title: 'Spekülatif tasarım ve biyo-tasarım',
     time: '11:45–12:30',
-    bg: './images/projects/biocar.png',
-    note: 'Benim bu alanda en çok ilgimi çeken kesişim biyo-tasarım. Dunne ve Raby (s. 28–29), Luigi Colani’yi spekülatif endüstriyel tasarımın öncüsü olarak anar; ama Colani cansız malzemede kalır. Philips Microbial Home ve canlı biyo-tasarımda nesne büyüyen, beslenen ve bakım isteyen bir organizmaya dönüşür.',
+    bg: './images/projects/colani-car.webp',
+    note: 'Benim bu alanda en çok ilgimi çeken kesişim biyo-tasarım — ama burada gizli bir çelişki var. Dunne ve Raby (s. 28–29), Luigi Colani’yi spekülatif endüstriyel tasarımın öncüsü olarak anar; fakat Colani’nin Ferrari Testa d’Oro gibi heykelsi kıvrımları aslında arzu, hız ve satış üretir (“seksi biçim satar”). Anthony Dunne da 1997 doktora tezinde (Hertzian Tales, s. 30) yüzeysel organik kabukları “biyo-biçim klişesi” diye eleştirir. Canlı biyo-tasarımda ise (Philips Microbial Home, Biocars) mesele satan kıvrımlar değil; büyüyen, beslenen ve günlük bakım emeği isteyen canlı bir döngü kurmaktır.',
     sources: [
       { label: 'Dunne & Raby (2013), s. 28–29', href: SE(39), textAfter: ' · ' },
-      { label: 'Canon Camera Museum, T90', href: 'https://global.canon/en/c-museum/product/film118.html', textAfter: ' · Myers, Biodesign.' },
+      { label: 'Dunne (1997), Hertzian Tales, s. 30 (bio-form eleştirisi)', href: 'https://researchonline.rca.ac.uk/5943/', textAfter: ' · ' },
+      { label: 'Fotoğraf: Ian Leech, Colani Ferrari Testa d’Oro (Wikimedia Commons, CC BY-SA 2.0)', href: 'https://commons.wikimedia.org/wiki/File:Colani_Ferrari_Testa_D%27oro.jpg', textAfter: ' · Myers, Biodesign.' },
     ],
   },
   {
@@ -207,9 +214,11 @@ const lesson: LessonSlide[] = [
     title: 'İnandırmak mı, kandırmak mı?',
     time: '16:45–17:15',
     bg: './images/slides/bg-ab.webp',
-    note: 'Audio Tooth Implant basında gerçek sanıldığında kurgu sinyalinin kaybolduğu görüldü. Dunne ve Raby (s. 94) izleyiciyi gerçekliğe kandırmanın hile olduğunu savunur; bu iki örneği yan yana koymak bizim ders yorumumuzdur (kitap Audio Tooth’u doğrudan anmaz).',
+    note: 'Audio Tooth Implant basında gerçek sanıldığında kurgu sinyalinin kaybolduğu görüldü. Dunne ve Raby (s. 94) izleyiciyi kandırmanın “hile” olduğunu savunur (bu eşleştirme ders yorumumuzdur; kitap Audio Tooth’u anmaz). Ama burada kendilerine şu karşı soruyu sorabiliriz: Üretim hattına hiç giremeyecek maketleri kusursuz ürün fotoğrafı gibi sunmak da kibarca bir kandırmaca değil mi? Blythe vd. (2016) tam da bu parlak maket estetiğinin gerçek kısıtları gizleyebildiğini eleştirir; Dunne ve Raby ise Kendall Walton’a yaslanarak nesnenin mühendislik prototipi değil, gönüllü bir düşünce deneyi (make-believe) olduğunu savunur.',
     sources: [
-      { label: 'Dunne & Raby (2013), make-believe ve aldatmaca sınırı, s. 90–96', href: SE(101), textAfter: ' · Coulton vd. (2016). Eşleştirme ders yorumudur.' },
+      { label: 'Dunne & Raby (2013), make-believe ve aldatmaca sınırı, s. 90–96', href: SE(101), textAfter: ' · ' },
+      { label: 'Coulton vd. (2016)', href: 'https://doi.org/10.21606/drs.2016.148', textAfter: ' · ' },
+      { label: 'Blythe vd. (2016), CHI', href: 'https://doi.org/10.1145/2858036.2858482', textAfter: '. Karşı soru ders yorumudur.' },
     ],
   },
   {
@@ -251,7 +260,11 @@ const lesson: LessonSlide[] = [
     title: 'Rüyamı kim izleyebilir?',
     time: '19:30–20:15',
     bg: './images/slides/bg-alarm.webp',
-    note: 'Canlı sınıf sorusu: Hocamın sorusuna döndüğümde ilk aklıma gelen şey unutmak istemediğim bir rüyayı saklamak oldu. Sonra, ya rüyamda siz de varsınız ve ben bunu sınıfta gösterirsem diye düşündüm. İki seçeneği de deneyip sağdaki paylaşım kartını gösterin. Bu bir arayüz kurgusu, hiçbir şeyi kaydetmiyor.',
+    note: 'Canlı sınıf sorusu: Hocamın sorusuna döndüğümde ilk aklıma gelen şey unutmak istemediğim bir rüyayı saklamak oldu. Nörobilimde fMRI tabanlı görsel çözümleme (Horikawa vd., 2013; Takagi & Nishimoto, 2023) bu soruyu artık yalnızca bilimkurgu olmaktan çıkarıyor. Peki rüyamda siz de varsınız ve ben bunu sınıfta gösterirsem? İki seçeneği de deneyip sağdaki paylaşım kartını gösterin. Bu bir arayüz kurgusu, hiçbir şeyi kaydetmiyor.',
+    sources: [
+      { label: 'Horikawa vd. (2013), Science', href: 'https://doi.org/10.1126/science.1234330', textAfter: ' · ' },
+      { label: 'Takagi & Nishimoto (2023), CVPR', href: 'https://doi.org/10.1109/CVPR52729.2023.01389', textAfter: '. Paylaşım kartı ders kurgusudur.' },
+    ],
   },
   {
     id: 'workshop',
@@ -309,16 +322,16 @@ const bridgeStops = [
 ]
 const coneIdx = ref(3)
 const coneLayers = [
-  ['Mümkün', 'Beklenti · Mevcut bilimsel bilgiyle gerçekleşmesi olanaklı olan gelecekler.'],
+  ['Mümkün', 'Beklenti · Mevcut bilimsel bilgiyle olanaklı olanlar. Örn: fMRI görsel çözümleme çalışmaları rüya saatini fanteziden “Mümkün” alanına taşır (Horikawa vd., 2013; Takagi & Nishimoto, 2023).'],
   ['Makul', 'Beklenti · İnandırıcı bir toplumsal ve teknik değişim zinciriyle açıklanabilenler.'],
   ['Muhtemel', 'Beklenti · Mevcut gidişat sürerse gerçekleşmesi beklenen dar alan.'],
   ['Tercih edilen', 'Değer yargısı · Kimin için arzu edilir, buna kim karar verir? (Dunne & Raby, s. 4)'],
 ]
-const colaniIdx = ref(2)
+const colaniIdx = ref(1)
 const colaniStages = [
   ['Kutu', 'Ortogonal endüstriyel muhafaza', 'Düz yüzeyler ve dik açılar, nesneyi kapalı mekanik bir araç olarak kodlar.'],
-  ['Eğri', 'Luigi Colani · Passenger Aircraft (1977) · Canon T90 (1986)', 'Biyodinamik kıvrımlar endüstriyel biçimi doğaya yaklaştırır; ancak cansız malzemede kalır.'],
-  ['Canlı döngü', 'Biyo-tasarım kesişimi · Philips Microbial Home (2011)', 'Bir sürecin atığı diğerinin girdisine dönüşür: tasarım artık canlı organizmalarla ortak bakım kurar.'],
+  ['Colani eğrisi', 'Luigi Colani · Ferrari Testa d’Oro (1989) · Canon T90 (1986)', 'Arzu ve hız üreten biyomorfik kıvrımlar satışı hedefler; Dunne (1997, s. 30) bu yüzeyi “biyo-biçim klişesi” diye eleştirir.'],
+  ['Canlı döngü', 'Canlı biyo-tasarım · Philips Microbial Home (2011)', 'Satan biçim yerine metabolik süreç: nesne artık büyüyen, beslenen ve günlük bakım emeği isteyen canlı bir sisteme dönüşür.'],
 ]
 const augerIdx = ref(0)
 const augerItems = [
@@ -447,7 +460,7 @@ function endSwipe(event: TouchEvent) {
 }
 function resetStates() {
   concept.value = 0; abMode.value = 'b'; historyIdx.value = 0; bridge.value = 1
-  coneIdx.value = 3; colaniIdx.value = 2; augerIdx.value = 0; hoaxMode.value = 1
+  coneIdx.value = 3; colaniIdx.value = 1; augerIdx.value = 0; hoaxMode.value = 1
   growthIdx.value = 0; critiqueIdx.value = 0; pluralIdx.value = null
   shared.value = false; example.value = false; choice.value = ''
   privacy.value = false; trips.value = 1; lens.value = 0
@@ -504,7 +517,7 @@ onBeforeUnmount(() => {
     <article @click="edgeClick" @touchstart.passive="startSwipe" @touchend.passive="endSwipe"
       :key="index" :data-step="index+1" :data-topic="slide.id"
       :class="{
-        split: ['cover','receipt','lenses','fan','access','closing'].includes(slide.id),
+        split: ['cover','receipt','lenses','colani','fan','access','closing'].includes(slide.id),
         fullbleed: isCustomFullscreen
       }">
       <IstanbulFutures v-if="slide.id === 'city'" />
@@ -710,7 +723,7 @@ onBeforeUnmount(() => {
           <div class="reading quote-bar" aria-live="polite">
             <div :key="colaniIdx"><strong>{{ colaniStages[colaniIdx][1] }}</strong><p>{{ colaniStages[colaniIdx][2] }}</p></div>
           </div>
-          <small>Dunne ve Raby (2013), s. 28–29 · Canon T90 (1986) · Philips Microbial Home (2011) · Biyo-tasarım kesişimi</small>
+          <small>Dunne ve Raby (2013), s. 28–29 · Dunne (1997), s. 30 · Philips Microbial Home (2011)</small>
         </template>
 
         <template v-else-if="slide.id === 'auger-loizeau'">
@@ -767,7 +780,8 @@ onBeforeUnmount(() => {
               <p>Nesne inandırıcı görünür ama kurgu olduğunu sezdirir. İzleyici düşünce deneyine bilerek ve özgürce katılır.</p>
             </button>
           </div>
-          <small>Dunne ve Raby (2013), s. 90–96 · Kendall Walton · Eşleştirme ders yorumudur</small>
+          <p class="counter-q"><strong>Karşı soru:</strong> Üretim hattına giremeyecek maketleri kusursuz ürün fotoğrafı gibi sunmak da kibarca bir kandırmaca değil mi?</p>
+          <small>Dunne ve Raby (2013), s. 90–96 · Kendall Walton · Blythe vd. (2016) · Ders yorumu</small>
         </template>
 
         <template v-else-if="slide.id === 'growth'">
@@ -905,6 +919,14 @@ onBeforeUnmount(() => {
           <div :class="{ lit: lenses[lens][3] === 'total' }"><dt>Toplam</dt><dd>40 TL</dd></div>
         </dl>
       </div>
+
+      <figure v-else-if="slide.id === 'colani'" class="colani-plate">
+        <img :src="'./images/projects/colani-car.webp'" alt="Luigi Colani tasarımı kırmızı Ferrari Testa d’Oro konsept otomobili" />
+        <figcaption>
+          Luigi Colani · <span lang="en">Ferrari Testa d’Oro</span> (1989) · Fotoğraf:
+          <a href="https://commons.wikimedia.org/wiki/File:Colani_Ferrari_Testa_D%27oro.jpg" target="_blank" rel="noopener">Ian Leech (CC BY-SA 2.0)</a>
+        </figcaption>
+      </figure>
 
       <button v-else-if="slide.id === 'fan'" type="button" class="object" aria-label="Bir sonraki sonucu göster" @click="chain = (chain+1)%3">
         <svg :data-phase="chain" class="instrument" viewBox="-160 -160 320 320" aria-hidden="true">
@@ -1103,6 +1125,17 @@ button { font-size: max(.76em, 15px); border-radius: 0; padding: .55em .85em; mi
 .quote-bar { border-left: 3px solid #80efbe; padding-left: 1em; }
 .meta-line { font-family: var(--font-mono); color: #81e1fa; }
 .advisory, .consent-note { font-family: var(--font-mono); color: #ffc177; border-left: 2px solid #ffc177; padding-left: .75em; }
+.counter-q {
+  font-size: .88em; line-height: 1.45; color: #f6e7d2;
+  border-left: 3px solid #ffc177; padding: .45em .85em; background: rgb(10 15 22 / 64%);
+}
+.counter-q strong { color: #ffc177; }
+.colani-plate { margin: 0; align-self: center; }
+.colani-plate img {
+  width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block;
+  border: 1px solid rgb(255 255 255 / 22%); box-shadow: 0 24px 60px rgb(0 0 0 / 55%);
+}
+.colani-plate figcaption { margin-top: .55rem; color: #c8d6e6; font-family: var(--font-mono); }
 
 /* Slide 4 A/B table */
 .ab-list { display: grid; background: rgb(10 15 22 / 48%); }
@@ -1150,11 +1183,16 @@ button { font-size: max(.76em, 15px); border-radius: 0; padding: .55em .85em; mi
 .morph-btn {
   display: grid; justify-items: center; gap: .45em; width: 100%;
   padding: .7em .5em; border: 1px solid rgb(255 255 255 / 28%);
-  background: rgb(10 15 22 / 64%); color: #e2edf8;
+  background: rgb(10 15 22 / 64%); color: #e2edf8; transition: none;
 }
+.morph-btn span, .morph-btn svg { color: #e2edf8; }
 .morph-btn svg { width: 100%; max-width: 130px; height: 64px; }
 .morph-btn:hover:not([aria-pressed="true"]) { background: rgb(255 255 255 / 14%); color: #fff; }
+.morph-btn:hover:not([aria-pressed="true"]) span,
+.morph-btn:hover:not([aria-pressed="true"]) svg { color: #fff; }
 .morph-btn[aria-pressed="true"] { background: #80efbe; color: #081117; border-color: #80efbe; font-weight: 700; }
+.morph-btn[aria-pressed="true"] span,
+.morph-btn[aria-pressed="true"] svg { color: #081117; }
 
 /* Slides 19 & 20 side-by-side cards */
 .dual-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; }
@@ -1363,6 +1401,7 @@ dialog::backdrop { background: rgb(0 0 0 / 62%); }
   .morph-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
   .morph-btn { padding: .45em .25em; font-size: .78em; }
   .morph-btn svg { height: 42px; }
+  .colani-plate { display: none; }
   .room-dock { left: 16px; right: 16px; bottom: 52px; justify-content: stretch; }
   .room-dock button { flex: 1; }
 }
