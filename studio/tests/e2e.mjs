@@ -144,12 +144,12 @@ try {
   const seminar = page.locator('.seminar')
   const click = name => seminar.getByRole('button', { name, exact: true }).click()
   await seminar.waitFor()
-  assert.equal(await seminar.locator('option').count(), 11)
+  assert.equal(await seminar.locator('nav,select').count(), 0)
   await page.keyboard.press('f')
   await page.waitForFunction(() => !!document.fullscreenElement)
   await page.keyboard.press('f')
   await page.waitForFunction(() => !document.fullscreenElement)
-  for (let step = 1; step <= 11; step++) {
+  for (let step = 1; step <= 8; step++) {
     await seminar.locator(`[data-step="${step}"]`).waitFor()
     assert.equal(await page.locator('.obs-topbar').count(), 0)
     assert.doesNotMatch(await seminar.textContent(), /Dune|ornitopter|stillsuit/i)
@@ -165,16 +165,14 @@ try {
       assert.match(await seminar.locator('h1').textContent(), /Spekülatif tasarım nedir/)
       await page.keyboard.press('n')
       assert.ok(await seminar.locator('dialog').isVisible())
-      await page.keyboard.press('Escape')
+      await click('Kapat')
     } else if (step === 4) {
       await click('Tercih edilen')
-      assert.match(await seminar.locator('.diagram').textContent(), /Kimin için/)
+      await seminar.locator('img.visible').waitFor()
+      assert.match(await seminar.locator('img.visible').getAttribute('src'), /tercih.webp/)
     } else if (step === 5) {
-      for (const name of ['Biocar','Bisiklet','Tren']) {
-        await click(name)
-        await seminar.locator('img').evaluate(img => img.decode())
-      }
-      assert.match(await seminar.locator('img').getAttribute('src'), /train.png/)
+      await click('Tartışma')
+      assert.match(await seminar.locator('img').getAttribute('src'), /clock.png/)
     } else if (step === 6) {
       await click('Gazete')
       await click('Mutfak')
@@ -184,32 +182,18 @@ try {
       assert.ok(await seminar.locator('.rotor.stopped').count())
       assert.match(await seminar.locator('article').textContent(), /ücreti/)
     } else if (step === 8) {
-      await click('Nesne')
-      await click('Sonuç')
-    } else if (step === 9) {
-      const duration = seminar.getByRole('slider')
-      for (let i = 1; i < 5; i++) await duration.press('ArrowRight')
-      assert.match(await seminar.locator('figure').textContent(), /00.00/)
-      assert.match(await seminar.locator('b').textContent(), /bitmiş/)
-      await duration.press('ArrowRight')
-      assert.match(await seminar.locator('figure').textContent(), /01.00/)
-      assert.match(await seminar.locator('b').textContent(), /oy verebilir/)
-      await duration.press('End')
-      assert.match(await seminar.locator('figcaption').textContent(), /19.00 → 19.00/)
-    } else if (step === 10) {
-      const discussion = seminar.locator('article')
-      assert.equal((await discussion.textContent()).trim(), 'Daha fazla sorun yaratmak için tasarım yapar mıydınız?')
-      assert.equal(await discussion.locator('textarea, input, button').count(), 0)
-    } else if (step === 11) {
-      assert.match(await seminar.locator('.statement').textContent(), /20 TL ödediniz/)
+      await click('Kurgu')
+      assert.match(await seminar.locator('article').textContent(), /MIBEC/)
     }
+    assert.equal(await seminar.locator('.page-number').innerText(), step + ' / 8')
     await page.evaluate(() => document.fonts.ready)
     await assertNoOverflow(page, 'Seminar ' + step)
     assert.ok(await page.evaluate(() => document.body.scrollHeight <= innerHeight + 1), 'Projector height on ' + step)
     await page.screenshot({ path: shot('seminar-' + step + '.png') })
-    if (step < 11) await page.keyboard.press([2,7,9].includes(step) ? 'PageDown' : 'ArrowRight')
+    if (step < 8) await page.keyboard.press([2,7].includes(step) ? 'PageDown' : 'ArrowRight')
   }
-  await page.goto(`${base}/#/`, { waitUntil: 'networkidle' })
+  await page.keyboard.press('Escape')
+  await page.locator('.cover').waitFor()
   await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({ path: shot('landing.png') })
 

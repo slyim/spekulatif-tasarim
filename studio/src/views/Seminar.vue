@@ -21,7 +21,7 @@ const index = computed(() => {
 })
 const slide = computed(() => lesson[index.value])
 const notes = ref<HTMLDialogElement>()
-const full = ref(false)
+let leavingWithF = false
 const canExpand = document.fullscreenEnabled
 const privacy = ref(false)
 
@@ -66,11 +66,44 @@ const to = (n: number) => {
   if (n >= 1 && n <= lesson.length) emit('navigate', '/slides?step=' + n)
 }
 function toggleFull() {
-  if (document.fullscreenElement) document.exitFullscreen()
-  else document.documentElement.requestFullscreen()
+  if (document.fullscreenElement) {
+    leavingWithF = true
+    document.exitFullscreen().catch(() => { leavingWithF = false })
+  } else document.documentElement.requestFullscreen()
 }
-function syncFull() { full.value = !!document.fullscreenElement }
+// Browsers can consume Escape before the page receives keydown in fullscreen.
+function syncFull() {
+  if (!document.fullscreenElement && !leavingWithF) emit('navigate', '/')
+  leavingWithF = false
+}
+function move(direction: number) {
+  const next = index.value + 1 + direction
+  if (next < 1 || next > lesson.length) emit('navigate', '/')
+  else to(next)
+}
+function edgeClick(event: MouseEvent) {
+  if ((event.target as Element).closest('button,input,label,a,[role=button]')) return
+  if (event.clientX < innerWidth * .12) move(-1)
+  else if (event.clientX > innerWidth * .88) move(1)
+}
+let start: Touch | undefined
+function startSwipe(event: TouchEvent) {
+  start = event.touches.length === 1 && !(event.target as Element).closest('input,label') ? event.touches[0] : undefined
+}
+function endSwipe(event: TouchEvent) {
+  if (!start) return
+  const end = event.changedTouches[0]
+  const dx = end.clientX - start.clientX
+  const dy = end.clientY - start.clientY
+  start = undefined
+  if (Math.abs(dx) > Math.max(70, Math.abs(dy))) move(dx < 0 ? 1 : -1)
+}
 function keys(e: KeyboardEvent) {
+  if (e.key === 'Escape') {
+    e.preventDefault()
+    emit('navigate', '/')
+    return
+  }
   if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || notes.value?.open || (e.target as Element)?.matches('textarea,select')) return
   if ((e.target as Element)?.matches('input') && !['pagedown','pageup','n','f'].includes(e.key.toLowerCase())) return
   if (['ArrowRight','PageDown'].includes(e.key)) to(index.value+2)
@@ -88,7 +121,6 @@ watch(index, () => {
   window.scrollTo({ top: 0, behavior: 'instant' })
 })
 onMounted(() => {
-  syncFull()
   document.addEventListener('fullscreenchange',syncFull)
   window.addEventListener('keydown',keys)
 })
@@ -101,8 +133,9 @@ onBeforeUnmount(() => {
 
 <template>
   <section class="seminar" aria-label="Spekülatif tasarım sunumu">
-    <article :key="index" :data-step="index+1" :class="{ split: [0,1,4,5,6,7].includes(index) }">
-      <IstanbulFutures v-if="index === 3" @move="to(index + 1 + $event)" />
+    <article @click="edgeClick" @touchstart.passive="startSwipe" @touchend.passive="endSwipe"
+      :key="index" :data-step="index+1" :class="{ split: [0,1,4,5,6,7].includes(index) }">
+      <IstanbulFutures v-if="index === 3" />
       <div v-else class="copy">
         <h1 aria-live="polite">{{ slide.title }}</h1>
         <template v-if="index === 0">
@@ -184,16 +217,7 @@ onBeforeUnmount(() => {
         <circle v-for="i in 4" :key="i" :r="i*24+24" fill="none" stroke="black" stroke-width=".8"/>
       </svg>
     </article>
-    <nav v-if="index !== 3" aria-label="Sunum denetimleri">
-      <button @click="emit('navigate','/')">Çıkış</button>
-      <button @click="notes?.showModal()" aria-keyshortcuts="N">Notlar</button>
-      <button v-if="canExpand" @click="toggleFull" aria-keyshortcuts="F">{{ full ? 'Küçült' : 'Tam ekran' }}</button>
-      <button class="back" :disabled="!index" @click="to(index)">Geri</button>
-      <select aria-label="Slayta git" :value="index+1" @change="to(Number(($event.target as HTMLSelectElement).value))">
-        <option v-for="(item,i) in lesson" :key="item.title" :value="i+1">{{ i+1 }} / {{ lesson.length }} · {{ item.title }}</option>
-      </select>
-      <button class="forward" @click="to(index === lesson.length-1 ? 1 : index+2)">{{ index === lesson.length-1 ? 'Başa dön' : 'İleri' }}</button>
-    </nav>
+    <span class="page-number" :class="{ overlay: index === 3 }">{{ index + 1 }} / {{ lesson.length }}</span>
     <dialog ref="notes" aria-label="Konuşmacı notları">
       <button @click="notes?.close()">Kapat</button>
       <h2>Konuşmacı notları</h2>
@@ -207,7 +231,7 @@ onBeforeUnmount(() => {
           <span v-else>{{ item.label }}</span>{{ item.textAfter }}
         </template>
       </div>
-      <small>PgUp / PgDn Slayt değiştir · ← / → Sürgüyü ayarla · N Notlar · F Tam ekran · Esc Kapat</small>
+      <small>PgUp / PgDn Slayt değiştir · ← / → Sürgüyü ayarla · N Notlar · F Tam ekran · Esc Sunumdan çık</small>
     </dialog>
   </section>
 </template>
@@ -250,8 +274,7 @@ figcaption a:hover { text-decoration: underline; }
 [data-step="5"] p { font-size: .94em; }
 [data-step="5"] .copy { gap: 1em; }
 .choices { display: flex; flex-wrap: wrap; align-items: center; gap: .45em; }
-button, select { font-size: max(.76em, 15px); border-radius: 0; padding: .6em .9em; min-height: 42px; width: fit-content; }
-button.forward { background: black; color: white; border-color: black; }
+button { font-size: max(.76em, 15px); border-radius: 0; padding: .6em .9em; min-height: 42px; width: fit-content; }
 button:hover:not(:disabled) { background: #eee; color: black; }
 .sequence { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.3em; border-top: 1px solid; padding-top: 1em; }
 .sequence b { display: block; margin-bottom: .4em; }
@@ -293,10 +316,21 @@ label strong { float: right; }
 @keyframes unfold { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes print-slip { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 @keyframes tally { from { transform: translateY(-.4em); opacity: 0; } }
-nav { display: flex; align-items: center; padding: .7em var(--edge); border-top: 1px solid #bbb; gap: .5em; }
-nav button, nav select { font: 500 clamp(14px,1.05vw,18px) var(--font-mono); border: 0; }
-nav .back { margin-left: auto; }
-nav select { width: 12ch; cursor: pointer; }
+.page-number {
+  align-self: flex-end;
+  margin: 0 var(--edge) 1rem;
+  font: 500 clamp(14px,1.1vw,19px) var(--font-mono);
+  color: #444;
+  pointer-events: none;
+}
+.page-number.overlay {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  color: white;
+  text-shadow: 0 1px 3px black;
+}
 dialog { width: min(94%,44rem); padding: 2rem; border: 1px solid; font-size: 1.1rem; }
 dialog button { float: right; }
 dialog p, .sources { margin: 1.5rem 0; }
@@ -317,9 +351,5 @@ dialog::backdrop { background: rgb(0 0 0 / 45%); }
   [data-step="5"] img { max-height: 29vh; }
   [data-step="5"] .copy { gap: .7em; }
   figure img { max-height: 40vh; }
-  nav { position: sticky; bottom: 0; background: white; padding: .3em; flex-wrap: wrap; gap: 0; justify-content: space-around; }
-  nav button, nav select { font-size: 12px; padding-inline: .48em; }
-  nav .back { margin-left: 0; }
-  nav select { width: 10ch; }
 }
 </style>

@@ -13,18 +13,8 @@ const scenes = [
   { name: 'Bugün', file: 'bugun', color: '#fff', alt: 'İstanbul Boğazı, Üsküdar kıyısı ve Kız Kulesi’nin havadan görünümü.',
     question: 'Bugünkü İstanbul’dan neyi korurdun?' },
 ]
-const emit = defineEmits<{ move: [direction: number] }>()
 const today = scenes.length - 1
 const selected = ref(today)
-let startX = 0
-function endSwipe(event: TouchEvent) {
-  const delta = event.changedTouches[0].clientX - startX
-  if (Math.abs(delta) > 70) emit('move', delta < 0 ? 1 : -1)
-}
-function edgeClick(event: MouseEvent) {
-  if (event.clientX < innerWidth * .12) emit('move', -1)
-  if (event.clientX > innerWidth * .88) emit('move', 1)
-}
 const preview = ref<number | null>(null)
 const current = computed(() => preview.value ?? selected.value)
 function hover(event: PointerEvent, i: number) {
@@ -37,7 +27,7 @@ function choose(i: number) {
 </script>
 
 <template>
-  <div class="city" @click="edgeClick" @touchstart.passive="startX = $event.touches[0].clientX" @touchend.passive="endSwipe">
+  <div class="city">
     <div class="landscapes">
       <img v-for="(scene,i) in scenes" :key="scene.file" :src="'./images/istanbul/' + scene.file + '.webp'"
         :fetchpriority="i === today ? 'high' : 'auto'" :alt="scene.alt" :aria-hidden="current !== i"
