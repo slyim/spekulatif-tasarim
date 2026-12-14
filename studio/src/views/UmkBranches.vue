@@ -84,7 +84,7 @@ function choose(i: number) {
     <div class="photos">
       <img v-for="(item, i) in kingdoms" :key="item.file"
         :src="'./images/projects/' + item.file + '.png'"
-        :fetchpriority="i === 0 ? 'high' : 'auto'"
+        decoding="sync" :fetchpriority="i === 0 ? 'high' : 'auto'"
         :alt="item.alt" :aria-hidden="current !== i"
         :class="{ visible: current === i }" />
     </div>

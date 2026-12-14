@@ -9,6 +9,33 @@ function cleanWord(value) {
   return typeof value === 'string' ? value.trim().normalize('NFC') : ''
 }
 
+async function buildFluxPrompt(words, geminiKey) {
+  let fluxPrompt = 'Photorealistic cinematic wide-angle dream scene at dawn over an Istanbul university campus by the Bosphorus, soft golden-blue atmospheric light, museum documentary photography, no text, no watermark, no collage, no purple or violet hues. Combine these dream motifs organically into one unified surreal scene: ' + words.join(', ')
+  if (!geminiKey) return fluxPrompt
+
+  try {
+    const model = process.env.GEMINI_TEXT_MODEL?.trim() || 'gemini-2.5-flash'
+    const text = 'Translate these Turkish dream motifs and weave them into a single photorealistic scene at dawn on an Istanbul university campus by the Bosphorus. Return only an English image prompt of at most 65 words. Specify no text, no watermark, no collage, and no purple or violet hues. Motifs: ' + words.join(', ')
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
+        body: JSON.stringify({ contents: [{ parts: [{ text }] }] }),
+        signal: AbortSignal.timeout(6000),
+      }
+    )
+    if (response.ok) {
+      const data = await response.json()
+      const translated = data?.candidates?.[0]?.content?.parts?.[0]?.text
+      if (typeof translated === 'string' && translated.trim()) fluxPrompt = translated.trim().slice(0, 1800)
+    }
+  } catch {
+    // Translation is optional, even when Gemini is unavailable.
+  }
+  return fluxPrompt
+}
+
 export default async function dream(req, res) {
   res.setHeader('Cache-Control', 'no-store')
   const fail = (status, code) => res.status(status).json({ ok: false, ...(code ? { code } : {}) })
@@ -32,16 +59,46 @@ export default async function dream(req, res) {
     return fail(403)
   }
 
-  const canGenerate = Boolean(process.env.GEMINI_API_KEY?.trim())
+  const cfAccount = process.env.CLOUDFLARE_ACCOUNT_ID?.trim()
+  const cfToken = process.env.CLOUDFLARE_API_TOKEN?.trim()
+  const geminiKey = process.env.GEMINI_API_KEY?.trim()
+  const preferred = (process.env.DREAM_IMAGE_PROVIDER || '').trim().toLowerCase()
+  const provider = preferred === 'gemini' ? (geminiKey ? 'gemini' : 'none')
+    : (cfAccount && cfToken) ? 'cloudflare-flux' : geminiKey ? 'gemini' : 'none'
+  const canGenerate = provider !== 'none'
 
   if (action === 'generate') {
-    const key = process.env.GEMINI_API_KEY?.trim()
-    if (!key) return fail(503, 'missing_gemini_key')
+    if (!canGenerate) return fail(503, 'missing_provider_key')
 
     const rawWords = req.body?.words
     if (!Array.isArray(rawWords) || !rawWords.length || rawWords.length > 100) return fail(400)
     const words = rawWords.map(cleanWord)
     if (words.some(w => !singleWord.test(w))) return fail(400)
+
+    if (provider === 'cloudflare-flux') {
+      const fluxPrompt = await buildFluxPrompt(words, geminiKey)
+      const cfModel = process.env.CLOUDFLARE_IMAGE_MODEL?.trim() || '@cf/black-forest-labs/flux-1-schnell'
+      try {
+        const result = await fetch(
+          `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(cfAccount)}/ai/run/${cfModel}`,
+          {
+            method: 'POST',
+            headers: { Authorization: 'Bearer ' + cfToken, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: fluxPrompt, steps: 4 }),
+            signal: AbortSignal.timeout(45000),
+          }
+        )
+        if (!result.ok) return fail(result.status === 429 ? 429 : 502)
+        const data = await result.json()
+        if (!data?.success || typeof data?.result?.image !== 'string' || !data.result.image) return fail(422)
+        const buffer = Buffer.from(data.result.image, 'base64')
+        if (!buffer.length || buffer.length > MAX_IMAGE_BYTES) return fail(422)
+        res.setHeader('Content-Type', 'image/jpeg')
+        return res.status(200).end(buffer)
+      } catch {
+        return fail(502)
+      }
+    }
 
     const model = process.env.GEMINI_IMAGE_MODEL?.trim() || 'gemini-2.5-flash-image'
     const promptText =
@@ -56,7 +113,7 @@ export default async function dream(req, res) {
         `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
         {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
           body: JSON.stringify({
             contents: [{ parts: [{ text: promptText }] }],
             generationConfig: {
@@ -106,8 +163,8 @@ export default async function dream(req, res) {
     if (!response.ok) return fail(502)
     const result = await response.json()
     if (!result) return fail(409)
-    if (Array.isArray(result)) return res.status(200).json({ words: result, canGenerate })
-    if (action === 'open') return res.status(200).json({ room, canGenerate })
+    if (Array.isArray(result)) return res.status(200).json({ words: result, canGenerate, provider })
+    if (action === 'open') return res.status(200).json({ room, canGenerate, provider })
     return res.status(200).json({ ok: true })
   } catch {
     return fail(502)

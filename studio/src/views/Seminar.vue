@@ -6,7 +6,11 @@ import IstanbulFutures from './IstanbulFutures.vue'
 import UmkBranches from './UmkBranches.vue'
 import Specimen3D from '../three/Specimen3D.vue'
 import Helix3D from '../three/Helix3D.vue'
-import { COURSE_META, rooms, type SourceItem } from '../data/slidesData'
+import Fan3D from '../three/Fan3D.vue'
+import Plantoid3D from '../three/Plantoid3D.vue'
+import { soundEnabled, toggleSound, playCue } from '../lib/soundscape'
+import { preloadBatch, warmSeminarQueue } from '../lib/preloadImages'
+import { COURSE_META, photos, rooms, type SourceItem } from '../data/slidesData'
 
 const props = defineProps<{ step: string | null }>()
 const emit = defineEmits<{ navigate: [path: string] }>()
@@ -167,7 +171,9 @@ const lesson: LessonSlide[] = [
     sources: [
       { label: 'Dunne & Raby (2013), s. 28–29', href: SE(39), textAfter: ' · ' },
       { label: 'Dunne (1997), Hertzian Tales, s. 30 (bio-form eleştirisi)', href: 'https://researchonline.rca.ac.uk/5943/', textAfter: ' · ' },
-      { label: 'Fotoğraf: Ian Leech, Colani Ferrari Testa d’Oro (Wikimedia Commons, CC BY-SA 2.0)', href: 'https://commons.wikimedia.org/wiki/File:Colani_Ferrari_Testa_D%27oro.jpg', textAfter: ' · Myers, Biodesign.' },
+      { label: 'Fotoğraf: Ssu, Ferrari Testarossa (Wikimedia Commons, CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:1986_Ferrari_Testarossa.jpg', textAfter: ' · ' },
+      { label: 'Fotoğraf: Ian Leech, Colani Ferrari Testa d’Oro (Wikimedia Commons, CC BY-SA 2.0)', href: 'https://commons.wikimedia.org/wiki/File:Colani_Ferrari_Testa_D%27oro.jpg', textAfter: ' · ' },
+      { label: 'Fotoğraf: Gerhard Kemme, BIQ Alg Evi (Wikimedia Commons, CC0)', href: 'https://commons.wikimedia.org/wiki/File:Algae_House.JPG', textAfter: ' · Myers, Biodesign.' },
     ],
   },
   {
@@ -235,7 +241,7 @@ const lesson: LessonSlide[] = [
     id: 'growth',
     title: 'Ya ürünler bitkilerin içinde yetişseydi?',
     time: '17:35–18:15',
-    bg: './images/projects/biocar.png',
+    bg: './images/slides/bg-growth.webp',
     note: 'Spekülatif tasarım ile biyo-tasarımın en güçlü örneklerinden biri: Alexandra Daisy Ginsberg ve Sascha Pohflepp’in Growth Assembly (2009) işi (çizimler: Sion Ap Tomos). Sentetik biyolojiyle endüstriyel parçaların fabrikada değil bitkilerin içinde yetiştiği bir dünya kurgulanır. Üretim tarıma dönüştüğünde tohumun, patentin ve karar yetkisinin kime ait olacağını sorun.',
     sources: [
       { label: 'Ginsberg & Pohflepp, Growth Assembly (2009), Dunne & Raby (2013), s. 112–113', href: SE(123), textAfter: ' · ' },
@@ -361,9 +367,40 @@ const coneLayers = [
 ]
 const colaniIdx = ref(1)
 const colaniStages = [
-  ['Kutu', 'Ortogonal endüstriyel muhafaza', 'Düz yüzeyler ve dik açılar, nesneyi kapalı mekanik bir araç olarak kodlar.'],
-  ['Colani eğrisi', 'Luigi Colani · Ferrari Testa d’Oro (1989) · Canon T90 (1986)', 'Kıvrımlar soru sormuyor, satıyor: arzu, hız, beden. Dunne (1997, s. 30) buna “biyo-biçim klişesi” diyor.'],
-  ['Canlı döngü', 'Canlı biyo-tasarım · Philips Microbial Home (2011)', 'Satan kabuk yerine yaşayan bir döngü: nesne büyüyor, besleniyor ve her gün birinin bakımını istiyor.'],
+  {
+    name: 'Kutu',
+    img: './images/projects/box-testarossa.webp',
+    alt: 'Kırmızı 1986 Ferrari Testarossa köşeli spor otomobil',
+    heading: 'Ortogonal endüstriyel muhafaza',
+    body: 'Pininfarina’nın Testarossa’sı: düz bir kama, dik açılar, kutu geometrisi. Colani bu kabuğu yeniden biçimlendirmeden önce nesne kapalı, mekanik bir araçtı.',
+    caption: 'Pininfarina · Ferrari Testarossa (1986)',
+    credit: 'Ssu (CC BY-SA 4.0)',
+    creditHref: 'https://commons.wikimedia.org/wiki/File:1986_Ferrari_Testarossa.jpg',
+  },
+  {
+    name: 'Colani eğrisi',
+    img: './images/projects/colani-car.webp',
+    alt: 'Luigi Colani tasarımı kırmızı Ferrari Testa d’Oro konsept otomobili',
+    heading: 'Luigi Colani · Ferrari Testa d’Oro (1989) · Canon T90 (1986)',
+    body: 'Spekülatif eğriler üretim arabalarına ve Canon T90’a taştı; ama soru sormuyor, satıyor. Dunne (1997, s. 30): “biyo-biçim klişesi”.',
+    caption: 'Luigi Colani · Ferrari Testa d’Oro (1989)',
+    credit: 'Ian Leech (CC BY-SA 2.0)',
+    creditHref: 'https://commons.wikimedia.org/wiki/File:Colani_Ferrari_Testa_D%27oro.jpg',
+  },
+  {
+    name: 'Canlı döngü',
+    img: './images/projects/living-biq.webp',
+    alt: 'Hamburg BIQ Alg Evi yeşil biyo-reaktör cephesi',
+    heading: 'Canlı biyo-tasarım · Philips Microbial Home (2011)',
+    body: 'Satan kabuk yerine yaşayan bir döngü: BIQ Hamburg’un (2013) alg cephesi ışıkla büyüyor, binayı besliyor ve her gün birinin bakımını istiyor.',
+    caption: 'SPLITTERWERK · BIQ Alg Evi, Hamburg (2013)',
+    credit: 'Gerhard Kemme (CC0)',
+    creditHref: 'https://commons.wikimedia.org/wiki/File:Algae_House.JPG',
+  },
+]
+const portraits = [
+  { img: './images/projects/james-auger.webp', name: 'James Auger', role: 'SpeculativeEdu / RCA Londra', href: 'https://speculativeedu.eu/wp-content/uploads/2019/12/auger.jpg' },
+  { img: './images/projects/jimmy-loizeau.webp', name: 'Jimmy Loizeau', role: 'Goldsmiths, Londra', href: '' },
 ]
 const augerIdx = ref(0)
 const augerItems = [
@@ -452,6 +489,25 @@ const toothStory = [
 ]
 
 const isCustomFullscreen = computed(() => ['city', 'umk', 'clock', 'tooth', 'home'].includes(slide.value.id))
+const activeBg = computed(() => slide.value.id === 'colani' ? colaniStages[colaniIdx.value].img : slide.value.bg)
+
+// Every image a slide can show, so the next slides never pop in.
+const slideImages: Record<string, string[]> = {
+  colani: colaniStages.map(s => s.img),
+  'auger-loizeau': portraits.map(p => p.img),
+  umk: photos.map(p => `./images/projects/${p.file}.png`),
+  city: ['gecmis-mumkun', 'gecmis-makul', 'gecmis-muhtemel', 'bugun', 'mumkun', 'makul', 'muhtemel', 'tercih'].map(f => `./images/istanbul/${f}.webp`),
+  clock: ['./images/projects/clock.png'],
+  home: rooms.map(r => `./images/projects/${r.file}.jpg`),
+  tooth: ['./images/projects/tooth.png'],
+}
+const imagesFor = (s?: LessonSlide) => s ? [...(s.bg ? [s.bg] : []), ...(slideImages[s.id] ?? [])] : []
+const allSeminarImageUrls = lesson.flatMap(s => imagesFor(s))
+let stopWarmup: (() => void) | undefined
+
+function onToggleSound() {
+  if (toggleSound()) playCue('toggle')
+}
 
 const to = (n: number) => {
   if (n >= 1 && n <= lesson.length) emit('navigate', '/slides?step=' + n)
@@ -520,18 +576,28 @@ function keys(e: KeyboardEvent) {
   else if (e.key === 'End') to(lesson.length)
   else if (e.key.toLowerCase() === 'n') notes.value?.showModal()
   else if (e.key.toLowerCase() === 'f' && canExpand) toggleFull()
+  else if (e.key.toLowerCase() === 's') onToggleSound()
   else return
   e.preventDefault()
 }
-watch(index, () => {
+watch(index, (i, oldVal) => {
+  preloadBatch([i, i + 1, i + 2].flatMap(n => imagesFor(lesson[n])), 'high')
+  if (oldVal === undefined) return
   notes.value?.close()
   window.scrollTo({ top: 0, behavior: 'instant' })
-})
+  playCue('step')
+}, { immediate: true })
+watch([privacy, trips], () => playCue('receipt'))
+watch(chain, v => playCue(v === 0 ? 'fan-fault' : 'fan-stop'))
+watch(growthIdx, () => playCue('growth'))
+watch([concept, abMode, systemIdx, historyIdx, bridge, coneIdx, colaniIdx, augerIdx, hoaxMode, critiqueIdx, pluralIdx, lens, choice], () => playCue('select'))
 onMounted(() => {
   document.addEventListener('fullscreenchange', syncFull)
   window.addEventListener('keydown', keys)
+  stopWarmup = warmSeminarQueue(allSeminarImageUrls)
 })
 onBeforeUnmount(() => {
+  stopWarmup?.()
   window.removeEventListener('keydown', keys)
   document.removeEventListener('fullscreenchange', syncFull)
   if (document.fullscreenElement) document.exitFullscreen()
@@ -542,14 +608,14 @@ onBeforeUnmount(() => {
   <section class="seminar dark-stage" aria-label="Spekülatif tasarım sunumu">
     <p class="sr-only" aria-live="polite">Slayt {{ index + 1 }} / {{ lesson.length }}: {{ slide.title }}</p>
 
-    <div v-if="slide.bg && !isCustomFullscreen" class="slide-backdrop" aria-hidden="true">
-      <img :key="slide.bg" :src="slide.bg" alt="" />
+    <div v-if="activeBg && !isCustomFullscreen" class="slide-backdrop" aria-hidden="true">
+      <img :key="activeBg" :src="activeBg" decoding="sync" alt="" />
     </div>
 
     <article @click="edgeClick" @touchstart.passive="startSwipe" @touchend.passive="endSwipe"
       :key="index" :data-step="index+1" :data-topic="slide.id"
       :class="{
-        split: ['cover','receipt','lenses','colani','fan','access','closing'].includes(slide.id),
+        split: ['cover','receipt','lenses','colani','auger-loizeau','fan','growth','access','closing'].includes(slide.id),
         fullbleed: isCustomFullscreen
       }">
       <IstanbulFutures v-if="slide.id === 'city'" />
@@ -572,7 +638,7 @@ onBeforeUnmount(() => {
       <!-- Slide 16: Fullscreen cross-dissolving real Superflux rooms -->
       <div v-else-if="slide.id === 'home'" class="room-stage">
         <div class="room-photos">
-          <img v-for="photo in rooms" :key="photo.file" :src="'./images/projects/' + photo.file + '.jpg'"
+          <img v-for="photo in rooms" :key="photo.file" :src="'./images/projects/' + photo.file + '.jpg'" decoding="sync"
             :alt="photo.alt" :aria-hidden="room !== photo" :class="{ visible: photo === room }" />
         </div>
         <header class="room-copy">
@@ -601,7 +667,7 @@ onBeforeUnmount(() => {
           <p class="poetic-sub">Bir çalar saatten, bir sinek kapanından, bitkide yetişen parçalardan başka dünyalar düşünmek.</p>
           <hr class="cover-rule" />
           <small class="meta-line">{{ COURSE_META.institution }} · {{ COURSE_META.course }} · {{ COURSE_META.term }} · {{ COURSE_META.week }} · {{ COURSE_META.studentNo }}</small>
-          <small>→ Başla · N Konuşmacı notları · F Tam ekran</small>
+          <small>→ Başla · N Konuşmacı notları · F Tam ekran · S Ses</small>
         </template>
 
         <template v-else-if="slide.id === 'definition'">
@@ -768,7 +834,7 @@ onBeforeUnmount(() => {
         <template v-else-if="slide.id === 'colani'">
           <p>“Ya … olsaydı?” canlı malzemeye değdiğinde mesele artık kabuğun şekli değil, içinde neyin yaşadığı.</p>
           <div class="morph-row">
-            <button v-for="([name], i) in colaniStages" :key="name" type="button" class="morph-btn"
+            <button v-for="(stage, i) in colaniStages" :key="stage.name" type="button" class="morph-btn"
               :aria-pressed="colaniIdx === i" @click="colaniIdx = i">
               <svg viewBox="0 0 120 72" aria-hidden="true">
                 <rect v-if="i === 0" x="24" y="12" width="72" height="48" fill="none" stroke="currentColor" stroke-width="2.5" />
@@ -779,11 +845,11 @@ onBeforeUnmount(() => {
                   <circle cx="60" cy="36" r="5" fill="currentColor" />
                 </g>
               </svg>
-              <span>{{ name }}</span>
+              <span>{{ stage.name }}</span>
             </button>
           </div>
           <div class="reading quote-bar" aria-live="polite">
-            <div :key="colaniIdx"><strong>{{ colaniStages[colaniIdx][1] }}</strong><p>{{ colaniStages[colaniIdx][2] }}</p></div>
+            <div :key="colaniIdx"><strong>{{ colaniStages[colaniIdx].heading }}</strong><p>{{ colaniStages[colaniIdx].body }}</p></div>
           </div>
           <small>Dunne ve Raby (2013), s. 28–29 · Dunne (1997), s. 30 · Philips Microbial Home (2011)</small>
         </template>
@@ -983,29 +1049,25 @@ onBeforeUnmount(() => {
       </div>
 
       <figure v-else-if="slide.id === 'colani'" class="colani-plate">
-        <img :src="'./images/projects/colani-car.webp'" alt="Luigi Colani tasarımı kırmızı Ferrari Testa d’Oro konsept otomobili" />
+        <img :src="colaniStages[colaniIdx].img" :alt="colaniStages[colaniIdx].alt" decoding="sync" />
         <figcaption>
-          Luigi Colani · <span lang="en">Ferrari Testa d’Oro</span> (1989) · Fotoğraf:
-          <a href="https://commons.wikimedia.org/wiki/File:Colani_Ferrari_Testa_D%27oro.jpg" target="_blank" rel="noopener">Ian Leech (CC BY-SA 2.0)</a>
+          {{ colaniStages[colaniIdx].caption }} · Fotoğraf:
+          <a :href="colaniStages[colaniIdx].creditHref" target="_blank" rel="noopener">{{ colaniStages[colaniIdx].credit }}</a>
         </figcaption>
       </figure>
 
-      <button v-else-if="slide.id === 'fan'" type="button" class="object" aria-label="Bir sonraki sonucu göster" @click="chain = (chain+1)%3">
-        <svg :data-phase="chain" class="instrument" viewBox="-160 -160 320 320" aria-hidden="true">
-          <g fill="none" stroke="#e6f1ff" stroke-width="2">
-            <rect x="-148" y="-148" width="296" height="296" rx="18"/>
-            <circle r="136"/><circle v-for="i in 4" :key="i" cx="130" cy="130" r="5" :transform="'rotate('+i*90+')'"/>
-          </g>
-          <g class="rotor" :key="chain" :class="{ stopped: chain > 0 }">
-            <path v-for="i in 7" :key="i" :transform="'rotate('+i*360/7+')'" d="M-8 -16 Q-56 -95 1 -126 Q44 -128 72 -103 Q6 -101 12 -16Z"/>
-            <circle r="25"/><circle r="7" fill="#0d1218"/>
-          </g>
-          <circle v-for="i in 4" :key="i" :r="i*24+24" fill="none" stroke="rgb(255 255 255 / 35%)" stroke-width=".9"/>
-          <g v-if="chain === 2" stroke="#ffc177" stroke-width="4" class="hands">
-            <path d="M0 -89V0L56 35" fill="none"/><circle r="6" fill="#ffc177"/>
-          </g>
-        </svg>
-      </button>
+      <div v-else-if="slide.id === 'auger-loizeau'" class="duo-portraits">
+        <figure v-for="p in portraits" :key="p.name">
+          <img :src="p.img" :alt="p.name + ' portresi'" decoding="sync" />
+          <figcaption>
+            <strong>{{ p.name }}</strong>
+            <span>{{ p.role }}<template v-if="p.href"> · <a :href="p.href" target="_blank" rel="noopener">Fotoğraf</a></template></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <Fan3D v-else-if="slide.id === 'fan'" :phase="chain" @advance="chain = (chain + 1) % 3" />
+      <Plantoid3D v-else-if="slide.id === 'growth'" :stage="growthIdx" @advance="growthIdx = (growthIdx + 1) % 3" />
 
       <div v-else-if="slide.id === 'access'" class="slip share-card" aria-hidden="true">
         <b>RÜYA_01.REC</b>
@@ -1041,6 +1103,8 @@ onBeforeUnmount(() => {
     </article>
 
     <span class="page-number overlay">{{ index + 1 }} / {{ lesson.length }}</span>
+    <button type="button" class="sound-toggle" :aria-pressed="soundEnabled"
+      title="Ses efektlerini aç/kapat (S)" @click="onToggleSound">{{ soundEnabled ? 'Ses: Açık' : 'Ses: Kapalı' }}</button>
 
     <dialog ref="notes" aria-labelledby="notes-heading">
       <div class="dialog-top">
@@ -1065,7 +1129,7 @@ onBeforeUnmount(() => {
           :title="`${i + 1}. ${s.title} (${s.time})`"
           @click="to(i + 1)">{{ i + 1 }}</button>
       </div>
-      <small>← / → veya PgUp / PgDn Slayt · N Notlar · F Tam ekran · Esc Kapat / Çık</small>
+      <small>← / → veya PgUp / PgDn Slayt · N Notlar · F Tam ekran · S Ses · Esc Kapat / Çık</small>
     </dialog>
   </section>
 </template>
@@ -1194,10 +1258,34 @@ button { font-size: max(.76em, 15px); border-radius: 0; padding: .55em .85em; mi
 .counter-q strong { color: #ffc177; }
 .colani-plate { margin: 0; align-self: center; }
 .colani-plate img {
-  width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block;
+  width: 100%; aspect-ratio: 4 / 3; max-height: 54vh; object-fit: cover; display: block; filter: none;
   border: 1px solid rgb(255 255 255 / 22%); box-shadow: 0 24px 60px rgb(0 0 0 / 55%);
 }
 .colani-plate figcaption { margin-top: .55rem; color: #c8d6e6; font-family: var(--font-mono); }
+
+/* Slide 15 designer portraits */
+.duo-portraits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-self: center; }
+.duo-portraits figure { margin: 0; min-width: 0; }
+.duo-portraits img {
+  width: 100%; aspect-ratio: 4 / 5; max-height: 44vh; object-fit: cover; object-position: top center;
+  filter: none; display: block; border: 1px solid rgb(255 255 255 / 22%);
+}
+.duo-portraits figcaption { display: grid; gap: .15rem; margin-top: .5rem; font-family: var(--font-mono); overflow-wrap: anywhere; }
+.duo-portraits figcaption strong { color: #fff; font-size: 1.1em; }
+
+/* Slide 21 biological conservatory */
+[data-topic="growth"]::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 48% 62% at 76% 52%, rgb(76 224 154 / 13%), transparent 72%),
+    linear-gradient(105deg, rgb(5 18 12 / 58%) 0%, rgb(5 18 12 / 22%) 58%, transparent 100%);
+}
+[data-topic="growth"] h1 { font-size: clamp(1.7rem, min(3.4vw, 6vh), 3.8rem); }
+[data-topic="growth"] .copy { gap: clamp(.7rem, 1.9vh, 1.6rem); }
+[data-topic="growth"] .quote-bar { border-left-color: #4ce09a; }
+[data-topic="growth"] .flow-arrow, [data-topic="growth"] .reading strong { color: #80efbe; }
+[data-topic="growth"] .flow-steps button { border-color: rgb(128 239 190 / 34%); background: rgb(6 22 15 / 66%); }
+[data-topic="growth"] .flow-steps button[aria-pressed="true"] { background: #4ce09a; border-color: #4ce09a; color: #04130b; }
 
 /* Slide 4 A/B table */
 .ab-list { display: grid; background: rgb(10 15 22 / 48%); }
@@ -1398,25 +1486,19 @@ label strong { float: right; color: #80efbe; }
 .stops button[aria-pressed="true"] { background: transparent; font-weight: 700; text-decoration: underline; text-underline-offset: .3em; color: #80efbe; }
 .result { min-height: 5.2em; }
 .result b { color: #81e1fa; }
-.instrument { width: 100%; max-height: 56vh; display: block; }
 button.object, button.object:hover:not(:disabled) {
   display: grid; place-items: center; width: 100%; padding: 0; border: none;
   position: relative; background: transparent; overflow: hidden; cursor: pointer; transform: none;
 }
-.instrument .rotor { fill: #e6f1ff; }
-.instrument[data-phase="1"] .rotor { fill: #81e1fa; }
-.instrument[data-phase="2"] .rotor { fill: rgb(255 255 255 / 38%); }
 
 @keyframes reveal { from { opacity: 0; transform: translateY(10px); } }
 @keyframes drift-bg { from { transform: scale(1.0); } to { transform: scale(1.065); } }
-@keyframes elapsed { from { transform: rotate(-270deg); } }
 @media (prefers-reduced-motion: no-preference) {
   .slide-backdrop img { animation: drift-bg 22s ease-in-out alternate infinite; }
   .switch input::before { transition: transform .18s ease-out; }
   .ab-list dt, .ab-list dd { transition: color .2s ease; }
   .slip { animation: print-slip .65s ease-out; }
   .slip dl div:last-child dd { animation: tally .25s ease-out; }
-  .rotor:not(.stopped) { animation: halt 2.8s cubic-bezier(.15,.6,.32,1) both; }
   article:not(.fullbleed) h1 { animation: reveal .5s ease-out both; }
   article:not(.fullbleed) .copy > *:nth-child(2) { animation: reveal .55s ease-out .07s both; }
   article:not(.fullbleed) .copy > *:nth-child(3) { animation: reveal .55s ease-out .14s both; }
@@ -1426,10 +1508,7 @@ button.object, button.object:hover:not(:disabled) {
   .route path { transition: stroke-dashoffset 1s ease; }
   .room-photos img { transition: opacity 1s ease, transform 6s ease-out; }
   .room-photos img.visible { transform: scale(1.04); }
-  .hands { animation: elapsed 1.7s ease-out; }
-  .rotor.stopped { animation: reveal .65s ease-out; }
 }
-@keyframes halt { from { transform: rotate(-540deg); } to { transform: rotate(0); } }
 @keyframes print-slip { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 @keyframes tally { from { transform: translateY(-.4em); opacity: 0; } }
 
@@ -1445,6 +1524,15 @@ button.object, button.object:hover:not(:disabled) {
   padding: .18em .55em;
   pointer-events: none;
 }
+.sound-toggle {
+  position: fixed; bottom: .7rem; left: 6.4rem; z-index: 4;
+  min-height: 32px; padding: .18em .65em;
+  font: 500 clamp(12px, .95vw, 15px) var(--font-mono);
+  border: 1px solid rgb(255 255 255 / 26%); background: rgb(8 12 18 / 82%); color: #b8c9dc;
+}
+.sound-toggle:hover { color: #fff; border-color: rgb(255 255 255 / 48%); }
+.sound-toggle[aria-pressed="true"] { border-color: #80efbe; color: #80efbe; }
+.sound-toggle:focus-visible { outline: 2px solid #80efbe; outline-offset: 2px; }
 
 dialog { width: min(94%, 46rem); padding: 1.8rem; border: 1px solid rgb(255 255 255 / 24%); font-size: 1.02rem; background: #111824; color: #e6f0fa; box-shadow: 0 24px 64px rgb(0 0 0 / 72%); }
 dialog::backdrop { background: rgb(5 8 13 / 78%); backdrop-filter: blur(4px); }
@@ -1467,8 +1555,11 @@ dialog::backdrop { background: rgb(0 0 0 / 62%); }
 
 @media (max-width: 800px) {
   .seminar.dark-stage { --edge: 1.1rem; }
-  article { padding-block: 2.2vh 7vh; }
+  article { padding-block: 1.8vh 4.8rem; }
   .copy { gap: .9rem; }
+  [data-topic="growth"] .copy { gap: .6rem; }
+  [data-topic="growth"] .flow-steps { gap: .32rem; }
+  [data-topic="growth"] .flow-steps button { padding: .36em .62em; min-height: 36px; font-size: .78em; }
   [data-topic="cover"] .copy { max-width: 100%; }
   .sequence { grid-template-columns: 1fr 1fr; font-size: .87em; }
   .split, .dual-cols, .triptych, .tributaries { grid-template-columns: 1fr; gap: 1rem; }
@@ -1481,7 +1572,6 @@ dialog::backdrop { background: rgb(0 0 0 / 62%); }
   .stops button, .stops button:first-child, .stops button:last-child {
     position: static; transform: none; white-space: normal; font-size: 13px;
   }
-  .instrument { max-height: 34vh; }
   .result { min-height: 0; }
   .ab-list div { gap: .8rem; font-size: .9em; }
   .morph-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }

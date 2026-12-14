@@ -5,35 +5,32 @@ import dream from '../api/dream.mjs'
 process.env.DREAM_PRESENTER = 'test'
 process.env.SUPABASE_URL = 'https://example.invalid'
 process.env.SUPABASE_PUBLISHABLE_KEY = 'test'
-process.env.GEMINI_API_KEY = 'dummy'
+delete process.env.DREAM_IMAGE_PROVIDER
+delete process.env.GEMINI_API_KEY
+delete process.env.GEMINI_TEXT_MODEL
+delete process.env.GEMINI_IMAGE_MODEL
+delete process.env.CLOUDFLARE_IMAGE_MODEL
+process.env.CLOUDFLARE_ACCOUNT_ID = 'account'
+process.env.CLOUDFLARE_API_TOKEN = 'token'
 
-let geminiCalls = 0
-let mockEmptyImage = false
+const words = ['vapur', 'sis']
+const generation = { action: 'generate', words }
+const fluxUrl = 'https://api.cloudflare.com/client/v4/accounts/account/ai/run/@cf/black-forest-labs/flux-1-schnell'
+const google = 'https://generativelanguage.googleapis.com/v1beta/models/'
+const fallback = 'Photorealistic cinematic wide-angle dream scene at dawn over an Istanbul university campus by the Bosphorus, soft golden-blue atmospheric light, museum documentary photography, no text, no watermark, no collage, no purple or violet hues. Combine these dream motifs organically into one unified surreal scene: vapur, sis'
+const translated = 'A ferry drifts through mist at dawn on the Bosphorus.'
+const fluxImage = () => Response.json({ success: true, result: { image: 'YWJj' } })
+const geminiPart = part => Response.json({ candidates: [{ content: { parts: [part] } }] })
+const requests = []
+const replies = []
 
 global.fetch = async (url, request) => {
-  if (String(url).includes('/rest/v1/rpc/dream_room')) {
-    const rpcBody = JSON.parse(request.body)
-    if (rpcBody.action === 'open') return Response.json(true)
-    if (rpcBody.action === 'read') return Response.json(['vapur', 'sis'])
-    if (rpcBody.action === 'close') return Response.json(['vapur', 'sis'])
-    return Response.json(true)
-  }
-
-  geminiCalls++
-  assert.ok(String(url).includes('/v1beta/models/gemini-2.5-flash-image:generateContent'))
-  assert.equal(request.headers['x-goog-api-key'], 'dummy')
   const body = JSON.parse(request.body)
-  assert.deepEqual(body.generationConfig.responseModalities, ['IMAGE'])
-  assert.equal(body.generationConfig.imageConfig.aspectRatio, '16:9')
-  assert.ok(body.contents[0].parts[0].text.includes('"sis"'))
-  if (mockEmptyImage) {
-    return Response.json({ candidates: [{ content: { parts: [{ text: 'no image' }] } }] })
+  if (url === 'https://example.invalid/rest/v1/rpc/dream_room') {
+    return Response.json(['read', 'close'].includes(body.action) ? words : true)
   }
-  return Response.json({
-    candidates: [
-      { content: { parts: [{ inlineData: { mimeType: 'image/jpeg', data: 'YWJj' } }] } },
-    ],
-  })
+  requests.push({ url, method: request.method, headers: request.headers, body })
+  return replies.shift()
 }
 
 async function callDream(body, token = 'test') {
@@ -55,30 +52,98 @@ async function callDream(body, token = 'test') {
     },
     response
   )
+  assert.equal(response.headers['Cache-Control'], 'no-store')
   return response
 }
 
-assert.equal((await callDream({ action: 'generate', words: ['sis'] }, 'guest')).code, 403)
-assert.equal((await callDream({ action: 'generate', words: ['iki kelime'] }, 'test')).code, 400)
+async function checkProvider(provider) {
+  const open = await callDream({ action: 'open' })
+  assert.equal(open.code, 200)
+  const { room } = open.body
+  assert.ok(room)
+  const canGenerate = provider !== 'none'
+  assert.deepEqual(open.body, { room, canGenerate, provider })
+  for (const action of ['read', 'close']) {
+    const response = await callDream({ action, room })
+    assert.equal(response.code, 200)
+    assert.deepEqual(response.body, { words, canGenerate, provider })
+  }
+}
 
-const genOk = await callDream({ action: 'generate', words: ['sis', 'sis'] }, 'test')
-assert.equal(genOk.code, 200)
-assert.equal(genOk.headers['Content-Type'], 'image/jpeg')
-assert.equal(genOk.data.toString(), 'abc')
+async function checkImage(...responses) {
+  replies.push(...responses)
+  const result = await callDream(generation)
+  assert.equal(result.code, 200)
+  assert.equal(result.headers['Content-Type'], 'image/jpeg')
+  assert.equal(result.data.toString(), 'abc')
+  assert.equal(replies.length, 0)
+  assert.equal(requests.length, responses.length)
+}
 
-const openRes = await callDream({ action: 'open' }, 'test')
-assert.equal(openRes.code, 200)
-assert.equal(openRes.body.canGenerate, true)
-assert.ok(openRes.body.room)
+function checkFlux(prompt) {
+  assert.deepEqual(requests.shift(), {
+    url: fluxUrl,
+    method: 'POST',
+    headers: { Authorization: 'Bearer token', 'Content-Type': 'application/json' },
+    body: { prompt, steps: 4 },
+  })
+}
 
-mockEmptyImage = true
-assert.equal((await callDream({ action: 'generate', words: ['sis'] }, 'test')).code, 422)
-mockEmptyImage = false
+await checkProvider('cloudflare-flux')
+assert.equal((await callDream(generation, 'guest')).code, 403)
+for (const invalid of [[], ['iki kelime'], Array(101).fill('sis')]) {
+  assert.equal((await callDream({ action: 'generate', words: invalid })).code, 400)
+}
+assert.equal(requests.length, 0)
+await checkImage(fluxImage())
+checkFlux(fallback)
+for (const [reply, expected] of [
+  [new Response(null, { status: 429 }), 429],
+  [new Response(null, { status: 500 }), 502],
+  [Response.json({ success: false, result: { image: 'YWJj' } }), 422],
+  [Response.json({ success: true, result: { image: '' } }), 422],
+]) {
+  replies.push(reply)
+  assert.equal((await callDream(generation)).code, expected)
+  checkFlux(fallback)
+}
+
+process.env.GEMINI_API_KEY = 'dummy'
+await checkProvider('cloudflare-flux')
+for (const [reply, prompt] of [
+  [geminiPart({ text: '  ' + translated + '\n' }), translated],
+  [new Response(null, { status: 429 }), fallback],
+  [geminiPart({ text: '  ' }), fallback],
+]) {
+  await checkImage(reply, fluxImage())
+  const text = requests.shift()
+  assert.equal(text.url, google + 'gemini-2.5-flash:generateContent')
+  assert.equal(text.headers['x-goog-api-key'], 'dummy')
+  assert.ok(text.body.contents[0].parts[0].text.includes('vapur, sis'))
+  checkFlux(prompt)
+}
+
+process.env.DREAM_IMAGE_PROVIDER = ' Gemini '
+await checkProvider('gemini')
+delete process.env.CLOUDFLARE_ACCOUNT_ID
+delete process.env.CLOUDFLARE_API_TOKEN
+delete process.env.DREAM_IMAGE_PROVIDER
+await checkProvider('gemini')
+await checkImage(geminiPart({ inlineData: { mimeType: 'image/jpeg', data: 'YWJj' } }))
+const image = requests.shift()
+assert.equal(image.url, google + 'gemini-2.5-flash-image:generateContent')
+assert.equal(image.headers['x-goog-api-key'], 'dummy')
+assert.deepEqual(image.body.generationConfig.responseModalities, ['IMAGE'])
+assert.equal(image.body.generationConfig.imageConfig.aspectRatio, '16:9')
+assert.ok(image.body.contents[0].parts[0].text.includes('"sis"'))
+replies.push(geminiPart({ text: 'no image' }))
+assert.equal((await callDream(generation)).code, 422)
+assert.equal(requests.shift().url, image.url)
 
 delete process.env.GEMINI_API_KEY
-const openNoKey = await callDream({ action: 'open' }, 'test')
-assert.equal(openNoKey.code, 200)
-assert.equal(openNoKey.body.canGenerate, false)
-assert.equal((await callDream({ action: 'generate', words: ['sis'] }, 'test')).code, 503)
-assert.equal(geminiCalls, 2)
+await checkProvider('none')
+const missing = await callDream(generation)
+assert.equal(missing.code, 503)
+assert.equal(missing.body.code, 'missing_provider_key')
+assert.equal(requests.length, 0)
 console.log('DREAM API UNIT CHECK OK')

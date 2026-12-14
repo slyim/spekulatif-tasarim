@@ -52,6 +52,7 @@ const traditions = [
         <video
           ref="heroVideo"
           class="hero-video"
+          :class="{ paused: videoPaused }"
           autoplay
           muted
           loop
@@ -214,6 +215,19 @@ const traditions = [
 .hero-bg video,
 .hero-bg img {
   width: 100%; height: 100%; object-fit: cover; display: block;
+}
+@keyframes hero-glide {
+  from { transform: scale(1); }
+  to { transform: scale(1.028); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-video {
+    will-change: transform;
+    animation: hero-glide 28s ease-in-out alternate infinite;
+  }
+  .hero-video.paused {
+    animation-play-state: paused;
+  }
 }
 .hero-poster { display: none; }
 .hero-bg::after {

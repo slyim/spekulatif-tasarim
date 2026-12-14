@@ -105,7 +105,7 @@ function choose(i: number) {
   <div class="city">
     <div class="landscapes">
       <img v-for="(scene, i) in scenes" :key="scene.file" :src="'./images/istanbul/' + scene.file + '.webp'"
-        :fetchpriority="i === today ? 'high' : 'auto'" :alt="scene.alt" :aria-hidden="current !== i"
+        decoding="sync" :fetchpriority="i === today ? 'high' : 'auto'" :alt="scene.alt" :aria-hidden="current !== i"
         :class="{ visible: current === i, today: i === today }" />
     </div>
     <h1 aria-live="polite">

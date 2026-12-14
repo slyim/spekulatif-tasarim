@@ -22,6 +22,7 @@ const sent = ref(false)
 const busy = ref(false)
 const error = ref('')
 const canGenerate = ref(false)
+const provider = ref<string>('none')
 const tokens = ref<WordToken[]>([])
 const stage = ref<Stage>(!props.guest && room.value ? 'collect' : 'setup')
 const link = ref('')
@@ -90,13 +91,18 @@ function setTokenList(words: string[]) {
   tokens.value = words.map(w => ({ id: nextId++, text: w, included: true }))
 }
 
+function updateGeneration(data: { canGenerate?: boolean; provider?: string }) {
+  if (typeof data.canGenerate === 'boolean') canGenerate.value = data.canGenerate
+  if (typeof data.provider === 'string') provider.value = data.provider
+}
+
 async function poll() {
   if (!active || !room.value || stage.value !== 'collect' || busy.value) return
   try {
     const res = await request('read')
     const data = await res.json()
     if (stage.value !== 'collect') return
-    if (typeof data.canGenerate === 'boolean') canGenerate.value = data.canGenerate
+    updateGeneration(data)
     setTokenList(Array.isArray(data.words) ? data.words : [])
     error.value = ''
   } catch (e) {
@@ -112,7 +118,8 @@ async function displayRoom() {
   link.value = `${location.origin}${location.pathname}#/katil?room=${encodeURIComponent(room.value)}`
   qr.value = await QRCode.toDataURL(link.value, { width: 512, margin: 4 })
   stage.value = 'collect'
-  poll()
+  // Let openPresenterSession clear its busy flag before the first read.
+  pollTimer = window.setTimeout(poll, 0)
 }
 
 if (!props.guest && room.value && apiAvailable) {
@@ -142,7 +149,7 @@ async function openPresenterSession() {
     const res = await request('open')
     const data = await res.json()
     room.value = data.room
-    canGenerate.value = Boolean(data.canGenerate)
+    updateGeneration(data)
     sessionStorage.setItem('presenter', pin.value.trim())
     sessionStorage.setItem('room', room.value)
     await displayRoom()
@@ -163,7 +170,7 @@ async function finishCollection() {
     const data = await res.json()
     sessionStorage.removeItem('room')
     room.value = ''
-    if (typeof data.canGenerate === 'boolean') canGenerate.value = data.canGenerate
+    updateGeneration(data)
     setTokenList(Array.isArray(data.words) ? data.words : [])
     stage.value = 'review'
   } catch (e) {
@@ -364,12 +371,13 @@ function resetAll() {
           <div class="dream-actions-row">
             <button
               v-if="apiAvailable && canGenerate"
+              :data-provider="provider"
               type="button"
               class="obs-btn-primary"
               :disabled="busy || !activeWords.length || stage === 'generating'"
               @click="generateScene"
             >
-              {{ stage === 'generating' ? 'Ortak rüya sahnesi üretiliyor…' : 'Gemini ile ortak sahne üret' }}
+              {{ stage === 'generating' ? 'Ortak rüya sahnesi üretiliyor…' : 'Ortak rüya sahnesi üret' }}
             </button>
             <button type="button" :class="apiAvailable && canGenerate ? 'obs-btn-ghost' : 'obs-btn-primary'" :disabled="!activeWords.length" @click="copyPrompt">
               {{ promptCopied ? 'İstem kopyalandı ✓' : 'Görsel istemini kopyala' }}
@@ -381,7 +389,10 @@ function resetAll() {
             <a class="dream-link" href="./sources/ortak-ruya.html">HTML yedek sayfa →</a>
           </div>
           <p v-if="apiAvailable && !canGenerate" class="dream-note">
-            Sunucuda <code>GEMINI_API_KEY</code> tanımlı değil; istemi kopyalayıp ürettiğin görseli “Görsel yükle” ile burada yansıtabilirsin.
+            İstemi kopyalayıp başka bir araçta ürettiğin görseli buraya yükleyebilirsin.
+            Cloudflare Workers AI’ın ücretsiz kotasını kullanmak için sunucuda
+            <code>CLOUDFLARE_ACCOUNT_ID</code> ve <code>CLOUDFLARE_API_TOKEN</code> tanımla.
+            Gemini’yi tercih edersen <code>GEMINI_API_KEY</code> yeterli.
           </p>
           <p v-if="error" role="alert" class="dream-alert">{{ error }}</p>
         </div>
@@ -450,6 +461,7 @@ h2 {
   margin: 0;
 }
 .dream-note {
+  overflow-wrap: anywhere;
   color: #9ab0c7;
   font-size: 0.9rem;
   margin: 0;

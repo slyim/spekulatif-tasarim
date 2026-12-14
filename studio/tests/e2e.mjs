@@ -146,6 +146,9 @@ try {
   const seminar = page.locator('.seminar')
   const click = name => seminar.getByRole('button', { name, exact: true }).click()
   await seminar.waitFor()
+  const sound = seminar.locator('.sound-toggle')
+  assert.equal(await sound.count(), 1)
+  assert.equal(await sound.getAttribute('aria-pressed'), 'false')
   assert.equal(await seminar.locator('nav,select').count(), 0)
   await page.keyboard.press('f')
   await page.waitForFunction(() => !!document.fullscreenElement)
@@ -154,7 +157,7 @@ try {
   for (let step = 1; step <= 26; step++) {
     await seminar.locator(`[data-step="${step}"]`).waitFor()
     assert.equal(await page.locator('.obs-topbar').count(), 0)
-    assert.doesNotMatch(await seminar.textContent(), /Dune|ornitopter|stillsuit/i)
+    assert.equal(await seminar.getByRole('link', { name: 'Projem' }).count(), 0)
     if (step === 1) {
       assert.match(await seminar.locator('h1').textContent(), /Spekülatif Tasarım/)
       assert.equal(await seminar.locator('canvas').count(), 1)
@@ -235,12 +238,25 @@ try {
       await seminar.locator('img.visible').waitFor()
       assert.match(await seminar.locator('img.visible').getAttribute('src'), /tercih\.webp/)
     } else if (step === 14) {
-      assert.match(await seminar.locator('.colani-plate img').getAttribute('src'), /colani-car\.webp/)
+      const plate = seminar.locator('.colani-plate img')
+      assert.match(await plate.getAttribute('src'), /colani-car\.webp/)
       await click('Canlı döngü')
+      assert.match(await plate.getAttribute('src'), /living-biq\.webp/)
       assert.match(await seminar.locator('.reading').textContent(), /Microbial Home/)
+      await click('Kutu')
+      assert.match(await plate.getAttribute('src'), /box-testarossa\.webp/)
       await click('Colani eğrisi')
+      assert.match(await plate.getAttribute('src'), /colani-car\.webp/)
       assert.match(await seminar.locator('.reading').textContent(), /biyo-biçim klişesi/)
     } else if (step === 15) {
+      const portraits = seminar.locator('.duo-portraits img')
+      assert.equal(await portraits.count(), 2)
+      for (const file of ['james-auger.webp', 'jimmy-loizeau.webp']) {
+        const portrait = portraits.and(seminar.locator(`[src$="${file}"]`))
+        await portrait.evaluate(img => img.decode())
+        assert.ok(await portrait.evaluate(img => img.complete && img.naturalWidth > 0), file)
+        assert.equal(await portrait.evaluate(img => getComputedStyle(img).filter), 'none', file)
+      }
       await click('Deney')
       assert.match(await seminar.locator('.reading').textContent(), /Time/)
     } else if (step === 16) {
@@ -254,8 +270,10 @@ try {
       await click('Mutfak')
       assert.match(await seminar.locator('.room-copy').textContent(), /2050/)
     } else if (step === 18) {
+      await seminar.locator('canvas').waitFor()
+      assert.equal(await seminar.locator('canvas').count(), 1)
       await seminar.getByRole('slider').press('End')
-      assert.ok(await seminar.locator('.rotor.stopped').count())
+      assert.ok(await seminar.locator('.rotor.stopped').count() > 0)
       assert.match(await seminar.locator('article').textContent(), /ücreti/)
     } else if (step === 19) {
       await click('Kurgu')
@@ -269,6 +287,9 @@ try {
       assert.match(await seminar.locator('article').textContent(), /hiledir/)
       assert.match(await seminar.locator('.counter-q').textContent(), /Üretim hattına giremeyecek/)
     } else if (step === 21) {
+      await seminar.locator('canvas').waitFor()
+      assert.equal(await seminar.locator('canvas').count(), 1)
+      assert.match(await seminar.locator('.slide-backdrop img').getAttribute('src'), /bg-growth\.webp/)
       await seminar.getByRole('button', { name: /Yetki/ }).click()
       assert.match(await seminar.locator('.reading').textContent(), /tohumun patentini/)
     } else if (step === 22) {
@@ -312,7 +333,7 @@ try {
     await page.locator('.slide-frame').waitFor()
     await page.waitForTimeout(160)
     await assertNoOverflow(page, `Slide ${n}`)
-    assert.doesNotMatch(await page.locator('.slide-frame').textContent(), /Dune|ornitopter|stillsuit/i)
+    assert.equal(await page.locator('.slide-frame').getByRole('link', { name: 'Projem' }).count(), 0)
     assert.equal(await page.locator('canvas').count(), 0)
     if ([1, 6, 9].includes(n)) await assertAllVisibleImagesLoaded(page, 'Slide ' + n, [n === 9 ? 'kitchen.jpg' : 'digicars.png'])
     if ([1, 4, 5, 6, 7, 10, 16].includes(n)) {
@@ -362,7 +383,7 @@ try {
   assert.ok((await fs.readFile(await dlCard.path(), 'utf8')).includes('Test kural değişikliği'))
 
   await page.goto(`${base}/#/slides?slide=16&research=1`, { waitUntil: 'networkidle' })
-  assert.doesNotMatch(await page.locator('.slide-frame').textContent(), /Dune|ornitopter/i)
+  assert.equal(await page.locator('.slide-frame h1').textContent(), 'Bugüne dönelim')
 
   // Local served static resources byte checks
   for (const rel of [
@@ -374,6 +395,12 @@ try {
     '/downloads/Spekulatif_Tasarim_Blooket_TR.csv',
     '/images/hero-reel.mp4',
     '/images/projects/colani-car.webp',
+    '/images/projects/box-testarossa.webp',
+    '/images/projects/living-biq.webp',
+    '/images/projects/james-auger.webp',
+    '/images/projects/jimmy-loizeau.webp',
+    '/images/slides/bg-growth.webp',
+    '/audio/manifest.json',
     '/images/istanbul/gecmis-muhtemel.webp',
     '/images/istanbul/gecmis-makul.webp',
     '/images/istanbul/gecmis-mumkun.webp',
@@ -453,7 +480,7 @@ try {
   await page.locator('.docs-page h1').waitFor()
   await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))
   assert.equal(await page.locator('.obs-topbar').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(11, 15, 22)')
-  assert.equal(await page.locator('.prompt-row').count(), 13)
+  assert.equal(await page.locator('.prompt-row').count(), 14)
   await assertNoOverflow(page, 'Documentation desktop')
   await page.screenshot({ path: shot('belgeler.png') })
 
@@ -477,7 +504,11 @@ try {
     ['/#/slides?step=6', 'mobile-umbrella.png'],
     ['/#/slides?step=8', 'mobile-bridge.png'],
     ['/#/slides?step=11', 'mobile-umk.png'],
+    ['/#/slides?step=14', 'mobile-colani.png'],
+    ['/#/slides?step=15', 'mobile-auger.png'],
     ['/#/slides?step=16', 'mobile-clock.png'],
+    ['/#/slides?step=18', 'mobile-fan.png'],
+    ['/#/slides?step=21', 'mobile-growth.png'],
     ['/#/slides?step=23', 'mobile-plural.png'],
     ['/#/quiz', 'mobile-quiz.png'],
     ['/#/ruya', 'mobile-ruya.png'],

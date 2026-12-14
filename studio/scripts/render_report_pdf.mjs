@@ -750,6 +750,7 @@ ${bodyHtml}
 </body>
 </html>`;
 
+await fs.mkdir(path.dirname(HTML_DEBUG), { recursive: true });
 await fs.writeFile(HTML_DEBUG, fullHtml, 'utf8');
 
 const browser = await chromium.launch({

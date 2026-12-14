@@ -103,13 +103,25 @@ const aiPrompts: AiPromptRecord[] = [
     model: 'Gemini Image (İstanbul 2050 serisi)',
     prompt: 'Ağaçların arasından geçen kıyı tramvayı, halka açık sahil bahçeleri ve yürüyüş yollarıyla yeşil İstanbul kıyısı — “Tercih edilen (Preferable)” senaryosu.',
   },
+  {
+    file: 'bg-growth.webp',
+    src: './images/slides/bg-growth.webp',
+    where: 'Slayt 21 (Ya ürünler bitkilerin içinde yetişseydi? — Biyo-tasarım ve Growth Assembly)',
+    model: 'Nano Banana (Gemini Image)',
+    prompt: 'Dark atmospheric futuristic botanical conservatory laboratory at night, macro-editorial wide shot. On the right half, glowing translucent emerald-chlorophyll plant stems, veined botanical leaves, and dewy frosted-glass seed pods enclosing subtle delicate silhouettes of precision brushed-brass and glass hardware components growing organically inside living plant tissue. Deep calm obsidian-emerald shadows on the left two-thirds so white display typography reads with high contrast. Natural 35mm museum-exhibition lighting, soft mint and pale cyan rim highlights. Strictly NO text, NO labels, NO letters, NO people, NO purple or violet hues.',
+  },
 ]
 
 const provenanceRows = [
-  ['Özgün belge fotoğrafları (değiştirilmeden)', 'United Micro Kingdoms (digicars.png, biocar.png, bike.png, train.png) · Superflux Mitigation of Shock (kitchen.jpg, lounge.jpg, newspaper.jpg) · Auger–Loizeau (clock.png, tooth.png) · Luigi Colani Ferrari Testa d’Oro (colani-car.webp — Fotoğraf: Ian Leech, 2014, Wikimedia Commons, CC BY-SA 2.0) · İstanbul Bugün (Julien Goettelmann, Unsplash, 27 Aralık 2025) · Dune referans görseli (yalnızca #/ornitopter)'],
-  ['Etkileşimli 3B yeniden kurulumlar ve ana sayfa videosu', 'Flypaper Robotic Clock (Slayt 16) ve Audio Tooth Implant (Slayt 19) özgün fotoğraflardan esinlenen etkileşimli 3B inceleme modelleridir; her ikisinde de özgün fotoğrafa tek tıkla dönülebilir. Ana sayfadaki 15 saniyelik döngülü arka plan videosu (images/hero-reel.mp4) mevcut atmosferik karelerden FFmpeg ile derlenmiştir; duraklatılabilir ve hareket azaltma tercihinde durağan kapak görseline döner.'],
+  ['Özgün belge fotoğrafları', 'United Micro Kingdoms (digicars.png, biocar.png, bike.png, train.png), Superflux’ın Mitigation of Shock yerleştirmesi (kitchen.jpg, lounge.jpg, newspaper.jpg) ve Auger–Loizeau’nun işleri (clock.png, tooth.png) için özgün fotoğrafları filtresiz kullandım. İstanbul’un bugününü Julien Goettelmann’ın fotoğrafıyla gösterdim (Unsplash, 27 Aralık 2025). Dune görselini yalnızca kendi projemde kullandım (#/ornitopter).'],
+  ['İki otomobil ve bir alg evi', 'Slayt 14’te Pininfarina’nın 1986 model Ferrari Testarossa’sı (box-testarossa.webp, fotoğraf Ssu, CC BY-SA 4.0) ile Luigi Colani’nin 1989 tarihli Testa d’Oro’sunu (colani-car.webp, fotoğraf Ian Leech, 2014, CC BY-SA 2.0) karşılaştırdım. Canlı döngüyü göstermek için Hamburg’daki BIQ Alg Evi’ni seçtim (2013, living-biq.webp, fotoğraf Gerhard Kemme, CC0). Üç fotoğrafı da Wikimedia Commons’tan aldım.'],
+  ['Tasarımcıların portreleri', 'Slayt 15’te James Auger’ın portresini SpeculativeEdu’dan (james-auger.webp), Jimmy Loizeau’nun portresini Goldsmiths’ten (jimmy-loizeau.webp) aldım. İki fotoğrafı da filtresiz kullandım.'],
+  ['Etkileşimli 3B modeller', 'Flypaper Robotic Clock (Slayt 16) ve Audio Tooth Implant (Slayt 19) modellerinin yanına tek tıkla açılan özgün fotoğraflarını koydum. Slayt 18’de arızanın sonuçlarını soğutma fanı (Fan3D), Slayt 21’de parça yetiştirme fikrini canlı plantoid modeli (Plantoid3D) üzerinden anlattım.'],
+  ['Video ve slayt geçişleri', 'Ana sayfadaki videoyu (images/hero-reel.mp4) FFmpeg ile hazırladım. Kareler yumuşak geçişlerle birbirine karışıyor. Video duraklatılabiliyor ve hareket azaltma açıkken yerini sabit kapağa bırakıyor. Slayt değişince görsellerin sonradan belirmesini önlemek için onları aşamalı olarak önceden yüklüyorum (preloadImages.ts).'],
+  ['İsteğe bağlı sesler', 'Sunumu sessiz başlatıyorum. Sesi açtığımda kısa sesleri tarayıcıda Web Audio ile üretiyorum (soundscape.ts). İstersem lisanslı Epidemic Sound kayıtlarını audio/ klasörüne ekleyip audio/manifest.json içinde ilgili olayla eşleştirebiliyorum.'],
   ['Ders içi kurgu nesneleri ve analiz sentezleri', 'Kadıköy vapuru yolculuk fişi (Digicar P5 tarifesinden esinlenen ders kurgusu), fMRI görsel çözümleme çalışmalarıyla (Horikawa vd., 2013; Takagi & Nishimoto, 2023) “Mümkün” alanına yerleştirilen rüya kaydeden çalar saat arayüzü, Tasarım Sistemleri matrisi, Z0–Z3 “ne fazla normal, ne fazla tuhaf” bandı ve 15 yaklaşımlı çalar saat örnekleri benim eğitim kurgularımdır.'],
-  ['Canlı sınıf etkinliği ve veri/rıza sınırı', 'Ortak Rüya Atölyesi (#/ruya) ve Canlı Quiz (#/quiz) seminerden ayrı sayfalarda çalışır. Katılımcılara kelimelerin sınıfta gösterileceği ve görsel üretim aracına gönderileceği önceden bildirilir; kişisel veri toplanmaz.'],
+  ['Canlı sınıf etkinliği ve veri/rıza sınırı', 'Ortak Rüya Atölyesi (#/ruya) ve Canlı Quiz (#/quiz) seminerden ayrı sayfalarda çalışır. Katılımcılara kelimelerin sınıfta gösterileceğini ve görsel üretimi için yapay zekâya gönderileceğini önceden söylüyorum. İsim ya da kişisel bilgi yazmamalarını istiyorum.'],
+  ['Ortak rüya görseli', 'Üçüncü seçenekte (api/dream.mjs) görseli Cloudflare Workers AI üzerindeki FLUX modeliyle (@cf/black-forest-labs/flux-1-schnell) üretiyorum. İstersem önce Türkçe kelimeleri Gemini Flash ile İngilizce bir görsel istemine çeviriyorum. Her iki adım da ücretsiz kota içinde çalışabiliyor.'],
 ]
 
 const slideMap = [
@@ -126,14 +138,14 @@ const slideMap = [
   ['11', '08:25–09:50', 'United Micro Kingdoms', 'Tam ekran dallanma şeması + 4 özgün fotoğraf · s. 173–187'],
   ['12', '09:50–10:45', 'Gelecekler Konisi: geçmiş ve gelecek', 'Çift yönlü PPPP konisi + fMRI rüya çözümleme sınırı (Horikawa vd. 2013; Takagi & Nishimoto 2023)'],
   ['13', '10:45–12:00', 'İstanbul 2050', 'Tam ekran 8 İstanbul sahnesi (3 alternatif geçmiş + Bugün + 4 gelecek) · Unsplash + Gemini'],
-  ['14', '12:00–12:45', 'Spekülatif tasarım ve biyo-tasarım', 'Luigi Colani Ferrari Testa d’Oro (CC BY-SA 2.0) · Satan biyomorfizm (Dunne 1997 s. 30) karşısında canlı döngü'],
-  ['15', '12:45–13:30', 'James Auger ve Jimmy Loizeau', 'RCA Londra · Kemik iletimi · Time (2002) · Algısal köprü'],
+  ['14', '12:00–12:45', 'Spekülatif tasarım ve biyo-tasarım', 'Ferrari Testarossa (1986) → Colani, Testa d’Oro (1989) → BIQ Alg Evi (Hamburg, 2013) · Biçimden canlı döngüye (Dunne, 1997, s. 30)'],
+  ['15', '12:45–13:30', 'James Auger ve Jimmy Loizeau', 'Portreler · SpeculativeEdu ve Goldsmiths · Kemik iletimi · Time (2002) · Algısal köprü'],
   ['16', '13:30–14:30', 'Bir saatin çalışması için kaç sinek feda ederdiniz?', 'Flypaper Robotic Clock · Tam ekran 3B kamera turu + özgün fotoğraf · s. 50'],
   ['17', '14:30–15:15', 'Bu evde ne değişmiş?', 'Tam ekran Superflux (Salon / Gazete / Mutfak)'],
-  ['18', '15:15–16:00', 'Fan bozulursa ne olur?', 'Sonuç zinciri SVG · Arıza → Bakım → Gelir'],
+  ['18', '15:15–16:00', 'Fan bozulursa ne olur?', 'Etkileşimli soğutma fanı (Fan3D) · Arıza → Bakım → Gelir'],
   ['19', '16:00–17:00', 'Kulaklığınızı dişinize taktırır mıydınız?', 'Audio Tooth Implant · Tam ekran 3B kamera turu + özgün fotoğraf + MIBEC kurgusu'],
   ['20', '17:00–17:35', 'İnandırmak mı, kandırmak mı?', 'Aldatmaca mı, gönüllü kurgu mu? Üretim hattı maketi karşı sorusu · D&R s. 90–96 · Blythe vd. 2016'],
-  ['21', '17:35–18:15', 'Ya ürünler bitkilerin içinde yetişseydi?', 'Growth Assembly (Ginsberg & Pohflepp, 2009) · Biyo-tasarım · s. 112–113'],
+  ['21', '17:35–18:15', 'Ya ürünler bitkilerin içinde yetişseydi?', 'Growth Assembly (Ginsberg & Pohflepp, 2009) · Canlı plantoid modeli (Plantoid3D) · bg-growth.webp · s. 112–113'],
   ['22', '18:15–19:00', 'Kimin bugünü, kimin gelecek şoku?', 'Republic of Salivation ve Prado & Oliveira’nın (2015) itirazı'],
   ['23', '19:00–19:45', 'Başka gelenekler, başka sorular', 'IP//AI · Remote Access · Time Zone Protocols (üçlü panel)'],
   ['24', '19:45–20:30', 'Rüyamı kim izleyebilir?', 'Kurgusal paylaşım kartı + rıza sorusu'],
@@ -171,7 +183,7 @@ const slideMap = [
     <section class="docs-section">
       <div class="docs-wrap">
         <h2>Yapay zekâyla ürettiğim görseller ve istemleri</h2>
-        <p class="sub">Gerçek işlerin fotoğraflarına yapay zekâyla hiç dokunmadım. Aşağıdaki 13 görsel yalnızca kurgusal geçmiş/gelecek İstanbul sahneleri ve sunum arka planları için üretildi.</p>
+        <p class="sub">Gerçek işlerin fotoğraflarına yapay zekâyla hiç dokunmadım. Aşağıdaki 14 görsel yalnızca kurgusal geçmiş/gelecek İstanbul sahneleri ve sunum arka planları için üretildi.</p>
         <div class="prompt-list">
           <article v-for="item in aiPrompts" :key="item.file" class="prompt-row">
             <figure>
