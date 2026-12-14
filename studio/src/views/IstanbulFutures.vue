@@ -3,13 +3,13 @@ import { computed, ref } from 'vue'
 
 const futures = [
   { name: 'Mümkün', file: 'mumkun', color: '#81e1fa', alt: 'Kız Kulesi çevresinde köprülerle birbirine bağlanan yüzen mahalleler.',
-    question: 'Ya İstanbul denizin üzerine doğru büyüseydi?' },
+    question: 'Ya İstanbul denize yayılsaydı?' },
   { name: 'Makul', file: 'makul', color: '#ffc177', alt: 'Gece vapurları ve ışıklarla aydınlanan kıyı pazarı.',
-    question: 'Ya yaz sıcağı İstanbul’da hayatı geceye taşısaydı?' },
+    question: 'Ya iklim krizi hayatı geceye taşısaydı?' },
   { name: 'Muhtemel', file: 'muhtemel', color: '#ff9588', alt: 'Gün batımında iki kıyıyı da kaplayan otoyollar ve yoğun trafik.',
-    question: 'Ya İstanbul’un kıyıları otoyollarla kaplansaydı?' },
+    question: 'Ya kıyılar otoyola dönüşseydi?' },
   { name: 'Tercih edilen', file: 'tercih', color: '#80efbe', alt: 'Ağaçların arasından geçen tramvay, sahil bahçeleri ve halka açık plajlar.',
-    question: 'Ya İstanbul gerçekten yaşamak istediğimiz bir şehre dönüşseydi?' },
+    question: 'Ya İstanbul hayalimizdeki şehir olsaydı?' },
 ]
 const emit = defineEmits<{ move: [direction: number] }>()
 const selected = ref(3)
