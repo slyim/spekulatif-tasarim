@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
 import dream from '../api/dream.mjs'
 
 // Isolated mock: never send a billable request in the test suite.
@@ -121,6 +122,16 @@ rpcReply = [Response.json({ message: 'Access denied' }, { status: 400 })]
 const rpcMismatch = await callDream({ action: 'open' })
 assert.equal(rpcMismatch.code, 502)
 assert.equal(rpcMismatch.body.code, 'supabase_secret_mismatch')
+rpcReply = null
+
+const liveRoom = randomUUID()
+const phoneA = randomUUID()
+const phoneB = randomUUID()
+assert.deepEqual((await callDream({ action: 'submit', room: liveRoom, participant: phoneA, word: 'vapur' }, '')).body, { ok: true })
+assert.deepEqual((await callDream({ action: 'submit', room: liveRoom, participant: phoneB, word: 'merdiven' }, '')).body, { ok: true })
+assert.equal((await callDream({ action: 'submit', room: liveRoom, participant: phoneA, word: 'iki kelime' }, '')).code, 400)
+rpcReply = [Response.json(false)]
+assert.equal((await callDream({ action: 'submit', room: liveRoom, participant: phoneA, word: 'vapur' }, '')).code, 409)
 rpcReply = null
 
 process.env.GEMINI_API_KEY = 'dummy'

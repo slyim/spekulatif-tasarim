@@ -97,7 +97,7 @@ const activeTab = computed(() => {
 
     <main>
       <TurntableCapture v-if="currentHash.route === '/gif' || currentHash.query.get('gif') === '1'" :query="currentHash.query" />
-      <DreamRoom v-else-if="activeTab === 'dream'" :key="currentHash.route + ':' + (currentHash.query.room || '')" :guest="currentHash.route === '/katil'" :query="currentHash.query" />
+      <DreamRoom v-else-if="activeTab === 'dream'" :key="currentHash.route + ':' + (currentHash.query.get('room') || '')" :guest="currentHash.route === '/katil'" :query="currentHash.query" />
       <Seminar v-else-if="activeTab === 'slides'" :step="currentHash.query.get('step')" @navigate="navigate" />
       <InteractiveDeck v-else-if="activeTab === 'archive'" :query="currentHash.query" @navigate="navigate" />
       <Ornithopter v-else-if="activeTab === 'ornitopter'" />

@@ -12,6 +12,7 @@ interface WordToken {
   id: number
   text: string
   included: boolean
+  fresh?: boolean
 }
 
 const apiAvailable = isClassroomApiHost()
@@ -30,9 +31,13 @@ const link = ref('')
 const qr = ref('')
 const generatedUrl = ref('')
 const promptCopied = ref(false)
+const linkCopied = ref(false)
 
 let nextId = 1
 let pollTimer = 0
+let linkCopyTimer = 0
+let promptCopyTimer = 0
+let fallbackParticipantId = ''
 let active = true
 
 const activeWords = computed(() => tokens.value.filter(t => t.included).map(t => t.text))
@@ -50,12 +55,38 @@ function revokeImage() {
 onUnmounted(() => {
   active = false
   clearTimeout(pollTimer)
+  clearTimeout(linkCopyTimer)
+  clearTimeout(promptCopyTimer)
   revokeImage()
 })
 
+function makeUuidV4(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID()
+  }
+  const bytes = new Uint8Array(16)
+  crypto.getRandomValues(bytes)
+  bytes[6] = (bytes[6] & 0x0f) | 0x40
+  bytes[8] = (bytes[8] & 0x3f) | 0x80
+  const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
+}
+
+function getParticipantId(): string {
+  if (!fallbackParticipantId) {
+    try {
+      const existing = localStorage.getItem('participant')
+      fallbackParticipantId = existing || makeUuidV4()
+      if (props.guest && !existing) localStorage.setItem('participant', fallbackParticipantId)
+    } catch {
+      if (!fallbackParticipantId) fallbackParticipantId = makeUuidV4()
+    }
+  }
+  return fallbackParticipantId
+}
+
 async function request(action: string, extra?: Record<string, unknown>) {
-  const participant = localStorage.getItem('participant') || crypto.randomUUID()
-  if (props.guest) localStorage.setItem('participant', participant)
+  const participant = getParticipantId()
   const response = await fetch('/api/dream', {
     method: 'POST',
     headers: {
@@ -98,8 +129,25 @@ async function request(action: string, extra?: Record<string, unknown>) {
   return response
 }
 
-function setTokenList(words: string[]) {
-  tokens.value = words.map(w => ({ id: nextId++, text: w, included: true }))
+function syncLiveWords(words: string[], announceNew: boolean) {
+  const prevTotal = tokens.value.length
+  const buckets = new Map<string, WordToken[]>()
+  for (const tok of tokens.value) {
+    const q = buckets.get(tok.text)
+    if (q) q.push(tok)
+    else buckets.set(tok.text, [tok])
+  }
+  let addedCount = 0
+  // Reconcile by word frequency so PostgreSQL JSONB UUID key ordering preserves live exclusions.
+  tokens.value = words.map(w => {
+    const existing = buckets.get(w)?.shift()
+    if (existing) return existing.fresh ? { ...existing, fresh: false } : existing
+    addedCount++
+    return { id: nextId++, text: w, included: true, fresh: announceNew }
+  })
+  if (announceNew && words.length > prevTotal && addedCount > 0) {
+    playCue('select', { volume: 0.45 })
+  }
 }
 
 function updateGeneration(data: { canGenerate?: boolean; provider?: string }) {
@@ -108,19 +156,23 @@ function updateGeneration(data: { canGenerate?: boolean; provider?: string }) {
 }
 
 async function poll() {
-  if (!active || !room.value || stage.value !== 'collect' || busy.value) return
+  if (!active || !room.value || stage.value !== 'collect') return
+  if (busy.value) {
+    pollTimer = window.setTimeout(poll, 1500)
+    return
+  }
   try {
     const res = await request('read')
     const data = await res.json()
-    if (stage.value !== 'collect') return
+    if (!active || stage.value !== 'collect') return
     updateGeneration(data)
-    setTokenList(Array.isArray(data.words) ? data.words : [])
+    syncLiveWords(Array.isArray(data.words) ? data.words : [], true)
     error.value = ''
   } catch (e) {
     error.value = (e as Error).message
   }
   if (active && room.value && stage.value === 'collect') {
-    pollTimer = window.setTimeout(poll, 2500)
+    pollTimer = window.setTimeout(poll, 2000)
   }
 }
 
@@ -155,6 +207,8 @@ async function openPresenterSession() {
   if (busy.value) return
   busy.value = true
   clearTimeout(pollTimer)
+  revokeImage()
+  tokens.value = []
   error.value = ''
   try {
     const res = await request('open')
@@ -182,10 +236,47 @@ async function finishCollection() {
     sessionStorage.removeItem('room')
     room.value = ''
     updateGeneration(data)
-    setTokenList(Array.isArray(data.words) ? data.words : [])
+    syncLiveWords(Array.isArray(data.words) ? data.words : [], false)
     stage.value = 'review'
   } catch (e) {
     error.value = (e as Error).message
+  } finally {
+    busy.value = false
+  }
+}
+
+async function finishAndGenerate() {
+  if (busy.value || !activeWords.value.length || !canGenerate.value) return
+  clearTimeout(pollTimer)
+  busy.value = true
+  error.value = ''
+  stage.value = 'generating'
+  revokeImage()
+  try {
+    if (room.value) {
+      try {
+        const closeRes = await request('close')
+        const closeData = await closeRes.json()
+        updateGeneration(closeData)
+        syncLiveWords(Array.isArray(closeData.words) ? closeData.words : [], false)
+        sessionStorage.removeItem('room')
+        room.value = ''
+      } catch {
+        // Proceed with already-collected words if the room expired concurrently.
+      }
+    }
+    if (!activeWords.value.length) {
+      stage.value = 'review'
+      return
+    }
+    const res = await request('generate', { words: activeWords.value })
+    const blob = await res.blob()
+    generatedUrl.value = URL.createObjectURL(blob)
+    stage.value = 'present'
+    playCue('dream')
+  } catch (e) {
+    error.value = (e as Error).message
+    stage.value = 'review'
   } finally {
     busy.value = false
   }
@@ -264,9 +355,22 @@ async function copyPrompt() {
   try {
     await navigator.clipboard.writeText(composedPrompt.value)
     promptCopied.value = true
-    setTimeout(() => { promptCopied.value = false }, 2000)
+    clearTimeout(promptCopyTimer)
+    promptCopyTimer = window.setTimeout(() => { promptCopied.value = false }, 2000)
   } catch {
     promptCopied.value = false
+  }
+}
+
+async function copyJoinLink() {
+  if (!link.value) return
+  try {
+    await navigator.clipboard.writeText(link.value)
+    linkCopied.value = true
+    clearTimeout(linkCopyTimer)
+    linkCopyTimer = window.setTimeout(() => { linkCopied.value = false }, 2000)
+  } catch {
+    linkCopied.value = false
   }
 }
 
@@ -283,7 +387,11 @@ function resetAll() {
   clearTimeout(pollTimer)
   revokeImage()
   tokens.value = []
+  link.value = ''
+  qr.value = ''
   error.value = ''
+  sessionStorage.removeItem('room')
+  room.value = ''
   stage.value = 'setup'
 }
 </script>
@@ -310,7 +418,17 @@ function resetAll() {
           <p v-if="!room" role="alert" class="dream-alert">Geçerli bir oda bağlantısı bulunamadı. Ekrandaki karekodu yeniden okut.</p>
           <label class="dream-label">
             Tek kelime
-            <input v-model="word" maxlength="32" required autocomplete="off" placeholder="Örn. vapur" :disabled="!room || busy" />
+            <input
+              v-model="word"
+              maxlength="32"
+              required
+              autocomplete="off"
+              autocapitalize="none"
+              enterkeyhint="send"
+              placeholder="Örn. vapur"
+              :disabled="!room || busy"
+            />
+            <small class="dream-hint">Boşluksuz tek kelime (en fazla 32 harf)</small>
           </label>
           <button type="submit" class="obs-btn-primary" :disabled="busy || !room || !word.trim()">
             {{ busy ? 'Gönderiliyor…' : 'Gönder' }}
@@ -352,25 +470,66 @@ function resetAll() {
         <div v-else-if="stage === 'collect'" class="dream-split">
           <div class="dream-card">
             <h2>Karekodu okut ve tek kelime gönder</h2>
-            <p class="dream-count" aria-live="polite">{{ tokens.length }} kelime geldi</p>
+            <div class="dream-live-row">
+              <p class="dream-count" aria-live="polite">
+                {{ tokens.length }} kelime geldi<span v-if="tokens.length && activeWords.length !== tokens.length" class="dream-subcount"> ({{ activeWords.length }} seçili)</span>
+              </p>
+              <span class="dream-live"><span class="live-dot" aria-hidden="true"></span>CANLI · 2 sn</span>
+            </div>
             <p class="dream-consent">
               İsim ya da kişisel bilgi yazmayın. Kelimeler sınıfta gösterilecek ve görsel üretmek için bir yapay zekâ aracına gönderilecek.
             </p>
-            <div v-if="tokens.length" class="dream-chips" aria-label="Gelen kelimeler">
-              <span v-for="t in tokens" :key="t.id" class="dream-chip">{{ t.text }}</span>
-            </div>
+            <p v-if="!tokens.length" class="dream-note">
+              Katılımcılar karekodu okutup kelime gönderdikçe burada canlı görünecek.
+            </p>
+            <template v-else>
+              <div class="dream-chips" aria-label="Gelen kelimeler">
+                <button
+                  v-for="t in tokens"
+                  :key="t.id"
+                  type="button"
+                  class="dream-chip-btn"
+                  :class="{ 'is-fresh': t.fresh }"
+                  :aria-pressed="t.included"
+                  @click="toggleToken(t.id)"
+                >
+                  {{ t.text }} {{ t.included ? '✓' : '✕' }}
+                </button>
+              </div>
+              <p class="dream-note">İsim veya istenmeyen kelime gelirse üstüne dokunup anında çıkarabilirsin.</p>
+            </template>
             <div class="dream-actions-row">
-              <button type="button" class="obs-btn-primary" :disabled="busy" @click="finishCollection">
+              <button
+                v-if="apiAvailable && canGenerate"
+                :data-provider="provider"
+                type="button"
+                class="obs-btn-primary"
+                :disabled="busy || !activeWords.length"
+                @click="finishAndGenerate"
+              >
+                Ortak rüya sahnesi üret
+              </button>
+              <button
+                type="button"
+                :class="apiAvailable && canGenerate ? 'obs-btn-ghost' : 'obs-btn-primary'"
+                :disabled="busy"
+                @click="finishCollection"
+              >
                 Katılımı bitir ve kelimeleri incele
               </button>
               <button type="button" class="obs-btn-ghost" @click="enterManualMode">Elle devam et</button>
             </div>
             <p v-if="error" role="alert" class="dream-alert">{{ error }}</p>
           </div>
-          <a v-if="qr" :href="link" target="_blank" rel="noopener" class="qr-frame dream-qr" title="Katılım sayfasını aç">
-            <img :src="qr" alt="Katılım bağlantısı karekodu" />
-            <span class="qr-caption">TELEFONLA OKUT · TEK KELİME GÖNDER</span>
-          </a>
+          <div v-if="qr" class="dream-qr-col">
+            <a :href="link" target="_blank" rel="noopener" class="qr-frame dream-qr" title="Katılım sayfasını aç">
+              <img :src="qr" alt="Katılım bağlantısı karekodu" />
+              <span class="qr-caption">TELEFONLA OKUT · TEK KELİME GÖNDER</span>
+            </a>
+            <button type="button" class="obs-btn-ghost dream-copy-link" @click="copyJoinLink">
+              {{ linkCopied ? 'Bağlantı kopyalandı ✓' : 'Katılım bağlantısını kopyala' }}
+            </button>
+          </div>
         </div>
 
         <!-- STAGE 3: REVIEW & MODERATION -->
@@ -565,6 +724,40 @@ input {
   color: #80efbe;
   margin: 0;
 }
+.dream-live-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.dream-subcount {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #9ab0c7;
+}
+.dream-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: #80efbe;
+  background: rgb(128 239 190 / 10%);
+  border: 1px solid rgb(128 239 190 / 32%);
+  padding: 0.35rem 0.65rem;
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #80efbe;
+  animation: dream-pulse 1.8s ease-in-out infinite;
+}
+@keyframes dream-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
 .dream-chips {
   display: flex;
   flex-wrap: wrap;
@@ -577,6 +770,13 @@ input {
   background: #162030;
   color: #e6f0fa;
   border-radius: 0;
+}
+.dream-chip-btn.is-fresh {
+  animation: dream-chip-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes dream-chip-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
 }
 .dream-chip-btn[aria-pressed="true"] {
   background: #80efbe;
@@ -597,6 +797,20 @@ input {
   margin: 0.35rem 0 0;
   font-size: 0.86rem;
   color: #b8c9dc;
+}
+.dream-qr-col {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  align-content: start;
+}
+.dream-copy-link {
+  width: 100%;
+}
+.dream-hint {
+  font-family: var(--font-sans, inherit);
+  font-size: 0.8rem;
+  color: #9ab0c7;
 }
 .dream-qr {
   background: #ffffff;
@@ -643,9 +857,17 @@ input {
   margin: 0;
   font-size: 0.92rem;
 }
+@media (prefers-reduced-motion: reduce) {
+  .live-dot, .dream-chip-btn.is-fresh {
+    animation: none;
+  }
+}
 @media (max-width: 800px) {
   .dream-split {
     grid-template-columns: 1fr;
+  }
+  .dream-qr-col {
+    justify-self: center;
   }
   .dream-qr {
     justify-self: center;
