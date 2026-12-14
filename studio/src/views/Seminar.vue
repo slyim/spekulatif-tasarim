@@ -21,7 +21,7 @@ const index = computed(() => {
 })
 const slide = computed(() => lesson[index.value])
 const notes = ref<HTMLDialogElement>()
-let leavingWithF = false
+let presentingFullscreen = false
 const canExpand = document.fullscreenEnabled
 const privacy = ref(false)
 
@@ -67,14 +67,16 @@ const to = (n: number) => {
 }
 function toggleFull() {
   if (document.fullscreenElement) {
-    leavingWithF = true
-    document.exitFullscreen().catch(() => { leavingWithF = false })
-  } else document.documentElement.requestFullscreen()
+    presentingFullscreen = false
+    document.exitFullscreen().catch(() => { presentingFullscreen = true })
+  } else {
+    presentingFullscreen = true
+    document.documentElement.requestFullscreen().catch(() => { presentingFullscreen = false })
+  }
 }
 // Browsers can consume Escape before the page receives keydown in fullscreen.
 function syncFull() {
-  if (!document.fullscreenElement && !leavingWithF) emit('navigate', '/')
-  leavingWithF = false
+  if (!document.fullscreenElement && presentingFullscreen) emit('navigate', '/')
 }
 function move(direction: number) {
   const next = index.value + 1 + direction
