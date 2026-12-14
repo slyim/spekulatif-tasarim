@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import AlarmComparison from './AlarmComparison.vue'
 import IstanbulFutures from './IstanbulFutures.vue'
 import { SLIDES_META, rooms } from '../data/slidesData'
 
 const props = defineProps<{ step: string | null }>()
 const emit = defineEmits<{ navigate: [path: string] }>()
 const lesson = [
-  { title: 'Spekülatif Tasarım', time: 1.25, source: 9, note: 'Bu mutfakta hangi ayrıntı size alışılmadık geliyor? Birkaç gözlem alın. Tasarımın bir gelecek tahmininden çok, farklı bir hayatı hayal edip tartışmaya yarayabileceğini söyleyin. Bu mutfağa birazdan döneceğiz.' },
+  { title: 'Spekülatif Tasarım', time: 1.25, source: 0, note: 'Hocam, “Rüyalarımızı okuyup izleyebilsek nasıl olurdu?” diye sorduğunda ben de çok merak ettim. İki saate bakalım. Solda ertelemeye basın. Sağda rüyayı oynatın. Bu, İstanbul görselleriyle hazırladığım kurgusal bir kayıt. Sizce bu kaydı kimler izleyebilmeli? Burada aynı nesneye iki farklı soruyla yaklaşıyoruz. Bir tasarım ikisini de sorabilir.' },
   { title: 'Mahremiyet için ödeme yapar mıydınız?', time: 1.75, source: 1, note: 'Önce sınıftan el kaldırarak bir tercih yapmasını isteyin. Rota kaydını kapatın. Ayda 60 yolculuk için farkı gösterin. Ücret ve rota kaydı bu dersin varsayımları. Her gün bu yolu kullanan biri için seçim değişir mi?' },
   { title: 'Spekülatif tasarım nedir?', time: 3.25, source: 2, note: 'Aynı fişi dört açıdan okuyalım. Fişle bir tartışma başlatmak söylemsel tasarımın amacı. “Ya mahremiyet her yolculukta 10 TL olsaydı?” sorusu spekülatif tasarımın çıkış noktası. Bu dünyadan elimize geçen fiş bir tasarım kurgusu örneği. Peki rota kaydının kendiliğinden açık olmasını neden normal karşılıyoruz? Bu da eleştirel tasarımın sorusu.' },
   { title: 'İstanbul 2050', time: 1.5, source: 7, note: 'Koninin geniş alanı mümkün, onun içindeki alan makul, dar alan muhtemel gelecekleri gösteriyor. Kesikli alan bir değer yargısı. Sınıftan bir kıyı seçmesini isteyin. Hangisini bekliyoruz, hangisinde yaşamak istiyoruz? Kıyı yeşillendiğinde orada yaşayanlar mahallede kalabilecek mi? Başlangıçtaki fotoğraf günümüz İstanbul’unu temsil ediyor. Dört gelecek senaryosunun görselleri Gemini ile üretildi. Dunne ve Raby, Speculative Everything, s. 5.' },
@@ -25,6 +26,13 @@ let presentingFullscreen = false
 const canExpand = document.fullscreenEnabled
 const privacy = ref(false)
 
+const lens = ref(0)
+const lenses = [
+  ['Spekülatif tasarım', 'Ya mahremiyet her yolculukta 10 TL olsaydı?', 'Bir varsayımla başka bir dünya kurarız.'],
+  ['Tasarım kurgusu', '“Mahremiyet +10 TL”', 'O dünyanın nasıl işlediğini bir vapur fişinden okuruz.'],
+  ['Söylemsel tasarım', 'Mahremiyetin bir fiyatı olmalı mı?', 'Fiş, sınıfta bir tartışma başlatır.'],
+  ['Eleştirel tasarım', 'Rota kaydı neden baştan açık?', 'Varsayılan ayarın kimin çıkarına olduğunu sorgularız.'],
+]
 const clock = ref(0)
 const scene = ref(0)
 const chain = ref(0)
@@ -136,15 +144,12 @@ onBeforeUnmount(() => {
 <template>
   <section class="seminar" aria-label="Spekülatif tasarım sunumu">
     <article @click="edgeClick" @touchstart.passive="startSwipe" @touchend.passive="endSwipe"
-      :key="index" :data-step="index+1" :class="{ split: [0,1,4,5,6,7].includes(index) }">
+      :key="index" :data-step="index+1" :class="{ split: [1,4,5,6,7].includes(index) }">
       <IstanbulFutures v-if="index === 3" />
+      <AlarmComparison v-else-if="index === 0" />
       <div v-else class="copy">
         <h1 aria-live="polite">{{ slide.title }}</h1>
-        <template v-if="index === 0">
-          <p>Gündelik bir nesne, başka türlü yaşayabileceğimizi nasıl gösterir?</p>
-          <small>YTÜ · Tasarım Teorisi · 2026</small>
-        </template>
-        <template v-else-if="index === 1">
+        <template v-if="index === 1">
           <p>Eve dönüyorsunuz. Rota bilgilerinizin kaydedilmemesi için biletinize 10 TL ekleniyor.</p>
           <label class="switch">
             <input type="checkbox" v-model="privacy" /> Rotamı gizle (+10 TL)
@@ -157,10 +162,11 @@ onBeforeUnmount(() => {
           <p class="statement">Spekülatif tasarım, olası bir dünyayı nesneler ve deneyimler aracılığıyla somutlaştırır. Bu dünyada yaşamanın sonuçlarını tartışmaya açar.</p>
           <b>Aynı fişe dört açıdan bakalım.</b>
           <div class="sequence">
-            <p><b>Spekülatif tasarım</b>Ya mahremiyet her yolculukta 10 TL olsaydı?</p>
-            <p><b>Tasarım kurgusu</b>Fişte “Mahremiyet +10 TL” yazıyor.</p>
-            <p><b>Söylemsel tasarım</b>Mahremiyetin bir fiyatı olmalı mı?</p>
-            <p><b>Eleştirel tasarım</b>Rota kaydı neden baştan açık?</p>
+            <button v-for="([name],i) in lenses" :key="name" :aria-pressed="lens === i"
+              @click="lens = i">{{ name }}</button>
+          </div>
+          <div class="reading" aria-live="polite">
+            <div :key="lens"><strong>{{ lenses[lens][1] }}</strong><p>{{ lenses[lens][2] }}</p></div>
           </div>
           <small>Ders yorumu · Dunne ve Raby (2013), Tharp ve Tharp (2019), Bleecker (2024)</small>
         </template>
@@ -174,31 +180,48 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <div aria-live="polite" class="result">
-            <p v-if="index === 4">{{ clockStory[clock] }}</p>
-            <template v-else-if="index === 5">
-              <p>{{ gallery[scene][1] }}</p>
-              <b v-if="scene === 2">Her gün bakımı kim yapıyor?</b>
-            </template>
-            <template v-else-if="index === 6"><b>{{ effects[chain][0] }}</b><p>{{ effects[chain][1] }}</p></template>
-            <p v-else>{{ toothStory[tooth] }}</p>
+            <div :key="stage">
+              <p v-if="index === 4">{{ clockStory[clock] }}</p>
+              <template v-else-if="index === 5">
+                <p>{{ gallery[scene][1] }}</p>
+                <b v-if="scene === 2">Her gün bakımı kim yapıyor?</b>
+              </template>
+              <template v-else-if="index === 6"><b>{{ effects[chain][0] }}</b><p>{{ effects[chain][1] }}</p></template>
+              <p v-else>{{ toothStory[tooth] }}</p>
+            </div>
           </div>
           <a v-if="index === 7" href="#/ruya">Bu rüya kimin? →</a>
         </template>
       </div>
-      <figure v-if="index === 0 || index === 5">
-        <img :key="scene" :src="'./images/projects/' + (index === 5 ? room.file : 'kitchen') + '.jpg'" :alt="index === 5 ? room.alt : rooms[0].alt" />
+      <figure v-if="index === 5">
+        <button class="object gallery" aria-label="Sonraki fotoğraf" @click="scene = (scene+1)%3">
+          <img v-for="photo in rooms" :key="photo.file" :src="'./images/projects/' + photo.file + '.jpg'"
+            :alt="photo.alt" :aria-hidden="room !== photo" :class="{ shown: photo === room }" />
+        </button>
         <figcaption><a href="https://superflux.in/work/mitigation-of-shock/" target="_blank" rel="noopener">Superflux · Mitigation of Shock (London), 2017–2019</a></figcaption>
       </figure>
       <figure v-else-if="index === 4">
-        <img :src="'./images/projects/clock.png'" alt="Kırmızı gövdeli saat ve yapışkan şerit" />
+        <button class="object flytrap" :data-phase="clock" aria-label="Saatin sonraki aşaması" @click="clock = (clock+1)%3">
+          <img :src="'./images/projects/clock.png'" alt="Kırmızı gövdeli saat ve yapışkan şerit" />
+        </button>
         <figcaption><a href="./sources/speculative-everything.pdf#page=61" target="_blank" rel="noopener">Auger–Loizeau · Flypaper Robotic Clock, 2009 · s. 50</a></figcaption>
       </figure>
       <figure v-else-if="index === 7">
-        <img :src="'./images/projects/tooth.png'" alt="İçinde elektronik devre görünen saydam diş maketi" />
+        <button class="object tooth" :data-phase="tooth" aria-label="İmplantın sonraki aşaması" @click="tooth = (tooth+1)%3">
+          <img :src="'./images/projects/tooth.png'" alt="İçinde elektronik devre görünen saydam diş maketi" />
+          <span class="wave" :class="{ silent: tooth !== 0 }" aria-hidden="true">
+            <i v-for="n in 31" :key="n" :style="{ animationDelay: -n * .27 + 's', height: 20 + (n*37)%80 + '%' }" />
+          </span>
+          <span v-if="tooth === 2" class="stamp">MIBEC · KURGU</span>
+        </button>
         <figcaption><a href="https://s3.amazonaws.com/arena-attachments/747814/f8d21aca3fe4c584e5bf9e75ae53c911.pdf#page=24" target="_blank" rel="noopener">Auger–Loizeau · Audio Tooth Implant, 2001 · Auger (2010), Şekil 6</a></figcaption>
       </figure>
       <div v-else-if="index === 1" class="slip" aria-live="polite">
         <b>Yolculuk fişi</b><small>Kadıköy vapuru · Ders için kurgulandı</small>
+        <svg class="route" viewBox="0 0 320 38" aria-hidden="true">
+          <path :class="{ private: privacy }" d="M8 26 C72 26 62 8 110 8 S184 30 218 30 S268 9 312 9" pathLength="1" fill="none" stroke="currentColor" stroke-width="2" />
+          <circle cx="8" cy="26" r="5"/><circle cx="312" cy="9" r="5"/>
+        </svg>
         <dl>
           <div><dt>Yolculuk</dt><dd>{{ trips }} × 30 TL</dd></div>
           <div><dt>Bilet</dt><dd>{{ trips * 30 }} TL</dd></div>
@@ -207,17 +230,22 @@ onBeforeUnmount(() => {
           <div><dt>Toplam</dt><dd :key="privacy ? 1 : 0">{{ trips * (privacy ? 40 : 30) }} TL</dd></div>
         </dl>
       </div>
-      <svg v-else-if="index === 6" class="instrument" viewBox="-160 -160 320 320" aria-hidden="true">
-        <g fill="none" stroke="black" stroke-width="2">
-          <rect x="-148" y="-148" width="296" height="296" rx="18"/>
-          <circle r="136"/><circle v-for="i in 4" :key="i" cx="130" cy="130" r="5" :transform="'rotate('+i*90+')'"/>
-        </g>
-        <g class="rotor" :class="{ stopped: chain > 0 }">
-          <path v-for="i in 7" :key="i" :transform="'rotate('+i*360/7+')'" d="M-8 -16 Q-56 -95 1 -126 Q44 -128 72 -103 Q6 -101 12 -16Z"/>
-          <circle r="25"/><circle r="7" fill="white"/>
-        </g>
-        <circle v-for="i in 4" :key="i" :r="i*24+24" fill="none" stroke="black" stroke-width=".8"/>
-      </svg>
+      <button v-else-if="index === 6" class="object" aria-label="Bir sonraki sonucu göster" @click="chain = (chain+1)%3">
+        <svg :data-phase="chain" class="instrument" viewBox="-160 -160 320 320" aria-hidden="true">
+          <g fill="none" stroke="black" stroke-width="2">
+            <rect x="-148" y="-148" width="296" height="296" rx="18"/>
+            <circle r="136"/><circle v-for="i in 4" :key="i" cx="130" cy="130" r="5" :transform="'rotate('+i*90+')'"/>
+          </g>
+          <g class="rotor" :key="chain" :class="{ stopped: chain > 0 }">
+            <path v-for="i in 7" :key="i" :transform="'rotate('+i*360/7+')'" d="M-8 -16 Q-56 -95 1 -126 Q44 -128 72 -103 Q6 -101 12 -16Z"/>
+            <circle r="25"/><circle r="7" fill="white"/>
+          </g>
+          <circle v-for="i in 4" :key="i" :r="i*24+24" fill="none" stroke="black" stroke-width=".8"/>
+          <g v-if="chain === 2" stroke="currentColor" stroke-width="4" class="hands">
+            <path d="M0 -89V0L56 35" fill="none"/><circle r="6"/>
+          </g>
+        </svg>
+      </button>
     </article>
     <span class="page-number" :class="{ overlay: index === 3 }">{{ index + 1 }} / {{ lesson.length }}</span>
     <dialog ref="notes" aria-label="Konuşmacı notları">
@@ -261,9 +289,7 @@ article[data-step="4"] { padding: 0; align-items: stretch; }
 .copy { display: grid; gap: clamp(1rem,3vh,2.6rem); min-width: 0; }
 h1 { font-size: clamp(2.5rem,min(5.2vw,8.8vh),6rem); line-height: 1.12; margin: 0; }
 .split h1 { font-size: clamp(2rem,min(4.2vw,7.5vh),5rem); }
-[data-step="1"] h1 { font-size: min(7vw,12vh,8rem); }
-[data-step="1"] p { max-width: 30ch; }
-[data-step="1"] small { margin-top: 4vh; }
+[data-step="1"] { padding-inline: 2vw; }
 p, dl { margin: 0; }
 b + p, p + b { display: block; margin-top: .6em; }
 .statement { font-size: 1.36em; max-width: 54ch; line-height: 1.42; text-wrap: pretty; }
@@ -275,14 +301,20 @@ figcaption a { text-decoration: none; }
 figcaption a:hover { text-decoration: underline; }
 [data-step="5"] p { font-size: .94em; }
 [data-step="5"] .copy { gap: 1em; }
-.choices { display: flex; flex-wrap: wrap; align-items: center; gap: .45em; }
+
 button { font-size: max(.76em, 15px); border-radius: 0; padding: .6em .9em; min-height: 42px; width: fit-content; }
 button:hover:not(:disabled) { background: #eee; color: black; }
-.sequence { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.3em; border-top: 1px solid; padding-top: 1em; }
-.sequence b { display: block; margin-bottom: .4em; }
-.slip { margin: auto; width: min(100%,21em); border-block: 3px solid; padding: 1em 0; }
+.sequence { display: grid; grid-template-columns: repeat(4,1fr); }
+.sequence button { font: inherit; text-align: left; padding: .65em .25em; width: 100%; border: 0; border-top: 1px solid #8290a3; }
+.sequence button[aria-pressed=true], .sequence button:hover:not(:disabled) { color: white; background: #101826; }
+.reading { min-height: 5.2em; }
+.reading strong { font-size: 1.4em; text-wrap: balance; }
+.route { width: 100%; margin: .6em 0; }
+.route path { stroke-dasharray: 1; }
+.route .private { stroke-dashoffset: 1; }
+.slip { margin: auto; width: min(100%,21em); border-top: 3px solid; padding: 1.3em; box-shadow: 0 16px 42px #14285020,0 2px 5px #14285012; }
 .slip b { font-size: 1.5em; }
-.slip small { display: block; margin-bottom: 2em; }
+.slip small { display: block; margin-bottom: .3em; }
 dl div { display: flex; justify-content: space-between; gap: .5em; padding: .55em 0; border-top: 1px dashed; }
 dd { margin: 0; text-align: right; }
 dl div:last-child { border-top: 1px solid; font-weight: 700; }
@@ -304,15 +336,38 @@ label strong { float: right; }
 [data-step="8"] .track { margin: 2vh 2.5em; }
 .result { min-height: 6em; }
 .instrument { width: 100%; max-height: 60vh; display: block; }
+button.object, button.object:hover:not(:disabled) {
+  display: grid; place-items: center; width: 100%; padding: 0; border: none;
+  position: relative; background: white; overflow: hidden; cursor: pointer;
+}
+.gallery img { grid-area: 1/1; opacity: 0; }
+.gallery img.shown { opacity: 1; }
+.flytrap[data-phase="1"] img { transform: scale(1.65); }
+.flytrap[data-phase="2"] img { filter: grayscale(1); }
+.tooth img { max-height: 58vh; }
+.tooth[data-phase="1"] img { transform: scale(1.45); }
+.wave { display: flex; align-items: center; gap: .23em; height: 1.65em; margin-block: .4em; }
+.wave.silent { visibility: hidden; }
+.wave i { background: #375580; width: .13em; }
+.stamp { position: absolute; transform: rotate(-10deg); padding: .3em .6em; border: 3px solid; background: #fffE; font-weight: bold; }
+.instrument[data-phase="1"] .rotor { fill: #687d99; }
+.instrument[data-phase="2"] .rotor { fill: #e1e7ef; }
+
+@keyframes reveal { from { opacity: 0; } }
+@keyframes sound { to { transform: scaleY(.16); } }
+@keyframes elapsed { from { transform: rotate(-270deg); } }
 @media (prefers-reduced-motion: no-preference) {
   .switch input::before { transition: transform .18s ease-out; }
   .slip { animation: print-slip .65s ease-out; }
   dl div:last-child dd { animation: tally .25s ease-out; }
-  .sequence { animation: unfold .8s ease-out; }
+  .sequence { animation: unfold 1s ease-out; }
   .rotor:not(.stopped) { animation: halt 2.8s cubic-bezier(.15,.6,.32,1) both; }
-  .arc { transition: stroke-dasharray .16s ease-out; }
-  .hand { transition: transform .16s ease-out; }
-  [data-step="5"] img, [data-step="6"] img { animation: unfold .28s ease-out; }
+  article:not([data-step="4"]), .reading > div, .result > div, .stamp { animation: reveal .72s ease-out both; }
+  .route path { transition: stroke-dashoffset 1s ease; }
+  .object img { transition: opacity 1.1s ease, transform 1.35s ease, filter .9s ease; }
+  .wave:not(.silent) i { animation: sound .9s ease-in-out infinite alternate; }
+  .hands { animation: elapsed 1.7s ease-out; }
+  .rotor.stopped { animation: reveal .65s ease-out; }
 }
 @keyframes halt { from { transform: rotate(-540deg); } to { transform: rotate(0); } }
 @keyframes unfold { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
@@ -341,17 +396,18 @@ dialog::backdrop { background: rgb(0 0 0 / 45%); }
   .seminar { --edge: 1.1rem; }
   article { padding-block: 2vh; }
   .copy { gap: 1rem; }
-  .split, .sequence { grid-template-columns: 1fr; gap: 1.1rem; }
+  .sequence { grid-template-columns: 1fr 1fr; font-size: .87em; }
+  .split { grid-template-columns: 1fr; gap: 1.1rem; }
   h1, .split h1 { font-size: clamp(1.85rem,7.6vw,3rem); overflow-wrap: anywhere; }
-  [data-step="1"] h1 { font-size: 13vw; }
-  [data-step="1"] small { margin: 0; }
-  .statement { font-size: 1.12em; }
+  .statement { font-size: 1.08em; }
+  .reading { min-height: 8em; }
+  .reading strong { font-size: 1.18em; }
   .instrument { max-height: 34vh; }
   [data-step="8"] .track { margin-inline: 1.6em; }
   .result { min-height: 0; }
   [data-step="6"] .result { min-height: 6em; }
   [data-step="5"] img { max-height: 29vh; }
   [data-step="5"] .copy { gap: .7em; }
-  figure img { max-height: 40vh; }
+  figure img, .tooth img { max-height: 35vh; }
 }
 </style>

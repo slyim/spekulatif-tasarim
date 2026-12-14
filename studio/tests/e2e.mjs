@@ -153,7 +153,12 @@ try {
     await seminar.locator(`[data-step="${step}"]`).waitFor()
     assert.equal(await page.locator('.obs-topbar').count(), 0)
     assert.doesNotMatch(await seminar.textContent(), /Dune|ornitopter|stillsuit/i)
-    if (step === 2) {
+    if (step === 1) {
+      await click('9 dakika ertele')
+      assert.equal(await seminar.locator('.digits').first().textContent(), '07:09')
+      await click('Rüyayı izle')
+      assert.equal(await seminar.locator('.dream button').getAttribute('aria-pressed'), 'true')
+    } else if (step === 2) {
       const toggle = seminar.getByRole('checkbox')
       assert.equal(await toggle.isChecked(), false)
       assert.match(await seminar.locator('dl').textContent(), /30 TL$/)
@@ -162,6 +167,8 @@ try {
       await seminar.getByRole('slider').press('ArrowRight')
       assert.match(await seminar.locator('dl').textContent(), /80 TL$/)
     } else if (step === 3) {
+      await click('Eleştirel tasarım')
+      assert.match(await seminar.locator('.reading').textContent(), /Rota kaydı/)
       assert.match(await seminar.locator('h1').textContent(), /Spekülatif tasarım nedir/)
       await page.keyboard.press('n')
       assert.ok(await seminar.locator('dialog').isVisible())
@@ -361,19 +368,19 @@ print('BLOOKET CSV OK: 20 rows valid')
     status: 'pass',
     checkedAt: new Date().toISOString(),
     servedRoot: rootDir,
-    seminar: 11, archive: 18,
+    seminar: 8, archive: 18,
     roomCode,
     errors,
     checks: [
       'Root deployment server + static assets + Blooket 20-row CSV',
       'LandingHub book typography, YTU logo, Superflux image and focused presentation route',
-      '11 seminar slides and 18 separate archive slides, photographs and interactive exercises',
+      '8 seminar slides and 18 separate archive slides, photographs and interactive exercises',
       'Ornithopter views, wing positions, legacy links and seating rules',
       'LiveQuiz host room creation (#/quiz?role=player&room= QR), solo flow',
       'Mobile 390x844 zero horizontal overflow (<=392px) across #/, #/ornitopter, #/slides?slide=1, #/quiz',
     ],
   }, null, 2))
-  console.log('E2E PASS: 11 seminar slides, 18 archive slides, separate Dune project, quiz and mobile verified')
+  console.log('E2E PASS: 8 seminar slides, 18 archive slides, separate Dune project, quiz and mobile verified')
 } finally {
   await hostCtx.close()
   await mobileCtx.close()
